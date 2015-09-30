@@ -1,0 +1,76 @@
+﻿@model IEnumerable<Aims.Areas.ModLocation.Models.Country>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/ModLocation/Views/Shared/_ModLocationLayout.cshtml";
+}
+
+
+@if (ViewBag.authorised == true)
+{
+    <p>
+    @Html.ActionLink("Create New  Country", "Create",null,new { style = "color:blue",hideFocus="hideFocus" })
+</p>
+}
+
+
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>COUNTRY  LIST</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["SuccessMessage"]!=null)
+      {
+          <div class="alert alert-success alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["SuccessMessage"]</strong>
+</div>
+      }
+<table class="table table-striped table-hover table-condensed" id="table0">
+    <thead>
+    <tr>
+        <th>
+            Country Name
+        </th>
+        <th>
+            Country Status
+        </th>
+        <th>
+            Country Active
+        </th>
+        <th>
+            Actions
+        </th>
+    </tr>
+        </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.countryName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CountryStatuses.countryStatusName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.countryActive)
+        </td>
+        <td>
+            @if (ViewBag.authorised == true)
+            {
+                @Html.ActionLink("Edit", "Edit", new { id=item.countryId },new { style = "color:blue" }) <label>|</label>
+            if (item.countryActive == true)
+            {
+                 @Html.ActionLink("Deactivate", "Deactivate", new { countryId = item.countryId }, new { style = "color:red" })
+            }
+            else
+            {
+                 @Html.ActionLink("Activate", "Activate", new { countryId = item.countryId }, new { style = "color:green" })
+            } 
+            }
+            
+        </td>
+    </tr>
+}
+</tbody>
+</table>
+      </div>
+    </div>

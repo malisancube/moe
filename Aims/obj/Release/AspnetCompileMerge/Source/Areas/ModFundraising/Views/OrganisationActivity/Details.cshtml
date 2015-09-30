@@ -1,0 +1,41 @@
+﻿@model Aims.Areas.ModFundraise.Models.OrganisationActivity
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModFundraise/Views/Shared/_FundraisingLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>OrganisationActivity</legend>
+
+    <div class="display-label">Organisations</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Organisations.organisationName)
+    </div>
+
+    <div class="display-label">personId</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.personId)
+    </div>
+
+    <div class="display-label">FriendsOfAmref</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.FriendsOfAmref.friendOfAmrefName)
+    </div>
+
+    <div class="display-label">activitySummary</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.activitySummary)
+    </div>
+
+    <div class="display-label">dateOfActivity</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.dateOfActivity)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.organisationActivityId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

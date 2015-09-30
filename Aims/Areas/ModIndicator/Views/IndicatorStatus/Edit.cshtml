@@ -1,0 +1,63 @@
+﻿@model Aims.Areas.ModIndicator.Models.IndicatorStatus
+
+@{
+    ViewBag.Title = "Edit";
+     Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorLayout.cshtml";
+}
+@if (TempData["UnAuthorised"] != null)
+{
+    <div class="alert alert-warning alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
+}
+else
+{
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>EDIT INDICATOR STATUS</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+      }
+
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+    @Html.HiddenFor(model=>model.indicatorStatusId)
+    <table style="width:100%">
+        <tr>
+            <td style="width:11%">
+                <strong>Indicator Status Name</strong>
+            </td>
+            <td style="width:89%">
+                <input type="text" class="form-control" name="indicatorStatusName" required="required" style="width:100%" placeholder="Indicator Status Name" value="@Html.DisplayFor(model=>model.indicatorStatusName)"/>
+            </td>
+        </tr>
+        <tr>
+            <td style="width:11%">
+                <strong>Status Active</strong>
+            </td>
+            <td style="width:89%">
+              @Html.EditorFor(model=>model.indicatorStatusActive)
+            </td>
+        </tr>
+        <tr>
+            <td style="width:11%">
+                
+            </td>
+            <td style="width:89%">
+                 <button type="submit" class="btn btn-default" id="btnSubmit">Save Details</button>
+            </td>
+        </tr>
+    </table>
+   
+}
+</div>
+    </div>
+
+    @Html.ActionLink("Back to List", "Index",null,new { style = "color:blue",hideFocus="hideFocus" })
+
+}

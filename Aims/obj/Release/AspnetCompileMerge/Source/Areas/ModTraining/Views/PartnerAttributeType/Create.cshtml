@@ -1,0 +1,44 @@
+﻿@model Aims.Areas.ModTraining.Models.PartnerAttributeType
+
+@{
+    ViewBag.Title = "Add Partner Attribute Type Name";
+    Layout = "~/Areas/ModTraining/Views/Shared/_PartnerLayout.cshtml";
+}
+ <div class="panel panel-default">
+  <div class="panel-heading"><strong>ADD PARTNER ATTRIBUTE TYPE</strong></div>
+  <div class="panel-body" style="font-size:small">
+    @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+    }
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+    <table style="width:100%">
+        <tr>
+            <td style="width:15%">
+                <strong>Partner Attribute Type Name</strong>
+            </td>
+            <td style="width:85%">
+                 @Html.TextBoxFor(model => model.attributeName, new { @class="form-control",placeholder="Attribute Name", required="required"})
+                 @Html.ValidationMessageFor(model => model.attributeName)
+            </td>
+        </tr>
+        <tr>
+            <td style="width:15%">
+                
+            </td>
+            <td style="width:85%">
+                <button type="submit" class="btn btn-default" id="btnSubmit">Submit</button>
+            </td>
+        </tr>
+    </table>
+}
+      </div>
+       </div>
+<div>
+    @Html.ActionLink("Back to List", "Index", null, new { hideFocus="hideFocus",style="color:blue"})
+</div>
+

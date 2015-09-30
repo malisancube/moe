@@ -1,0 +1,52 @@
+﻿@model Aims.Areas.ModTraining.Models.StudentContact
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Areas/Training/Views/Shared/_StudentLayout.cshtml";
+}
+
+<h2>Edit</h2>
+
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")" type="text/javascript"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")" type="text/javascript"></script>
+
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+    <fieldset>
+        <legend>StudentContact</legend>
+
+        @Html.HiddenFor(model => model.studentContactId)
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.studentId, "Students")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("studentId", String.Empty)
+            @Html.ValidationMessageFor(model => model.studentId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.studentContactTypeId, "StudentContactTypes")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("studentContactTypeId", String.Empty)
+            @Html.ValidationMessageFor(model => model.studentContactTypeId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.studentContactValue)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.studentContactValue)
+            @Html.ValidationMessageFor(model => model.studentContactValue)
+        </div>
+
+        <p>
+            <input type="submit" value="Save" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

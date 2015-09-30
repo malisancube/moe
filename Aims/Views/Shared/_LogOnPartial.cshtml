@@ -1,0 +1,8 @@
+﻿@if(Request.IsAuthenticated) {
+    <text>Welcome <strong>@User.Identity.Name</strong>!</text>
+   @* [ @Html.ActionLink("SignOut", "SignOut", "Home", new { area="ModAdmin"}, new { hideFocus = "hideFocus" }) ]</text>*@
+}
+@*
+else {
+    @:[ @Html.ActionLink("Log On", "LogOn", "Account") ]
+}*@

@@ -1,0 +1,44 @@
+﻿@model Aims.Areas.ModTraining.Models.SubjectTutor
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Areas/Training/Views/Shared/_TutorLayout.cshtml";
+}
+
+<h2>Edit</h2>
+
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")" type="text/javascript"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")" type="text/javascript"></script>
+
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+    <fieldset>
+        <legend>SubjectTutor</legend>
+
+        @Html.HiddenFor(model => model.subjectTutorId)
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.tutorId, "Tutors")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("tutorId", String.Empty)
+            @Html.ValidationMessageFor(model => model.tutorId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.subjectId, "Subjects")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("subjectId", String.Empty)
+            @Html.ValidationMessageFor(model => model.subjectId)
+        </div>
+
+        <p>
+            <input type="submit" value="Save" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

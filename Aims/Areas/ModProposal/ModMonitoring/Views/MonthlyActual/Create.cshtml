@@ -1,0 +1,222 @@
+﻿@model Aims.Areas.ModMonitoring.ViewModel.IndicatorMonthlyActual
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
+}
+<table>
+    <tr style="border-color:maroon"><th>Indicator</th><th style="width:5%">Disaggregators</th><th>Oct</th><th>Nov</th><th>Dec</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sept</th></tr>
+    @using (Html.BeginForm("Create", "MonthlyActual","POST"))
+     {
+        @Html.Hidden("fincancialYearId")
+        @Html.Hidden("projectId")
+        int i=0;
+       foreach (var item in Model.Indicators)
+    { 
+           
+               
+               foreach(var target in Model.MonthlyTargets)
+               {
+                   if(item.indicatorId==target.indicatorId)
+                   {
+                <tr>
+               <th>Targets</th>
+               <th></th>
+               <td style="backface-visibility:visible">@target.October</td>
+               <td style="backface-visibility:visible">@target.November</td>
+               <td style="backface-visibility:visible">@target.December</td>
+               <td style="backface-visibility:visible">@target.January</td>
+               <td style="backface-visibility:visible">@target.February</td>
+               <td style="backface-visibility:visible">@target.March</td>
+               <td style="backface-visibility:visible">@target.April</td>
+               <td style="backface-visibility:visible">@target.May</td>
+               <td style="backface-visibility:visible">@target.June</td>
+               <td style="backface-visibility:visible">@target.July</td>
+               <td style="backface-visibility:visible">@target.August</td>
+               <td style="backface-visibility:visible">@target.September</td>
+            
+                 </tr>   
+                    }
+               }
+
+           
+           
+        <tr><td style="width:30%;border-color:black">@item.indicatorName</td>
+            
+            <td style="border-color:black"><table>
+                    @foreach(var disaggregator in item.IndicatorDisaggregators)
+                    {
+                        
+                        <tr><td style="backface-visibility:visible;font-weight:bold">@disaggregator.disaggregatorName</td></tr>
+                    }
+                </table></td>
+            
+            <td style="border-color:black">
+                <table>
+                    @foreach(var disaggregator in item.IndicatorDisaggregators)
+                    {
+                        
+                        
+                        <tr><td style="backface-visibility:visible">@Html.Hidden("monthlyactual[" + i + "].indicatorDisaggregatorId",disaggregator.indicatorDisaggregatorId,new {style="width:40px" })@Html.Hidden("monthlyactual[" + i + "].month","October",new {style="width:40px" }) @Html.TextBox("monthlyactual[" + i + "].IndicatorValue",string.Empty,new {style="width:40px" })</td></tr>
+                        i++;
+                    }
+                </table>
+                
+
+            </td>
+            
+            <td style="border-color:black">
+                <table>
+                    @foreach(var disaggregator in item.IndicatorDisaggregators)
+                    {
+                       
+                        <tr><td style="backface-visibility:visible">@Html.Hidden("monthlyactual[" + i + "].indicatorDisaggregatorId",disaggregator.indicatorDisaggregatorId,new {style="width:40px" })@Html.Hidden("monthlyactual[" + i + "].month","November",new {style="width:40px" }) @Html.TextBox("monthlyactual[" + i + "].IndicatorValue",string.Empty,new {style="width:40px" })</td></tr>
+                        i++; 
+                    }
+                </table>
+                
+
+            </td>
+            
+            <td style="border-color:black">
+                <table>
+                    @foreach(var disaggregator in item.IndicatorDisaggregators)
+                    {
+                        
+                        <tr><td style="backface-visibility:visible">@Html.Hidden("monthlyactual[" + i + "].indicatorDisaggregatorId",disaggregator.indicatorDisaggregatorId,new {style="width:40px" })@Html.Hidden("monthlyactual[" + i + "].month","December",new {style="width:40px" }) @Html.TextBox("monthlyactual[" + i + "].IndicatorValue",string.Empty,new {style="width:40px" })</td></tr>
+                        i++;
+                    }
+                </table>
+                
+
+            </td>
+            
+            <td style="border-color:black">
+                <table>
+                    @foreach(var disaggregator in item.IndicatorDisaggregators)
+                    {
+                        
+                        <tr><td style="backface-visibility:visible">@Html.Hidden("monthlyactual[" + i + "].indicatorDisaggregatorId",disaggregator.indicatorDisaggregatorId,new {style="width:40px" })@Html.Hidden("monthlyactual[" + i + "].month","January",new {style="width:40px" }) @Html.TextBox("monthlyactual[" + i + "].IndicatorValue",string.Empty,new {style="width:40px" })</td></tr>
+                        i++;
+                    }
+                </table>
+                
+
+            </td>
+            
+            <td style="border-color:black">
+
+                <table>
+                    @foreach(var disaggregator in item.IndicatorDisaggregators)
+                    {
+                        
+                        <tr><td style="backface-visibility:visible">@Html.Hidden("monthlyactual[" + i + "].indicatorDisaggregatorId",disaggregator.indicatorDisaggregatorId,new {style="width:40px" })@Html.Hidden("monthlyactual[" + i + "].month","February",new {style="width:40px" }) @Html.TextBox("monthlyactual[" + i + "].IndicatorValue",string.Empty,new {style="width:40px" })</td></tr>
+                        i++;
+                    }
+                </table>
+                
+
+            </td>
+            
+            <td style="border-color:black">
+
+                <table>
+                    @foreach(var disaggregator in item.IndicatorDisaggregators)
+                    {
+                        
+                        <tr><td style="backface-visibility:visible">@Html.Hidden("monthlyactual[" + i + "].indicatorDisaggregatorId",disaggregator.indicatorDisaggregatorId,new {style="width:40px" })@Html.Hidden("monthlyactual[" + i + "].month","March",new {style="width:40px" }) @Html.TextBox("monthlyactual[" + i + "].IndicatorValue",string.Empty,new {style="width:40px" })</td></tr>
+                        i++;
+                    }
+                </table>
+                
+
+            </td>
+            
+            <td style="border-color:black">
+                <table>
+                    @foreach(var disaggregator in item.IndicatorDisaggregators)
+                    {
+                        
+                        <tr><td style="backface-visibility:visible">@Html.Hidden("monthlyactual[" + i + "].indicatorDisaggregatorId",disaggregator.indicatorDisaggregatorId,new {style="width:40px" })@Html.Hidden("monthlyactual[" + i + "].month","April",new {style="width:40px" }) @Html.TextBox("monthlyactual[" + i + "].IndicatorValue",string.Empty,new {style="width:40px" })</td></tr>
+                        i++;
+                    }
+                </table>
+                
+
+
+            </td>
+            
+            <td style="border-color:black">
+
+                <table>
+                    @foreach(var disaggregator in item.IndicatorDisaggregators)
+                    {
+                       
+                        <tr><td style="backface-visibility:visible">@Html.Hidden("monthlyactual[" + i + "].indicatorDisaggregatorId",disaggregator.indicatorDisaggregatorId,new {style="width:40px" })@Html.Hidden("monthlyactual[" + i + "].month","May",new {style="width:40px" }) @Html.TextBox("monthlyactual[" + i + "].IndicatorValue",string.Empty,new {style="width:40px" })</td></tr>
+                        i++; 
+                    }
+                </table>
+                
+
+            </td>
+            
+            <td style="border-color:black">
+
+                <table>
+                    @foreach(var disaggregator in item.IndicatorDisaggregators)
+                    {
+                        
+                        <tr><td style="backface-visibility:visible">@Html.Hidden("monthlyactual[" + i + "].indicatorDisaggregatorId",disaggregator.indicatorDisaggregatorId,new {style="width:40px" })@Html.Hidden("monthlyactual[" + i + "].month","June",new {style="width:40px" }) @Html.TextBox("monthlyactual[" + i + "].IndicatorValue",string.Empty,new {style="width:40px" })</td></tr>
+                        i++;
+                    }
+                </table>
+                
+
+            </td>
+            
+            <td style="border-color:black">
+
+                <table>
+                    @foreach(var disaggregator in item.IndicatorDisaggregators)
+                    {
+                        
+                        <tr><td style="backface-visibility:visible">@Html.Hidden("monthlyactual[" + i + "].indicatorDisaggregatorId",disaggregator.indicatorDisaggregatorId,new {style="width:40px" })@Html.Hidden("monthlyactual[" + i + "].month","July",new {style="width:40px" }) @Html.TextBox("monthlyactual[" + i + "].IndicatorValue",string.Empty,new {style="width:40px" })</td></tr>
+                        i++;
+                    }
+                </table>
+                
+
+            </td>
+            
+            <td style="border-color:black">
+
+                <table>
+                    @foreach(var disaggregator in item.IndicatorDisaggregators)
+                    {
+                        
+                        <tr><td style="backface-visibility:visible">@Html.Hidden("monthlyactual[" + i + "].indicatorDisaggregatorId",disaggregator.indicatorDisaggregatorId,new {style="width:40px" })@Html.Hidden("monthlyactual[" + i + "].month","August",new {style="width:40px" }) @Html.TextBox("monthlyactual[" + i + "].IndicatorValue",string.Empty,new {style="width:40px" })</td></tr>
+                        i++;
+                    }
+                </table>
+                
+
+            </td>
+            
+            <td style="border-color:black"><table>
+                    @foreach(var disaggregator in item.IndicatorDisaggregators)
+                    {
+                        
+                        <tr><td style="backface-visibility:visible">@Html.Hidden("monthlyactual[" + i + "].indicatorDisaggregatorId",disaggregator.indicatorDisaggregatorId,new {style="width:40px" })@Html.Hidden("monthlyactual[" + i + "].month","September",new {style="width:40px" }) @Html.TextBox("monthlyactual[" + i + "].IndicatorValue",string.Empty,new {style="width:40px" })</td></tr>
+                        i++;
+                    }
+                </table>
+                
+</td>
+
+        </tr>
+            
+    }
+    <tr><td colspan="14"><input type="submit" value="Save Changes" /></td> </tr>
+    }   
+
+</table>

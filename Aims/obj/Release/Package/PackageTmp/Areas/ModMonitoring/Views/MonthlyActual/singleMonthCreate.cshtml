@@ -1,0 +1,23 @@
+﻿@model Aims.Areas.ModMonitoring.ViewModel.IndicatorMonthlyActual
+
+@{
+    ViewBag.Title = "Single Month Create";
+    Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
+}
+
+<h2>single Month Entry</h2>
+
+<table>
+@foreach (var item in Model.Indicators)
+{ 
+    <tr>
+        <td>@item.indicatorName</td>
+        @foreach (var aggregator in Model.reportTemplateIndicatorAggregator)
+        { 
+            <td>@aggregator.Aggregators.aggregatorDescription</td>
+        }
+    </tr>
+    
+}
+    
+</table>        

@@ -1,0 +1,49 @@
+﻿@model IEnumerable<Aims.Areas.ModRAWB.Models.WorkplanNumbers>
+
+@foreach (var item in Model) {
+    <tr data-pkey="@item.workplanNmbersId">
+        <td>
+            @Html.DisplayFor(modelItem => item.Workplans.activityOutput)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.octNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.novNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.decNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.janNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.febNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.marNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.aprNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.mayNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.junNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.julNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.augNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.sepNum)
+        </td>
+        <td class="rowControl hidden">
+            <a href="#makeRowEditable" class="makeRowEditable">Edit</a> |
+            <a href="#deleteRow" class="deleteRow">Delete</a>
+        </td>
+    </tr>
+}

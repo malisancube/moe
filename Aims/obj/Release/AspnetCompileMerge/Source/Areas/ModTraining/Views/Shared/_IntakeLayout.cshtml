@@ -1,0 +1,22 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <title>@ViewBag.Title</title>
+    @{
+    
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+</head>
+<body>
+    <div>
+
+      
+@section  moduleItem{@Html.ActionLink("Training Main Page", "../Home/Index") |@Html.ActionLink("Course intake", "../Home/Index") |@Html.ActionLink("Student Course Admission", "../Home/Index") |@Html.ActionLink("Student Course Invoice", "../BusinessPlanHealthSystemBlock/Index") |@Html.ActionLink("Course Unit Registration", "../BusinessPlanStatus/Index")|@Html.ActionLink("Course Unit Intake", "../BusinessPlanStrategicDirection/Index") 
+    }
+
+        
+        @RenderBody()
+    </div>
+</body>
+</html>

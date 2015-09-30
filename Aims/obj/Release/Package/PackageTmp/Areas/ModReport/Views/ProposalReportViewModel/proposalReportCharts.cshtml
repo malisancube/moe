@@ -1,0 +1,28 @@
+﻿@model Aims.Areas.ModReport.ViewModels.ProposalReportViewModel
+
+@{
+    ViewBag.Title = "proposalReportCharts";
+    Layout = "~/Areas/ModReport/Views/Shared/_ModReportLayout.cshtml";
+}
+
+<h2>Proposal Report Charts</h2>
+
+<div style="margin-top: 20px;">
+    @(Model.proposalDonorCategoryChart)
+</div>
+
+<div style="margin-top: 20px;">
+    @(Model.proposalImplementingOfficesChart)
+</div>
+
+<div style="margin-top: 20px;">
+    @(Model.proposalSubmittingOfficeChart)
+</div>
+
+<div style="margin-top: 20px;">
+    @(Model.proposalSupportingOfficeChart)
+</div>
+
+<div style="margin-top: 20px;">
+    @(Model.proposalStrategicDirectionsChart)
+</div>

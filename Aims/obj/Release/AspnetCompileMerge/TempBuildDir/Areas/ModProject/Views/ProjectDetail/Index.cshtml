@@ -1,0 +1,950 @@
+﻿@model Aims.Areas.ModProject.ViewModels.ProjectDetail
+
+@{
+    ViewBag.Title = "Project Profile";
+    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
+}
+
+
+
+
+
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT PROFILE</strong></div>
+  <div class="panel-body">
+     
+      <p>
+          <a href="pdfIndex?projectId=@Model.project.projectId" target="_blank"><img class="responsive-image" src="~/Content/images/pdf.png" width="32" height="32" /></a> |
+          @*Html.ActionLink("Download", "pdfIndex", new { projectId = Model.project.projectId }, new { style = "color:blue" })*@
+           @if (ViewBag.authoriseEdit == true)
+      {
+               @Html.ActionLink("Edit Project Profile", "Edit", new { projectId = Model.project.projectId }, new { style = "color:blue" })
+      }
+     | @Html.ActionLink("View Project Data", "../MonthlyActual/viewData", new {area="ModMonitoring", projectId=Model.project.projectId},new { style = "color:blue",hideFocus="hideFocus" }) |@Html.ActionLink("Project Documents", "../ProjectDocument/Index", new { projectId=Model.project.projectId},new { style = "color:blue" }) 
+     
+</p>
+      <div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT BASIC INFO</strong></div>
+  <div class="panel-body">
+    <table style="width:100%" class="table table-striped table-hover table-condensed">
+        <tr>
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT TITLE: </b></label>
+            </td>
+            <td style="width:50%">
+                <b>@Html.DisplayFor(modelItem=>Model.project.projectLongTitle)</b>
+            </td>
+            <td style="text-align:left;width:11%">
+                <label for="name"><b> COST CENTRE: </b></label>
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem=>Model.project.costCentre)
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <label for="name" style="width:auto"><b>STATUS: </b></label>
+            </td>
+            <td style="width:25%">
+                
+               @Html.DisplayFor(modelItem=>Model.project.projectStatuses.projectStatusName)
+            
+               
+            </td>
+            <td>
+                <label for="name" style="width:auto"><b>RECIPIENT TYPE: </b></label>
+            </td>
+            <td style="width:50%">
+               
+               @Html.DisplayFor(modelItem=>Model.project.projectRecepientTypes.recepientTypeName)
+               
+            </td>
+        </tr>
+         </table>
+     <table style="width:100%;font-size:small">
+        <tr>
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>MANAGER: </b></label>
+            </td>
+            <td style="width:40%">
+                @Html.DisplayFor(modelItem=>Model.project.Persons.FullName)
+            </td>
+            <td style="text-align:right">
+                <label for="name" style="width:auto"><b>CONTACT: </b></label>
+            </td>
+             <td>
+                  <a href="mailto:@Html.DisplayFor(modelItem=>Model.project.managerEmail)" style="color:blue">@Html.DisplayFor(modelItem=>Model.project.managerEmail)</a>
+              
+            </td>
+        </tr>
+    </table>
+    <table style="width:100%">
+        <tr>
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT DURATION</b></label>
+            </td>
+            <td style="width:8%">
+                <label for="name" style="width:auto"><b>Start Date </b></label>
+            </td>
+             <td style="width:15%">
+                @Html.DisplayFor(modelItem=>Model.project.startDate)
+            </td>
+  
+            <td style="text-align:right;width:8%" >
+                <label for="name" style="width:auto"><b>End Date: </b></label>
+            </td>
+             <td style="width:15%;">
+               @Html.DisplayFor(modelItem=>Model.project.endDate)
+            </td>
+        </tr>
+        </table>
+
+<table style="width:100%">
+    <tr valign="top">
+         <td style="width:11%">
+ 
+                         <label for="name" style="width:auto"><b>TOTAL BUDGET: </b></label>
+
+            </td>
+        <td style="width:40%">
+            <table style="width:100%;float:left;border:hidden">
+        <tr>
+            
+            <td style="width:30%">
+               @Html.DisplayFor(modelItem=>Model.project.totalBudget)
+            </td>
+            
+        </tr>
+    </table>
+        </td>
+        <td style="width:15%;text-align:right">
+
+                        <label for="name" style="width:auto"><b>YEARLY BUDGET: </b></label>
+
+        </td>
+        <td style="width:45%">
+            <table style="width:100%;float:right" class="table table-hover" id="table0">
+            <thead>
+                <tr>
+                    <th>
+                        FINANCIAL YEAR
+                    </th>
+                    <th>
+                        AMOUNT
+                    </th>
+                   
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.annualBudgets)
+                {
+                    <tr>
+                        <td>
+                            @item.FinancialYears.financialYearName
+                        </td>
+                        <td>
+                            @item.amount
+                        </td>
+                        
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+
+        </td>
+    </tr>
+</table>
+      <table style="width:100%;font-size:small">
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT DESCRIPTION: </b></label>
+            </td>
+            <td style="width:89%">
+               
+                          @Html.DisplayFor(modelItem => Model.project.projectDescription)
+                     
+                
+            </td>
+           
+        </tr>
+    </table>
+
+     <table style="width:100%">
+        <tr>
+            <td style="width:11%">
+                <b>PROJECT GOAL: </b>
+            </td>
+            <td>
+               
+                @Html.DisplayFor(modelItem => Model.project.projectGoal)
+            </td>
+           
+        </tr>
+    </table>
+       </div>
+          </div>
+ <table style="width:100%;font-size:small">
+        <tr></tr>
+    </table>   
+      <div>
+          <div class="panel panel-default" style="width:49%;float:left;overflow:hidden">
+  <div class="panel-heading"><strong>PROJECT DONORS</strong></div>
+  <div class="panel-body" style="font-size:small">
+     <table style="width:100%">
+             <tr valign="top">
+                  <td style="width:11%">
+                <label for="name" style="width:auto"><b>DONORS: </b></label>
+            </td>
+                 <td style="width:89%">
+                     <table style="width:100%" class="table table-hover" id="table1">
+            <thead>
+                <tr>
+                    
+                    <th>
+                        DONOR NAME
+                    </th>
+                    <th>
+                        DONOR TYPE
+                    </th>
+                    
+                   
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.donors)
+                {
+                    <tr>
+                        
+                        <td>
+                            @item.Donors.donorName
+                        </td>
+                        <td>
+                            @item.Donors.DonorCategoryTypes.categoryName
+                        </td>
+                       
+                        
+                    </tr>
+                }
+            </tbody>
+        </table>
+                 </td>
+                 </tr>
+        </table>
+
+      </div>
+    </div>
+
+   
+<div class="panel panel-default" style="width:49%;float:right;overflow:hidden">
+  <div class="panel-heading"><strong>PROJECT PARTNERS</strong></div>
+  <div class="panel-body" style="font-size:small">
+       
+       <table style="width:100%">
+       <tr valign="top">
+                  <td style="width:11%;text-align:right">
+            <label for="name" style="width:auto"><b>PARTNERS: </b></label>
+        </td>
+                 <td style="width:89%">
+                      <table style="width:100%;border:5px;border-color:darkred" class="table table-hover" id="table2">
+        <thead>
+            <tr>
+                
+                <th>
+                    PARTNER NAME
+                </th>
+                
+            </tr>
+        </thead>
+           <tbody>
+               @foreach (var item in Model.projectPartners)
+               {
+                   <tr>
+                       
+                       <td>
+                           @item.partnerName
+                       </td>
+                      
+                   </tr>
+               }
+           </tbody>
+    </table>
+                 </td>
+             </tr>
+        </table>
+      </div>
+    </div>
+    </div>
+       <table style="width:100%;font-size:small">
+        <tr></tr>
+    </table>   
+      <div>
+          <div class="panel panel-default" style="width:49%;float:left;overflow:hidden">
+  <div class="panel-heading"><strong>PROJECT IMPLEMENTING OFFICES</strong></div>
+  <div class="panel-body" style="font-size:small">
+
+      <table style="width:100%;font-size:small">
+             <tr valign="top">
+                  <td style="width:11%">
+                <label for="name" style="width:auto"><b>IMPLEMENTING OFFICE: </b></label>
+            </td>
+                 <td style="width:89%">
+                     <table style="width:100%" class="table table-hover" id="table3">
+        <thead>
+            <tr>
+                
+                <th>
+                    OFFICE NAME
+                </th>
+                <th>
+                    OFFICE TYPE
+                </th>
+               
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.implementingOffices)
+                {
+                    <tr>
+                        
+                        <td>
+                            @item.AmrefOffices.amrefOfficeName
+                        </td>
+                         <td>
+                            @item.AmrefOffices.AmrefOfficeType.AmrefOfficeTypeName
+                        </td>
+                       
+                    </tr>
+                }
+            </tbody>
+    </table>
+                 </td>
+                 </tr>
+    </table>
+      </div>
+    </div>
+
+   
+<div class="panel panel-default" style="width:49%;float:right;overflow:hidden">
+  <div class="panel-heading"><strong>PROJECT SUPPORTING OFFICES</strong></div>
+  <div class="panel-body" style="font-size:small">
+          <table style="width:100%">
+          <tr valign="top">
+                  <td style="width:11%">
+            <label for="name" style="width:auto"><b>SUPPORT OFFICE: </b></label>
+        </td>
+                 <td style="width:89%">
+                     <table style="width:100%" class="table table-hover" id="table4">
+        <thead>
+            <tr>
+               
+                <th>
+                    OFFICE NAME
+                </th>
+                <th>
+                    OFFICE TYPE
+                </th>
+              
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.supportOffices)
+                {
+                    <tr>
+                        
+                        <td>
+                            @item.AmrefOffices.amrefOfficeName
+                        </td>
+                        <td>
+                            @item.AmrefOffices.AmrefOfficeType.AmrefOfficeTypeName
+                        </td>
+                       
+                        
+                    </tr>
+                }
+            </tbody>
+    </table>
+                 </td>
+             </tr>
+        </table>
+     
+      </div>
+    </div>
+    </div>
+       <table style="width:100%;font-size:small">
+        <tr></tr>
+    </table>   
+      <div>
+          <div class="panel panel-default" style="width:49%;float:left;overflow:hidden">
+  <div class="panel-heading"><strong>PROJECT STRATEGIC DIRECTIONS</strong></div>
+  <div class="panel-body" style="font-size:small">
+      <table style="width:100%;font-size:small">
+             <tr valign="top">
+                  <td style="width:11%">
+                <label for="name" style="width:auto"><b>STRATEGIC DIRECTIONS: </b></label>
+            </td>
+                 <td style="width:89%">
+        <table style="width:100%" class="table table-hover" id="table5">
+        <thead>
+            <tr>
+               <th>Code</th>
+                <th>
+                    SD Name
+                </th>
+                
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.strategicDirections)
+                {
+                    <tr>
+                        <td>
+                            @item.StrategicDirections.StrategicDirectionNumber
+                        </td>
+                        <td>
+                            @item.StrategicDirections.strategicDirectionName
+                        </td>
+                        
+                        
+                    </tr>
+                }
+            </tbody>
+    </table>
+                     </td>
+                 </tr>
+    </table>
+
+      </div>
+    </div>
+
+   
+<div class="panel panel-default" style="width:49%;float:right;overflow:hidden">
+  <div class="panel-heading"><strong>PROJECT HEALTH SYSTEM BLOCKS</strong></div>
+  <div class="panel-body" style="font-size:small">
+            <table style="width:100%;border:solid;border-radius:4px;border-width:1px">
+          <tr valign="top">
+    <td style="width:11%">
+          
+        </td>
+                 <td style="width:89%">
+        <table style="width:100%" class="table table-hover" id="table6">
+        <thead>
+            <tr>
+                
+                <th>
+                    Health System Block Name
+                </th>
+                
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.healthSystemBlocks)
+                {
+                    <tr>
+                        
+                        <td>
+                            @item.HealthSystemBlock.healthSystemBlockName
+                        </td>
+                       
+                    </tr>
+                }
+            </tbody>
+    </table>
+                     </td>
+                 </tr>
+    </table>
+      
+      </div>
+    </div>
+    </div>
+       <table style="width:100%;font-size:small">
+        <tr></tr>
+    </table>   
+      <div>
+          <div class="panel panel-default" style="width:49%;float:left;overflow:hidden">
+  <div class="panel-heading"><strong>PROJECT BENEFICIARY COUNTRIES</strong></div>
+  <div class="panel-body" style="font-size:small">
+     
+      
+    <table style="width:100%;font-size:small">
+        <tr valign="top">
+             <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT COUNTRIES: </b></label>
+            </td>
+                 <td style="width:89%">
+     <table style="width:100%" class="table table-hover" id="table7">
+           <thead>
+               <tr>
+                 
+                   <th>
+                       COUNTRY
+                   </th>
+                   
+               </tr>
+           </thead>
+        <tbody>
+            @foreach (var item in Model.projectCountries)
+            {
+                <tr>
+                    
+                    <td>
+                        @item.Countrys.countryName
+                    </td>
+                    
+                </tr>
+            }
+        </tbody>
+    </table>
+                     </td>
+            </tr>
+        </table>
+      </div>
+    </div>
+
+   
+<div class="panel panel-default" style="width:49%;float:right;overflow:hidden">
+  <div class="panel-heading"><strong>PROJECT LOCATIONS</strong></div>
+  <div class="panel-body" style="font-size:small">
+       
+     <table style="width:100%">
+          <tr valign="top">
+     <td style="width:11%;text-align:right">
+            <label for="name" style="width:auto"><b>LOCATIONS: </b></label>
+        </td>
+                 <td style="width:89%">
+        <table style="width:100%" class="table table-hover" id="table8">
+        <thead>
+            <tr>
+                
+                <th>
+                    LOCATION NAME
+                </th>
+                <th>
+                    LOCATION LEVEL
+                </th>
+               
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.locations)
+                {
+                    <tr>
+                        
+                        <td>
+                            @item.Locations.locationName
+                        </td>
+                        <td>
+                            @item.Locations.LocationLevels.locationLevelName
+                        </td>
+                      
+                    </tr>
+                }
+            </tbody>
+    </table>
+                     </td>
+            </tr>
+            </table>
+      </div>
+    </div>
+    </div>
+   <table style="width:100%;font-size:small">
+        <tr></tr>
+    </table>     
+ 
+  
+
+
+   
+
+
+ 
+
+    
+@*
+    <table style="width:100%">
+        
+          @using (Html.BeginForm("Create", "ProjectDocument", FormMethod.Post, new { id = "docForm" }))
+          {
+              <table style="width:50%;float:left;border:hidden">
+        <tr>
+             <td style="width:22%;text-align:left">
+                <label for="name" style="width:auto"><b>DOCUMENTS: </b></label>
+            </td>
+            <td style="width:68%">
+                <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem=>Model.project.projectId)" />
+                <select id="docList" name="documentId" style="width:100%;border-left-style:groove;border-top-style:inset"></select>
+            </td>
+            <td style="width:5%">
+                  <label id="addDoc"/>
+            </td>
+             <td style="width:5%">
+                 <label id="openDocDrawer" />
+            </td>
+        </tr>
+    </table>
+          }
+     <table style="width:50%;float:right;border:hidden">
+         </table>
+    </table>
+     
+    <div class="rightPanel" id="docPanel">
+        <table>
+        
+    </table>
+    </div>
+*@
+   
+     
+     
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT OBJECTIVES</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%;font-size:small">
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT OBJECTIVES: </b></label>
+            </td>
+            <td style="width:89%">
+        <table style="width:100%" class="table table-hover" id="table9">
+        <thead>
+            <tr>
+              
+               <th>
+                   PROJECT OBJECTIVES
+               </th>
+                
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.projectObjectives)
+                {
+                    <tr>
+                        <td>
+                            @item.projectObjectiveName
+                        </td>
+                       
+                    </tr>
+                }
+            </tbody>
+    </table>
+                </td>
+            </tr>
+    </table>
+      </div>
+    </div>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT OUTCOMES</strong></div>
+  <div class="panel-body" style="font-size:small">
+    
+<table style="width:100%;font-size:small">
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT OUTCOMES: </b></label>
+            </td>
+            <td style="width:89%">
+        <table style="width:100%" class="table table-hover" id="table10">
+        <thead>
+            <tr>
+               
+                <th>
+                    PROJECT OUTCOMES
+                </th>
+                
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.projectOutcomes)
+                {
+                    <tr>
+                        
+                        <td>
+                           <b>@item.outcomeTitle :</b>  @item.outcomeDescription
+                        </td>
+                        
+                    </tr>
+                }
+            </tbody>
+    </table>
+</td>
+            </tr>
+    </table>
+      </div>
+    </div>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT OUTPUTS</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%;border-color:darkred">
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT OUTPUTS: </b></label>
+            </td>
+            <td style="width:89%">
+        <table style="width:100%" class="table table-hover" id="table11">
+        <thead>
+            <tr>
+                <th>
+                    PROJECT OUTPUTS
+                </th>
+               
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.projectOutputs)
+                {
+                    <tr>
+                     
+                        <td>
+                            <b>@item.outputTitle :</b> @item.outputDescription
+                        </td>
+                       
+                    </tr>
+                }
+            </tbody>
+    </table>
+                </td>
+            </tr>
+    </table>
+      </div>
+    </div>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT ACHIEVEMENTS</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%;font-size:small">
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT ACHIEVEMENTS: </b></label>
+            </td>
+            <td style="width:89%">
+        <table style="width:100%" class="table table-hover" id="table12">
+            <thead>
+                <tr>
+                   
+                    <th>
+                        PROJECT ACHIEVEMENT
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+               
+                @foreach (var item in Model.projectAchievements)
+                {
+                    <tr>
+                
+                        <td>
+                            <b>@item.achievementTitle :</b> @item.achievementDescription
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        
+    </table>
+   </td>
+            </tr>
+    </table>
+      </div>
+    </div>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT CHALLENGES</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%;font-size:small">
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT CHALLENGES: </b></label>
+            </td>
+            <td style="width:89%">
+        <table style="width:100%" class="table table-hover" id="table13">
+        <thead>
+            <tr>
+               
+                <th>
+                    PROJECT CHALLENGES
+                </th>
+                
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.projectChallenges)
+                {
+                    <tr>
+                  
+                        <td>
+                            <b>@item.challengeTitle :</b> @item.challengeDescription
+                         </td>
+                       
+                    </tr>
+                }
+            </tbody>
+    </table>
+                </td>
+            </tr>
+    </table>
+      </div>
+    </div>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT INNOVATIONS</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%;font-size:small">
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT INNOVATIONS: </b></label>
+            </td>
+            <td style="width:89%">
+       <table style="width:100%" class="table table-hover" id="table14">
+        <thead>
+            <tr>
+              
+                <th>
+                    PROJECT INNOVATIONS
+                </th>
+               
+            </tr>
+        </thead>
+           <tbody>
+               @foreach (var item in Model.projectInnovations)
+               {
+                   <tr>
+                       
+                       <td>
+                          <b>@item.innovationTitle :</b> @item.innovationDescription
+                       </td>
+                      
+                   </tr>
+               }
+           </tbody>
+    </table>
+    </td>
+            </tr>
+    </table>
+      </div>
+    </div>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>OPERATION RESEARCH QUESTIONS</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%;font-size:small">
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>OPERATION RESEARCH QUESTIONS: </b></label>
+            </td>
+            <td style="width:89%">
+       <table style="width:100%" class="table table-hover" id="table15">
+           <thead>
+               <tr>
+              
+                   <th>
+                       OPERATION RESEARCH QUESTIONS
+                   </th>
+                  
+               </tr>
+          </thead>
+           <tbody>
+          
+               @foreach (var item in Model.projectResearchQuestions)
+               {
+                   <tr>
+                      
+                      
+                       <td>
+                         <b>@item.researchQuestionTitle :</b>  @item.researchQuestionDescription
+                       </td>
+                       
+                   </tr>
+               }
+               </tbody>
+           
+       </table>
+                </td>
+            </tr>
+    </table>
+   
+ 
+      </div>
+    </div>
+
+      <div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT LESSONS</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%;font-size:small">
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT LESSONS: </b></label>
+            </td>
+            <td style="width:89%">
+       <table style="width:100%" class="table table-hover" id="table17">
+           <thead>
+               <tr>
+              
+                   <th>
+                       PROJECT LESSONS
+                   </th>
+                  
+               </tr>
+          </thead>
+           <tbody>
+          
+               @foreach (var item in Model.projectLessons)
+               {
+                   <tr>
+                      
+                      
+                       <td>
+                           @item.projectLessonName
+                       </td>
+                       
+                   </tr>
+               }
+               </tbody>
+           
+       </table>
+                </td>
+            </tr>
+    </table>
+   
+ 
+      </div>
+    </div>
+          <div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT ATRIBUTES</strong></div>
+  <div class="panel-body" style="font-size:small">
+     
+      <table style="width:100%">
+          <tr valign="top">
+    <td style="width:11%">
+            <label for="name" style="width:auto"><b>PROJECT ATTRIBUTES: </b></label>
+        </td>
+                 <td style="width:89%">
+        <table style="width:100%" class="display" id="table18">
+        <thead>
+            <tr>
+               
+                <th>
+                    Attribute Type
+                </th>
+                 <th>
+                    Attribute Value
+                </th>
+               
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.projectAttributes)
+                {
+                    <tr>
+                      <td style="width:50%">
+                       @item.ProjectAttributeTypes.attributeName 
+                       </td>
+                            <td style="width:50%">
+                                @item.attributeValue
+                            </td>
+                            
+                    </tr>
+                }
+            </tbody>
+    </table>
+                     </td>
+                 </tr>
+    </table>
+      </div>
+        </div>
+       </div>
+    </div>
+

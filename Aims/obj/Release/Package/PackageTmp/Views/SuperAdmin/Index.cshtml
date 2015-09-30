@@ -1,0 +1,58 @@
+﻿@model IEnumerable<Aims.Models.SuperAdmin>
+
+@{
+    ViewBag.Title = "Index";
+ Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+       @if (TempData["UnAuthorised"] != null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
+      }else{
+
+
+
+<p>
+    @Html.ActionLink("Add New", "Create", null, new { style="color:blue",hideFocus="hideFocus"})
+</p>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>SUPER ADMINISTRATORS</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["SuccessMessage"]!=null)
+      {
+          <div class="alert alert-success alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["SuccessMessage"]</strong>
+</div>
+      }
+<table id="dataTable" class="display">
+    <thead>
+         <tr>
+        <th>
+            Person Name
+        </th>
+        <th></th>
+    </tr>
+    </thead>
+   
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Persons.FullName)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id = item.superAdminId }, new { style="color:blue"}) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.superAdminId },new { style="color:blue"})
+        </td>
+    </tr>
+}
+        </tbody>
+
+</table>
+      </div>
+    </div>
+       }

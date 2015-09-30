@@ -1,0 +1,51 @@
+﻿@model Aims.Areas.Training.Models.CourseUnitRegistration
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/Training/Views/Shared/_StudentLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>CourseUnitRegistration</legend>
+
+    <div class="display-label">Students</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Students.lastName)
+    </div>
+
+    <div class="display-label">courseId</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.courseId)
+    </div>
+
+    <div class="display-label">courseName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.courseName)
+    </div>
+
+    <div class="display-label">admissionNo</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.admissionNo)
+    </div>
+
+    <div class="display-label">courseUnitIntakeDataId</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.courseUnitIntakeDataId)
+    </div>
+
+    <div class="display-label">courseUnitIntakeName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.courseUnitIntakeName)
+    </div>
+
+    <div class="display-label">admissionDate</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.admissionDate)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.courseUnitRegistrationId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

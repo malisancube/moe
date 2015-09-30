@@ -1,0 +1,21 @@
+﻿@model Aims.Areas.Training.Models.PartnerContactType
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/Training/Views/Shared/_PartnerLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>PartnerContactType</legend>
+
+    <div class="display-label">partnerContactTypeName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.partnerContactTypeName)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.partnerContactTypeId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

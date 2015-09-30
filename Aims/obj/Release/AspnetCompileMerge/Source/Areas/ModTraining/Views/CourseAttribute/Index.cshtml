@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Aims.Areas.ModTraining.Models.CourseAttribute>
+
+@{
+    ViewBag.Title = "Course Attributes";
+    Layout = "~/Areas/ModTraining/Views/Shared/_CourseLayout.cshtml";
+}
+
+<h2>Course Attributes</h2>
+
+<p>
+    @Html.ActionLink("Create New Course Attribute", "Create")
+</p>
+<table>
+    <tr>
+        <th>
+            Course
+        </th>
+        <th>
+            Course Attribute Type
+        </th>
+        <th>
+            Attribute Value
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Courses.courseName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CourseAttributeTypes.attributeName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.attributeValue)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.courseAttributeId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.courseAttributeId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.courseAttributeId })
+        </td>
+    </tr>
+}
+
+</table>

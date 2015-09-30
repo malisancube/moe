@@ -1,0 +1,55 @@
+﻿@model Aims.Areas.ModTraining.Models.PartnerAttribute
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Areas/ModTraining/Views/Shared/_PartnerLayout.cshtml";
+}
+
+<h2>Edit</h2>
+
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <fieldset>
+        <legend>PartnerAttribute</legend>
+
+        @Html.HiddenFor(model => model.partnerAttributeId)
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.partnerId, "Partners")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("partnerId", String.Empty)
+            @Html.ValidationMessageFor(model => model.partnerId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.partnerAttributeTypeId, "PartnerAttributeTypes")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("partnerAttributeTypeId", String.Empty)
+            @Html.ValidationMessageFor(model => model.partnerAttributeTypeId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.attributeValue)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.attributeValue)
+            @Html.ValidationMessageFor(model => model.attributeValue)
+        </div>
+
+        <p>
+            <input type="submit" value="Save" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

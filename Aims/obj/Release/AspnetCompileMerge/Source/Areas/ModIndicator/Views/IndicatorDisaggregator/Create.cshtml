@@ -1,0 +1,41 @@
+﻿@model Aims.Areas.ModIndicator.Models.IndicatorDisaggregator
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorLayout.cshtml";
+}
+
+<h2>Create</h2>
+
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <fieldset>
+        <legend>Indicator Disaggregator</legend>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.indicatorId, "Indicators")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("indicatorId", String.Empty)
+            @Html.ValidationMessageFor(model => model.indicatorId)
+        </div>
+       <div class="editor-label">
+            @Html.LabelFor(model => model.disaggregatorId, "Disaggregators")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("disaggregatorId", String.Empty)
+            @Html.ValidationMessageFor(model => model.disaggregatorId)
+        </div>
+
+        <p>
+            <input type="submit" value="Create" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+

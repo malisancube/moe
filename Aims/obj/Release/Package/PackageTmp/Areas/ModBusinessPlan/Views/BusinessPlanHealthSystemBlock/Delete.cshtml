@@ -1,0 +1,33 @@
+﻿@model Aims.Areas.ModBusinessPlan.Models.BusinessPlanHealthSystemBlock
+
+@{
+    ViewBag.Title = "Delete Business plan Health System Block";
+    Layout = "~/Areas/ModBusinessPlan/Views/Shared/_ModBusinessPlanLayout.cshtml";
+}
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>Business Plan Health System Block</legend>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.businessPlanId)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.BusinessPlans.businessPlanName)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.HealthSystemBlockName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.HealthSystemBlockName)
+    </div>
+
+</fieldset>
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    <p>
+        <input type="submit" value="Delete" /> |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+}

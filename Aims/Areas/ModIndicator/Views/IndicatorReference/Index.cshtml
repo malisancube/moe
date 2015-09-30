@@ -1,0 +1,72 @@
+﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.IndicatorReference>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorLayout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table id="dataTable" class="table table-striped table-hover table-condensed">
+    <thead>
+    <tr>
+        <th>
+            Indicator
+        </th>
+        <th>
+            Agency
+        </th>
+        <th>
+            Agency Document
+        </th>
+        <th>
+            Document Url
+        </th>
+        <th>
+            Page Number
+        </th>
+        <th>
+            Date Last Accessed
+        </th>
+        <th>
+            Document Status
+        </th>
+        <th></th>
+    </tr>
+        </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Agencies.agencyName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.AgencyDocument)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.agencyDocumentUrl)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.pageNumber)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DateLastAccessed)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.documentStatus)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.indicatorReferenceId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.indicatorReferenceId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.indicatorReferenceId })
+        </td>
+    </tr>
+}
+</tbody>
+</table>

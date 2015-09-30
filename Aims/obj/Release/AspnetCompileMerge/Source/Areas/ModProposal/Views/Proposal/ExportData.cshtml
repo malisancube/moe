@@ -1,0 +1,101 @@
+﻿@model IEnumerable<Aims.Areas.ModProposal.Models.Proposal>
+
+@{
+    Response.AddHeader("content-disposition", "attachment;filename=ProposalList_"+DateTime.Now.ToString(@"dd\/MM\/yyyy")+"." + ViewBag.fileExtension);
+    Response.Cache.SetCacheability(HttpCacheability.NoCache);
+    Response.ContentType = "application/" + ViewBag.contentType;
+    ViewBag.Title = "ExportData";
+
+    int i = 0;
+    string classval = "";
+}
+<style>
+table {
+	color:#666;
+	font-size:small;
+	border:#ccc 1px solid;
+    width:100%;
+}
+table th {
+	border-top:1px solid #fafafa;
+	border-bottom:1px solid #e0e0e0;
+
+	background: #000000;
+    color:#ffffff;
+	background: -webkit-gradient(linear, left top, left bottom, from(#ededed), to(#ebebeb));
+	background: -moz-linear-gradient(top,  #ededed,  #ebebeb);
+}
+table tr {
+	text-align:left;
+}
+table td {
+	border-top: 1px solid #ffffff;
+	border-bottom:1px solid #e0e0e0;
+	border-left: 1px solid #e0e0e0;
+}
+</style>
+<h2>Proposal List Data</h2
+<table style="font-size:small; border:1px;">
+    <thead style="text-align:left;height:5px">
+    <tr>
+        <th></th>
+        <th>
+            @Html.DisplayNameFor(model => model.proposalShortTitle)
+
+        </th>
+       
+        <th>
+            Project Duration(Months)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.proposedBudget)
+        </th>
+        <th>Financial Year</th>
+        <th>
+            @Html.DisplayNameFor(model => model.currencyType)
+        </th>
+
+        <th>
+            Proposal Status
+        </th>
+        <th>
+            AMREF Lead Person
+        </th>
+    </tr>
+  </thead>
+@foreach (var item in Model) {
+    i++;
+          if (i % 2 == 0)
+          {
+              classval = "background: #f6f6f6;";
+          }
+          else
+          {
+              classval = "";
+          }
+    <tr style="vertical-align:top;@classval">
+        <td>@i</td>
+        <td>
+            @Html.ActionLink(@item.proposalShortTitle, null, null,new { style = "color:blue" })
+        </td>
+       
+        <td>
+            @Html.DisplayFor(modelItem => item.projectDuration)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.proposedBudget)
+        </td>
+        <td>@Html.DisplayFor(modelItem => item.FinancialYears.financialYearName)</td>
+        <td>
+            @Html.DisplayFor(modelItem => item.currencyType)
+        </td>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.ProposalStatuses.proposalStatusName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Persons.LastName)
+        </td>
+    </tr>
+}
+</table>

@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <title>@ViewBag.Title</title>
+    @{
+    
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+</head>
+<body>
+    <div>
+
+      
+@section  moduleItem{@Html.ActionLink("Main Indicator Page", "../Home/Index") 
+            }
+
+        @section moduleMenu{
+            @Html.ActionLink("Agencies", "../Agency/Index")|@Html.ActionLink("Indicators", "../Indicator/Index")
+            }
+
+        @RenderBody()
+    </div>
+</body>
+</html>

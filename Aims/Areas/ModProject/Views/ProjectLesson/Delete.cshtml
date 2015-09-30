@@ -1,0 +1,27 @@
+﻿@model Aims.Areas.ModProject.Models.ProjectLesson
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>Project Lesson</legend>
+
+    <div class="display-label">Project Title</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Projects.projectShortTitle)
+    </div>
+
+    <div class="display-label">Project Lesson Name</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.projectLessonName)
+    </div>
+
+   
+</fieldset>
+@using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> 
+    </p>
+}

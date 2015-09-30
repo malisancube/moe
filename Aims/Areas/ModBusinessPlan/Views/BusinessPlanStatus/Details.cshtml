@@ -1,0 +1,21 @@
+﻿@model Aims.Areas.ModBusinessPlan.Models.BusinessPlanStatus
+
+@{
+    ViewBag.Title = "Business Plan Status Details";
+    Layout = "~/Areas/ModBusinessPlan/Views/Shared/_ModBusinessPlanLayout.cshtml";
+}
+
+<h2>Business Plan Status Details</h2>
+
+<fieldset>
+    <legend>Business Plan Status</legend>
+
+    <div class="display-label">Status Name</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.statusName)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.businessPlanstatusId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

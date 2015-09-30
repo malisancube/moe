@@ -1,0 +1,21 @@
+﻿@model Aims.Areas.ModRAWB.Models.ActivityDescription
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModRAWB/Views/Shared/_ModRAWBActivityDescriptionLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>ActivityDescription</legend>
+
+    <div class="display-label">activityDescriptionName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.activityDescriptionName)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.activityDescriptionId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

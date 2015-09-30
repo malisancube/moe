@@ -1,0 +1,22 @@
+﻿@model Aims.Areas.ModProject.Models.ProjectRecepientType
+
+@{
+    ViewBag.Title = "Project Recepient type Details";
+    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectAdminLayout.cshtml";
+
+}
+
+<h2>Project Recepient Type Details</h2>
+
+<fieldset>
+    <legend>Project Recepient Type</legend>
+
+    <div class="display-label">Recepient Type Name</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.recepientTypeName)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.projectRecepientTypeId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

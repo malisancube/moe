@@ -1,0 +1,29 @@
+﻿@model Aims.Areas.ModTraining.Models.UnitSubject
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Areas/ModTraining/Views/Shared/_CourseLayout.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>UnitSubject</legend>
+
+    <div class="display-label">CourseUnits</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.CourseUnits.courseUnitName)
+    </div>
+
+    <div class="display-label">Subjects</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Subjects.subjectCode)
+    </div>
+</fieldset>
+@using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+}

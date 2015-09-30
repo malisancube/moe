@@ -1,0 +1,30 @@
+﻿@model Aims.Areas.ModIndicator.Models.IndicatorDisaggregator
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>IndicatorDisaggregator</legend>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.Indicators.indicatorName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Indicators.indicatorName)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.Disaggregators.disaggregatorDescription)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Disaggregators.disaggregatorDescription)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.indicatorDisaggregatorId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

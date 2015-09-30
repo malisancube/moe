@@ -1,0 +1,66 @@
+﻿@model Aims.Areas.ModReport.ViewModels.ProposalReport
+
+@{
+    ViewBag.Title = "ProposalDashboard";
+    Layout = "~/Areas/ModReport/Views/Shared/_ModReportLayout.cshtml";
+}
+
+<h2>Proposal Summary for Financial Year: @ViewBag.CurrentYear</h2>
+<p></p>
+<div class="row">
+    <div class="col-md-6">
+      <div class="panel panel-danger">
+        <div class="panel-header">
+        </div>
+        <div class="panel-body">
+            @(Model.ProposalsBySDListChart)
+        </div><!-- /.box-body -->
+      </div><!-- /.box -->
+    </div>
+
+    <div class="col-md-6">
+      <div class="panel panel-danger">
+        <div class="panel-header">
+        </div>
+        <div class="panel-body">
+            @(Model.ProposalsBySuccessRateChart)
+        </div><!-- /.box-body -->
+      </div><!-- /.box -->
+    </div>
+</div>
+
+<p></p>
+<div class="row">
+    <div class="col-md-12">
+      <div class="panel panel-danger">
+        <div class="panel-header">
+        </div>
+        <div class="panel-body">
+            @(Model.ProposalsByDonorListChart)
+        </div><!-- /.box-body -->
+      </div><!-- /.box -->
+    </div>
+</div>
+
+<p></p>
+<div class="row">
+    <div class="col-md-6">
+      <div class="panel panel-danger">
+        <div class="panel-header">
+        </div>
+        <div class="panel-body">
+            @(Model.countryOfficesProposalCountChart)
+        </div><!-- /.box-body -->
+      </div><!-- /.box -->
+    </div>
+
+    <div class="col-md-6">
+      <div class="panel panel-danger">
+        <div class="panel-header">
+        </div>
+        <div class="panel-body">
+            @(Model.SupportOfficeProposalCountChart)
+        </div><!-- /.box-body -->
+      </div><!-- /.box -->
+    </div>
+</div>

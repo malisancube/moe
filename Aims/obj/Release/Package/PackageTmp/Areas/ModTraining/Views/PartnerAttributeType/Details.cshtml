@@ -1,0 +1,21 @@
+﻿@model Aims.Areas.ModTraining.Models.PartnerAttributeType
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/Training/Views/Shared/_PartnerLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>PartnerAttributeType</legend>
+
+    <div class="display-label">attributeName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.attributeName)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.partnerAttributeTypeId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

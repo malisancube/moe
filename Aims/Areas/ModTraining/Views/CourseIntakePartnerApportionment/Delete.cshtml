@@ -1,0 +1,46 @@
+﻿@model Aims.Areas.ModTraining.Models.CourseIntakePartnerApportionment
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>CourseIntakePartnerApportionment</legend>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.CourseIntakes.courseIntakeName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayNameFor(model => model.CourseIntakes.courseIntakeName)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.Partners.partnerName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Partners.partnerName)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.amountPartner)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.amountPartner)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.amountAmref)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.amountAmref)
+    </div>
+</fieldset>
+@using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+}

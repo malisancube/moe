@@ -1,0 +1,34 @@
+﻿@model Aims.Areas.ModTraining.Models.Tutor
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Areas/ModTraining/Views/Shared/_TutorLayout.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>Tutor</legend>
+
+    <div class="display-label">lastName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.lastName)
+    </div>
+
+    <div class="display-label">otherNames</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.otherNames)
+    </div>
+
+    <div class="display-label">FullName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.FullName)
+    </div>
+</fieldset>
+@using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+}

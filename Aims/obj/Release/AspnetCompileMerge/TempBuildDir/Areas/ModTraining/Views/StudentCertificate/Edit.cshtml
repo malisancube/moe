@@ -1,0 +1,76 @@
+﻿@model Aims.Areas.ModTraining.Models.StudentCertificate
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Areas/Training/Views/Shared/_StudentLayout.cshtml";
+}
+
+<h2>Edit</h2>
+
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")" type="text/javascript"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")" type="text/javascript"></script>
+
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+    <fieldset>
+        <legend>StudentCertificate</legend>
+
+        @Html.HiddenFor(model => model.studentCertficateId)
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.studentId)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.studentId)
+            @Html.ValidationMessageFor(model => model.studentId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.courseAdmissionId, "StudentCourseAdmissions")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("courseAdmissionId", String.Empty)
+            @Html.ValidationMessageFor(model => model.courseAdmissionId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.certificateSerial)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.certificateSerial)
+            @Html.ValidationMessageFor(model => model.certificateSerial)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.dateIssued)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.dateIssued)
+            @Html.ValidationMessageFor(model => model.dateIssued)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.collected)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.collected)
+            @Html.ValidationMessageFor(model => model.collected)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.dateCollected)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.dateCollected)
+            @Html.ValidationMessageFor(model => model.dateCollected)
+        </div>
+
+        <p>
+            <input type="submit" value="Save" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

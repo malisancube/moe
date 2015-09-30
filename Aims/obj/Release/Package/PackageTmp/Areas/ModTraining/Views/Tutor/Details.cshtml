@@ -1,0 +1,31 @@
+﻿@model Aims.Areas.ModTraining.Models.Tutor
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/Training/Views/Shared/_TutorLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>Tutor</legend>
+
+    <div class="display-label">lastName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.lastName)
+    </div>
+
+    <div class="display-label">otherNames</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.otherNames)
+    </div>
+
+    <div class="display-label">FullName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.FullName)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.tutorId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,39 @@
+﻿@model Aims.Areas.ModMonitoring.Models.Targets.SemiAnnualTarget
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>SemiAnnualTarget</legend>
+
+    <div class="display-label">ProjectIndicatorReportTemplate</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.ProjectIndicatorReportTemplate.projectIndicatorReportTemplateId)
+    </div>
+
+    <div class="display-label">FinancialYears</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.FinancialYears.financialYearName)
+    </div>
+
+    <div class="display-label">half</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.half)
+    </div>
+
+    <div class="display-label">targetClosed</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.targetClosed)
+    </div>
+</fieldset>
+@using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+}

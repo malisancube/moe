@@ -1,0 +1,170 @@
+﻿@model Aims.Areas.ModBusinessPlan.ViewModels.BusinessPlanDetail
+
+@{
+    ViewBag.Title = "Business Plan Profile";
+    Layout = "~/Areas/ModBusinessPlan/Views/Shared/_ModBusinessPlanLayout.cshtml";
+}
+
+
+
+
+<p>
+    @Html.ActionLink("Edit Profile", "Edit", new {businessPlanId=Model.businessPlan.businessPlanId },new { style="color:blue"})
+</p>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>BUSINESS PLAN PROFILE</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%" class="table table-striped table-hover table-condensed">
+    <tr>
+        <td style="width:11%">
+            <b>BUSINESS PLAN TITLE</b>
+        </td>
+        <td style="width:40%">
+            <input type="text" style="width:100%" class="form-control" value=" @Html.DisplayFor(modelItem=>Model.businessPlan.businessPlanName)" readonly/>
+        </td>
+        <td style="width:11%;text-align:right">
+            <b>STATUS</b>
+        </td>
+        <td style="width:39%">
+            <input type="text" class="form-control" style="width:100%" value="@Html.DisplayFor(modelItem=>Model.businessPlan.BusinessPlanStatuses.statusName)" readonly/>
+        </td>
+    </tr>
+     <tr>
+        <td style="width:11%">
+            <b>START DATE</b>
+        </td>
+        <td style="width:40%">
+            <input type="text" style="width:100%" class="form-control" value=" @Html.DisplayFor(modelItem=>Model.businessPlan.startDate)" readonly/>
+        </td>
+        <td style="width:11%;text-align:right">
+            <b>END DATE</b>
+        </td>
+        <td style="width:39%">
+            <input type="text" class="form-control" style="width:100%" value="@Html.DisplayFor(modelItem=>Model.businessPlan.endDate)" readonly/>
+        </td>
+    </tr>
+</table>
+<table style="width:100%">
+    <tr></tr>
+</table>
+<table style="width:100%">
+    <tr valign="top">
+        <td style="width:11%">
+            <b>STRATEGIC DIRECTIONS</b>
+        </td>
+        <td style="width:89%">
+            <table class="table table-bordered" style="width:100%" id="table0">
+                <thead>
+                    <tr>
+                        <th>
+                            SD Number
+                        </th>
+                        <th>
+                            SD Name
+                        </th>
+                        
+                        <th> 
+                            <table style="width:100%">
+                                <thead>
+                                    <tr>
+                                        <th style="width:50%">
+                                            FOCUS AREA
+                                        </th>
+                                        <th style="width:50%">
+                                            OBJECTIVES
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </th>
+                       
+                       
+                    </tr>
+
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.strategicDirectionList)
+                    {
+                        <tr valign="top" class="numbering">
+                            <td style="width: 10%">
+                                @item.StrategicDirections.StrategicDirectionNumber
+                            </td>
+                            <td style="width: 30%">
+                                @item.StrategicDirections.strategicDirectionName
+                            </td>
+                            
+                            <td style="width:60%">
+                                <table style="width:100%" class="table table-bordered" id="">
+                                    <thead>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item1 in item.falist)
+                                        {
+                                            <tr valign="top">
+
+                                                <td>
+                                                    @item1.FocusAreaName
+                                                </td>
+                                                <td style="width:60%">
+                                                    <table style="width:100%" id="">
+                                                        <tbody>
+                                                            @foreach (var item2 in item1.objectiveList)
+{
+    <tr valign="top">
+        <td style="width:40%">
+            @item2.ObjectiveName
+        </td>
+    </tr>
+}
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        }
+
+                                    </tbody>
+                                </table>
+                            </td>
+                           
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </td>
+    </tr>
+</table>
+    
+<table style="width:100%">
+    <tr></tr>
+</table>
+
+<table style="width:100%">
+    <tr valign="top">
+        <td style="width:11%">
+            <b>HEALTH SYSTEM BLOCKS</b>
+        </td>
+        <td style="width:89%">
+             <table style="width:100%" class="table table-hover" id="table1">
+                <thead>
+                    <tr>
+                        <th>
+                            HEALTH SYSTEM BLOCK NAME
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.healthSystemBlockList)
+                    {
+                        <tr>
+                            <td>
+                                @item.HealthSystemBlocks.healthSystemBlockName
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </td>
+    </tr>
+</table>
+      </div>
+    </div>

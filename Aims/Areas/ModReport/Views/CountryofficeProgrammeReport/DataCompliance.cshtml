@@ -1,0 +1,187 @@
+﻿@model Aims.Areas.ModReport.ViewModels.CountryofficeProgrammeReport
+
+@{
+    ViewBag.Title = "CurrentOpenProjects";
+    Layout = "~/Areas/ModReport/Views/Shared/_ModReportLayout.cshtml";
+}
+
+<h2>Open Projects in @Model.amrefOffice.amrefOfficeName in the @Model.financialYear.financialYearName Financial Year (@Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).Count())</h2>
+
+
+<div>
+    <table style="border:groove;">
+        <thead>
+        <tr style="border:groove;">
+            <th style="border:groove;text-align:center;">Go to General HPC Reports</th>
+            <th style="border:groove;text-align:center;">Change financial Year</th>
+            <th style="border:groove;text-align:center;">Change Country office</th>
+        </tr></thead>
+        <tr style="border:groove">
+            <td style="border:groove">@Html.ActionLink("General HPC Reports", "../FyProgrammeReport/GeneralHpcReport", new { financialYearId = Model.financialYear.fincancialYearId }, new { style = "color:blue;" })</td>
+            <td style="border:groove">
+                <table>
+        <tr>
+            @foreach (var item in Model.allFinancialYears().OrderBy(f=>f.financialYearName))
+            {
+                if (item.fincancialYearId.Equals(Model.financialYear.fincancialYearId))
+                { 
+                    <th>@item.financialYearName</th>
+                } 
+                else{
+            <td>@Html.ActionLink(@item.financialYearName,"../CountryofficeProgrammeReport/DataCompliance",new {financialYearId=item.fincancialYearId, officeId=Model.amrefOffice.amrefOfficeId}, new { style="color:blue"})</td>
+            }
+            }
+        </tr>
+    </table>
+            </td>
+            <td style="border:groove">
+                <table><tr>
+    @using (Html.BeginForm("ChangeCountryData", "CountryofficeProgrammeReport"))
+    {
+     @Html.ValidationSummary(true)
+     <td style="width:70%;border:hidden">
+                 @Html.DropDownList("amrefOfficeId",null, new { @class="form-control",required="required"})
+    </td>
+        <td>@Html.Hidden("fincancialYearId",Model.financialYear.fincancialYearId)</td>
+        <td style="border:hidden"> <button type="submit" class="btn btn-default">Change</button></td>
+         
+    }
+         </tr></table>
+            </td>
+        </tr>
+    </table>
+
+   
+</div>
+
+
+
+<div>
+
+    <table  id="table0" class="table table-striped table-hover table-condensed">
+        <thead>
+            <tr>
+                <th>Count</th>
+                <th>
+                    Project Title
+                </th>
+                <th>Project Manager</th>
+                @*<th> Strategic Direction</th>
+                <th>Health System Block</th>
+                <th>Implementing Country</th>*@
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Data Entry Status</th>
+                <th>Profile Completeness</th>
+            </tr>
+        </thead>
+        @{int counter=0;}
+        @foreach (var item in Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).OrderBy(f=>f.projectShortTitle) )
+        { 
+            <tr>
+                <td>@{counter += 1;}@counter</td>
+                <td>@Html.ActionLink(@item.projectShortTitle, "../../ModProject/ProjectDetail/Index", new { projectId=item.projectId},new { style = "color:blue" })</td>
+                <td><a href="mailto:@item.managerEmail" style="color:blue"> @item.Persons.FullName</a></td>
+                @*<td><table>
+                    @foreach (var sd in Model.projectStrategicDirections(item.projectId).OrderBy(s => s.strategicDirectionName))
+                    { 
+                    <tr><td>@sd.strategicDirectionName</td></tr>
+                    }</table>
+                </td>
+                <td>
+                    <table>
+                        @foreach (var hsb in Model.projectHealthsystemBlocks(item.projectId).OrderBy(h => h.healthSystemBlockName))
+                        { 
+                        <tr><td>@hsb.healthSystemBlockName</td></tr>
+                        }
+                    </table>
+                </td>
+                <td>
+                    <table>
+
+                        @foreach (var office in Model.projectImplementingOffices(item.projectId).OrderBy(f => f.amrefOfficeName))
+                        { 
+                        <tr>
+                            <td>@office.amrefOfficeName</td>
+                        </tr>
+                        } 
+                   </table>
+                </td>*@
+                <td>@item.startDate.ToShortDateString()</td>
+                <td>@item.endDate.ToShortDateString()</td>
+
+                <td>
+
+                    <table><tr>
+                        @if(Model.projectHasQuarterlyData(item.projectId,Model.financialYear.fincancialYearId,1)==false)
+                        {
+                             <td style="background-color:red;color:antiquewhite">Q1
+                            </td>
+                        }
+                        else
+                        {
+                            <td style="background-color:green;color:palegreen;font:bold">Q1</td>
+                        }
+
+                        @if(Model.projectHasQuarterlyData(item.projectId,Model.financialYear.fincancialYearId,2)==false)
+                        {
+                             <td style="background-color:red;color:antiquewhite">Q2
+                            </td>
+                        }
+                        else
+                        {
+                            <td style="background-color:green;color:palegreen;font:bold">Q2</td>
+                        }
+
+                        @if(Model.projectHasQuarterlyData(item.projectId,Model.financialYear.fincancialYearId,3)==false)
+                        {
+                             <td style="background-color:red;color:antiquewhite">Q3
+                            </td>
+                        }
+                        else
+                        {
+                            <td style="background-color:green;color:palegreen;font:bold">Q3</td>
+                        }
+
+                        @if(Model.projectHasQuarterlyData(item.projectId,Model.financialYear.fincancialYearId,4)==false)
+                        {
+                             <td style="background-color:red;color:antiquewhite">Q4
+                            </td>
+                        }
+                        else
+                        {
+                            <td style="background-color:green;color:palegreen;font:bold">Q4</td>
+                        }
+                        
+                    </tr>
+                        </table>
+                    @Html.ActionLink("View Project Data", "../IndicatorMonthlyActual/Index", new {area="ModMonitoring", projectId=item.projectId , fincancialYearId=Model.financialYear.fincancialYearId},new { style = "color:blue",hideFocus="hideFocus" })
+                </td>
+                <td>
+                    <table style="width:100%;align-items:center;">
+                        <tr >
+                    @if(Model.projectProfileReport.projectProfilePercentageScore(item.projectId)<=25)
+                        {
+                        <td style="background-color:red;color:antiquewhite">@Model.projectProfileReport.projectProfilePercentageScore(item.projectId)%
+                            </td>
+                        }
+                        else if (Model.projectProfileReport.projectProfilePercentageScore(item.projectId) > 25 && Model.projectProfileReport.projectProfilePercentageScore(item.projectId)<=75)
+                        {
+                        <td style="background-color:orange;color:beige;">@Model.projectProfileReport.projectProfilePercentageScore(item.projectId)%
+                           </td>
+                        }
+                         else if (Model.projectProfileReport.projectProfilePercentageScore(item.projectId) > 75 && Model.projectProfileReport.projectProfilePercentageScore(item.projectId)<=100)
+                        {
+                        <td style="background-color:green;color:palegreen;font:bold">@Model.projectProfileReport.projectProfilePercentageScore(item.projectId)%
+                                
+                        </td>
+                        }
+                    </tr>
+                </table>
+                    @Html.ActionLink("Details", "../../ModProject/ProjectDetail/Index", new { projectId=item.projectId},new { style = "color:blue" })
+                        
+                </td>
+            </tr>
+        }
+    </table>
+</div>

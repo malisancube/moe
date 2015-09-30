@@ -1,0 +1,36 @@
+﻿@model Aims.Areas.ModFundraise.Models.FriendOfAmref
+
+@{
+    ViewBag.Title = "Friend Of Amref Details";
+    Layout = "~/Areas/ModFundraise/Views/Shared/_FundraisingLayout.cshtml";
+}
+
+<h2>Friend Of Amref Details</h2>
+
+<fieldset>
+    <legend>Friend Of Amref</legend>
+
+    <div class="display-label">Friend Of Amref Name</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.friendOfAmrefName)
+    </div>
+
+    <div class="display-label">Friend Of Amref Type</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.FriendOfAmrefTypes.friendOfAmrefTypeName)
+    </div>
+
+    <div class="display-label">Country</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Countries.countryName)
+    </div>
+
+    <div class="display-label">Focal Person In Amref</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.personId)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.friendOfAmrefId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

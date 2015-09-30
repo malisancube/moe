@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.AggregatorDisaggregator>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorLayout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table table-striped table-hover table-condensed">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Aggregators.aggregatorDescription)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Disaggregators.disaggregatorDescription)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Aggregators.aggregatorDescription)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Disaggregators.disaggregatorDescription)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.aggregatorDisaggregatorId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.aggregatorDisaggregatorId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.aggregatorDisaggregatorId })
+        </td>
+    </tr>
+}
+
+</table>

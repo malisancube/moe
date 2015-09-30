@@ -1,0 +1,26 @@
+﻿@model Aims.Areas.ModAmrefOffice.Models.AmrefOfficeType
+
+@{
+    ViewBag.Title = "Amref Office Type Details";
+    Layout = "~/Areas/ModAmrefOffice/Views/Shared/_AmrefOfficeLayout.cshtml";
+}
+
+<h2>Amref Office Type Details</h2>
+
+<fieldset>
+    <legend>Amref Office Type</legend>
+
+    <div class="display-label">Amref Office Type Name</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.AmrefOfficeTypeName)
+    </div>
+
+    <div class="display-label">Office Type Status</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.officeTypeStatus)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.amrefOfficeTypeId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,75 @@
+﻿@model Aims.Areas.ModTraining.Models.FeeItem
+
+@{
+    ViewBag.Title = "Create";
+    //Layout = "~/Areas/ModTraining/Views/Shared/_FeesLayout.cshtml";
+}
+
+   <div class="panel panel-default">
+  <div class="panel-heading"><strong>ADD NEW FEE ITEM</strong></div>
+  <div class="panel-body" style="font-size:small">
+    @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+    }
+    
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+    
+    <input type="hidden" name="courseUnitId" value="@ViewBag.courseUnitId" />
+    <table style="width:100%">
+         <tr>
+            <td style="width:11%">
+                <strong>Course Unit</strong>
+            </td>
+            <td style="width:89%">
+                @ViewBag.courseUnitName
+            </td>
+        </tr>
+        <tr>
+            <td style="width:11%">
+                <strong>FEE Item Name</strong>
+            </td>
+            <td style="width:89%">
+                 @Html.TextBoxFor(model => model.itemName, new { @class="form-control",placeholder="Fee Item Name", required="required"})
+                 @Html.ValidationMessageFor(model => model.itemName)
+            </td>
+        </tr>
+       
+         <tr>
+            <td style="width:11%">
+                <strong>Amount</strong>
+            </td>
+            <td style="width:89%">
+                 @Html.TextBoxFor(model => model.amount, new { @class="form-control",placeholder="Amount", required="required",type="number",style="width:50%"})
+                 @Html.ValidationMessageFor(model => model.amount)
+            </td>
+        </tr>
+        <tr>
+            <td style="width:11%">
+                <strong>Amref Apportionment</strong>
+            </td>
+            <td style="width:89%">
+                 @Html.TextBoxFor(model => model.amrefApportionment, new { @class="form-control",placeholder="Amref Apportionment", required="required",type="number",style="width:50%"})
+                 @Html.ValidationMessageFor(model => model.amrefApportionment)
+            </td>
+        </tr>
+        <tr>
+            <td style="width:11%">
+              
+            </td>
+            <td style="width:89%">
+                <button type="submit" class="btn btn-default" id="btnSubmit">Submit</button>
+            </td>
+        </tr>
+    </table>
+
+}
+      </div>
+       </div>
+<div>
+    @Html.ActionLink("Back to List", "Index", null, new { hideFocus="hideFocus",style="color:blue"})
+</div>

@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.ProjectIndicator>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Add an Indicator", "Create", new { projectId=@ViewBag.projectId }, new { style = "color:blue" }) |  @Html.ActionLink("Enter Data", "../../ModMonitoring/MonthlyActual/setTargets", new { projectId=@ViewBag.projectId },new { style = "color:blue" })
+</p>
+
+@if (Model.Count()==0)
+      {
+          <div class="alert alert-warning alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>This project does not have any indicators assigned to it or has never reported on any indicator</strong>
+</div>
+   
+      }
+      else
+      //if (TempData["UnAuthorised"] == null)
+      {
+
+<table class="table table-striped table-hover table-condensed">
+    <tr>
+        <th>
+            Name of Indicator
+        </th>
+        <th>
+           Indicator Type
+
+        </th>
+        <th>
+           Primary Aggregator
+       </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model.OrderBy(m=>m.Indicators.indicatorName)) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IndicatorTypes.indicatorTypeName)
+        </td>
+        
+        <td>
+            @Html.DisplayFor(modelItem => item.Aggregators.aggregatorDescription)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.projectIndicatorId },new { style = "color:blue" }) |
+           @Html.ActionLink("Delete", "Delete", new { id=item.projectIndicatorId },new { style = "color:blue" })
+        </td>
+    </tr>
+}
+
+</table>
+    
+}

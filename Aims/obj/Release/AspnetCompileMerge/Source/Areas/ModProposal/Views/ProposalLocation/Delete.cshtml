@@ -1,0 +1,25 @@
+﻿@model Aims.Areas.ModProposal.Models.ProposalLocation
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>Proposal Location</legend>
+
+    <div class="display-label">Proposal Title</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Proposals.proposalShortTitle)
+    </div>
+
+    <div class="display-label">Location Name</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.locations.locationName)
+    </div>
+</fieldset>
+@using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> 
+    </p>
+}

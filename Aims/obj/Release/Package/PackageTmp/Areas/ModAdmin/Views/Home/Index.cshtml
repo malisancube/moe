@@ -1,0 +1,360 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@if(ViewBag.superAdmin==true)
+{
+ <table width="100%" class="table table-striped table-condensed table-hover">
+        <thead><tr><th colspan="6">AIMS Control Panel</th></tr></thead>
+        <tr><td colspan="6">  </td></tr>
+        <tr><th>Proposal</th><th>Project</th><th>Indicators</th><th>RAWBs</th><th>Monitoring and Evaluation</th><th>ModTraining</th></tr> 
+       
+        <tr valign="top"><td>
+            <table width="100%"><tr><td>@Html.ActionLink("Proposal Status","Index", "ProposalStatus", new { area = "ModProposal" }, new { style="color:blue"})</td></tr>
+                <tr><td>@Html.ActionLink("Proposal Submission Type","Index", "ProposalSubmissionType", new { area = "ModProposal" }, new {style="color:blue" })</td></tr>
+            </table></td>
+            
+            <td><table width="100%">
+               
+                <tr><td>@Html.ActionLink("Project Status Type","Index", "ProjectStatus", new { area = "ModProject" }, new { style="color:blue"}) </td></tr>
+                <tr><td>@Html.ActionLink("Project Recepent Type","Index", "ProjectRecepientType", new { area = "ModProject" }, new { style="color:blue"})</td></tr>
+                <tr><td>@Html.ActionLink("Project Attribute Type","Index", "ProjectAttributeType", new { area = "ModProject" }, new {style="color:blue" })</td></tr>
+                <tr><td>@Html.ActionLink("Project Logs","SearchProjectLog", "Project", new { area = "ModProject" }, new { style="color:blue"}) </td></tr>
+                 
+                </table>
+
+            </td><td>
+                <table width="100%">
+                                   <tr><td>@Html.ActionLink("Merge Indicators","MergeIndicator", "Indicator", new { area = "ModIndicator" }, new { style="color:blue"})</td></tr>
+                <tr><td>@Html.ActionLink("Indicator Status","Index", "IndicatorStatus", new { area = "ModIndicator" }, new {style="color:blue" })</td></tr>
+                    <tr><td>@Html.ActionLink("Aggregators","Index", "Aggregator", new { area = "ModIndicator" }, new {style="color:blue" })</td></tr>
+                    <tr><td>@Html.ActionLink("Disaggregator","Index", "Disaggregator", new { area = "ModIndicator" }, new {style="color:blue" })</td></tr>
+                <tr><td>@Html.ActionLink("Indicator Type", "Index", "IndicatorType", new { area = "ModIndicator" }, new {style="color:blue" })</td></tr>
+                 <tr>@Html.ActionLink("Clear Duplicate Indicators", "../Indicator/removeDuplicateIndicators", new { area = "ModIndicator" }, new {style="color:blue" })</tr>
+                <tr><td>@Html.ActionLink("Agency","Index", "Agency", new { area = "ModIndicator" }, new { style="color:blue"})</td></tr> 
+                    <tr><td>@Html.ActionLink("Agency Status","Index", "AgencyStatus", new { area = "ModIndicator" }, new { style="color:blue"})</td></tr> 
+                
+                </table></td>
+            
+            <td>
+                <table width="100%"><tr><td>@Html.ActionLink("Account Category Code","Index", "AccountCategoryCode", new { area = "ModRawb" }, new {style="color:blue" })</td></tr>
+                    <tr><td>@Html.ActionLink("Account Category Code Type","Index", "AccountCategoryCodeType", new { area = "ModRawb" }, new { style="color:blue"})</td></tr>
+                    <tr><td>@Html.ActionLink("Activity Description Code","Index", "ActivityDescriptionCode", new { area = "ModRawb" }, new { style="color:blue"})</td></tr>
+                    <tr><td>@Html.ActionLink("Activity Description Code Type","Index", "ActivityDescriptionCodeType", new { area = "ModRawb" }, new { style="color:blue"})</td></tr>
+                </table>
+            
+            </td>
+            
+            <td></td>
+            
+            <td>
+            <table width="100%">
+        <tr><td>@Html.ActionLink("Course Attribute Type","Index", "CourseAttributeType", new { area = "ModTraining" }, new { style="color:blue"})</td></tr>
+        <tr><td>@Html.ActionLink("Course Unit Type","Index", "CourseUnitType", new { area = "ModTraining" }, new {style="color:blue" })</td></tr>   
+        <tr><td>@Html.ActionLink("Course Type","Index", "CourseType", new { area = "ModTraining" }, new { style="color:blue"})</td></tr>
+   
+        
+        <tr><td>@Html.ActionLink("Partner Attribute Type","Index", "PartnerAttributeType", new { area = "ModTraining" }, new { style="color:blue"})</td></tr>
+        <tr><td>@Html.ActionLink("Tutor Attribute Type","Index", "TutorAttributeType", new { area = "ModTraining" }, new { style="color:blue"})</td></tr>
+        <tr><td>@Html.ActionLink("Student Attribute Type","Index", "StudentAttributeType", new { area = "ModTraining" }, new { style="color:blue"})</td></tr>
+        <tr><td>@Html.ActionLink("Contact Type","Index", "ContactType", new { area = "ModTraining" }, new { style="color:blue"})</td></tr>
+        <tr><td>@Html.ActionLink("Sponsor Attribute Type", "Index", "SponsorAttributeType",new { area = "ModTraining" }, new {style="color:blue" }) </td></tr>
+        
+        <tr><td>@Html.ActionLink("Course Management Unit","Index" ,"ManagingUnit",new { area = "ModTraining" }, new {style="color:blue" })</td></tr>
+        </table>
+      </td></tr>
+
+        
+
+         <tr><th>Fund Raising</th><th>Users</th><th>Location</th><th>Business Plan</th><th>Donors</th><th>AMREF Offices</th></tr>
+
+       <tr  valign="top">
+       <td><table width="100%">
+           <tr><td>@Html.ActionLink("Friend of AMREF Type","Index", "FriendOfAmrefType", new { area = "ModFundraise" }, new { style="color:blue"})</td></tr>
+           <tr><td>@Html.ActionLink("Contact Type","Index", "ContactType", new { area = "ModFundraise" }, new { style="color:blue"}) </td></tr>
+           </table> </td>
+         
+        <td>
+            <table style="width:100%">
+                <tr><td>@Html.ActionLink("All Users", "Index", "Person",new{area=""}, new {style="color:blue" }) </td></tr>
+                <tr><td>@Html.ActionLink("Super Admins", "Index", "SuperAdmin",new{area=""}, new {style="color:blue" }) </td></tr>
+                <tr><td>@Html.ActionLink("HQ Admins", "Index", "HQAdmin",new{area=""}, new {style="color:blue" }) </td></tr>
+                 <tr><td>@Html.ActionLink("Country Managers", "Index", "CountryAdmin",new{area=""}, new {style="color:blue" }) </td></tr>
+                <tr><td>@Html.ActionLink("Indicator Managers", "Index", "IndicatorManager",new{area=""}, new {style="color:blue" }) </td></tr>
+                 <tr><td>@Html.ActionLink("Project Admin Requests","Index", "ProjectUserGroup", new { area = "" }, new { style="color:blue"}) </td></tr>
+                 <tr><td>@Html.ActionLink("Proposal Managers", "Index", "ProposalManager",new{area=""}, new {style="color:blue" }) </td></tr>
+                <tr><td>@Html.ActionLink("Training Admins", "Index", "TrainingAdmin",new{area=""}, new {style="color:blue" }) </td></tr>
+                <tr><td>@Html.ActionLink("Course Management Unit Admins", "Index", "ManagementUnitAdmin",new{area=""}, new {style="color:blue" }) </td></tr>
+                <tr><td>@Html.ActionLink("User Simulation", "Index", "Simulator",new{area=""}, new {style="color:blue" }) </td></tr>
+               
+            </table>
+        </td>   
+           
+                
+           <td><table style="width:100%">
+               <tr><td>@Html.ActionLink("Merge Countries","MergeCountry", "Country", new { area = "ModLocation" }, new { style="color:blue"})</td></tr>
+               <tr><td> @Html.ActionLink("Country","Index", "Country", new { area = "ModLocation" }, new { style="color:blue"}) </td></tr>
+              
+               <tr><td> @Html.ActionLink("Country Status","Index", "CountryStatus", new { area = "ModLocation" }, new { style="color:blue"}) </td></tr>
+                <tr><td> @Html.ActionLink("Location","Index", "Location", new { area = "ModLocation" }, new { style="color:blue"}) </td></tr>
+                <tr><td> @Html.ActionLink("Location Level","Index", "LocationLevel", new { area = "ModLocation" }, new { style="color:blue"}) </td></tr>
+               <tr><td> @Html.ActionLink("Location Type","Index", "LocationType", new { area = "ModLocation" }, new { style="color:blue"}) </td></tr>
+               
+               
+
+              </table></td>
+           
+        <td><table style="width:100%">
+            <tr><td>@Html.ActionLink("Business Plan","Index", "BusinessPlan", new { area = "ModBusinessPlan" }, new { style="color:blue"}) </td></tr>
+             <tr><td>@Html.ActionLink("Strategic Directions","Index", "StrategicDirection", new { area = "ModBusinessPlan" }, new {style="color:blue" }) </td></tr>
+             <tr><td>@Html.ActionLink("Health System Blocks","Index", "HealthSystemBlock", new { area = "ModBusinessPlan" }, new {style="color:blue" }) </td></tr>
+             <tr><td>@Html.ActionLink("Focus Areas","Index", "FocusArea", new { area = "ModBusinessPlan" }, new { style="color:blue"}) </td></tr>
+             <tr><td>@Html.ActionLink("Objectives","Index", "Objective", new { area = "ModBusinessPlan" }, new {style="color:blue" }) </td></tr>
+             <tr><td>@Html.ActionLink("Financial Year","Index", "FinancialYear", new { area = "ModBusinessPlan" }, new { style="color:blue"}) </td></tr>
+
+            </table></td>
+           
+           
+           <td><table width="100%">
+                <tr><td>@Html.ActionLink("Merge Donors","MergeDonor", "Donor", new { area = "ModDonor" }, new { style="color:blue"})</td></tr>
+               <tr><td>@Html.ActionLink("Donors","Index", "Donor", new { area = "ModDonor" }, new { style="color:blue"})</td></tr>
+              
+               <tr><td>@Html.ActionLink("Donor Category Types","Index", "DonorCategoryType", new { area = "ModDonor" }, new { style="color:blue"})</td></tr>
+
+
+               </table></td>
+                    
+           
+           <td><table width="100%">
+               <tr><td>@Html.ActionLink("AMREF Offices","Index", "AmrefOffice", new { area = "ModAmrefOffice" }, new {style="color:blue" }) </td></tr>
+               
+               <tr><td>@Html.ActionLink("AMREF Office Type","Index", "AmrefOfficeType", new { area = "ModAmrefOffice" }, new {style="color:blue" }) </td></tr>
+             
+               </table></td></tr>
+           
+    </table>
+}else
+    if (ViewBag.hqAdmin == true)
+{
+ <table width="100%" >
+        <thead><tr><th colspan="6">AIMS Control Panel</th></tr></thead>
+        <tr><td colspan="6">  </td></tr>
+        <tr><th>Proposal</th><th>Project</th><th>Location</th><th>Business Plan</th><th>Donors</th><th>Amref Offices</th></tr> 
+       
+        <tr valign="top"><td>
+            <table width="100%"><tr><td>@Html.ActionLink("Proposal Status","Index", "ProposalStatus", new { area = "ModProposal" }, new { style="color:blue"})</td></tr>
+                <tr><td>@Html.ActionLink("Proposal Submission Type","Index", "ProposalSubmissionType", new { area = "ModProposal" }, new {style="color:blue" })</td></tr>
+            </table></td>
+            
+            <td><table width="100%">
+
+                <tr><td>@Html.ActionLink("Project Status Type","Index", "ProjectStatus", new { area = "ModProject" }, new { style="color:blue"}) </td></tr>
+                <tr><td>@Html.ActionLink("Project Recepent Type","Index", "ProjectRecepientType", new { area = "ModProject" }, new { style="color:blue"})</td></tr>
+                <tr><td>@Html.ActionLink("Project Attribute Type","Index", "ProjectAttributeType", new { area = "ModProject" }, new {style="color:blue" })</td></tr>
+                  <tr><td>@Html.ActionLink("Project Logs","SearchProjectLog", "Project", new { area = "ModProject" }, new { style="color:blue"}) </td></tr>
+                </table>
+
+            </td><td>
+                <table style="width:100%">
+               <tr><td>@Html.ActionLink("Merge Countries","MergeCountry", "Country", new { area = "ModLocation" }, new { style="color:blue"})</td></tr>
+               <tr><td> @Html.ActionLink("Country","Index", "Country", new { area = "ModLocation" }, new { style="color:blue"}) </td></tr>
+              
+               <tr><td> @Html.ActionLink("Country Status","Index", "CountryStatus", new { area = "ModLocation" }, new { style="color:blue"}) </td></tr>
+                <tr><td> @Html.ActionLink("Location","Index", "Location", new { area = "ModLocation" }, new { style="color:blue"}) </td></tr>
+                <tr><td> @Html.ActionLink("Location Level","Index", "LocationLevel", new { area = "ModLocation" }, new { style="color:blue"}) </td></tr>
+               <tr><td> @Html.ActionLink("Location Type","Index", "LocationType", new { area = "ModLocation" }, new { style="color:blue"}) </td></tr>                       
+
+              </table>
+               </td>
+            
+            <td>
+                <table style="width:100%">
+            <tr><td>@Html.ActionLink("Business Plan","Index", "BusinessPlan", new { area = "ModBusinessPlan" }, new { style="color:blue"}) </td></tr>
+             <tr><td>@Html.ActionLink("Strategic Directions","Index", "StrategicDirection", new { area = "ModBusinessPlan" }, new {style="color:blue" }) </td></tr>
+             <tr><td>@Html.ActionLink("Health System Blocks","Index", "HealthSystemBlock", new { area = "ModBusinessPlan" }, new {style="color:blue" }) </td></tr>
+             <tr><td>@Html.ActionLink("Focus Areas","Index", "FocusArea", new { area = "ModBusinessPlan" }, new { style="color:blue"}) </td></tr>
+             <tr><td>@Html.ActionLink("Objectives","Index", "Objective", new { area = "ModBusinessPlan" }, new {style="color:blue" }) </td></tr>
+             <tr><td>@Html.ActionLink("Financial Year","Index", "FinancialYear", new { area = "ModBusinessPlan" }, new { style="color:blue"}) </td></tr>
+
+            </table>
+            </td>
+            
+            <td>
+                <table width="100%">
+                <tr><td>@Html.ActionLink("Merge Donors","MergeDonor", "Donor", new { area = "ModDonor" }, new { style="color:blue"})</td></tr>
+               <tr><td>@Html.ActionLink("Donors","Index", "Donor", new { area = "ModDonor" }, new { style="color:blue"})</td></tr>
+              
+               <tr><td>@Html.ActionLink("Donor Category Types","Index", "DonorCategoryType", new { area = "ModDonor" }, new { style="color:blue"})</td></tr>
+
+
+               </table>
+            </td>
+            
+            <td>
+            <table width="100%">
+               <tr><td>@Html.ActionLink("AMREF Offices","Index", "AmrefOffice", new { area = "ModAmrefOffice" }, new {style="color:blue" }) </td></tr>
+               
+               <tr><td>@Html.ActionLink("AMREF Office Type","Index", "AmrefOfficeType", new { area = "ModAmrefOffice" }, new {style="color:blue" }) </td></tr>
+             
+               </table>
+      </td></tr>
+
+        
+
+         
+           
+    </table>
+}else
+if(ViewBag.countryAdmin==true)
+{
+    <table style="width:100%" >
+        <thead><tr><th colspan="6">AIMS Control Panel</th></tr></thead>
+        <tr><td colspan="6">  </td></tr>
+        <tr><th>Users</th><th>Proposal</th><th>Donors</th><th>Location</th></tr> 
+       
+        <tr style="vertical-align:top">
+            <td>
+                <table style="width:100%">
+                   <tr><td>@Html.ActionLink("Project Admin Requests","Index", "ProjectUserGroup", new { area = "" }, new { style="color:blue"}) </td></tr>
+                     <tr><td>@Html.ActionLink("Project Logs","SearchProjectLog", "Project", new { area = "ModProject" }, new { style="color:blue"}) </td></tr>
+                     
+                </table>
+            </td>
+            <td>
+            <table style="width:100%"><tr><td>@Html.ActionLink("Proposal Status","Index", "ProposalStatus", new { area = "ModProposal" }, new { style="color:blue"})</td></tr>
+                <tr><td>@Html.ActionLink("Proposal Submission Type","Index", "ProposalSubmissionType", new { area = "ModProposal" }, new {style="color:blue" })</td></tr>
+            </table></td>
+            
+            
+            <td><table style="width:100%">
+               <tr><td>@Html.ActionLink("Donors","Index", "Donor", new { area = "ModDonor" }, new { style="color:blue"})</td></tr>
+              
+              
+
+
+               </table></td>
+            <td><table style="width:100%">
+                <tr><td> @Html.ActionLink("Location","Index", "Location", new { area = "ModLocation" }, new { style="color:blue"}) </td></tr>
+                <tr><td> @Html.ActionLink("Location Level","Index", "LocationLevel", new { area = "ModLocation" }, new { style="color:blue"}) </td></tr>
+               <tr><td> @Html.ActionLink("Location Type","Index", "LocationType", new { area = "ModLocation" }, new { style="color:blue"}) </td></tr>
+               
+               
+
+              </table></td>
+
+        </tr>
+
+        
+
+    </table>
+}
+
+else
+    if (ViewBag.trainingAdmin == true || ViewBag.courseAdmin==true)
+{
+    <table style="width:100%" >
+        <thead><tr><th colspan="6">AIMS Control Panel</th></tr></thead>
+        <tr><td colspan="6">  </td></tr>
+        <tr><th>Training Module</th><th></th></tr> 
+       
+        <tr style="vertical-align:top">
+            
+           <td>
+                <table width="100%">
+        <tr><td>@Html.ActionLink("Course Attribute Type","Index", "CourseAttributeType", new { area = "ModTraining" }, new { style="color:blue"})</td></tr>
+        <tr><td>@Html.ActionLink("Course Unit Type","Index", "CourseUnitType", new { area = "ModTraining" }, new {style="color:blue" })</td></tr>   
+        <tr><td>@Html.ActionLink("Course Type","Index", "CourseType", new { area = "ModTraining" }, new { style="color:blue"})</td></tr>
+      @*  <tr><td>@Html.ActionLink("Student Attribute Type","Index", "StudentAttributeType", new { area = "ModTraining" }, new { style="color:blue"})</td></tr>*@
+        
+        <tr><td>@Html.ActionLink("Partner Attribute Type","Index", "PartnerAttributeType", new { area = "ModTraining" }, new { style="color:blue"})</td></tr>
+        <tr><td>@Html.ActionLink("Tutor Attribute Type","Index", "TutorAttributeType", new { area = "ModTraining" }, new { style="color:blue"})</td></tr>
+        <tr><td>@Html.ActionLink("Student Attribute Type","Index", "StudentAttributeType", new { area = "ModTraining" }, new { style="color:blue"})</td></tr>
+        <tr><td>@Html.ActionLink("Contact Type","Index", "ContactType", new { area = "ModTraining" }, new { style="color:blue"})</td></tr>
+        @*<tr><td>@Html.ActionLink("Sponsor Attribute Type", "Index", "SponsorAttributeType",new { area = "ModTraining" }, new {style="color:blue" }) </td></tr>*@
+        
+        <tr><td>@Html.ActionLink("Course Management Unit","Index" ,"ManagingUnit",new { area = "ModTraining" }, new {style="color:blue" })</td></tr>
+        </table></td>
+           
+        </tr>
+
+        
+
+    </table>
+}
+else
+        if (ViewBag.projectManager == true)
+{
+       <table style="width:100%" >
+        <thead><tr><th colspan="6">AIMS Control Panel</th></tr></thead>
+        <tr><td colspan="6">  </td></tr>
+        <tr><th>Users</th><th>Donors</th><th>Location</th></tr> 
+       
+        <tr style="vertical-align:top">
+            <td>
+                <table style="width:100%">
+                   <tr><td>@Html.ActionLink("Project Admin Requests","Index", "ProjectUserGroup", new { area = "" }, new { style="color:blue"}) </td></tr>
+                     <tr><td>@Html.ActionLink("Project Logs","ProjectManagerLog", "Project", new { area = "ModProject" }, new { style="color:blue"}) </td></tr>
+                     
+                </table>
+            </td>
+          
+            
+            
+            <td><table style="width:100%">
+               <tr><td>@Html.ActionLink("Donors","Index", "Donor", new { area = "ModDonor" }, new { style="color:blue"})</td></tr>
+              
+              
+
+
+               </table></td>
+            <td><table style="width:100%">
+                <tr><td> @Html.ActionLink("Location","Index", "Location", new { area = "ModLocation" }, new { style="color:blue"}) </td></tr>
+               
+               
+               
+
+              </table></td>
+
+        </tr>
+
+        
+
+    </table>
+}
+else
+        if (ViewBag.propManager == true)
+{
+           <table style="width:100%" >
+        <thead><tr><th colspan="6">AIMS Control Panel</th></tr></thead>
+        <tr><td colspan="6">  </td></tr>
+        <tr><th>Proposal</th><th>Donors</th><th>Location</th></tr> 
+       
+        <tr style="vertical-align:top">
+           
+            <td>
+            <table style="width:100%"><tr><td>@Html.ActionLink("Proposal Status","Index", "ProposalStatus", new { area = "ModProposal" }, new { style="color:blue"})</td></tr>
+                <tr><td>@Html.ActionLink("Proposal Submission Type","Index", "ProposalSubmissionType", new { area = "ModProposal" }, new {style="color:blue" })</td></tr>
+            </table></td>
+            
+            
+            <td><table style="width:100%">
+               <tr><td>@Html.ActionLink("Donors","Index", "Donor", new { area = "ModDonor" }, new { style="color:blue"})</td></tr>
+              
+              
+
+
+               </table></td>
+            <td><table style="width:100%">
+                <tr><td> @Html.ActionLink("Location","Index", "Location", new { area = "ModLocation" }, new { style="color:blue"}) </td></tr>
+          
+               
+               
+
+              </table></td>
+
+        </tr>
+
+        
+
+    </table>
+}

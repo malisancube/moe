@@ -1,0 +1,83 @@
+﻿@model Aims.Areas.ModProposal.Models.ProposalSubmission
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Areas/ModProposal/Views/Shared/_ModProposalLayout.cshtml";
+}
+
+<h2>Create</h2>
+
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")" type="text/javascript"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")" type="text/javascript"></script>
+<script lang="javascript">
+    $(document).ready(function () {
+        $('#submissionDate').datepicker({
+            dateFormat: "mm-dd-yy",
+            changeMonth: true,
+            changeYear: true
+        }
+
+            );
+        
+    });
+</script>
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+    <fieldset>
+        <legend>Proposal Submission</legend>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.proposalId, "Proposal Title")
+        </div>
+        <div class="editor-field">
+            @Html.HiddenFor(model=>model.proposalId)
+            @ViewBag.proposalTitle=proposalTitle
+            
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.submissionDate)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.submissionDate)
+            @Html.ValidationMessageFor(model => model.submissionDate)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.docfilename)
+        </div>
+
+        
+    <input type="file" name="file" id="file" />
+           
+
+        <div class="editor-field">
+            @Html.EditorFor(model => model.docfilename)
+            @Html.ValidationMessageFor(model => model.docfilename)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.documentVersion)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.documentVersion)
+            @Html.ValidationMessageFor(model => model.documentVersion)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.proposalSubmissionTypeId, "Proposal Submission Types") 
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("proposalSubmissionTypeId", String.Empty) @Html.ActionLink("Add Proposal Submission Type", "Create", "PopProposalSubmissionType", null, new { @class = "openPopup", data_dialog_id = "popuplDialog", data_dialog_title = "Proposal Submission Type" })
+            @Html.ValidationMessageFor(model => model.proposalSubmissionTypeId)
+        </div>
+
+        <p>
+            <input type="submit" value="Create" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

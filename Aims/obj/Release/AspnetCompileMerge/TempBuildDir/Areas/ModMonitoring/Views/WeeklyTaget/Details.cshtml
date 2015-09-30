@@ -1,0 +1,36 @@
+﻿@model Aims.Areas.ModMonitoring.Models.Targets.WeeklyTarget
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>WeeklyTarget</legend>
+
+    <div class="display-label">ProjectIndicatorReportTemplate</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.ProjectIndicatorReportTemplate.projectIndicatorReportTemplateId)
+    </div>
+
+    <div class="display-label">dateFrom</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.dateFrom)
+    </div>
+
+    <div class="display-label">dateTo</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.dateTo)
+    </div>
+
+    <div class="display-label">targetClosed</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.targetClosed)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.weeklyTargetId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

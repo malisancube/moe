@@ -1,0 +1,30 @@
+﻿@model Aims.Areas.ModIndicator.Models.Agency
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>Agency</legend>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.agencyName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.agencyName)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.AgencyStatuses.agencyStatusName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.AgencyStatuses.agencyStatusName)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.agencyId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

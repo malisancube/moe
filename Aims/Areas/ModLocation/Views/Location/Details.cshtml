@@ -1,0 +1,35 @@
+﻿@model Aims.Areas.ModLocation.Models.Location
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModLocation/Views/Shared/_ModLocationLayout.cshtml";
+}
+
+<h2>Location Details</h2>
+
+<fieldset>
+    <legend>Location</legend>
+
+    <div class="display-label">Location Name</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.locationName)
+    </div>
+
+    <div class="display-label">Countries</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Countries.countryName)
+    </div>
+
+    <div class="display-label">Location Levels</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.LocationLevels.locationLevelName)
+    </div>
+    <div class="display-label">Location Active</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.locationStatus)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.locationId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

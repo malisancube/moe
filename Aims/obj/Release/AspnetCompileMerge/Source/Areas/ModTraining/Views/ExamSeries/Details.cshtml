@@ -1,0 +1,36 @@
+﻿@model Aims.Areas.ModTraining.Models.ExamSeries
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/Training/Views/Shared/_ExamLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>ExamSeries</legend>
+
+    <div class="display-label">courseExamId</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.courseExamId)
+    </div>
+
+    <div class="display-label">seriesName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.seriesName)
+    </div>
+
+    <div class="display-label">startDate</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.startDate)
+    </div>
+
+    <div class="display-label">endDate</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.endDate)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.examSeriesId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,36 @@
+﻿@model Aims.Areas.ModDonor.Models.Donor
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModDonor/Views/Shared/_ModDonorLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>Donor</legend>
+
+    <div class="display-label">donorName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.donorName)
+    </div>
+
+    <div class="display-label">donorAbbrev</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.donorAbbrev)
+    </div>
+
+    <div class="display-label">DonorCategoryTypes</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.DonorCategoryTypes.categoryName)
+    </div>
+
+    <div class="display-label">donorActive</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.donorActive)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.donorId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

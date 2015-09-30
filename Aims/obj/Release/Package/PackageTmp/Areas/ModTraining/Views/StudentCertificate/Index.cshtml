@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Aims.Areas.ModTraining.Models.StudentCertificate>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Training/Views/Shared/_StudentLayout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table>
+    <tr>
+        <th>
+            studentId
+        </th>
+        <th>
+            StudentCourseAdmissions
+        </th>
+        <th>
+            admissionNo
+        </th>
+        <th>
+            certificateSerial
+        </th>
+        <th>
+            dateIssued
+        </th>
+        <th>
+            collected
+        </th>
+        <th>
+            dateCollected
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.studentId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.StudentCourseAdmissions.courseId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.admissionNo)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.certificateSerial)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.dateIssued)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.collected)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.dateCollected)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.studentCertficateId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.studentCertficateId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.studentCertficateId })
+        </td>
+    </tr>
+}
+
+</table>

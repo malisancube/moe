@@ -1,0 +1,39 @@
+﻿@model Aims.Areas.ModFundraise.Models.FriendOfAmref
+
+@{
+    ViewBag.Title = "Delete Friend of AMREF";
+    Layout = "~/Areas/ModFundraise/Views/Shared/_FundraisingLayout.cshtml";
+}
+
+<h2>Delete Friend of AMREF</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>Friend Of Amref</legend>
+
+    <div class="display-label">Friend Of AMREF Name</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.friendOfAmrefName)
+    </div>
+
+    <div class="display-label">FriendOfAmrefTypes</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.FriendOfAmrefTypes.friendOfAmrefTypeName)
+    </div>
+
+    <div class="display-label">Country</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Countries.countryName)
+    </div>
+
+    <div class="display-label">Focal Person In Amref</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.personId)
+    </div>
+</fieldset>
+@using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+}

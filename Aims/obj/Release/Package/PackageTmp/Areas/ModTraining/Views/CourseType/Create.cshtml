@@ -1,0 +1,46 @@
+﻿@model Aims.Areas.ModTraining.Models.CourseType
+
+@{
+    ViewBag.Title = "Create Course Type";
+    Layout = "~/Areas/ModTraining/Views/Shared/_CourseLayout.cshtml";
+}
+
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>ADD COURSE TYPE</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+      }
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+   <table style="width:100%">
+        <tr>
+            <td style="width:11%">
+                <b>Course Type Name</b>
+            </td>
+            <td style="width:89%">
+                  @Html.TextBoxFor(model => model.courseTypeName, new { @class="form-control",placeholder="Course Type Name", required="required"})
+                 @Html.ValidationMessageFor(model => model.courseTypeName)
+            </td>
+        </tr>
+         <tr>
+            <td style="width:11%">
+               
+            </td>
+            <td style="width:89%">
+                <button type="submit" class="btn btn-default" id="btnSubmit">Submit</button>
+            </td>
+        </tr>
+    </table>
+
+}
+      </div>
+    </div>
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

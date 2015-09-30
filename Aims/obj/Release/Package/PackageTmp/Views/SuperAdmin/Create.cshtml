@@ -1,0 +1,51 @@
+﻿@model Aims.Models.SuperAdmin
+
+@{
+    ViewBag.Title = "Create";
+ Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+ @if (TempData["UnAuthorised"] != null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
+      }else{
+     
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>ADD SUPER ADMINISTRATORS</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+      }
+
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+    <table style="width:75%">
+        <tr>
+            <td style="width:15%">
+                Person Name
+            </td>
+            <td style="width:85%">
+                 @Html.DropDownList("personId", (SelectList)ViewBag.personId, "Select Person", new { @class="form-control",required="required"})
+            </td>
+        </tr>
+         <tr>
+            <td style="width:15%">
+               
+            </td>
+            <td style="width:85%">
+                 <input type="submit" value="Create" />
+            </td>
+        </tr>
+    </table>
+
+    
+}
+</div>
+    </div>
+ }

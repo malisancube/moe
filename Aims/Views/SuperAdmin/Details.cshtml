@@ -1,0 +1,22 @@
+﻿@model Aims.Models.SuperAdmin
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>SuperAdmin</legend>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.Persons.LastName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Persons.LastName)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.superAdminId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

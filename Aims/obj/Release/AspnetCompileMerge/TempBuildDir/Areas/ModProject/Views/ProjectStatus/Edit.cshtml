@@ -1,0 +1,70 @@
+﻿@model Aims.Areas.ModProject.Models.ProjectStatus
+
+@{
+    ViewBag.Title = "Add Project Status";
+    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
+}
+
+
+
+@if (TempData["UnAuthorised"] != null)
+{
+    <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
+}
+else
+{
+    <div class="panel panel-default">
+  <div class="panel-heading"><strong>EDIT PROJECT STATUS</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+      }
+      @using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+      <table style="width:100%">
+          <tr>
+              <td style="width:15%">
+                  <strong>Project Status Name</strong>
+              </td>
+              <td style="width:85%">
+                  @Html.HiddenFor(model=>model.projectStatusId)
+                  <input type="text" name="projectStatusName" style="width:100%" class="form-control" placeholder="Project Status Name" required="required" value="@Html.DisplayFor(model=>model.projectStatusName)"/>
+              </td>
+          </tr>
+          <tr>
+              <td style="width:15%">
+                  <strong>Project Status Active</strong>
+              </td>
+              <td style="width:85%">
+                   @Html.EditorFor(model => model.statusActive) Check if status is active
+            @Html.ValidationMessageFor(model => model.statusActive)
+              </td>
+          </tr>
+          <tr>
+              <td style="width:15%">
+                 
+              </td>
+              <td style="width:85%">
+                 <button type="submit" class="btn btn-default" id="btnSubmit">Save Details</button>
+              </td>
+          </tr>
+      </table>
+      }
+      </div>
+    </div>
+
+  
+
+
+<div>
+    @Html.ActionLink("Back to List", "Index","",new { style = "color:blue" })
+</div>
+
+}

@@ -1,0 +1,21 @@
+﻿@model Aims.Areas.ModTraining.Models.Exam
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/Training/Views/Shared/_ExamLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>Exam</legend>
+
+    <div class="display-label">examName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.examName)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.examId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

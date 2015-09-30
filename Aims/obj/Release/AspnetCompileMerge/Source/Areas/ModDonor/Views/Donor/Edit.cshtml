@@ -1,0 +1,86 @@
+﻿@model Aims.Areas.ModDonor.Models.Donor
+
+@{
+    ViewBag.Title = "Edit Donor Details";
+    Layout = "~/Areas/ModDonor/Views/Shared/_ModDonorLayout.cshtml";
+}
+
+
+@if (TempData["UnAuthorised"] != null)
+{
+    <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
+}else
+{
+    <div class="panel panel-default">
+  <div class="panel-heading"><strong>EDIT DONOR</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+      }
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+    @Html.HiddenFor(model=>model.donorId)
+
+    <table style="width:100%" class="table table-striped table-hover table-condensed">
+        <tr>
+            <td style="width:11%">
+                <strong>Donor Name</strong>
+            </td>
+            <td style="width:89%">
+                                @Html.TextBoxFor(model => model.donorName, new { @class="form-control", rows="1",placeholder="Donor Name",required="required"})
+            @Html.ValidationMessageFor(model => model.donorName)
+            </td>
+        </tr>
+         <tr>
+            <td style="width:11%">
+                <strong>Donor Abbreviation</strong>
+            </td>
+            <td style="width:89%">
+                 @Html.TextBoxFor(model => model.donorAbbrev, new { @class="form-control", rows="1",placeholder="Donor Abbreviation"})
+            @Html.ValidationMessageFor(model => model.donorAbbrev)
+            </td>
+        </tr>
+         <tr>
+            <td style="width:11%">
+                <strong>Donor Category</strong>
+            </td>
+            <td style="width:89%">
+                @Html.DropDownList("donorCategoryTypeId", null, new { @class="form-control",required="required"})
+            @Html.ValidationMessageFor(model => model.donorCategoryTypeId)
+            </td>
+        </tr>
+        <tr>
+            <td style="width:11%">
+                <strong>Donor Active</strong>
+            </td>
+            <td style="width:89%">
+                 @Html.EditorFor(model => model.donorActive)
+            @Html.ValidationMessageFor(model => model.donorActive)
+            </td>
+        </tr>
+        <tr>
+            <td style="width:11%">
+              
+            </td>
+            <td style="width:89%">
+                <button type="submit" class="btn btn-default" id="btnSubmit">Save Details</button>
+            </td>
+        </tr>
+    </table>
+    
+}
+      </div>
+    </div>
+
+}
+
+
+    @Html.ActionLink("Back to List", "Index", null, new { style="color:blue",hideFocus="hideFocus"})
+

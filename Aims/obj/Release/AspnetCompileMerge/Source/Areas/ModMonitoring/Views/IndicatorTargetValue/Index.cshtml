@@ -1,0 +1,151 @@
+﻿@model Aims.Areas.ModMonitoring.Models.APDIndicatorReport.IndicatorTargetValue
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
+}
+
+<h2>Index</h2>
+
+<table>
+    <tr>
+        <th>Indicator</th><th>Quarter </th><th> Men</th><th>Women </th><th>Boys </th><th>Girls </th><th>Other </th><th>Measure </th>
+    </tr>
+    @foreach (var item in Model.indicatorTargets)
+    { 
+        <tr style="background-color:maroon;color:white">
+            <td>@item.indicator </td><td>@item.quarter </td><td>@item.men </td><td>@item.women </td><td>@item.boys </td><td>@item.girls </td><td>@item.other </td><td>@item.typeOfMeasure </td>
+        </tr>
+        foreach (var item2 in Model.indicatorValues.Where(i => i.indicator.Equals(item.indicator) && i.quarter.Equals(item.quarter)).OrderBy(i=>i.quarter))
+        { 
+            <tr>
+                
+                    <td> @item2.indicator </td><td>@item2.quarter  </td><td>@item2.men  </td><td>@item2.women  </td><td>@item2.boys  </td><td>@item2.girls  </td><td>@item2.other  </td><td>@item2.typeOfMeasure  </td>
+            </tr>
+            
+        
+        }       
+        
+    }
+</table>
+
+<table>
+    <tr><td>Indicator</td>
+        <td>Disaggregator</td>
+        <td>Quarter 1</td>
+        <td>Quarter 2</td>
+        <td>Quarter 3</td>
+        <td>Quarter 4</td>
+
+    </tr>
+    @foreach (var item in Model.indicatorTargets)
+    { 
+    <tr>
+        <td>@item.indicator</td>
+        <td>
+            <table>
+                <tr>
+                    <td>Men</td>
+                </tr>
+                <tr>
+                    <td>Women</td>
+                </tr>
+                <tr>
+                    <td>Boys</td>
+                </tr>
+                <tr>
+                    <td>Girls</td>
+                </tr>
+                <tr>
+                    <td>Other</td>
+                </tr>
+            </table>
+        </td>
+
+        <td>
+        <table>
+            <tr>
+                <td>@if(item.quarter.Equals(1)){@item.men}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(1)){@item.women}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(1)){@item.boys}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(1)){@item.girls}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(1)){@item.other}</td>
+            </tr>
+        </table>   
+
+        </td>
+                        <td>
+        <table>
+            <tr>
+                <td>@if(item.quarter.Equals(2)){@item.men}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(2)){@item.women}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(2)){@item.boys}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(2)){@item.girls}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(2)){@item.other}</td>
+            </tr>
+        </table>   
+
+        </td>
+
+                    
+                <td>
+        <table>
+            <tr>
+                <td>@if(item.quarter.Equals(3)){@item.men}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(3)){@item.women}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(3)){@item.boys}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(3)){@item.girls}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(3)){@item.other}</td>
+            </tr>
+        </table>   
+
+        </td>
+
+                <td>
+        <table>
+            <tr>
+                <td>@if(item.quarter.Equals(4)){@item.men}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(4)){@item.women}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(4)){@item.boys}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(4)){@item.girls}</td>
+            </tr>
+            <tr>
+                <td>@if(item.quarter.Equals(4)){@item.other}</td>
+            </tr>
+        </table>   
+
+        </td>
+
+    </tr>
+    }
+ </table>

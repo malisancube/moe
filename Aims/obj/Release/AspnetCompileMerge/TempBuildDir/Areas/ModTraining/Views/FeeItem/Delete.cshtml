@@ -1,0 +1,34 @@
+﻿@model Aims.Areas.ModTraining.Models.FeeItem
+
+@{
+    ViewBag.Title = "Delete";
+   // Layout = "~/Areas/ModTraining/Views/Shared/_FeesLayout.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>FeeItem</legend>
+
+    <div class="display-label">itemName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.itemName)
+    </div>
+
+    <div class="display-label">CourseUnits</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.CourseUnits.Units.unitName)
+    </div>
+
+    <div class="display-label">amount</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.amount)
+    </div>
+</fieldset>
+@using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> 
+        
+    </p>
+}

@@ -1,0 +1,61 @@
+﻿@model Aims.Areas.ModIndicator.Models.ProjectIndicator
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
+}
+
+<h2>Edit</h2>
+
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <fieldset>
+        <legend>Project Indicator</legend>
+
+        @Html.HiddenFor(model => model.projectIndicatorId)
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.indicatorId, "Indicators")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("indicatorId", String.Empty)
+            @Html.ValidationMessageFor(model => model.indicatorId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.indicatorTypeId, "IndicatorTypes")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("indicatorTypeId", String.Empty)
+            @Html.ValidationMessageFor(model => model.indicatorTypeId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.projectId, "Projects")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("projectId", String.Empty)
+            @Html.ValidationMessageFor(model => model.projectId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.aggregatorId, "Aggregators")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("aggregatorId", String.Empty)
+            @Html.ValidationMessageFor(model => model.aggregatorId)
+        </div>
+
+        <p>
+            <input type="submit" value="Save" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+

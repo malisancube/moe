@@ -1,0 +1,44 @@
+﻿@model Aims.Areas.ModIndicator.Models.AggregatorDisaggregator
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorLayout.cshtml";
+}
+
+<h2>Edit</h2>
+
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <fieldset>
+        <legend>AggregatorDisaggregator</legend>
+
+        @Html.HiddenFor(model => model.aggregatorDisaggregatorId)
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.aggregatorId, "Aggregators")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("aggregatorId", String.Empty)
+            @Html.ValidationMessageFor(model => model.aggregatorId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.disaggregatorId, "Disaggregators")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("disaggregatorId", String.Empty)
+            @Html.ValidationMessageFor(model => model.disaggregatorId)
+        </div>
+
+        <p>
+            <input type="submit" value="Save" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+

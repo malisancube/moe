@@ -1,0 +1,46 @@
+﻿@model Aims.Areas.ModTraining.Models.Student
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/Training/Views/Shared/_StudentLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>Student</legend>
+
+    <div class="display-label">lastName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.lastName)
+    </div>
+
+    <div class="display-label">otherNames</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.otherNames)
+    </div>
+
+    <div class="display-label">nationalId</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.nationalId)
+    </div>
+
+    <div class="display-label">dateOfBirth</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.dateOfBirth)
+    </div>
+
+    <div class="display-label">gender</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.gender)
+    </div>
+
+    <div class="display-label">FullName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.FullName)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.studentId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

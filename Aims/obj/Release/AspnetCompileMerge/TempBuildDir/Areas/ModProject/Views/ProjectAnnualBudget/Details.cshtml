@@ -1,0 +1,44 @@
+﻿@model Aims.Areas.ModProject.Models.ProjectAnnualBudget
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>ProjectAnnualBudget</legend>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.Projects.projectShortTitle)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Projects.projectShortTitle)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.FinancialYears.financialYearName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.FinancialYears.financialYearName)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.currencyType)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.currencyType)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.amount)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.amount)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.projectAnnualBudgetId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

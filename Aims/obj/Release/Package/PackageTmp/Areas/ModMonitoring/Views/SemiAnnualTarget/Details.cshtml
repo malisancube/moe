@@ -1,0 +1,36 @@
+﻿@model Aims.Areas.ModMonitoring.Models.Targets.SemiAnnualTarget
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>SemiAnnualTarget</legend>
+
+    <div class="display-label">ProjectIndicatorReportTemplate</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.ProjectIndicatorReportTemplate.projectIndicatorReportTemplateId)
+    </div>
+
+    <div class="display-label">FinancialYears</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.FinancialYears.financialYearName)
+    </div>
+
+    <div class="display-label">half</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.half)
+    </div>
+
+    <div class="display-label">targetClosed</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.targetClosed)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.semiAnnualTargetId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,77 @@
+﻿@model IEnumerable<Aims.Areas.ModBusinessPlan.Models.FocusArea>
+
+@{
+    ViewBag.Title = "Focus Areas";
+    Layout = "~/Areas/ModBusinessPlan/Views/Shared/_ModBusinessPlanMainLayout.cshtml";
+}
+
+
+
+
+<p>
+    @if (ViewBag.authorised == true)
+    {
+         @Html.ActionLink("Add New Focus Area","Create",null,new { style="color:blue",hideFocus="hideFocus"})
+    }
+</p>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>FOCUS AREAS</strong></div>
+  <div class="panel-body" style="font-size:small">
+      @if (TempData["SuccessMessage"]!=null)
+      {
+          <div class="alert alert-success alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["SuccessMessage"]</strong>
+</div>
+      }
+      
+<table id="dataTable" class="table table-striped table-hover table-condensed">
+    <thead>
+    <tr>
+        <th>
+            Strategic Direction
+        </th>
+        <th>
+            Focus Area Name
+        </th>
+        <th>
+            Focus Area Status
+        </th>
+        <th></th>
+    </tr>
+        </thead>
+    <tbody>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.StrategicDirections.strategicDirectionName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.focusAreaName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.focusAreaStatus)
+        </td>
+        <td>
+              @if (ViewBag.authorised == true)
+              {
+                   @Html.ActionLink("Edit", "Edit", new { id=item.focusAreaId },new { style = "color:blue" }) <label>|</label>
+            if (item.focusAreaStatus == true)
+             {
+                 @Html.ActionLink("Deactivate", "Deactivate", new { focusAreaId = item.focusAreaId }, new { style = "color:red" })
+             }
+             else
+             {
+                 @Html.ActionLink("Activate", "Activate", new { focusAreaId = item.focusAreaId }, new { style = "color:green" })
+             } 
+              }
+           
+        </td>
+    </tr>
+}
+        </tbody>
+
+</table>
+      </div>
+    </div>

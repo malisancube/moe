@@ -1,0 +1,26 @@
+﻿@model Aims.Areas.ModProposal.Models.ProposalStatus
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModProposal/Views/Shared/_ModProposalLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>ProposalStatus</legend>
+
+    <div class="display-label">proposalStatusName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.proposalStatusName)
+    </div>
+
+    <div class="display-label">statusActive</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.statusActive)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.proposalStatusId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,21 @@
+﻿@model Aims.Areas.ModIndicator.Models.Aggregator
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>Aggregator</legend>
+
+    <div class="display-label">aggregatorDescription</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.aggregatorDescription)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.aggregatorId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

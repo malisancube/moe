@@ -1,0 +1,61 @@
+﻿@using Aims.Models;@{
+    ViewBag.Title = "Invoice";
+}
+
+<h2>Invoice</h2>
+
+<table style="width:100%">
+    <tr>
+        <td style="width:15%">
+            Admission No
+        </td>
+        <td style="width:85%">
+            @ViewBag.admissionNo
+        </td>
+    </tr>
+    <tr style="vertical-align:top">
+         <td style="width:15%">
+            Fee Items
+        </td>
+        <td style="width:85%">
+            <table style="width:100%" class="display">
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+              <tbody>
+            @foreach (var item in ViewBag.fee)
+            {
+                <tr>
+                    <td>@item.itemName</td>
+                    <td>@item.amount</td>
+                </tr>
+            }
+                  </tbody>
+                  </table>
+        </td>
+    </tr>
+    <tr style="vertical-align:top">
+         <td style="width:15%">
+         
+        </td>
+        <td style="width:85%">
+            <table style="width:100%">
+                    <thead>
+                     
+                    </thead>
+              <tbody>
+           
+                <tr>
+                    <td><strong>Total Amount (@ViewBag.currencyCode)</strong> </td>
+                    <td><strong>@ViewBag.totalAmount</strong></td>
+                </tr>
+            
+                  </tbody>
+                  </table>
+        </td>
+    </tr>
+</table>
+    

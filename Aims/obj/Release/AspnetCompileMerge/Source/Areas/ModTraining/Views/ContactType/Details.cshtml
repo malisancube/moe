@@ -1,0 +1,25 @@
+﻿@model Aims.Areas.ModFundraise.Models.ContactType
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModFundraise/Views/Shared/_ModFundraiseAdminLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>ContactType</legend>
+
+    <div class="display-label">ContactTypeName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.ContactTypeName)
+    </div>
+    <div class="display-label">Contact Active</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.contactActive)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.contactTypeId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

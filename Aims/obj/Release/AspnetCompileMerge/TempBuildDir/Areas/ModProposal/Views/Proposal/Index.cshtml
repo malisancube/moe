@@ -1,0 +1,97 @@
+﻿@model IEnumerable<Aims.Areas.ModProposal.Models.Proposal>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/ModProposal/Views/Shared/_ModProposalLayout.cshtml";
+}
+
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>PROPOSAL LIST</strong></div>
+  <div class="panel-body">
+ <div class="row">
+     <div class="col-md-12">
+     <div class="col-md-10 pull-left" style="display:inline-block">
+         @if (ViewBag.authoriseCreate == true)
+         { 
+         
+         @Html.ActionLink("New Proposal", "Create",null,new { hideFocus="hideFocus", style="color:blue" })
+         }
+     </div>
+     <div class="col-md-2 pull-right" style="display:inline-block">
+       <span class="pull-left">Export To: </span>
+         <span class="pull-right">
+       <a href="Proposal/ProposalToPdf" target="_blank"><img class="responsive-image" src="~/Content/images/pdf.png" width="32" height="32" /></a> |
+       <a href="Proposal/ExportData?exportTo=CSV"><img class="responsive-image" src="~/Content/images/excel.png" width="32" height="32" /></a> |
+       <a href="Proposal/ExportData?exportTo=DOC"><img class="responsive-image" src="~/Content/images/word.png" width="32" height="32" /></a>
+       </span>
+      </div>
+    </div>
+  </div>
+    <div style="height:20px;"><hr /></div>
+
+<table id="table16" class="table table-striped table-hover table-condensed" style="font-size:small">
+    <thead>
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.proposalShortTitle)
+
+        </th>
+       
+        <th>
+            Project Duration(Months)
+        </th>
+        <th>Financial Year</th>
+        <th>
+            @Html.DisplayNameFor(model => model.proposedBudget)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.currencyType)
+        </th>
+
+        <th>
+            Proposal Status
+        </th>
+        <th>
+            AMREF Lead Person
+        </th>
+        <th></th>
+    </tr>
+        </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.ActionLink(@item.proposalShortTitle, "../ProposalDetail/Index", new { proposalId=item.proposalId},new { style = "color:blue" })
+        </td>
+       
+        <td>
+            @Html.DisplayFor(modelItem => item.projectDuration)
+        </td>
+        <td>@Html.DisplayFor(modelItem=>item.FinancialYears.financialYearName)</td>
+        <td>
+            @Html.DisplayFor(modelItem => item.proposedBudget)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.currencyType)
+        </td>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.ProposalStatuses.proposalStatusName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Persons.LastName)
+        </td>
+        <td>
+            @if (ViewBag.authorised == true)
+            {
+                @Html.ActionLink("Edit", "Edit", new { id=item.proposalId },new { hideFocus="hideFocus", style="color:blue" }) 
+            }
+            
+           
+        </td>
+    </tr>
+}
+</tbody>
+</table>
+      </div>
+    </div>

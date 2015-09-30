@@ -1,0 +1,41 @@
+﻿@model Aims.Areas.ModTraining.Models.PartnerAttribute
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Areas/ModTraining/Views/Shared/_PartnerLayout.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>PartnerAttribute</legend>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.Partners.partnerName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Partners.partnerName)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.PartnerAttributeTypes.attributeName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.PartnerAttributeTypes.attributeName)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.attributeValue)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.attributeValue)
+    </div>
+</fieldset>
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    <p>
+        <input type="submit" value="Delete" /> |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+}

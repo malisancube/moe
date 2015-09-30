@@ -1,0 +1,30 @@
+﻿@model Aims.Areas.ModProject.Models.ProjectResearchQuestion
+
+@{
+    ViewBag.Title = "Delete";
+   // Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
+}
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>Project Research Question</legend>
+
+    <div class="display-label">Project Short Title</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Projects.projectShortTitle)
+    </div>
+
+    <div class="display-label">Research Question Title</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.researchQuestionTitle)
+    </div>
+    <div class="display-label">Research Question Description</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.researchQuestionDescription)
+    </div>
+</fieldset>
+@using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> 
+    </p>
+}

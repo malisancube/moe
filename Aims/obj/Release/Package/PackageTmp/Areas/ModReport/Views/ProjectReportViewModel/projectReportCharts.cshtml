@@ -1,0 +1,30 @@
+﻿@model Aims.Areas.ModReport.ViewModels.ProjectReportViewModel
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/ModReport/Views/Shared/_ModReportLayout.cshtml";
+}
+
+<h2>Project Report Charts</h2>
+
+<div style="margin-top: 20px;">
+    @(Model.projectImplementingOfficesChart)
+</div>
+
+<div style="margin-top: 20px;">
+    @(Model.projectSupportingOfficesChart)
+</div>
+
+<div style="margin-top: 20px;">
+    @(Model.projectDonorsChart)
+</div>
+
+<div style="margin-top: 20px;">
+    @(Model.projectStrategicDirectionsChart)
+</div>
+
+<div style="margin-top: 20px;">
+    @(Model.projectHealthSystemBlocksChart)
+</div>
+
+

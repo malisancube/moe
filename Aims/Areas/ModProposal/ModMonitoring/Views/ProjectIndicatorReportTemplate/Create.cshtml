@@ -1,0 +1,183 @@
+﻿@model Aims.Areas.ModMonitoring.Models.ProjectReportTool.ProjectIndicatorReportTemplate
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
+}
+
+
+
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")" type="text/javascript"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")" type="text/javascript"></script>
+<script type="text/javascript">
+    $(document).ready(function () { 
+    var oTable;
+    $('#dataTable2 tbody td img').click(function () {
+        var nTr = this.parentNode.parentNode;
+        if (this.src.match('details_close')) {
+            /* This row is already open - close it */
+            this.src = "/Content/images/details_open.png";
+            oTable.fnClose(nTr);
+        }
+        else {
+            /* Open this row */
+            this.src = "/Content/images/details_close.png";
+            var indicatorReportTemplateId = $(this).attr("rel");
+            $.get("../ProjectIndicatorReportTemplate/ReportTemplateIndicators?indicatorReportTemplateId=" + indicatorReportTemplateId, function (indicators) {
+                oTable.fnOpen(nTr, indicators, 'details');
+            });
+        }
+    });
+    oTable = $('#dataTable2').dataTable({
+        "bJQueryUI": true,
+        "aoColumns": [
+        {
+            "bSortable": false,
+            "bSearchable": false
+        },
+        null,
+        null,
+        null
+        ]
+    });
+    })
+</script>
+@Html.ActionLink("Back to Project Profile", "../../ModProject/ProjectDetail/Index", new { projectId = Model.projectId }, new { style = "color:blue" })
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT INDICATOR REPORT TEMPLATES: @ViewBag.projectTitle</strong></div>
+  <div class="panel-body" style="font-size:small">
+     @if (TempData["SuccessMessage"]!=null)
+      {
+          <div class="alert alert-success alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["SuccessMessage"]</strong>
+</div>
+      }
+       @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+      }
+      @if (TempData["UnAuthorised"] != null)
+{
+    <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
+}
+       <table style="width:100%">
+        <tr>
+            <td style="width:11%">
+                <b>Project Title</b>
+            </td>
+            <td style="width:89%">
+                <input type="text" style="width:100%" class="form-control" value="@ViewBag.projectTitle" readonly="" />
+            </td>
+        </tr>
+    </table>
+      <table style="width:100%">
+          <tr><td style="width:100%"><div class="panel-heading"><strong>SELECTED REPORT TEMPLATES</strong></div></td></tr>
+      </table>
+      <table id="dataTable" class="display">
+          <thead>
+              <tr>
+                  <th>Project Indicator Report Template</th>
+                  <th>Reporting Frequency</th>
+                  <th></th>
+                 
+              </tr>
+          </thead>
+          <tbody>
+              @foreach (var item in Model.indicatorList)
+              {
+                  <tr>
+                      <td>
+                          @item.IndicatorReportTemplates.indicatorReportTemplateName
+                        @*  @if (item.IndicatorReportTemplates.reportingFrequency == "Annually")
+                          {
+                               @Html.ActionLink(@item.IndicatorReportTemplates.indicatorReportTemplateName, "Details", new { projectIndicatorReportTemplateId = item.projectIndicatorReportTemplateId }, new { style="color:blue"})
+                          }
+                         @if (item.IndicatorReportTemplates.reportingFrequency == "Semi-Annually")
+                         {
+                             @Html.ActionLink(@item.IndicatorReportTemplates.indicatorReportTemplateName, "Details", new { projectIndicatorReportTemplateId = item.projectIndicatorReportTemplateId }, new { style="color:blue"})
+                         }
+                          @if (item.IndicatorReportTemplates.reportingFrequency == "Quarterly")
+                         {
+                             @Html.ActionLink(@item.IndicatorReportTemplates.indicatorReportTemplateName, "Details", new { projectIndicatorReportTemplateId = item.projectIndicatorReportTemplateId }, new { style="color:blue"})
+                         }
+                          @if (item.IndicatorReportTemplates.reportingFrequency == "Monthly")
+                         {
+                             @Html.ActionLink(@item.IndicatorReportTemplates.indicatorReportTemplateName, "Details", new { projectIndicatorReportTemplateId = item.projectIndicatorReportTemplateId }, new { style="color:blue"})
+                         }
+                          @if (item.IndicatorReportTemplates.reportingFrequency == "Weekly")
+                         {
+                             @Html.ActionLink(@item.IndicatorReportTemplates.indicatorReportTemplateName, "Details", new { projectIndicatorReportTemplateId = item.projectIndicatorReportTemplateId }, new { style="color:blue"})
+                         }*@
+                         
+                      </td>
+                      <td>
+                          @item.IndicatorReportTemplates.reportingFrequency
+                      </td>
+                      <td>
+                          @if (ViewBag.authorised == true)
+                          {
+                               @Html.ActionLink("Delete Template", "../ProjectIndicatorReportTemplate/Delete", new { id = item.projectIndicatorReportTemplateId }, new { style="color:blue"}) 
+                          
+                          }
+                         
+                           
+                      </td>
+                     
+                  </tr>
+              }
+          </tbody>
+      </table>
+      
+        
+      
+      <table style="width:100%" ><tr><td><div class="panel-heading"><strong>AVAILABLE REPORT TEMPLATES</strong></div></td></tr></table>
+      <div style="width:100%">
+      <table id="dataTable2" class="display">
+          <thead>
+              <tr>
+                  <th></th>
+                  <th>Indicator Report Template </th>
+                  <th>Reporting Frequency</th>
+                  <th></th>
+                  
+              </tr>
+          </thead>
+          <tbody>
+              @foreach (var item in Model.templatelist)
+              {
+                <tr>
+                      <td style="width:2%">
+                          <img src="/Content/images/details_open.png" alt="expand/collapse" rel="@item.indicatorReportTemplateId"/>
+                      </td> 
+                      <td>
+                          @item.indicatorReportTemplateName
+                      </td>
+                      <td>
+                          @item.reportingFrequency
+                      </td>
+                      <td>
+                         
+                               @Html.ActionLink("Adopt", "../ProjectIndicatorReportTemplate/Adopt", new { indicatorReportTemplateId=item.indicatorReportTemplateId,projectId=ViewBag.projectId},new { style="color:blue"})
+
+                          
+                                            
+                         
+                      </td>
+                   
+                          
+                   </tr>
+                  
+                
+              }
+          </tbody>
+      </table>
+   
+          </div>
+      </div>
+    </div>

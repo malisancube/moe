@@ -1,0 +1,43 @@
+﻿@model Aims.Areas.ModTraining.Models.Partner
+
+@{
+    ViewBag.Title = "Add Partne";
+    Layout = "~/Areas/ModTraining/Views/Shared/_PartnerLayout.cshtml";
+}
+  <div class="panel panel-default">
+  <div class="panel-heading"><strong>ADD PARTNER</strong></div>
+  <div class="panel-body" style="font-size:small">
+    @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+    }
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+    <table style="width:100%">
+        <tr>
+            <td style="width:15%">
+                <strong>Partner Name</strong>
+            </td>
+            <td style="width:85%">
+                 @Html.TextBoxFor(model => model.partnerName, new { @class="form-control",placeholder="Partner Name", required="required"})
+                 @Html.ValidationMessageFor(model => model.partnerName)
+            </td>
+        </tr>
+        <tr>
+            <td style="width:15%">
+                
+            </td>
+            <td style="width:85%">
+                <button type="submit" class="btn btn-default" id="btnSubmit">Submit</button>
+            </td>
+        </tr>
+    </table>
+}
+      </div>
+       </div>
+<div>
+    @Html.ActionLink("Back to List", "Index", null, new { hideFocus="hideFocus",style="color:blue"})
+</div>

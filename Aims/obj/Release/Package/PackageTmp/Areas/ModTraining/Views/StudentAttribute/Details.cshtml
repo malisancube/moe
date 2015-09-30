@@ -1,0 +1,31 @@
+﻿@model Aims.Areas.ModTraining.Models.StudentAttribute
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModTraining/Views/Shared/_StudentLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>StudentAttribute</legend>
+
+    <div class="display-label">Students</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Students.lastName)
+    </div>
+
+    <div class="display-label">StudentAttributeTypes</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.StudentAttributeTypes.attributeName)
+    </div>
+
+    <div class="display-label">attributeValue</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.attributeValue)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.studentAttributeId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

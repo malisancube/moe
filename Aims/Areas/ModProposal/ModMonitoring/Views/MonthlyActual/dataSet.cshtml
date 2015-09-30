@@ -1,0 +1,124 @@
+﻿@model IEnumerable<Aims.Areas.ModMonitoring.ViewModel.IndicatorActualSet>
+
+@{
+    ViewBag.Title = "dataSet";
+    Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
+}
+
+<h2>dataSet</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table>
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.aggregatorId)
+        </th>
+        <th>
+            Indicator
+        </th>
+        <th>Disaggregator
+
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.october)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.november)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.december)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.january)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.february)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.march)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.april)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.may)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.june)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.july)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.august)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.september)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item2 in Model.Select(m=>m.indicators)) {
+    foreach (var item in Model.Where(a=>a.indicators.Equals(item2)))
+    {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem=>item.aggregator.aggregatorDescription)<br />
+           
+        </td>
+        <td>
+           
+            @Html.DisplayFor(modelItem=>item.indicatorDisaggregator.Indicators.indicatorName)
+                   
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem=>item.indicatorDisaggregator.Disaggregators.disaggregatorDescription)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.october)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.november)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.december)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.january)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.february)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.march)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.april)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.may)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.june)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.july)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.august)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.september)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+            @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+            @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+        </td>
+    </tr>
+}
+}
+
+</table>

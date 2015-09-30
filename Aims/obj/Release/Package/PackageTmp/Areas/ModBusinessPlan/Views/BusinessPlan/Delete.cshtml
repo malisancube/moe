@@ -1,0 +1,50 @@
+﻿@model Aims.Areas.ModBusinessPlan.Models.BusinessPlan
+
+@{
+    ViewBag.Title = "Delete Business Plan";
+    Layout = "~/Areas/ModBusinessPlan/Views/Shared/_ModBusinessPlanLayout.cshtml";
+}
+@if (TempData["UnAuthorised"] != null)
+{
+    <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
+}
+else
+{
+    <div class="panel panel-default">
+  <div class="panel-heading"><strong>DELETE BUSINESS PLAN</strong></div>
+  <div class="panel-body">
+
+
+    <div class="display-label">Business Plan Name</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.businessPlanName)
+    </div>
+
+    <div class="display-label">Start Date</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.startDate)
+    </div>
+
+    <div class="display-label">End Date</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.endDate)
+    </div>
+
+    <div class="display-label">Business Plan Status</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.BusinessPlanStatuses.statusName)
+    </div>
+      @using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+}
+      </div>
+    </div>
+}
+
+

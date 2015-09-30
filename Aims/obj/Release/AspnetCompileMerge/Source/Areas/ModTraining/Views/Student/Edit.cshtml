@@ -1,0 +1,138 @@
+﻿@model Aims.Areas.ModTraining.Models.Student
+
+@{
+    ViewBag.Title = "Edit Student";
+    Layout = "~/Areas/ModTraining/Views/Shared/_StudentLayout.cshtml";
+}
+
+
+
+<link href="~/Content/ui-lightness/jquery-ui-1.10.4.custom.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/jquery-ui-1.10.4.custom.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#dateOfBirth').datepicker({
+            dateFormat: "d-MM-y",
+            changeMonth: true,
+            changeYear: true,
+            showOtherMonths: true,
+
+            dayNamesMin: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            numberOfMonths: 1,
+            autoSize: true,
+
+        });
+    })
+</script>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>EDIT STUDENT</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+       }
+@using (Html.BeginForm("Edit","Student",FormMethod.Post,new { enctype = "multipart/form-data" }))
+{
+    @Html.HiddenFor(model => model.X)
+    @Html.HiddenFor(model => model.Y)
+    @Html.HiddenFor(model => model.Width)
+    @Html.HiddenFor(model => model.Height)
+    @Html.ValidationSummary(true)
+    @Html.HiddenFor(model=>model.studentId)
+    <table style="width:70%;float:left">
+        <tr>
+            <td style="width:11%">
+                <b>Last Name</b>
+            </td>
+            <td style="width:89%">
+               @Html.TextBoxFor(model => model.lastName, new { @class="form-control",placeholder="Last Name", required="required"})
+                 @Html.ValidationMessageFor(model => model.lastName)
+            </td>
+        </tr>
+        <tr>
+            <td style="width:11%">
+                <b>Other Names</b>
+            </td>
+            <td style="width:89%">
+                 @Html.TextBoxFor(model => model.otherNames, new { @class="form-control",placeholder="Other Names", required="required"})
+                 @Html.ValidationMessageFor(model => model.otherNames)
+            </td>
+        </tr>
+        <tr>
+            <td style="width:11%">
+                <b>National ID/Passport</b>
+            </td>
+            <td style="width:89%">
+
+                @Html.TextBoxFor(model => model.nationalId, new { @class="form-control",placeholder="National ID/Passport", required="required"})
+                 @Html.ValidationMessageFor(model => model.nationalId)
+            </td>
+        </tr>
+        <tr>
+            <td style="width:11%">
+                <b>Date Of Birth</b>
+            </td>
+            <td style="width:89%">
+
+               @Html.TextBoxFor(model => model.dateOfBirth, new { @class="form-control",placeholder="Date of Birth", required="required"})
+                 @Html.ValidationMessageFor(model => model.dateOfBirth)
+            </td>
+            
+        </tr>
+        <tr>
+            <td style="width:11%">
+                <b>Gender</b>
+            </td>
+            <td style="width:89%">
+                <table>
+                    <tr>
+                        <td >
+                             <input type="radio" name="gender" value="Male"> Male
+                        </td>
+                        <td >
+                             <input type="radio" name="gender" value="Female"> Female
+                        </td>
+                    </tr>
+                </table>
+               
+            </td>
+            
+        </tr>
+        <tr>
+            <td style="width:11%">
+                
+            </td>
+            <td style="width:89%">
+               <button type="submit" class="btn btn-default" id="btnSubmit">Submit</button>
+            </td>
+        </tr>
+    </table>
+    <table style="width:30%;float:right">
+        <tr>
+            <td>
+                <b>STUDENT PHOTO</b>
+            </td>
+        </tr>
+        <tr>
+           <td>
+               <input type="file" value="Add" /> 
+          </td>
+        </tr>
+        <tr>
+            <td id="upload-cut">
+        <img alt="Field for image cutting" id="preview" src=""  style="width:100%"/>
+    </td>
+        </tr>
+    </table>
+
+}
+      </div>
+    </div>
+
+<div>
+    @Html.ActionLink("Back to List", "Index", null, new { style="color:blue",hideFocus="hideFocus"})
+</div>

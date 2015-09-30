@@ -1,0 +1,52 @@
+﻿@model IEnumerable<Aims.Areas.ModTraining.Models.StudentAttributeType>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/ModTraining/Views/Shared/_StudentLayout.cshtml";
+}
+
+
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>EDIT STUDENT ATTRIBUTE TYPE</strong></div>
+  <div class="panel-body" style="font-size:small">
+        @if (TempData["SuccessMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["SuccessMessage"]</strong>
+</div>
+      }
+
+<table id="dataTable" class="display">
+    <thead>
+        <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.attributeName)
+        </th>
+        <th></th>
+    </tr>
+    </thead>
+    
+<tbody>
+    @foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.attributeName)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id = item.studentAttributeTypeId }, new { style="color:blue"}) |
+            @Html.ActionLink("Details", "Details", new { id=item.studentAttributeTypeId },new { style="color:blue"}) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.studentAttributeTypeId },new { style="color:blue"})
+        </td>
+    </tr>
+}
+
+</tbody>
+
+</table>
+      </div>
+    </div>

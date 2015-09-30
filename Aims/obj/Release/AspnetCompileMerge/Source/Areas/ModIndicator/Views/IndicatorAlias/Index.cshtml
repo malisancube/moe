@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.IndicatorAlias>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorLayout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table table-condensed table-striped table-hover">
+    <tr>
+        <th>
+            indicatrorName
+        </th>
+        <th>
+            IndicatorDescription
+        </th>
+        <th>
+            Indicators
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.indicatorName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.indicatorDescription)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.indicatorAliasId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.indicatorAliasId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.indicatorAliasId })
+        </td>
+    </tr>
+}
+
+</table>

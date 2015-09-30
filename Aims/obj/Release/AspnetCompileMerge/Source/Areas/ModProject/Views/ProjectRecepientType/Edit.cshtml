@@ -1,0 +1,65 @@
+﻿@model Aims.Areas.ModProject.Models.ProjectRecepientType
+
+@{
+    ViewBag.Title = "Edit Project Recepient type";
+    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
+}
+@if (TempData["UnAuthorised"] != null)
+{
+    <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
+}
+else
+{
+    <div class="panel panel-default">
+  <div class="panel-heading"><strong>EDIT PROJECT RECIPIENT TYPE</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+      }
+      
+    
+
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+    @Html.HiddenFor(model=>model.projectRecepientTypeId)
+     <table style="width:100%">
+          <tr>
+              <td style="width:15%">
+                  <strong>Project Recipient Type Name</strong>
+              </td>
+              <td style="width:85%">
+                  <input type="text" name="recepientTypeName" style="width:100%" class="form-control" placeholder="Project Recipient Type Name" required="required" value="@Html.DisplayFor(model=>model.recepientTypeName)"/>
+              </td>
+          </tr>
+          <tr>
+              <td style="width:15%">
+                  <strong>Project Recipient Type Active</strong>
+              </td>
+              <td style="width:85%">
+                   @Html.EditorFor(model => model.projectRecepientTypeStatus) Check if status is active
+            @Html.ValidationMessageFor(model => model.projectRecepientTypeStatus)
+              </td>
+          </tr>
+          <tr>
+              <td style="width:15%">
+                 
+              </td>
+              <td style="width:85%">
+                 <button type="submit" class="btn btn-default" id="btnSubmit">Save Details</button>
+              </td>
+          </tr>
+      </table>
+}
+</div>
+    </div>
+    @Html.ActionLink("Back to List", "Index")
+}
+
+

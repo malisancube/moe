@@ -1,0 +1,43 @@
+﻿@model Aims.Areas.ModTraining.Models.CourseIntakePartnerApportionment
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>CourseIntakePartnerApportionment</legend>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.intakeId)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.intakeId)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.Partners.partnerName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Partners.partnerName)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.amountPartner)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.amountPartner)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.amountAmref)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.amountAmref)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.courseIntakePartnerApportionmentId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

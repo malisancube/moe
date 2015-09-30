@@ -1,0 +1,106 @@
+﻿@model IEnumerable<Aims.Areas.ModRAWB.Models.Workplan>
+
+@foreach (var item in Model) {
+    <tr data-pkey="@item.workplanId">
+        <td>
+            @Html.DisplayFor(modelItem => item.Projects.projectTitle)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.BusinessPlanObjectives.Objective)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ActivityDescriptions.activityDescriptionName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.activityOutput)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.persons)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.AccountDescriptions.accountDescritionName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.unitCost)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.riskAssumptions)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.octNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.novNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.decNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.janNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.febNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.marNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.aprNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.mayNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.junNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.julNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.augNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.sepNum)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.OctUnit)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.novUnit)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.decUnit)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.janUnit)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.febUnit)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.marUnit)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.aprUnit)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.mayUnit)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.junUnit)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.julUnit)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.augUnit)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.sepUnit)
+        </td>
+        <td class="rowControl hidden">
+            <a href="#makeRowEditable" class="makeRowEditable">Edit</a> |
+            <a href="#deleteRow" class="deleteRow">Delete</a>
+        </td>
+    </tr>
+}

@@ -1,0 +1,29 @@
+﻿@model Aims.Areas.ModTraining.Models.CourseSubExam
+
+@{
+    ViewBag.Title = "Delete";
+    //Layout = "~/Areas/ModTraining/Views/Shared/_CourseLayout.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>CourseSubExam</legend>
+
+    <div class="display-label">courseExamId</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.courseExamId)
+    </div>
+
+    <div class="display-label">subExamName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.subExamName)
+    </div>
+</fieldset>
+@using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> |
+     
+    </p>
+}

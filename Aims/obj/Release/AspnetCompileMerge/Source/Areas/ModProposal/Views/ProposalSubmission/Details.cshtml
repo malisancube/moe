@@ -1,0 +1,41 @@
+﻿@model Aims.Areas.ModProposal.Models.ProposalSubmission
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModProposal/Views/Shared/_ModProposalLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>Proposal Submission</legend>
+
+    <div class="display-label">Proposals</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Proposals.proposalTitle)
+    </div>
+
+    <div class="display-label">Submission Date</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.submissionDate)
+    </div>
+
+    <div class="display-label">Doc Filename</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.docfilename)
+    </div>
+
+    <div class="display-label">Document Version</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.documentVersion)
+    </div>
+
+    <div class="display-label">Proposal Submission Types</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.ProposalSubmissionTypes.submissionTypeName)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.proposalSubmissionId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

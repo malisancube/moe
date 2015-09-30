@@ -1,0 +1,26 @@
+﻿@model Aims.Areas.ModProposal.Models.ProposalSubmissionType
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModProposal/Views/Shared/_ModProposalLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>Proposal Submission Type</legend>
+
+    <div class="display-label">Submission Type Name</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.submissionTypeName)
+    </div>
+    <div class="display-label">Submission Type Active</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.submissionTypeStatus)
+    </div>
+    
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.proposalSubmissionTypeId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

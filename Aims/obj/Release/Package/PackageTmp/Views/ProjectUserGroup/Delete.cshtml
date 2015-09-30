@@ -1,0 +1,53 @@
+﻿@model Aims.Models.ProjectUserGroup
+@using Aims.Models;
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>ProjectUserGroup</legend>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.emailAddress)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.emailAddress)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.projectId)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Projects.projectShortTitle)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.groupRoleId)
+    </div>
+    <div class="display-field">
+         @{
+                AimsDataContext db=new AimsDataContext();
+                var userGrp = db.GroupRoles.Find(Model.groupRoleId).userGroupId;
+                var userGrpName = db.UserGroup.Find(userGrp).groupName;
+                
+                @Html.Label(userGrpName);
+            }
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.approved)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.approved)
+    </div>
+</fieldset>
+@using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+}

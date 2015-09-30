@@ -1,0 +1,24 @@
+﻿@model Aims.Areas.ModRAWB.Models.AccountCategory
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Areas/ModRAWB/Views/Shared/_ModRAWBAccountCategoryLayout.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>AccountCategory</legend>
+
+    <div class="display-label">categoryName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.categoryName)
+    </div>
+</fieldset>
+@using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+}

@@ -1,0 +1,9 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Indicators</h2>
+@section moduleItem{@Html.ActionLink("Indicators", "../Indicator/Index")|@Html.ActionLink("Indicator Reporting Templates", "../IndicatorReportTemplate/Index") |@Html.ActionLink("Agency", "../Agency/Index")}
+
+

@@ -1,0 +1,88 @@
+﻿@model Aims.Areas.ModReport.ViewModels.FyProgrammeReport
+
+@{
+    Response.AddHeader("content-disposition", "attachment;filename=" + ViewBag.filename + ViewBag.fileExtension);
+    Response.Cache.SetCacheability(HttpCacheability.NoCache);
+    Response.ContentType = "application/" + ViewBag.contentType;
+}
+
+<style>
+table {
+	color:#666;
+	font-size:small;
+	border:#ccc 1px solid;
+    width:100%;
+}
+table th {
+	border-top:1px solid #fafafa;
+	border-bottom:1px solid #e0e0e0;
+
+	background: #000000;
+    color:#ffffff;
+	background: -webkit-gradient(linear, left top, left bottom, from(#ededed), to(#ebebeb));
+	background: -moz-linear-gradient(top,  #ededed,  #ebebeb);
+}
+table tr {
+	text-align:left;
+}
+table td {
+	border-top: 1px solid #ffffff;
+	border-bottom:1px solid #e0e0e0;
+	border-left: 1px solid #e0e0e0;
+}
+</style>
+<div class="panel-body" style="font-size:small">
+    <h2>Projects under @Model.strategicDirection.strategicDirectionName and @Model.healthSystemBlock.healthSystemBlockName for @Model.financialYear.financialYearName FY (@Model.ListopenProjectsBySdandHsb(Model.strategicDirection.strategicDirectionId, Model.healthSystemBlock.healthSystemBlockId,Model.financialYear.fincancialYearId).Distinct().Count())</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Count</th>
+                <th>
+                    Project Title
+                </th>
+                <th>Project Manager</th>
+                <th> Strategic Direction</th>
+                <th>Health System Block</th>
+                <th>Implementing Country</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+            </tr>
+        </thead>
+        @{int counter=0;}
+        @foreach (var item in Model.ListopenProjectsBySdandHsb(Model.strategicDirection.strategicDirectionId, Model.healthSystemBlock.healthSystemBlockId,Model.financialYear.fincancialYearId).Distinct().OrderBy(p=>p.projectShortTitle))
+        { 
+            <tr>
+                <td>@{counter += 1;}@counter</td>
+                <td>@item.projectShortTitle</td>
+                <td><a href="mailto:@item.managerEmail" style="color:blue"> @item.Persons.FullName</a></td>
+                <td><table>
+                    @foreach (var sd in Model.projectStrategicDirections(item.projectId).OrderBy(s => s.strategicDirectionName))
+                    { 
+                    <tr><td>@sd.strategicDirectionName</td></tr>
+                    }</table>
+                </td>
+                <td>
+                    <table>
+                        @foreach (var hsb in Model.projectHealthsystemBlocks(item.projectId).OrderBy(h => h.healthSystemBlockName))
+                        { 
+                        <tr><td>@hsb.healthSystemBlockName</td></tr>
+                        }
+                    </table>
+                </td>
+                <td>
+                    <table>
+
+                        @foreach (var office in Model.projectImplementingOffices(item.projectId).OrderBy(f => f.amrefOfficeName))
+                        { 
+                        <tr>
+                            <td>@office.amrefOfficeName</td>
+                        </tr>
+                        } 
+                   </table>
+                </td>
+                <td>@item.startDate.ToShortDateString()</td>
+                <td>@item.endDate.ToShortDateString()</td>
+            </tr>
+        }
+    </table>
+</div>

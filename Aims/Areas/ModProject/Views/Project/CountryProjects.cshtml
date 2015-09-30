@@ -1,0 +1,79 @@
+﻿@model IEnumerable<Aims.Areas.ModProject.Models.Project>
+
+@{
+    ViewBag.Title = "CountryProjects";
+    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
+}
+
+<h2>Projects </h2>
+
+<p>
+    @Html.ActionLink("Create New Project", "Create")
+</p>
+<div class="panel panel-default">
+  <div class="panel-heading"  style="font-size:small"><strong>PROJECT LIST</strong></div>
+  <div class="panel-body" style="font-size:small">
+
+      <table id="table16" class="table table-striped table-hover table-condensed" style="font-size:small">
+           <thead style="background-color:lightblue;text-align:left;height:5px">
+    <tr>
+        <th>
+         Project Title
+        </th>
+        <th>
+            Cost Centre
+        </th>
+        <th>
+            Recepient Type
+        </th>
+        <th>
+           Total Budget
+        </th>
+        <th>
+            Project Manager
+        </th>
+        <th>
+            Start Date
+        </th>
+        <th>
+            End Date
+        </th>
+        <th></th>
+    </tr>
+  </thead>
+@foreach (var item in Model) {
+    <tr>
+        <td style="width:35%">    @Html.ActionLink(@item.projectShortTitle, "../ProjectDetail/Index", new { projectId=item.projectId},new { style = "color:blue" })
+</td>
+        <td style="width:5%">
+            @Html.DisplayFor(modelItem => item.costCentre)
+        </td>   
+        
+        <td style="width:10%">
+          @item.projectRecepientTypes.recepientTypeName
+        </td>
+        <td style="width:10%">
+            @item.totalBudget<label>@item.currencyType</label>
+        </td>
+        <td style="width:15%">
+      <a href="mailto:@item.managerEmail" style="color:blue">@Html.DisplayFor(modelItem => item.Persons.FullName)</a>
+
+        </td>
+        
+        <td style="width:5%">
+            @Html.DisplayFor(modelItem => item.startDate)
+        </td>
+        <td style="width:5%">
+            @Html.DisplayFor(modelItem => item.endDate)
+        </td>
+        <td style="width:15%">
+            @Html.ActionLink("Edit", "Edit", new { id=item.projectId },new { style = "color:blue" }) <label>|</label>
+             
+         @Html.ActionLink("Enter Data", "../MonthlyActual/setTargets", new {area="ModMonitoring", projectId=item.projectId},new { style = "color:blue",hideFocus="hideFocus" })
+               </td>
+    </tr>
+}
+
+</table>
+</div>
+</div>

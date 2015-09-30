@@ -1,0 +1,36 @@
+﻿@model Aims.Areas.ModProject.Models.ProjectRecepientType
+
+@{
+    ViewBag.Title = "Project Recepient Type-Delete";
+    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectAdminLayout.cshtml";
+}
+@if (TempData["UnAuthorised"] != null)
+{
+    <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
+}
+else
+{
+    <h2>Delete Project Recepient Type</h2>
+
+<h3>Are you sure you want to delete this project recipient type?</h3>
+<fieldset>
+    <legend>Project Recepient Type</legend>
+
+    <div class="display-label">Recepient Type</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.recepientTypeName)
+    </div>
+</fieldset>
+using (Html.BeginForm()) {
+    
+    <p>
+        <input type="submit" value="Delete" /> |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+    
+}
+}
+

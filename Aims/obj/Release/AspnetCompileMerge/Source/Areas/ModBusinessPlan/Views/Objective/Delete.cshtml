@@ -1,0 +1,49 @@
+﻿@model Aims.Areas.ModBusinessPlan.Models.Objective
+
+@{
+    ViewBag.Title = "Delete Objective";
+    Layout = "~/Areas/ModBusinessPlan/Views/Shared/_ModBusinessPlanMainLayout.cshtml";
+}
+@if (TempData["UnAuthorised"] != null)
+{
+    <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
+}
+else
+{
+    <h2>Delete Objective</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>Objective</legend>
+
+    <div class="display-label">Focus Area</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.FocusAreas.focusAreaName)
+    </div>
+
+    <div class="display-label">Objective Code</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.objectiveCode)
+    </div>
+
+    <div class="display-label">Objective Name</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.objectiveName)
+    </div>
+
+    <div class="display-label">Objective Status</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.objectiveStatus)
+    </div>
+</fieldset>
+using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+}
+
+}

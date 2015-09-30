@@ -1,0 +1,63 @@
+﻿@model Aims.Areas.ModLocation.Models.LocationType
+
+@{
+    ViewBag.Title = "Edit Location Type";
+    Layout = "~/Areas/ModLocation/Views/Shared/_ModLocationLayout.cshtml";
+}
+@if (TempData["UnAuthorised"] != null)
+{
+    <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
+}else{
+    <div class="panel panel-default">
+  <div class="panel-heading"><strong>EDIT LOCATION TYPE</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+      }
+
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+    <table style="width:100%">
+        <tr>
+            <td style="width:11%">
+                <strong>Location Type Name</strong>
+            </td>
+            <td style="width:89%">
+                @Html.HiddenFor(model=>model.locationTypeId)
+                <input type="text" name="locationTypeName" class="form-control" style="width:100%" placeholder="Location Type Name" required="required" value="@Html.DisplayFor(modell=>modell.locationTypeName)"/>
+            </td>
+        </tr>
+        <tr>
+            <td style="width:11%">
+                <strong>Location Type Status</strong>
+            </td>
+            <td style="width:89%">
+                 @Html.EditorFor(model => model.locationTypeStatus) Check if Location Type is Active
+            @Html.ValidationMessageFor(model => model.locationTypeStatus)
+            </td>
+        </tr>
+        <tr>
+            <td style="width:11%">
+               
+            <td style="width:89%">
+                 <button type="submit" class="btn btn-default" id="btnSubmit">Submit</button>
+            </td>
+        </tr>
+    </table>
+   
+}
+</div>
+    </div>
+}
+
+
+
+    @Html.ActionLink("Back to List", "Index","",new { style = "color:blue" })
+
