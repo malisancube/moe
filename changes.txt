@@ -7,3 +7,7 @@ Changes Log
 - Added Generic Repository
 - Added Caching to repository (testing needed)
 - Upgrade projects to .NET 4.5.2 (Cleanup needed esp. on unused old pipeline items)
+- Upgraded the project to use Owin
+- Added TwitterBootstrap assembly https://www.twitterbootstrapmvc.com for cleaner HTML. More https://www.twitterbootstrapmvc.com/Documentation
+- Added a bit of foundation for background jobs
+* Major code cleanups required
