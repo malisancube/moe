@@ -129,3 +129,5 @@ UpgradeLog*.XML
 [Dd]eploy/setup-cache/
 [Dd]eploy/AnyCPU_ReleaseSetupFiles/
 
+/Aims/App_Data/*.mdf
+/Aims/App_Data/*.ldf
