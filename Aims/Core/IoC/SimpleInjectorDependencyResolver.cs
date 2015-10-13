@@ -1,27 +1,46 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Web.Http.Dependencies;
 using System.Web.Mvc;
 using SimpleInjector;
 
+
 namespace Aims.Core
 {
-    public class SimpleInjectorDependencyResolver : IDependencyResolver
+    public sealed class SimpleInjectorDependencyResolver
+        : System.Web.Http.Dependencies.IDependencyResolver
     {
-        private readonly Container _container;
+        private readonly Container container;
 
-        public SimpleInjectorDependencyResolver(Container container)
+        public SimpleInjectorDependencyResolver(
+            Container container)
         {
-            _container = container;
+            this.container = container;
         }
 
+        [DebuggerStepThrough]
+        public IDependencyScope BeginScope()
+        {
+            return this;
+        }
+
+        [DebuggerStepThrough]
         public object GetService(Type serviceType)
         {
-            return _container.GetInstance(serviceType);
+            return ((IServiceProvider)this.container)
+                .GetService(serviceType);
         }
 
+        [DebuggerStepThrough]
         public IEnumerable<object> GetServices(Type serviceType)
         {
-            return _container.GetAllInstances(serviceType);
+            return this.container.GetAllInstances(serviceType);
+        }
+
+        [DebuggerStepThrough]
+        public void Dispose()
+        {
         }
     }
 }

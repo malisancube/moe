@@ -44,17 +44,6 @@ namespace Aims
         protected void Application_Start()
         {
             //Database.SetInitializer<AimsDataContext>(new AimsInitializer());
-            //var container = CreateContainer();
-
-            //container.Register<Core.Bootstrapper>();
-
-            //container.RegisterMvcControllers(Assembly.GetExecutingAssembly());
-            //// This is an extension method from the integration package as well.
-            //container.RegisterMvcIntegratedFilterProvider();
-            
-            //container.Verify();
-            //DependencyResolver.SetResolver(new SimpleInjectorDependencyResolver(container));
-
 
             Database.SetInitializer<AimsDataContext>(null); //to cater for changes
 
@@ -71,45 +60,5 @@ namespace Aims
 
 
         }
-
-        public static Container CreateContainer()
-        {
-            var container = new Container();
-            container.Options.AllowOverridingRegistrations = true;
-            return container;
-        }
-
-        private static void VerifyContainer(Container container)
-        {
-            try
-            {
-                container.Verify();
-            }
-            catch (Exception ex)
-            {
-                var tempEx = ex;
-                while (!(tempEx is ReflectionTypeLoadException))
-                {
-                    if (tempEx.InnerException == null)
-                    {
-                        break;
-                    }
-                    tempEx = tempEx.InnerException;
-                }
-
-                var typeLoadException = tempEx as ReflectionTypeLoadException;
-                if (typeLoadException != null)
-                {
-                    foreach (var loaderEx in typeLoadException.LoaderExceptions)
-                    {
-                        Debug.WriteLine(loaderEx.Message);
-                    }
-                }
-
-                Debug.WriteLine(ex.Message);
-                throw;
-            }
-        }
-
     }
 }

@@ -11,13 +11,14 @@ namespace Aims.Core
 
     using System;
     using SimpleInjector;
+    using SimpleInjectorDependencyResolver = Aims.Core.SimpleInjectorDependencyResolver;
 
     public class Bootstrapper : IPackage
     {
         public void RegisterServices(SimpleInjector.Container container)
         {
             ServiceProvider.Current = container;
-            container.RegisterSingleton<IDependencyResolver>(() => new SimpleInjectorDependencyResolver(container));
+            //container.RegisterSingleton<System.Web.Http.Dependencies.IDependencyResolver>(() => new SimpleInjectorDependencyResolver(container));
 
             container.Register(typeof(IEntityRepository<>), typeof(EntityRepository<>));
 

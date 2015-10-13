@@ -8,6 +8,7 @@ namespace Aims
     {
         public void Configuration(IAppBuilder app)
         {
+            AppBuilder.Build(app);
         }
     }
 }

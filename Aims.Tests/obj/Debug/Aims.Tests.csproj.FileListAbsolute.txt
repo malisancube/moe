@@ -110,3 +110,8 @@ C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\System.Net.Http.Extensions.xml
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\System.Net.Http.Primitives.xml
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Microsoft.Owin.xml
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\System.Web.Optimization.xml
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Antlr3.Runtime.dll
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Antlr3.Runtime.pdb
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Microsoft.Owin.Cors.dll
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\System.Web.Cors.dll
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Microsoft.Owin.Cors.xml
