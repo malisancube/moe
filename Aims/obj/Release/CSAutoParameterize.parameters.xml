@@ -1,6 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<parameters>
-  <parameter name="Aims-Web.config Connection String" description="Aims Connection String used in web.config by the application to access the database." defaultValue="Data Source=DBOFFICER\HQSQL;Initial Catalog=Aims; MultipleActiveResultSets=true; User ID=sa;Password=Sqlpass2012" tags="SqlConnectionString">
-    <parameterEntry kind="XmlFile" scope="C:\\Aims\\Aims\\obj\\Release\\Package\\PackageTmp\\Web\.config$" match="/configuration/connectionStrings/add[@name='Aims']/@connectionString" />
-  </parameter>
-</parameters>
