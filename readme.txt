@@ -3,11 +3,13 @@ README.txt
 
 Notes
 ------------------
-
+This is a work in progress file whic will eventually become a document that a developer or implementer of the system can review and 
+learn about the decisions made in the design of this application.
 
 
 Project Structure
 --------------------
+
 
 
 
@@ -25,17 +27,16 @@ Todo
 - Restructre the project
 - Improve Migrations
 - Apply new Repository and cache to controllers
-- Consider using an inmemory queue and background task for persistence. CQRS
-- 
+- Consider using an in-memory queue and background task for persistence. CQRS
+- Consider materialised views for complex queries and jobs to populate them. After benchmarking if the performance tweaks have not yielded 20% improvement
 
 Done
 ----------------
 - Upgrade the solution to new .NET. 
   * Enables async calls
   * Based on Owin a more flexible Http pipeline. Details http://www.asp.net/aspnet/overview/owin-and-katana/an-overview-of-project-katana
-  *  
-- Add testable Repository pattern and cache
-- 
+- Add initial testable Repository pattern and cache
+
 
 
 Questions
