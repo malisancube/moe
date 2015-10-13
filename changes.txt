@@ -1,0 +1,9 @@
+Changes Log
+===============
+
+13.10.2015 - Malisa 
+- Added SimpleInjector
+- Added Dependency injection infrastructure for services
+- Added Generic Repository
+- Added Caching to repository (testing needed)
+- Upgrade projects to .NET 4.5.2 (Cleanup needed esp. on unused old pipeline items)
