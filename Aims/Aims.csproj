@@ -69,6 +69,14 @@
       <HintPath>..\packages\Rotativa.1.6.4\lib\net40\Rotativa.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="SimpleInjector, Version=2.7.3.0, Culture=neutral, PublicKeyToken=984cb50dea722e99, processorArchitecture=MSIL">
+      <HintPath>..\packages\SimpleInjector.2.7.3\lib\net45\SimpleInjector.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="SimpleInjector.Diagnostics, Version=2.7.3.0, Culture=neutral, PublicKeyToken=984cb50dea722e99, processorArchitecture=MSIL">
+      <HintPath>..\packages\SimpleInjector.2.7.3\lib\net45\SimpleInjector.Diagnostics.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.DirectoryServices.AccountManagement" />
@@ -629,6 +637,13 @@
     <Compile Include="Controllers\SimulatorController.cs" />
     <Compile Include="Controllers\SuperAdminController.cs" />
     <Compile Include="Controllers\TrainingAdminController.cs" />
+    <Compile Include="Core\Caching\ICacheClient.cs" />
+    <Compile Include="Core\Caching\InMemoryCacheClient.cs" />
+    <Compile Include="Core\EntityRepository.cs" />
+    <Compile Include="Core\Interfaces\IEntityRepository.cs" />
+    <Compile Include="Core\Extensions\IQueryableExtensions.cs" />
+    <Compile Include="Core\PaginatedList.cs" />
+    <Compile Include="Core\TaskHelper.cs" />
     <Compile Include="Default1Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -650,6 +665,7 @@
     <Compile Include="Models\DbContextUtils.cs" />
     <Compile Include="Models\GroupRole.cs" />
     <Compile Include="Models\HQAdmin.cs" />
+    <Compile Include="Models\Interfaces\IEntity.cs" />
     <Compile Include="Models\IndicatorManager.cs" />
     <Compile Include="Models\MailManager.cs" />
     <Compile Include="Models\MailTransport.cs" />
