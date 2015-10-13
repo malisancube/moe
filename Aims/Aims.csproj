@@ -20,6 +20,13 @@
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
     <IISExpressUseClassicPipelineMode />
+    <MvcProjectUpgradeChecked>true</MvcProjectUpgradeChecked>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <UseGlobalApplicationHostFile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -2017,7 +2024,9 @@
     <Content Include="Scripts\jquery-1.5.1.min.js" />
     <Content Include="Areas\ModAdmin\Views\Home\Index.cshtml" />
     <Content Include="Areas\ModAdmin\Views\Web.config" />
-    <Content Include="LocalSTS.exe.config" />
+    <Content Include="LocalSTS.exe.config">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Areas\ModReport\Views\ProposalReport\ProposalDashboard.cshtml" />
     <Content Include="Areas\ModProposal\Views\Proposal\ExportData.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\allProjectsExcel.cshtml" />
@@ -2308,14 +2317,14 @@
     <Content Include="Views\Shared\Awesome\Popup.ascx" />
     <Content Include="Views\Shared\Awesome\PopupForm.ascx" />
     <Content Include="Views\Shared\Awesome\SearchForm.ascx" />
-    <Content Include="Web.config">
+    <Content Include="Web.amref.config">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="Web.Debug.config">
-      <DependentUpon>Web.config</DependentUpon>
+    <Content Include="Web.amref.Debug.config">
+      <DependentUpon>Web.amref.config</DependentUpon>
     </Content>
-    <Content Include="Web.Release.config">
-      <DependentUpon>Web.config</DependentUpon>
+    <Content Include="Web.amref.Release.config">
+      <DependentUpon>Web.amref.config</DependentUpon>
     </Content>
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Web.config" />
@@ -2373,6 +2382,13 @@
     <Content Include="Views\TrainingAdmin\Index.cshtml" />
     <Content Include="Views\Shared\_ProjectAdminLayout.cshtml" />
     <Content Include="Views\Home\ProjectAdmin.cshtml" />
+    <Content Include="Web.config" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -2412,6 +2428,9 @@
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
