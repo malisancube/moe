@@ -238,4 +238,9 @@
         /// </param>
         void UseCaching(bool enabled);
     }
+
+    public interface IBootstrappedServiceProvider : IServiceProvider
+    {
+        IServiceProvider Bootstrap();
+    }
 }

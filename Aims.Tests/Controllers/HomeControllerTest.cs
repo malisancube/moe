@@ -5,7 +5,7 @@ using System.Text;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Aims;
-using Aims.Controllers;
+using AIMS.Controllers;
 
 namespace Aims.Tests.Controllers
 {
