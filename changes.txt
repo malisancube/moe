@@ -11,3 +11,14 @@ Changes Log
 - Added TwitterBootstrap assembly https://www.twitterbootstrapmvc.com for cleaner HTML. More https://www.twitterbootstrapmvc.com/Documentation
 - Added a bit of foundation for background jobs
 * Major code cleanups required
+
+
+14.14.2015
+- Added Core library containing the followwing
+* Jobs primitives
+* Mailing primitives
+* Parallel library
+* Messaging Pub/Sub (this is also used to trigger jobs)
+* Moved queing to core
+* Added extensible Storage structure. Will enable images, file saving and downloads
+* initial clean up. - To follow ones under // Todo: list

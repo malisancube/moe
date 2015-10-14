@@ -1,0 +1,125 @@
+
+
+#pragma warning disable 618
+
+namespace RazorSharpEmail
+{
+    using System;
+    using System.Net.Mail;
+    using System.Reflection;
+    using RazorEngine.Configuration;
+    using RazorEngine.Templating;
+
+    public class RazorEmailGenerator : IEmailGenerator, IDisposable
+    {
+        private readonly ITemplateService _templateService;
+
+        /// <summary>
+        ///     Use embedded resource templates based on the specified type.
+        /// </summary>
+        /// <param name="templateModelType">
+        ///     A type that will be used to find the embedded template resources. If the type's
+        ///     namespace ends in ".Models", then ".Models" will be replaced with ".Templates".
+        /// </param>
+        public RazorEmailGenerator(Type templateModelType)
+        {
+            string templateNamespace = templateModelType.Namespace ?? string.Empty;
+            if (templateNamespace.EndsWith(".Models"))
+            {
+                templateNamespace = templateNamespace.Replace(".Models", ".Templates");
+            }
+
+            this._templateService = new TemplateService(new TemplateServiceConfiguration { Resolver = new EmbeddedTemplateResolver(templateModelType.Assembly, templateNamespace) });
+        }
+
+        /// <summary>
+        ///     Use embedded resource templates located in the specified assembly and namespace.
+        /// </summary>
+        /// <param name="templateAssembly">The assembly that the embedded templates are located in.</param>
+        /// <param name="templateNamespace">The namespace that the embedded templates are located in.</param>
+        public RazorEmailGenerator(Assembly templateAssembly, string templateNamespace)
+        {
+            this._templateService = new TemplateService(new TemplateServiceConfiguration { Resolver = new EmbeddedTemplateResolver(templateAssembly, templateNamespace) });
+        }
+
+        /// <summary>
+        ///     Use directory based templates.
+        /// </summary>
+        /// <param name="directory">The directory that the templates are located in.</param>
+        public RazorEmailGenerator(string directory = null)
+        {
+            this._templateService = new TemplateService(new TemplateServiceConfiguration { Resolver = new DirectoryTemplateResolver(directory) });
+        }
+
+        /// <summary>
+        ///     Use a custom template service for rendering templates.
+        /// </summary>
+        /// <param name="templateService">The template service to use for resolving and rendering templates.</param>
+        public RazorEmailGenerator(ITemplateService templateService)
+        {
+            this._templateService = templateService;
+        }
+
+        public MailMessage GenerateMessage<TModel>(TModel model, string templateName = null)
+        {
+            return this.GenerateMessage(this.Generate(model, templateName));
+        }
+
+        public TemplatedEmail Generate<TModel>(TModel model, string templateName = null)
+        {
+            string language = GetCurrentLanguage();
+
+            var templatedEmail = new TemplatedEmail();
+            if (string.IsNullOrEmpty(templateName))
+            {
+                templateName = typeof(TModel).Name;
+            }
+
+            if (language.Length > 0)
+            {
+                templateName = "{0}.{1}".FormatWith(language, templateName);
+            }
+
+            ITemplate subjectTemplate = this._templateService.Resolve("{0}\\Subject.cshtml".FormatWith(templateName), model);
+            ITemplate plainTextBodyTemplate = this._templateService.Resolve("{0}\\PlainText.cshtml".FormatWith(templateName), model);
+            ITemplate htmlBodyTemplate = this._templateService.Resolve("{0}\\Html.cshtml".FormatWith(templateName), model);
+
+            // Todo: Format email better
+            templatedEmail.Subject = this._templateService.Run(subjectTemplate, null); //.HtmlEntityDecode().RemoveLineFeeds();
+            dynamic viewBag = new DynamicViewBag();
+            viewBag.Subject = templatedEmail.Subject;
+            templatedEmail.PlainTextBody = ((string)this._templateService.Run(plainTextBodyTemplate, viewBag)); //.HtmlEntityDecode();
+            templatedEmail.HtmlBody = this._templateService.Run(htmlBodyTemplate, viewBag);
+
+            return templatedEmail;
+        }
+
+        public MailMessage GenerateMessage(TemplatedEmail templatedEmail)
+        {
+            // Create the mail message and set the subject
+            var mailMessage = new MailMessage { Subject = templatedEmail.Subject };
+
+            AlternateView plainTextView = AlternateView.CreateAlternateViewFromString(templatedEmail.PlainTextBody, null, "text/plain");
+            AlternateView htmlView = AlternateView.CreateAlternateViewFromString(templatedEmail.HtmlBody, null, "text/html");
+
+            // Add the views
+            mailMessage.AlternateViews.Add(plainTextView);
+            mailMessage.AlternateViews.Add(htmlView);
+
+            return mailMessage;
+        }
+
+        private static string GetCurrentLanguage()
+        {
+            return LanguageScope.CurrentLanguage ?? string.Empty;
+        }
+
+        public void Dispose()
+        {
+            if (this._templateService != null)
+            {
+                this._templateService.Dispose();
+            }
+        }
+    }
+}

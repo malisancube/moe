@@ -1,0 +1,105 @@
+
+namespace Aims.Core.Mail
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Net.Mail;
+    using Aims.Core.Mail.Models;
+    using Aims.Queues;
+
+    using RazorSharpEmail;
+
+    using MailMessage = Aims.Core.Queues.Models.MailMessage;
+
+    public class Mailer : IMailer
+    {
+        private readonly IEmailGenerator _emailGenerator;
+
+        private readonly IQueue<MailMessage> _queue;
+
+        public Mailer(IEmailGenerator emailGenerator, IQueue<MailMessage> queue)
+        {
+            this._emailGenerator = emailGenerator;
+            this._queue = queue;
+        }
+
+        public void SendPasswordReset(UserModel user)
+        {
+            if (user == null || string.IsNullOrEmpty(user.PasswordResetToken))
+            {
+                return;
+            }
+
+            System.Net.Mail.MailMessage msg = this._emailGenerator.GenerateMessage(
+                new UserModel { User = user, 
+                        
+                                // BaseUrl = Settings.Current.BaseURL
+                              }, 
+                "PasswordReset");
+            msg.To.Add(user.EmailAddress);
+
+            this.QueueMessage(msg);
+        }
+
+        public void SendVerifyEmail(UserModel user)
+        {
+            System.Net.Mail.MailMessage msg = this._emailGenerator.GenerateMessage(
+                new UserModel { User = user, 
+                        
+                                // BaseUrl = Settings.Current.BaseURL
+                              }, 
+                "VerifyEmail");
+            msg.To.Add(user.EmailAddress);
+
+            this.QueueMessage(msg);
+        }
+
+        private void QueueMessage(System.Net.Mail.MailMessage message)
+        {
+            CleanAddresses(message);
+            this._queue.Enqueue(message.ToMailMessage());
+        }
+
+        private static void CleanAddresses(System.Net.Mail.MailMessage msg)
+        {
+            // Todo: Fix this
+            //if (Settings.Current.WebsiteMode == WebsiteMode.Production)
+            //{
+            //    return;
+            //}
+
+            var invalid = new List<string>();
+            invalid.AddRange(CleanAddresses(msg.To));
+            invalid.AddRange(CleanAddresses(msg.CC));
+            invalid.AddRange(CleanAddresses(msg.Bcc));
+
+            if (invalid.Count == 0)
+            {
+                return;
+            }
+
+            if (invalid.Count <= 3)
+            {
+                // Todo: Uncomment next line
+                // msg.Subject = string.Concat("[", invalid.ToDelimitedString(), "] ", msg.Subject).StripInvisible();
+            }
+
+            msg.To.Add(@"Settings.Current.TestEmailAddress");
+        }
+
+        private static IEnumerable<string> CleanAddresses(MailAddressCollection mac)
+        {
+            var invalid = new List<string>();
+            for (int i = 0; i < mac.Count; i++)
+            {
+                // if (!Settings.Current.AllowedOutboundAddresses.Contains(v => mac[i].Address.ToLowerInvariant().Contains(v))) {
+                // invalid.Add(mac[i].Address);
+                // mac.RemoveAt(i);
+                // i--;
+                // }
+            }
+
+            return invalid;
+        }
+    }
+}
