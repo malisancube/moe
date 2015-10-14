@@ -1,4 +1,4 @@
-﻿// -- Copyright (c) NeuroInnova, 2015
+﻿
 namespace Aims.Utility
 {
     using System;
