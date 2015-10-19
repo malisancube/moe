@@ -9,6 +9,8 @@ learn about the decisions made in the design of this application.
 
 Project Structure
 --------------------
+Tha database string for development is on Data Source=(LocalDb)\MSSQLLocalDB in the Web.config file. On determining the best migration strategy we will 
+upgrade the production one.
 
 
 
@@ -26,7 +28,7 @@ Todo
 	*Static analysis
 - Restructre the project
 - Improve Migrations
-- Apply new Repository and cache to controllers
+
 - Consider using an in-memory queue and background task for persistence. CQRS
 - Consider materialised views for complex queries and jobs to populate them. After benchmarking if the performance tweaks have not yielded 20% improvement
 
@@ -36,6 +38,10 @@ Done
   * Enables async calls
   * Based on Owin a more flexible Http pipeline. Details http://www.asp.net/aspnet/overview/owin-and-katana/an-overview-of-project-katana
 - Add initial testable Repository pattern and cache
+- Apply new Repository and cache to controllers
+
+Requirements
+* Memory will play vital role in the application as Caching, Jobs, Persistence, Queing, Messaging will happen in the memory. 16GB minimum.
 
 
 
@@ -43,5 +49,4 @@ Questions
 ----------------
 - Determine if the application will send emails
 - What kinds of notifications will the application send
-- Weigh the scope vs Javascript heaviness
-- Determine the hardware that will run the application. Specs vs potential number of users
+- Determine the hardware that will run the application. Specs vs potential number of users. 

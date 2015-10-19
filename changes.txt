@@ -13,8 +13,8 @@ Changes Log
 * Major code cleanups required
 
 
-14.14.2015
-- Added Core library containing the followwing
+14.10.2015 - Malisa 
+- Added Core library containing the following
 * Jobs primitives
 * Mailing primitives
 * Parallel library
@@ -22,3 +22,8 @@ Changes Log
 * Moved queing to core
 * Added extensible Storage structure. Will enable images, file saving and downloads
 * initial clean up. - To follow ones under // Todo: list
+
+
+15.10.2015 - Malisa (Wiring and cleanup day)
+- Attached Core to Aims. Now comes the interesting part.
+- 
