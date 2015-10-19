@@ -16,8 +16,6 @@ using SimpleInjectorDependencyResolver = Aims.Core.SimpleInjectorDependencyResol
 
 namespace Aims
 {
-    
-
     public static class AppBuilder
     {
         public static void Build(IAppBuilder app)
@@ -79,7 +77,8 @@ namespace Aims
         {
             var container = new Container();
             container.Options.AllowOverridingRegistrations = true;
-            container.Register<Bootstrapper>();
+            container.Register<Core.Bootstrapper>();
+            container.Register<Aims.Bootstrapper>();
 
             return container;
         }

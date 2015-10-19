@@ -1,5 +1,8 @@
-﻿using Microsoft.Owin;
+﻿using Aims.Core.Mail;
+using Aims.Storage;
+using Microsoft.Owin;
 using Owin;
+using RazorSharpEmail;
 
 [assembly: OwinStartupAttribute(typeof(Aims.Startup))]
 namespace Aims
@@ -11,4 +14,14 @@ namespace Aims
             AppBuilder.Build(app);
         }
     }
+}
+namespace Aims.Core
+{
+    using Newtonsoft.Json;
+    using Newtonsoft.Json.Serialization;
+    using SimpleInjector.Extensions;
+    using System;
+    using SimpleInjector;
+    using SimpleInjectorDependencyResolver = Aims.Core.SimpleInjectorDependencyResolver;
+
 }

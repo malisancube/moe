@@ -1,5 +1,10 @@
 //using System.Web.Mvc;
+
+using Aims.Core.Mail;
+using Aims.Messaging;
 using Aims.Models;
+using Aims.Storage;
+using RazorSharpEmail;
 
 namespace Aims.Core
 {
@@ -18,12 +23,26 @@ namespace Aims.Core
         public void RegisterServices(SimpleInjector.Container container)
         {
             ServiceProvider.Current = container;
-            //container.RegisterSingleton<System.Web.Http.Dependencies.IDependencyResolver>(() => new SimpleInjectorDependencyResolver(container));
+            container.Register<System.Web.Http.Dependencies.IDependencyResolver>(() => new Core.SimpleInjectorDependencyResolver(container));
 
+            // Generic Entity repository
             container.Register(typeof(IEntityRepository<>), typeof(EntityRepository<>));
 
+            // Currently use inmemory file storage. Later change to folder storage
+            container.Register<IFileStorage>(() => new InMemoryFileStorage());
+
+            // MessageBus registration. Used by jobs
+            container.Register<IMessageBus, InMemoryMessageBus>();
+            container.Register<IMessagePublisher>(container.GetInstance<IMessageBus>);
+            container.Register<IMessageSubscriber>(container.GetInstance<IMessageBus>);
+
+            // Email construction and sending
+            container.Register<IEmailGenerator>(() => new RazorEmailGenerator(@"Mail\Templates"));
+            container.Register<IMailer, Mailer>();
+            container.Register<IMailSender>(() => new InMemoryMailSender());
+
+            // Register cache client to be used by repository
             container.Register<ICacheClient, InMemoryCacheClient>();
-            //container.Register<DbContext, AimsDataContext>();
         }
     }
 }

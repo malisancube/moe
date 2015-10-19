@@ -16,6 +16,9 @@ namespace Aims.Areas.ModProject.Controllers
         //
         // GET: /Project/Home/
 
+
+        
+
         public ActionResult Index()
         {
             //List<Project> project = db.Projects.ToList();

@@ -115,3 +115,13 @@ C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Antlr3.Runtime.pdb
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Microsoft.Owin.Cors.dll
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\System.Web.Cors.dll
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Microsoft.Owin.Cors.xml
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Aims.Core.dll
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\RazorEngine.dll
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Nito.AsyncEx.dll
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\NLog.dll
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Nito.AsyncEx.Enlightenment.dll
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Aims.Core.pdb
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\RazorEngine.xml
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Nito.AsyncEx.xml
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\NLog.xml
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Nito.AsyncEx.Enlightenment.xml

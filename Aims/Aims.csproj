@@ -687,6 +687,7 @@
     <Compile Include="Areas\ModTraining\ViewModels\SponsorDetail.cs" />
     <Compile Include="Areas\ModTraining\ViewModels\StudentDetail.cs" />
     <Compile Include="Areas\ModTraining\ViewModels\TutorDetail.cs" />
+    <Compile Include="Bootstrapper.cs" />
     <Compile Include="Controllers\CountryAdminController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\HQAdminController.cs" />

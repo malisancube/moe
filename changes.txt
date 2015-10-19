@@ -26,4 +26,9 @@ Changes Log
 
 15.10.2015 - Malisa (Wiring and cleanup day)
 - Attached Core to Aims. Now comes the interesting part.
+- Fixed execution pipeline
+- More cleanups
+
+
+19.10.2015 - Malisa
 - 
