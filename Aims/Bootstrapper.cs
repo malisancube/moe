@@ -12,7 +12,7 @@ namespace Aims.Web
         public void RegisterServices(SimpleInjector.Container container)
         {
             // Register main data context
-            container.Register<DbContext, AimsDataContext>(Lifestyle.Scoped);
+            container.Register<DbContext, AimsDataContext>(Lifestyle.Singleton);
         }
     }
 }
