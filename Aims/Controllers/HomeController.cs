@@ -235,7 +235,7 @@ namespace AIMS.Controllers
         public JsonResult GetProjectsByCountry(Guid amrefOfficeId)
         {
             List<Project> projects = (from pi in db.ProjectImplementingOffices where pi.amrefOfficeId == amrefOfficeId select pi.Projects).ToList();
-            var projectData = projects.Select(p => new SelectListItem { Text = p.projectLongTitle.ToString(), Value = p.projectId.ToString() });
+            var projectData = projects.Select(p => new SelectListItem { Text = p.projectLongTitle.ToString(), Value = p.Id.ToString() });
             return Json(projectData, JsonRequestBehavior.AllowGet);
         }
 

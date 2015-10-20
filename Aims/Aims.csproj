@@ -172,8 +172,8 @@
       <HintPath>..\packages\Microsoft.Net.Http.2.2.29\lib\net45\System.Net.Http.Primitives.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="System.Web.Cors, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.AspNet.Cors.5.0.0\lib\net45\System.Web.Cors.dll</HintPath>
+    <Reference Include="System.Web.Cors, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Cors.5.2.3\lib\net45\System.Web.Cors.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Web.DynamicData" />
@@ -712,6 +712,10 @@
     <Compile Include="Migrations\201505311543453_Aims.Designer.cs">
       <DependentUpon>201505311543453_Aims.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201510192316446_renamedProjectId.cs" />
+    <Compile Include="Migrations\201510192316446_renamedProjectId.Designer.cs">
+      <DependentUpon>201510192316446_renamedProjectId.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\ActivityLog.cs" />
     <Compile Include="Models\AdUser.cs" />
@@ -721,7 +725,6 @@
     <Compile Include="Models\DbContextUtils.cs" />
     <Compile Include="Models\GroupRole.cs" />
     <Compile Include="Models\HQAdmin.cs" />
-    <Compile Include="Models\Interfaces\IEntity.cs" />
     <Compile Include="Models\IndicatorManager.cs" />
     <Compile Include="Models\MailManager.cs" />
     <Compile Include="Models\MailTransport.cs" />
@@ -2492,6 +2495,7 @@
     <Folder Include="Areas\ModReport\Views\CountryProgrammeReport\" />
     <Folder Include="Areas\ModReport\Views\ProjectSummary\" />
     <Folder Include="Content\karmanta-lite\assets\jquery-file-upload\server\php\files\thumbnail\" />
+    <Folder Include="Models\Interfaces\" />
     <Folder Include="Views\GroupRole\" />
     <Folder Include="Views\UserGroup\" />
     <Folder Include="Views\UserRole\" />
@@ -2505,6 +2509,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201505311543453_Aims.resx">
       <DependentUpon>201505311543453_Aims.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510192316446_renamedProjectId.resx">
+      <DependentUpon>201510192316446_renamedProjectId.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

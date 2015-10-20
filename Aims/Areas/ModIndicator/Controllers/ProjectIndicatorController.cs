@@ -47,7 +47,7 @@ namespace Aims.Areas.ModIndicator.Controllers
         {
             ViewBag.indicatorId = new SelectList(db.Indicators, "indicatorId", "indicatorName");
             ViewBag.indicatorTypeId = new SelectList(db.IndicatorTypes, "indicatorTypeId", "indicatorTypeName");
-            ViewBag.projectId = projectId;//new SelectList(db.Projects.Where(p=>p.projectId.Equals(projectId)), "projectId", "projectShortTitle");
+            ViewBag.projectId = projectId;//new SelectList(db.Projects.Where(p=>p.Id.Equals(Id)), "Id", "projectShortTitle");
             ViewBag.projectTitle = db.Projects.Find(projectId).projectShortTitle;
             ViewBag.aggregatorId = new SelectList(db.Aggregators, "aggregatorId", "aggregatorDescription");
             return View();
@@ -112,12 +112,12 @@ namespace Aims.Areas.ModIndicator.Controllers
             //    projectindicator.projectIndicatorId = Guid.NewGuid();
             //    db.ProjectIndicators.Add(projectindicator);
             //    db.SaveChanges();
-            //    return RedirectToAction("Index", "ProjectIndicator", new { projectId=projectindicator.projectId});
+            //    return RedirectToAction("Index", "ProjectIndicator", new { Id=projectindicator.Id});
             //}
 
             //ViewBag.indicatorId = new SelectList(db.Indicators, "indicatorId", "indicatorName", projectindicator.indicatorId);
             //ViewBag.indicatorTypeId = new SelectList(db.IndicatorTypes, "indicatorTypeId", "indicatorTypeName", projectindicator.indicatorTypeId);
-            //ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", projectindicator.projectId);
+            //ViewBag.Id = new SelectList(db.Projects, "Id", "projectShortTitle", projectindicator.Id);
             //ViewBag.aggregatorId = new SelectList(db.Aggregators, "aggregatorId", "aggregatorDescription", projectindicator.aggregatorId);
             //return View(projectindicator);
         
@@ -134,7 +134,7 @@ namespace Aims.Areas.ModIndicator.Controllers
             }
             ViewBag.indicatorId = new SelectList(db.Indicators.Where(i=>i.indicatorId.Equals(projectindicator.indicatorId)), "indicatorId", "indicatorName", projectindicator.indicatorId);
             ViewBag.indicatorTypeId = new SelectList(db.IndicatorTypes, "indicatorTypeId", "indicatorTypeName", projectindicator.indicatorTypeId);
-            ViewBag.projectId = new SelectList(db.Projects.Where(p=>p.projectId.Equals(projectindicator.projectId)), "projectId", "projectShortTitle", projectindicator.projectId);
+            ViewBag.projectId = new SelectList(db.Projects.Where(p=>p.Id.Equals(projectindicator.projectId)), "Id", "projectShortTitle", projectindicator.projectId);
             ViewBag.aggregatorId = new SelectList(db.Aggregators, "aggregatorId", "aggregatorDescription", projectindicator.aggregatorId);
             return View(projectindicator);
         }
@@ -153,7 +153,7 @@ namespace Aims.Areas.ModIndicator.Controllers
             }
             ViewBag.indicatorId = new SelectList(db.Indicators, "indicatorId", "indicatorName", projectindicator.indicatorId);
             ViewBag.indicatorTypeId = new SelectList(db.IndicatorTypes, "indicatorTypeId", "indicatorTypeName", projectindicator.indicatorTypeId);
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", projectindicator.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle", projectindicator.projectId);
             ViewBag.aggregatorId = new SelectList(db.Aggregators, "aggregatorId", "aggregatorDescription", projectindicator.aggregatorId);
             return View(projectindicator);
         }

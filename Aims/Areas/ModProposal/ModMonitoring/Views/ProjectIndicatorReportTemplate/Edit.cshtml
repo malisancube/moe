@@ -22,7 +22,7 @@
         </div>
         <div class="editor-field">
             @Html.(model=>model.Projects.projectShortTitle)
-            @Html.Hidden("projectId", String.Empty)
+            @Html.Hidden("Id", String.Empty)
             @Html.ValidationMessageFor(model => model.projectId)
         </div>
 

@@ -313,10 +313,10 @@
       //if (TempData["UnAuthorised"] == null)
       {
 <p>
-    @Html.ActionLink("Back to View Page", "../ProjectDetail/Index", new { projectId = Model.project.projectId }, new { style = "color:blue" }) |
-     @Html.ActionLink("Project Report Templates", "../ProjectIndicatorReportTemplate/Create", new { area = "ModMonitoring", projectId = Model.project.projectId }, new { style = "color:blue" }) |
-    @Html.ActionLink("Enter Project Data", "../MonthlyActual/setTargets", new { area = "ModMonitoring", projectId = Model.project.projectId }, new { style = "color:blue" })|
-    @Html.ActionLink("Project Documents", "../ProjectDocument/Index", new { projectId = Model.project.projectId }, new { style = "color:blue" }) 
+    @Html.ActionLink("Back to View Page", "../ProjectDetail/Index", new { projectId = Model.project.Id }, new { style = "color:blue" }) |
+     @Html.ActionLink("Project Report Templates", "../ProjectIndicatorReportTemplate/Create", new { area = "ModMonitoring", projectId = Model.project.Id }, new { style = "color:blue" }) |
+    @Html.ActionLink("Enter Project Data", "../MonthlyActual/setTargets", new { area = "ModMonitoring", projectId = Model.project.Id }, new { style = "color:blue" })|
+    @Html.ActionLink("Project Documents", "../ProjectDocument/Index", new { projectId = Model.project.Id }, new { style = "color:blue" }) 
     
 </p>
 <div class="panel panel-default">
@@ -364,7 +364,7 @@
                 <label for="name" style="width:auto">Financial Year:</label>
             </td>
             <td style="width:33%">
-                <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                  @Html.DropDownList("fincancialYearId", (SelectList)ViewBag.fincancialYearId, "Financial Year", new { @class = "form-control", required = "required" })
                 
             </td>
@@ -473,7 +473,7 @@
         <tr>
             
             <td style="width:95%">
-                <input type="hidden" name="projectId" value="@Model.project.projectId" />
+                <input type="hidden" name="Id" value="@Model.project.Id" />
                <input type="text" name="donorName" class="donorName" style="width:100%;border-radius:4px;height:34px" placeholder="Donor Name" required="required"/>
                 <input type="hidden" name="donorId" class="donorId" />
             </td>
@@ -511,7 +511,7 @@
                         {
                         <td style="width:88%">
                             <input type="hidden" name="projectDonorId" value="@item.projectDonorId" />
-                            <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                            <input type="hidden" name="donorNamme" class="donorNamme" style="width:100%;border-radius:4px;height:34px" placeholder="Donor Name" required="required" value="@item.Donors.donorName"/>
                             <input type="hidden" name="donorId" class="donorId" value="@item.donorId"/>
                             @item.Donors.donorName
@@ -551,7 +551,7 @@
         <tr>
             
             <td style="width:95%">
-                <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                 <input type="text" id="partnerName" class="form-control" name="partnerName" style="width:100%" required="required" placeholder=" Partner Name..."/>
             </td>
             <td style="width:5%">
@@ -589,7 +589,7 @@
                        {
                             <td style="width:94%">
                            <input type="hidden" name="projectPartnerId" value="@item.projectPartnerId" />
-                           <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                           <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                            <input type="text" value="@item.partnerName" class="form-control" name="partnerName" style="width:100%;height:30px" />
 
                        </td>
@@ -630,7 +630,7 @@
         <tr>
             
             <td style="width:95%">
-                <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                 <input type="text" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Project Implementing Office"/>
                 <input type="hidden" class="amrefOfficeId" name="amrefOfficeId" />
             </td>
@@ -669,7 +669,7 @@
                         {
                         <td style="width:90%">
                             <input type="hidden" name="projectImplementingOfficeId" value="@item.projectImplementingOfficeId" />
-                            <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                            <input type="hidden" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Implementing Office" value="@item.AmrefOffices.amrefOfficeName"/>
                            <input type="hidden" class="amrefOfficeId" name="amrefOfficeId" value="@item.amrefOfficeId"/>
                             @item.AmrefOffices.amrefOfficeName
@@ -707,7 +707,7 @@
         <tr>
             
             <td style="width:95%">
-                <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                 <input type="text" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Project Support Office"/>
                 <input type="hidden" class="amrefOfficeId" name="amrefOfficeId" />
             </td>
@@ -749,7 +749,7 @@
                         {
                         <td style="width:90%">
                             <input type="hidden" name="projectSupportOfficeId" value="@item.projectSupportOfficeId" />
-                            <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                            <input type="hidden" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Project Support Office" value="@item.AmrefOffices.amrefOfficeName"/>
                             <input type="hidden" class="amrefOfficeId" name="amrefOfficeId" value="@item.amrefOfficeId"/>
                             @item.AmrefOffices.amrefOfficeName
@@ -795,7 +795,7 @@
         <tr>
             
             <td style="width:95%">
-                <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                 @Html.DropDownList("strategicDirectionId", (SelectList)ViewBag.strategicDirectionId, "Strategic Directions", new { @class = "form-control", required = "required" })
               <!--  <input type="text" style="width:100%;border-radius:4px;height:34px" class="sdName" name="sdName" required="required" placeholder="Strategic Directions"/>
                 <input type="hidden" name="strategicDirectionId" class="strategicDirectionId"/>-->
@@ -836,7 +836,7 @@
                         {
                         <td style="width:90%">
                             <input type="hidden" name="projectStrategicDirectionId" value="@item.projectStrategicDirectionId" />
-                            <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                            <input type="hidden" style="width:100%;border-radius:4px;height:34px" class="sdName" name="sdName" required="required" placeholder="Strategic Directions" value="@item.StrategicDirections.strategicDirectionName"/>
                            <input type="hidden" name="strategicDirectionId" class="strategicDirectionId" value="@item.strategicDirectionId"/>
                         @item.StrategicDirections.strategicDirectionName
@@ -872,7 +872,7 @@
         <tr>
             
             <td style="width:95%">
-                <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                  @Html.DropDownList("healthSystemBlockId", (SelectList)ViewBag.healthSystemBlockId, "Health System Blocks", new { @class = "form-control", required = "required" })
                 <!--<input type="text" style="width:100%;border-radius:4px;height:34px" class="hsbName" name="hsbName" placeholder="Health System Block Name"/>
                 <input type="hidden" name="healthSystemBlockId" class="healthSystemBlockId" />-->
@@ -915,7 +915,7 @@
                         {
                        <td style="width:90%">
                             <input type="hidden" name="projectHealthSystemBlockId" value="@item.projectHealthSystemBlockId" />
-                            <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                            <input type="hidden" style="width:100%;border-radius:4px;height:34px" class="hsbName" name="hsbName" placeholder="Health System Block Name" value="@item.HealthSystemBlock.healthSystemBlockName"/>
                            <input type="hidden" name="healthSystemBlockId" class="healthSystemBlockId" value="@item.healthSystemBlockId"/>
                        @item.HealthSystemBlock.healthSystemBlockName 
@@ -953,7 +953,7 @@
                           <tr>
 
                               <td style="width:95%">
-                                  <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                                  <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                                   <input type="text" class="countryName" name="countryName" style="width:100%;border-radius:4px;height:34px" placeholder=" Project Countries" required="required" />
                                    <input type="hidden" name="countryId" class="countryId"/>
                               </td>
@@ -991,7 +991,7 @@
                                   {
                                       <td style="width:90%">
                                           <input type="hidden" name="projectCountryId" value="@item.projectCountryId" />
-                                          <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                                          <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                                           <input type="hidden" class="countryName" name="countryName" style="width:100%;border-radius:4px;height:30px" placeholder=" Project Countries" required="required" value="@item.Countrys.countryName" />
                                           <input type="hidden" name="countryId" value="@item.countryId"/>
                                           @item.Countrys.countryName
@@ -1030,7 +1030,7 @@
                           <tr>
 
                               <td style="width:95%">
-                                  <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                                  <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                                   <input type="text" name="locName" class="locName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Project Locations" />
                                 <input type="hidden" name="locationId" class="locationId" />
                               </td>
@@ -1071,7 +1071,7 @@
                                   {
                                       <td style="width:90%">
                                           <input type="hidden" name="projectLocationId" value="@item.projectLocationId" />
-                                          <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                                          <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                                           <input type="hidden" name="locName" class="locName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Project Locations" value="@item.Locations.locationName"/>
                                           @item.Locations.locationName
                                          <input type="hidden" name="locationId" class="locationId" value="@item.locationId"/>
@@ -1114,7 +1114,7 @@
         <tr>
            
             <td style="width:95%">
-               <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                
                 <textarea rows="1"  style="width:100%;" class="form-control" name="projectObjectiveName" id="projectObjectiveName" required="required" placeholder="Enter project objectives......"></textarea>
             </td>
@@ -1152,7 +1152,7 @@
                         {
                              <td style="width:88%">
                                  <input type="hidden" name="projectObjectiveId" value="@item.projectObjectiveId" />
-                            <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                             <textarea rows="1" style="width:100%" class="form-control" name="projectObjectiveName">@item.projectObjectiveName</textarea>
                             
                         </td>
@@ -1193,7 +1193,7 @@
             </td>
            
             <td style="width:70%">
-               <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                
                 <textarea rows="1"  style="width:100%;" name="outcomeDescription" class="form-control" id="outcomeDescription" required="required" placeholder="Outcome Description"></textarea>
             </td>
@@ -1237,7 +1237,7 @@
                         {
                             <td style="width:24%">
                             <input type="hidden" name="projectOutcomeId" value="@item.projectOutcomeId" />
-                            <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                                  <textarea rows="1"  style="width:100%;" name="outcomeTitle" class="form-control" required="required" placeholder="Outcome Title">@item.outcomeTitle</textarea>
                                 <td style="width:70%">
                             <textarea name="outcomeDescription" rows="1" class="form-control" style="width:100%" placeholder="Outcome Description">@item.outcomeDescription</textarea>
@@ -1276,7 +1276,7 @@
         <tr>
            
             <td style="width:25%">
-               <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                  <textarea rows="1"  style="width:100%;" name="outputTitle" class="form-control" required="required" placeholder="Output Title"></textarea>
                </td>
             <td style="width:70%">
@@ -1320,7 +1320,7 @@
                         {
                              <td style="width:24%">
                              <input type="hidden" name="projectOutputId" value="@item.projectOutputId" />
-                            <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                                   <textarea rows="1"  style="width:100%;" name="outputTitle" class="form-control" required="required" placeholder="Enter title">@item.outputTitle</textarea>
                                  </td>
                             <td style="width:70%">
@@ -1359,7 +1359,7 @@
         <tr>
            
             <td style="width:25%">
-               <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                  <textarea rows="1"  style="width:100%;" name="achievementTitle" class="form-control" required="required" placeholder="Achievement Title"></textarea>
                </td>
             <td style="width:75%">
@@ -1403,7 +1403,7 @@
                          {
                              <td style="width:24%">
                             <input type="hidden" name="projectAchievementId" value="@item.projectAchievementId" />
-                            <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                               <textarea rows="1"  style="width:100%;" name="achievementTitle" class="form-control" required="required" placeholder="Achievement Title">@item.achievementTitle</textarea>    
                              </td>
                              <td style="width:70%">
@@ -1443,7 +1443,7 @@
         <tr>
            
             <td style="width:25%">
-               <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                 <textarea rows="1"  style="width:100%;" name="challengeTitle" class="form-control" required="required" placeholder="Challenge Title"></textarea>
             </td>
             <td style="width:70%">
@@ -1487,7 +1487,7 @@
                         {
                              <td style="width:24%">
                             <input type="hidden" name="projectChallengeId" value="@item.projectChallengeId" />
-                            <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                             <textarea rows="1"  style="width:100%;" name="challengeTitle" class="form-control" required="required" placeholder="Challenge title">@item.challengeTitle</textarea>
                              </td>
                             <td style="width:70%">
@@ -1527,7 +1527,7 @@
         <tr>
             
             <td style="width:25%">
-               <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                <textarea rows="1"  style="width:100%;" name="innovationTitle" class="form-control" required="required" placeholder="Innovation title"></textarea>
             </td>
             <td style="width:70%">
@@ -1570,7 +1570,7 @@
                       {
                              <td style="width:24%">
                             <input type="hidden" name="projectInnovationId" value="@item.projectInnovationId" />
-                            <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                                  <textarea rows="1"  style="width:100%;" name="innovationTitle" class="form-control" required="required" placeholder="Innovation title">@item.innovationTitle</textarea>
                                  </td>
                           <td style="width:70%">
@@ -1610,7 +1610,7 @@
         <tr>
            
             <td style="width:25%">
-               <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                 <textarea rows="1"  style="width:100%;" name="researchQuestionTitle" class="form-control" required="required" placeholder="Research Question Title"></textarea>
                </td>
             <td style="width:70%">
@@ -1652,7 +1652,7 @@
                        {
                              <td style="width:24%">
                             <input type="hidden" name="projectResearchQuestionId" value="@item.projectResearchQuestionId" />
-                            <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                                  <textarea rows="1"  style="width:100%;" name="researchQuestionTitle" class="form-control" required="required" placeholder="Research Question Title">@item.researchQuestionTitle</textarea>
                                  </td>
                            <td style="width:70%">
@@ -1698,7 +1698,7 @@
         <tr>
            
             <td style="width:95%">
-               <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                
                 <textarea rows="1"  style="width:100%;" class="form-control" name="projectLessonName" id="projectLessonName" required="required" placeholder="Enter project Lesson......"></textarea>
             </td>
@@ -1737,7 +1737,7 @@
                         {
                              <td style="width:88%">
                                  <input type="hidden" name="projectLessonId" value="@item.projectLessonId" />
-                            <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                             <textarea rows="1" style="width:100%" class="form-control" name="projectObjectiveName">@item.projectLessonName</textarea>
                             
                         </td>
@@ -1775,7 +1775,7 @@
         <tr>
             
             <td style="width:50%">
-                <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                  @Html.DropDownList("projectAttributeTypeId", (SelectList)ViewBag.projectAttributeTypeId, "Select Attribute Type", new { @class = "form-control", required = "required" })
             </td>
             <td style="width:45%">
@@ -1822,7 +1822,7 @@
                         {
                        <td style="width:50%">
                             <input type="hidden" name="projectAttributeId" value="@item.projectAttributeId" />
-                            <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.projectId)" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                            
                            <input type="hidden" name="projectAttributeTypeId" value="@item.projectAttributeTypeId"/>
                        @item.ProjectAttributeTypes.attributeName 

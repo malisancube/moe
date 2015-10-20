@@ -169,7 +169,7 @@ namespace Aims.ViewModel
             amrefOffice = db.AmrefOffices.Find(amrefOfficeId);
             CountryAdmin ca = new CountryAdmin();
             ca = db.CountryAdmins.Where(c => c.amrefOfficeId.Equals(amrefOfficeId)&&c.personId.Equals(p.personId)).FirstOrDefault();
-            pj = db.Projects.Where(pp => pp.personId.Equals(p.personId) && pp.projectId.Equals(projectId)).FirstOrDefault();
+            pj = db.Projects.Where(pp => pp.personId.Equals(p.personId) && pp.Id.Equals(projectId)).FirstOrDefault();
             sa = db.SuperAdmins.Where(s => s.personId.Equals(p.personId)).FirstOrDefault();
             ProjectUserGroup pug = db.ProjectUserGroups.Where(psg => psg.emailAddress.Equals(p.emailAddress) && psg.projectId.Equals(projectId)).FirstOrDefault();
             Role role = new Role();

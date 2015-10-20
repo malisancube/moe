@@ -7,10 +7,10 @@ using Aims.Models;
 
 namespace Aims.Areas.ModProject.Models
 {
-    public class Project
+    public class Project : IEntity
     {
         [Key]
-        public Guid projectId { get; set; }
+        public Guid Id { get; set; }
 
         [Display(Name="Project Short Title")]
         [Required(ErrorMessage="The Project title is a mandatory field")]

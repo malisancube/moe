@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
-
+using System.Data.Entity.ModelConfiguration.Conventions;
 using Aims.Areas.ModProject.Models;
 using Aims.Areas.ModDonor.Models;
 using Aims.Areas.ModLocation.Models;
@@ -50,7 +50,7 @@ namespace Aims.Models
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
-            //modelBuilder.Conventions.Remove<OneToManyCascadeDeleteConvention>();
+            modelBuilder.Conventions.Remove<OneToManyCascadeDeleteConvention>();
 
             //modelBuilder.Entity<MonthlyActual>()
             //    .HasRequired(i => i.Indicators)

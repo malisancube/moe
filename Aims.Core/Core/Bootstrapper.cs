@@ -1,8 +1,10 @@
 //using System.Web.Mvc;
 
 using Aims.Core.Mail;
+using Aims.Core.Queues.Models;
 using Aims.Messaging;
 using Aims.Models;
+using Aims.Queues;
 using Aims.Storage;
 using RazorSharpEmail;
 
@@ -23,16 +25,20 @@ namespace Aims.Core
         public void RegisterServices(SimpleInjector.Container container)
         {
             ServiceProvider.Current = container;
-            container.Register<System.Web.Http.Dependencies.IDependencyResolver>(() => new Core.SimpleInjectorDependencyResolver(container));
+            container.Register<System.Web.Http.Dependencies.IDependencyResolver>(() => new Core.SimpleInjectorDependencyResolver(container), Lifestyle.Scoped);
 
             // Generic Entity repository
             container.Register(typeof(IEntityRepository<>), typeof(EntityRepository<>));
 
             // Currently use inmemory file storage. Later change to folder storage
-            container.Register<IFileStorage>(() => new InMemoryFileStorage());
+            container.Register<IFileStorage>(() => new InMemoryFileStorage(), Lifestyle.Scoped);
+
+            container.Register<IQueue<MailMessage>>(() => new InMemoryQueue<MailMessage>(statName: "EmailsQueueSize"), Lifestyle.Scoped);
+            container.Register<IQueue<StatusMessage>>(() => new InMemoryQueue<StatusMessage>(), Lifestyle.Scoped);
+            container.Register<IQueue<MessageBusData>>(() => new InMemoryQueue<MessageBusData>(), Lifestyle.Scoped);
 
             // MessageBus registration. Used by jobs
-            container.Register<IMessageBus, InMemoryMessageBus>();
+            container.Register<IMessageBus, InMemoryMessageBus>(Lifestyle.Scoped);
             container.Register<IMessagePublisher>(container.GetInstance<IMessageBus>);
             container.Register<IMessageSubscriber>(container.GetInstance<IMessageBus>);
 
@@ -42,7 +48,7 @@ namespace Aims.Core
             container.Register<IMailSender>(() => new InMemoryMailSender());
 
             // Register cache client to be used by repository
-            container.Register<ICacheClient, InMemoryCacheClient>();
+            container.Register<ICacheClient, InMemoryCacheClient>(Lifestyle.Scoped);
         }
     }
 }

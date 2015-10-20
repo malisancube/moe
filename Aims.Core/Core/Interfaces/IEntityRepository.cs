@@ -48,7 +48,7 @@
         /// <returns>
         ///     The <see cref="T" />.
         /// </returns>
-        T GetSingle(long id);
+        T GetSingle(Guid id);
 
         /// <summary>
         ///     The get single async.
@@ -59,7 +59,7 @@
         /// <returns>
         ///     The <see cref="Task" />.
         /// </returns>
-        Task<T> GetSingleAsync(long id);
+        Task<T> GetSingleAsync(Guid id);
 
         /// <summary>
         ///     The find by.
@@ -81,7 +81,7 @@
         /// <returns>
         ///     The <see cref="bool" />.
         /// </returns>
-        bool Exists(long id);
+        bool Exists(Guid id);
 
         /// <summary>
         ///     The exists async.
@@ -92,7 +92,7 @@
         /// <returns>
         ///     The <see cref="Task" />.
         /// </returns>
-        Task<bool> ExistsAsync(long key);
+        Task<bool> ExistsAsync(Guid key);
 
         /// <summary>
         ///     The paginate.
@@ -209,7 +209,7 @@
         /// <returns>
         ///     The <see cref="T" />.
         /// </returns>
-        T GetByIdCached(long id, bool usePrimary = false);
+        T GetByIdCached(Guid id, bool usePrimary = false);
 
         /// <summary>
         ///     The invalidate cache.

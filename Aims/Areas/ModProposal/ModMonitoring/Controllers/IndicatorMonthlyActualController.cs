@@ -61,14 +61,14 @@ namespace Aims.Areas.ModMonitoring.Controllers
             //IndicatorMonthlyActual ima = new IndicatorMonthlyActual();
             //List<Indicator> globalIndicators = new List<Indicator>();
             //ima.MonthlyTargets = new List<MonthlyTarget>();
-            //ima.MonthlyTargets = db.MonthlyTargets.Where(m => m.fincancialYearId.Equals(fincancialYearId) && m.projectId.Equals(projectId)).ToList();
+            //ima.MonthlyTargets = db.MonthlyTargets.Where(m => m.fincancialYearId.Equals(fincancialYearId) && m.Id.Equals(Id)).ToList();
             //ima.MonthlyActuals = new List<MonthlyActual>();
-            ////ima.MonthlyActuals = db.MonthlyActuals.Where(m => m.financialYearId.Equals(fincancialYearId) && m.projectId.Equals(projectId)).ToList();
-            //ima.MonthlyActuals = db.MonthlyActuals.Where(m => m.projectId.Equals(projectId)).ToList();
+            ////ima.MonthlyActuals = db.MonthlyActuals.Where(m => m.financialYearId.Equals(fincancialYearId) && m.Id.Equals(Id)).ToList();
+            //ima.MonthlyActuals = db.MonthlyActuals.Where(m => m.Id.Equals(projectId)).ToList();
 
-            //ima.projectId = projectId;
+            //ima.Id = Id;
             //ima.financialYearId = fincancialYearId;
-            //ima.project = db.Projects.Find(projectId);
+            //ima.project = db.Projects.Find(Id);
             //ima.financialYear = db.FinancialYears.Find(fincancialYearId);
 
             //globalIndicators = db.Indicators.Where(n => n.globalUse.Equals(true)).ToList();
@@ -278,7 +278,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
                 {
                     MonthlyActual ma = new MonthlyActual();
                //     ma.financialYearId=item
-                    //item.projectId = projectId;
+                    //item.Id = Id;
                   //  item.financialYearId = financialYearId;
                   //  item.monthlyActualId = Guid.NewGuid();
                   //  db.MonthlyActuals.Add(item);
@@ -286,7 +286,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
                 }
 
             }
-            //new { projectId = projectId, financialYearId = financialYearId }
+            //new { Id = Id, financialYearId = financialYearId }
             return RedirectToAction("Index", "MonthlyActual");
         }
 
@@ -368,7 +368,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
 
         public ActionResult Update(Guid projectId, Guid fincancialYearId)
         {
-         //      bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),projectId);
+         //      bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
             bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),projectId);
             if (authorised == true)
             {
@@ -377,7 +377,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
                 ima.MonthlyTargets = new List<MonthlyTarget>();
                 ima.MonthlyTargets = db.MonthlyTargets.Where(m => m.fincancialYearId.Equals(fincancialYearId) && m.projectId.Equals(projectId)).ToList();
                 ima.MonthlyActuals = new List<MonthlyActual>();
-                //ima.MonthlyActuals = db.MonthlyActuals.Where(m => m.financialYearId.Equals(fincancialYearId) && m.projectId.Equals(projectId)).ToList();
+                //ima.MonthlyActuals = db.MonthlyActuals.Where(m => m.financialYearId.Equals(fincancialYearId) && m.Id.Equals(Id)).ToList();
                 ima.MonthlyActuals = db.MonthlyActuals.Where(m => m.projectId.Equals(projectId)).ToList();
 
                 ima.projectId = projectId;

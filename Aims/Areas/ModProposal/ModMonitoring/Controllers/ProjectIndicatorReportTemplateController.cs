@@ -88,7 +88,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
             }
 
             ViewBag.indicatorReportTemplateId = new SelectList(db.IndicatorReportTemplates, "indicatorReportTemplateId", "indicatorReportTemplateName", projectindicatorreporttemplate.indicatorReportTemplateId);
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectindicatorreporttemplate.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectindicatorreporttemplate.projectId);
             return View(projectindicatorreporttemplate);
         }
 
@@ -125,7 +125,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
             
 
       //      ViewBag.indicatorReportTemplateId = new SelectList(db.IndicatorReportTemplates, "indicatorReportTemplateId", "indicatorReportTemplateName", projectindicatorreporttemplate.indicatorReportTemplateId);
-        //    ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectindicatorreporttemplate.projectId);
+        //    ViewBag.Id = new SelectList(db.Projects, "Id", "projectTitle", projectindicatorreporttemplate.Id);
             return View();
         }
 
@@ -188,7 +188,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
                 if (closed != null)
                 {
                     TempData["FailMessage"] = "You must close the existing target first before adding another one";
-                    return RedirectToAction("Create", "ProjectIndicatorReportTemplate", new { projectId = pir.projectId });
+                    return RedirectToAction("Create", "ProjectIndicatorReportTemplate", new { Id = pir.Id });
                 }
                 else
                 { */
@@ -245,7 +245,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
                 return RedirectToAction("Index");
             }
             ViewBag.indicatorReportTemplateId = new SelectList(db.IndicatorReportTemplates, "indicatorReportTemplateId", "indicatorReportTemplateName", projectindicatorreporttemplate.indicatorReportTemplateId);
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectindicatorreporttemplate.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectindicatorreporttemplate.projectId);
             return View(projectindicatorreporttemplate);
         }
 

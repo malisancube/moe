@@ -125,3 +125,9 @@ C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\RazorEngine.xml
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Nito.AsyncEx.xml
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\NLog.xml
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Nito.AsyncEx.Enlightenment.xml
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\SimpleInjector.Integration.Web.Mvc.dll
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\SimpleInjector.Integration.WebApi.dll
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\SimpleInjector.Extensions.ExecutionContextScoping.dll
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\SimpleInjector.Integration.Web.Mvc.xml
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\SimpleInjector.Integration.WebApi.xml
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\SimpleInjector.Extensions.ExecutionContextScoping.xml

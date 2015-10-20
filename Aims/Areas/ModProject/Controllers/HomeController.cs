@@ -7,17 +7,22 @@ using Aims.Models;
 using Aims.Areas.ModProject.Models;
 using Aims.Areas.ModReport.Models;
 using Aims.Areas.ModAmrefOffice.Models;
+using Aims.Core;
 
 namespace Aims.Areas.ModProject.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly IEntityRepository<Project> _projectRepository;
         private AimsDataContext db = new AimsDataContext();
         //
         // GET: /Project/Home/
 
 
-        
+        public HomeController()
+        {
+           
+        }
 
         public ActionResult Index()
         {
@@ -39,9 +44,10 @@ namespace Aims.Areas.ModProject.Controllers
             //        p.budget = pso.Sum();
             //        projectBySupportOffice.Add(p);
             //    }
-               
+
             //}
             //return View(projectBySupportOffice);
+            
             return View();
         }
 

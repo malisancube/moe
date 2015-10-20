@@ -9,7 +9,7 @@
     @using (Html.BeginForm("Create", "MonthlyActual","POST"))
      {
         @Html.Hidden("fincancialYearId")
-        @Html.Hidden("projectId")
+        @Html.Hidden("Id")
         int i=0;
        foreach (var item in Model.Indicators)
     { 

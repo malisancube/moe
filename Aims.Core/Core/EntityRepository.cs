@@ -127,7 +127,7 @@
         /// <returns>
         ///     The <see cref="T" />.
         /// </returns>
-        public T GetSingle(long id)
+        public T GetSingle(Guid id)
         {
             return this.GetAll().FirstOrDefault(x => x.Id == id);
         }
@@ -141,7 +141,7 @@
         /// <returns>
         ///     The <see cref="Task" />.
         /// </returns>
-        public async Task<T> GetSingleAsync(long id)
+        public async Task<T> GetSingleAsync(Guid id)
         {
             return await this.GetAll().FirstOrDefaultAsync(x => x.Id == id);
         }
@@ -169,7 +169,7 @@
         /// <returns>
         ///     The <see cref="bool" />.
         /// </returns>
-        public bool Exists(long id)
+        public bool Exists(Guid id)
         {
             return this.GetAll().Any(x => x.Id == id);
         }
@@ -183,7 +183,7 @@
         /// <returns>
         ///     The <see cref="Task" />.
         /// </returns>
-        public async Task<bool> ExistsAsync(long id)
+        public async Task<bool> ExistsAsync(Guid id)
         {
             return await this.GetAll().AnyAsync(x => x.Id == id);
         }
@@ -274,7 +274,7 @@
             }
         }
 
-        private long GetId(T entity)
+        private Guid GetId(T entity)
         {
             return entity.Id;
         }
@@ -392,7 +392,7 @@
         /// <returns>
         ///     The <see cref="T" />.
         /// </returns>
-        public T GetByIdCached(long id, bool usePrimary = false)
+        public T GetByIdCached(Guid id, bool usePrimary = false)
         {
             string key = this.GetScopedCacheKey(id);
             var item = (T)this.CacheClient.Get<T>(key);
@@ -419,7 +419,7 @@
         /// <returns>
         ///     The <see cref="Task" />.
         /// </returns>
-        public async Task<T> GetByIdCachedAsync(long id, bool usePrimary = false)
+        public async Task<T> GetByIdCachedAsync(Guid id, bool usePrimary = false)
         {
             string key = this.GetScopedCacheKey(id);
             var item = (T)this.CacheClient.Get<T>(key);

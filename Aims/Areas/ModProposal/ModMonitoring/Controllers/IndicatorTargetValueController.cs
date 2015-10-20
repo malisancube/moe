@@ -46,10 +46,10 @@ namespace Aims.Areas.ModMonitoring.Controllers
         {
             IndicatorTargetValue itv = new IndicatorTargetValue();
             FinancialYear fy = db.FinancialYears.Find(financialYearId);
-            //itv.targetsWithValues = itv.getTargetsWithValues(projectId, fy.financialYearName);
-            //itv.targetWithoutValues = itv.getTargetsWithoutValues(projectId, fy.financialYearName);
-            //itv.valuesWithTargets = itv.getValuesWithTargets(projectId, fy.financialYearName);
-            //itv.valuesWithoutTargets = itv.getValuesWithoutTargets(projectId, fy.financialYearName);
+            //itv.targetsWithValues = itv.getTargetsWithValues(Id, fy.financialYearName);
+            //itv.targetWithoutValues = itv.getTargetsWithoutValues(Id, fy.financialYearName);
+            //itv.valuesWithTargets = itv.getValuesWithTargets(Id, fy.financialYearName);
+            //itv.valuesWithoutTargets = itv.getValuesWithoutTargets(Id, fy.financialYearName);
             itv.indicatorTargets = itv.getIndicatorTargets(projectId, fy.financialYearName);
             itv.indicatorValues = itv.getIndicatorValues(projectId, fy.financialYearName);
             itv.indicators = itv.getIndicators(projectId, fy.financialYearName);

@@ -11,7 +11,7 @@ namespace Aims.Migrations
             DropForeignKey("dbo.AccountCategoryCodes", "accountCategoryCodeTypeId", "dbo.AccountCategoryCodeTypes");
             DropForeignKey("dbo.ActivityDescriptionCodes", "activityDescriptionCodeTypeId", "dbo.ActivityDescriptionCodeTypes");
             DropForeignKey("dbo.ActivityDescriptionCodes", "activityDescriptionId", "dbo.ActivityDescriptions");
-            DropForeignKey("dbo.Workplans", "projectId", "dbo.Projects");
+            DropForeignKey("dbo.Workplans", "Id", "dbo.Projects");
             DropForeignKey("dbo.Workplans", "businessPlanObjectiveId", "dbo.BusinessPlanObjectives");
             DropForeignKey("dbo.Workplans", "accountDescriptionId", "dbo.AccountDescriptions");
             DropForeignKey("dbo.Workplans", "activityDescriptionId", "dbo.ActivityDescriptions");
@@ -21,7 +21,7 @@ namespace Aims.Migrations
             DropIndex("dbo.AccountCategoryCodes", new[] { "accountCategoryCodeTypeId" });
             DropIndex("dbo.ActivityDescriptionCodes", new[] { "activityDescriptionCodeTypeId" });
             DropIndex("dbo.ActivityDescriptionCodes", new[] { "activityDescriptionId" });
-            DropIndex("dbo.Workplans", new[] { "projectId" });
+            DropIndex("dbo.Workplans", new[] { "Id" });
             DropIndex("dbo.Workplans", new[] { "businessPlanObjectiveId" });
             DropIndex("dbo.Workplans", new[] { "accountDescriptionId" });
             DropIndex("dbo.Workplans", new[] { "activityDescriptionId" });
@@ -185,7 +185,7 @@ namespace Aims.Migrations
             AddForeignKey("dbo.Workplans", "activityDescriptionId", "dbo.ActivityDescriptions", "activityDescriptionId", cascadeDelete: true);
             AddForeignKey("dbo.Workplans", "accountDescriptionId", "dbo.AccountDescriptions", "accountDescriptionId", cascadeDelete: true);
             AddForeignKey("dbo.Workplans", "businessPlanObjectiveId", "dbo.BusinessPlanObjectives", "businessPlanObjectiveId", cascadeDelete: true);
-            AddForeignKey("dbo.Workplans", "projectId", "dbo.Projects", "projectId", cascadeDelete: true);
+            AddForeignKey("dbo.Workplans", "Id", "dbo.Projects", "Id", cascadeDelete: true);
             AddForeignKey("dbo.ActivityDescriptionCodes", "activityDescriptionId", "dbo.ActivityDescriptions", "activityDescriptionId", cascadeDelete: true);
             AddForeignKey("dbo.ActivityDescriptionCodes", "activityDescriptionCodeTypeId", "dbo.ActivityDescriptionCodeTypes", "activityDescriptionCodeTypeId", cascadeDelete: true);
             AddForeignKey("dbo.AccountCategoryCodes", "accountCategoryCodeTypeId", "dbo.AccountCategoryCodeTypes", "accountCategoryCodeTypeId", cascadeDelete: true);

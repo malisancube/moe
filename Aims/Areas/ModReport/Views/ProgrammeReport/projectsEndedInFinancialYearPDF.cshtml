@@ -52,14 +52,14 @@ table td {
                 <td>@item.projectShortTitle</td>
                 <td><a href="mailto:@item.managerEmail" style="color:blue"> @item.Persons.FullName</a></td>
                 <td><table>
-                    @foreach (var sd in Model.projectStrategicDirections(item.projectId).OrderBy(s => s.strategicDirectionName))
+                    @foreach (var sd in Model.projectStrategicDirections(item.Id).OrderBy(s => s.strategicDirectionName))
                     { 
                     <tr><td>@sd.strategicDirectionName</td></tr>
                     }</table>
                 </td>
                 <td>
                     <table>
-                        @foreach (var hsb in Model.projectHealthsystemBlocks(item.projectId).OrderBy(h => h.healthSystemBlockName))
+                        @foreach (var hsb in Model.projectHealthsystemBlocks(item.Id).OrderBy(h => h.healthSystemBlockName))
                         { 
                         <tr><td>@hsb.healthSystemBlockName</td></tr>
                         }
@@ -68,7 +68,7 @@ table td {
                 <td>
                     <table>
 
-                        @foreach (var office in Model.projectImplementingOffices(item.projectId).OrderBy(f => f.amrefOfficeName))
+                        @foreach (var office in Model.projectImplementingOffices(item.Id).OrderBy(f => f.amrefOfficeName))
                         { 
                         <tr>
                             <td>@office.amrefOfficeName</td>

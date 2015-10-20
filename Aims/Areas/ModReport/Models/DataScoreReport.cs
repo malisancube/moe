@@ -295,7 +295,7 @@ namespace Aims.Areas.ModReport.Models
                 List<ItemScore> projectScore = new List<ItemScore>();
                 ItemScore t = new ItemScore();
                 int aggregateScore = new int();
-                projectScore = getProjectProfileScore(project.projectId);
+                projectScore = getProjectProfileScore(project.Id);
                 aggregateScore = getProjectProfileAggregateScore(projectScore);
                 t.itemName = project.projectLongTitle;
                 t.score = aggregateScore;

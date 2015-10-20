@@ -8,7 +8,8 @@ using SimpleInjector;
 namespace Aims.Core
 {
     public sealed class SimpleInjectorDependencyResolver
-        : System.Web.Http.Dependencies.IDependencyResolver
+        : System.Web.Http.Dependencies.IDependencyResolver,
+        System.Web.Mvc.IDependencyResolver
     {
         private readonly Container container;
 
