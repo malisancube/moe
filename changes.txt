@@ -34,4 +34,5 @@ Changes Log
 - Major code cleanups
 - Added new Aims.Web project with clean base
 - Created proper http executing pipeline and dependency injection
+- Added twitter bootstrap assembly
 - 
