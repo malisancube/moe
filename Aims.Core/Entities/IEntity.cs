@@ -1,6 +1,10 @@
 ﻿namespace Aims.Models
 {
+    #region References
+
     using System;
+
+    #endregion
 
     /// <summary>
     ///     The Entity interface.

@@ -1,26 +1,29 @@
-
-using Aims.Core.DateTimeExtensions;
-
 namespace Aims.Core.FormatParsers
 {
+    #region References
+
     using System;
     using System.Text.RegularExpressions;
+    using DateTimeExtensions;
+
+    #endregion
 
     [Priority(30)]
     public class ExplicitDateFormatParser : IFormatParser
     {
-        private static readonly Regex _parser = new Regex(@"^\s*(?<date>\d{4}-\d{2}-\d{2}(?:T(?:\d{2}\:\d{2}\:\d{2}|\d{2}\:\d{2}|\d{2}))?)\s*$");
+        private static readonly Regex _parser =
+            new Regex(@"^\s*(?<date>\d{4}-\d{2}-\d{2}(?:T(?:\d{2}\:\d{2}\:\d{2}|\d{2}\:\d{2}|\d{2}))?)\s*$");
 
         public DateTimeRange Parse(string content, DateTime now)
         {
             content = content.Trim();
-            Match m = _parser.Match(content);
+            var m = _parser.Match(content);
             if (!m.Success)
             {
                 return null;
             }
 
-            string value = m.Groups["date"].Value;
+            var value = m.Groups["date"].Value;
             if (value.Length == 13)
             {
                 value += ":00:00";

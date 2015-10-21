@@ -1,27 +1,27 @@
-﻿
-using Aims.Core.DateTimeExtensions;
-
-namespace Aims.Core.FormatParsers.PartParsers
+﻿namespace Aims.Core.FormatParsers.PartParsers
 {
+    #region References
+
     using System;
     using System.Text.RegularExpressions;
+    using DateTimeExtensions;
+
+    #endregion
 
     [Priority(10)]
     public class NamedDayPartParser : IPartParser
     {
-        private static readonly Regex _parser = new Regex(@"\G(?<name>now|today|yesterday|tomorrow)", RegexOptions.IgnoreCase);
+        private static readonly Regex _parser = new Regex(@"\G(?<name>now|today|yesterday|tomorrow)",
+            RegexOptions.IgnoreCase);
 
         public Regex Regex
         {
-            get
-            {
-                return _parser;
-            }
+            get { return _parser; }
         }
 
         public DateTime? Parse(Match match, DateTime now, bool isUpperLimit)
         {
-            string value = match.Groups["name"].Value.ToLower();
+            var value = match.Groups["name"].Value.ToLower();
             if (value == "now")
             {
                 return now;

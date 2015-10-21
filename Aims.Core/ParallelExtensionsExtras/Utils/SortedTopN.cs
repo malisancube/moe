@@ -1,17 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Collections;
-
-namespace System.Linq
+﻿namespace System.Linq
 {
+    #region References
+
+    using Collections;
+    using Collections.Generic;
+
+    #endregion
+
     internal class SortedTopN<TKey, TValue> : IEnumerable<KeyValuePair<TKey, TValue>>
     {
-        private int _n;
-        private List<TKey> _topNKeys;
-        private List<TValue> _topNValues;
-        private IComparer<TKey> _comparer;
+        private readonly int _n;
+        private readonly List<TKey> _topNKeys;
+        private readonly List<TValue> _topNValues;
+        private readonly IComparer<TKey> _comparer;
 
         public SortedTopN(int count, IComparer<TKey> comparer)
         {
@@ -23,14 +24,14 @@ namespace System.Linq
             _comparer = comparer;
         }
 
-        public bool Add(KeyValuePair<TKey,TValue> item)
+        public bool Add(KeyValuePair<TKey, TValue> item)
         {
             return Add(item.Key, item.Value);
         }
 
         public bool Add(TKey key, TValue value)
         {
-            int position = _topNKeys.BinarySearch(key, _comparer);
+            var position = _topNKeys.BinarySearch(key, _comparer);
             if (position < 0) position = ~position;
             if (_topNKeys.Count < _n || position != 0)
             {
@@ -65,7 +66,7 @@ namespace System.Linq
         {
             get
             {
-                for (int i = _topNKeys.Count - 1; i >= 0; i--)
+                for (var i = _topNKeys.Count - 1; i >= 0; i--)
                 {
                     yield return _topNValues[i];
                 }
@@ -74,11 +75,15 @@ namespace System.Linq
 
         public IEnumerator<KeyValuePair<TKey, TValue>> GetEnumerator()
         {
-            for (int i = _topNKeys.Count - 1; i>=0; i--)
+            for (var i = _topNKeys.Count - 1; i >= 0; i--)
             {
                 yield return new KeyValuePair<TKey, TValue>(_topNKeys[i], _topNValues[i]);
             }
         }
-        IEnumerator IEnumerable.GetEnumerator() { return GetEnumerator(); }
+
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
     }
 }

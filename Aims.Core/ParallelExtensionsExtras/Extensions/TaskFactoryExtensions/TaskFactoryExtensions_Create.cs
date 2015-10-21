@@ -6,6 +6,7 @@
 //
 //--------------------------------------------------------------------------
 
+
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
 namespace System.Threading.Tasks
@@ -13,6 +14,7 @@ namespace System.Threading.Tasks
     public static partial class TaskFactoryExtensions
     {
         #region TaskFactory with Action
+
         /// <summary>Creates a Task using the TaskFactory.</summary>
         /// <param name="factory">The factory to use.</param>
         /// <param name="action">The delegate for the task.</param>
@@ -58,9 +60,11 @@ namespace System.Threading.Tasks
         {
             return new Task(action, state, factory.CancellationToken, creationOptions);
         }
+
         #endregion
 
         #region TaskFactory with Func
+
         /// <summary>Creates a Task using the TaskFactory.</summary>
         /// <param name="factory">The factory to use.</param>
         /// <param name="function">The delegate for the task.</param>
@@ -106,9 +110,11 @@ namespace System.Threading.Tasks
         {
             return new Task<TResult>(function, state, factory.CancellationToken, creationOptions);
         }
+
         #endregion
 
         #region TaskFactory<TResult> with Func
+
         /// <summary>Creates a Task using the TaskFactory.</summary>
         /// <param name="factory">The factory to use.</param>
         /// <param name="function">The delegate for the task.</param>
@@ -150,10 +156,12 @@ namespace System.Threading.Tasks
         /// <param name="creationOptions">Options that control the task's behavior.</param>
         /// <returns>The created task.  The task has not been scheduled.</returns>
         public static Task<TResult> Create<TResult>(
-            this TaskFactory<TResult> factory, Func<Object, TResult> function, object state, TaskCreationOptions creationOptions)
+            this TaskFactory<TResult> factory, Func<Object, TResult> function, object state,
+            TaskCreationOptions creationOptions)
         {
             return new Task<TResult>(function, state, factory.CancellationToken, creationOptions);
         }
+
         #endregion
     }
 }

@@ -1,9 +1,11 @@
-﻿
-using Aims.Core.DateTimeExtensions;
-
-namespace Aims.Core.FormatParsers
+﻿namespace Aims.Core.FormatParsers
 {
+    #region References
+
     using System;
+    using DateTimeExtensions;
+
+    #endregion
 
     public interface IFormatParser
     {

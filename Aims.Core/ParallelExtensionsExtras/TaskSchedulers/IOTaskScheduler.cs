@@ -6,12 +6,16 @@
 //
 //--------------------------------------------------------------------------
 
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Linq;
-
 namespace System.Threading.Tasks.Schedulers
 {
+    #region References
+
+    using Collections.Concurrent;
+    using Collections.Generic;
+    using Linq;
+
+    #endregion
+
     /// <summary>Provides a task scheduler that targets the I/O ThreadPool.</summary>
     public sealed class IOTaskScheduler : TaskScheduler, IDisposable
     {
@@ -43,7 +47,7 @@ namespace System.Threading.Tasks.Schedulers
             // Configure the object pool of work items
             _availableWorkItems = new ObjectPool<WorkItem>(() =>
             {
-                var wi = new WorkItem { _scheduler = this };
+                var wi = new WorkItem {_scheduler = this};
                 wi._pNOlap = new Overlapped().UnsafePack(wi.Callback, null);
                 return wi;
             }, new ConcurrentStack<WorkItem>());
@@ -75,7 +79,7 @@ namespace System.Threading.Tasks.Schedulers
             var pool = _availableWorkItems;
             _availableWorkItems = null;
             var workItems = pool.ToArrayAndClear();
-            foreach (WorkItem wi in workItems) Overlapped.Free(wi._pNOlap);
+            foreach (var wi in workItems) Overlapped.Free(wi._pNOlap);
             // NOTE: A window exists where some number of NativeOverlapped ptrs could
             // be leaked, if the call to Dispose races with work items completing.
         }
@@ -83,6 +87,9 @@ namespace System.Threading.Tasks.Schedulers
         /// <summary>Gets an enumerable of tasks queued to the scheduler.</summary>
         /// <returns>An enumerable of tasks queued to the scheduler.</returns>
         /// <remarks>This implementation will always return an empty enumerable.</remarks>
-        protected override IEnumerable<Task> GetScheduledTasks() { return Enumerable.Empty<Task>(); }
+        protected override IEnumerable<Task> GetScheduledTasks()
+        {
+            return Enumerable.Empty<Task>();
+        }
     }
 }

@@ -8,11 +8,15 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Linq;
-
 namespace System.Threading.Tasks.Schedulers
 {
+    #region References
+
+    using Collections.Generic;
+    using Linq;
+
+    #endregion
+
     /// <summary>Provides a task scheduler that runs tasks on the current thread.</summary>
     public sealed class CurrentThreadTaskScheduler : TaskScheduler
     {
@@ -40,7 +44,10 @@ namespace System.Threading.Tasks.Schedulers
         }
 
         /// <summary>Gets the maximum degree of parallelism for this scheduler.</summary>
-        public override int MaximumConcurrencyLevel { get { return 1; } }
+        public override int MaximumConcurrencyLevel
+        {
+            get { return 1; }
+        }
     }
 }
 

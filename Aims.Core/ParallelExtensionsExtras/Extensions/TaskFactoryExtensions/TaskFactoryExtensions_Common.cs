@@ -6,6 +6,7 @@
 //
 //--------------------------------------------------------------------------
 
+
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
 namespace System.Threading.Tasks
@@ -50,7 +51,8 @@ namespace System.Threading.Tasks
         /// <summary>Converts TaskCreationOptions into TaskContinuationOptions.</summary>
         /// <param name="creationOptions"></param>
         /// <returns></returns>
-        private static TaskContinuationOptions ContinuationOptionsFromCreationOptions(TaskCreationOptions creationOptions)
+        private static TaskContinuationOptions ContinuationOptionsFromCreationOptions(
+            TaskCreationOptions creationOptions)
         {
             return (TaskContinuationOptions)
                 ((creationOptions & TaskCreationOptions.AttachedToParent) |

@@ -8,11 +8,15 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Threading.Tasks;
-
 namespace System.IO
 {
+    #region References
+
+    using Collections.Generic;
+    using Threading.Tasks;
+
+    #endregion
+
     /// <summary>Extension methods for asynchronously working with streams.</summary>
     public static class StreamExtensions
     {
@@ -56,7 +60,7 @@ namespace System.IO
             if (stream == null) throw new ArgumentNullException("stream");
 
             // Create a MemoryStream to store the data read from the input stream
-            int initialCapacity = stream.CanSeek ? (int)stream.Length : 0;
+            var initialCapacity = stream.CanSeek ? (int) stream.Length : 0;
             var readData = new MemoryStream(initialCapacity);
 
             // Copy from the source stream to the memory stream and return the copied data
@@ -85,14 +89,14 @@ namespace System.IO
         }
 
         /// <summary>
-        /// Creates an enumerable to be used with TaskFactoryExtensions.Iterate that reads data
-        /// from an input stream and passes it to a user-provided delegate.
+        ///     Creates an enumerable to be used with TaskFactoryExtensions.Iterate that reads data
+        ///     from an input stream and passes it to a user-provided delegate.
         /// </summary>
         /// <param name="input">The source stream.</param>
         /// <param name="bufferSize">The size of the buffers to be used.</param>
         /// <param name="bufferAvailable">
-        /// A delegate to be invoked when a buffer is available (provided the
-        /// buffer and the number of bytes in the buffer starting at offset 0.
+        ///     A delegate to be invoked when a buffer is available (provided the
+        ///     buffer and the number of bytes in the buffer starting at offset 0.
         /// </param>
         /// <returns>An enumerable containing yielded tasks from the operation.</returns>
         private static IEnumerable<Task> ReadIterator(Stream input, int bufferSize, Action<byte[], int> bufferAvailable)
@@ -149,8 +153,8 @@ namespace System.IO
         }
 
         /// <summary>
-        /// Creates an enumerable to be used with TaskFactoryExtensions.Iterate that copies data from one
-        /// stream to another.
+        ///     Creates an enumerable to be used with TaskFactoryExtensions.Iterate that copies data from one
+        ///     stream to another.
         /// </summary>
         /// <param name="input">The input stream.</param>
         /// <param name="output">The output stream.</param>
@@ -159,10 +163,10 @@ namespace System.IO
         {
             // Create two buffers.  One will be used for the current read operation and one for the current
             // write operation.  We'll continually swap back and forth between them.
-            byte[][] buffers = new byte[2][] { new byte[BUFFER_SIZE], new byte[BUFFER_SIZE] };
-            int filledBufferNum = 0;
+            var buffers = new byte[2][] {new byte[BUFFER_SIZE], new byte[BUFFER_SIZE]};
+            var filledBufferNum = 0;
             Task writeTask = null;
-            
+
             // Until there's no more data to be read
             while (true)
             {
@@ -179,11 +183,11 @@ namespace System.IO
                 }
                 else
                 {
-                    var tasks = new[] { readTask, writeTask };
+                    var tasks = new[] {readTask, writeTask};
                     yield return Task.Factory.WhenAll(tasks);
                     Task.WaitAll(tasks); // propagate any exceptions that may have occurred
                 }
-                
+
                 // If no data was read, nothing more to do.
                 if (readTask.Result <= 0) break;
 

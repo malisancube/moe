@@ -8,11 +8,15 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Threading.Tasks;
-
 namespace System.Threading.Algorithms
 {
+    #region References
+
+    using Collections.Generic;
+    using Tasks;
+
+    #endregion
+
     public static partial class ParallelAlgorithms
     {
         /// <summary>Executes a map operation, converting an input list into an output list, in parallel.</summary>
@@ -33,7 +37,8 @@ namespace System.Threading.Algorithms
         /// <param name="parallelOptions">A ParallelOptions instance that configures the behavior of this operation.</param>
         /// <param name="transform">The transform function to use to map the input data to the output data.</param>
         /// <returns>The output data, transformed using the transform function.</returns>
-        public static TOutput[] Map<TInput, TOutput>(IList<TInput> input, ParallelOptions parallelOptions, Func<TInput, TOutput> transform)
+        public static TOutput[] Map<TInput, TOutput>(IList<TInput> input, ParallelOptions parallelOptions,
+            Func<TInput, TOutput> transform)
         {
             if (input == null) throw new ArgumentNullException("input");
             if (parallelOptions == null) throw new ArgumentNullException("parallelOptions");

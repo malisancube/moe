@@ -8,11 +8,14 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Threading;
-using System.Threading.Tasks;
-
 namespace System
 {
+    #region References
+
+    using Threading.Tasks;
+
+    #endregion
+
     /// <summary>Extension methods for Lazy.</summary>
     public static class LazyExtensions
     {

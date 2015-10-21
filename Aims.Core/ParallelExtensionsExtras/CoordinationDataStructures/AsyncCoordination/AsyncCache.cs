@@ -8,16 +8,20 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections;
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Net;
-using System.Threading.Tasks;
-
 namespace System.Threading
 {
+    #region References
+
+    using Collections;
+    using Collections.Concurrent;
+    using Collections.Generic;
+    using Diagnostics;
+    using Linq;
+    using Net;
+    using Tasks;
+
+    #endregion
+
     /// <summary>Debugger type proxy for AsyncCache.</summary>
     /// <typeparam name="TKey">Specifies the type of the cache's keys.</typeparam>
     /// <typeparam name="TValue">Specifies the type of the cache's values.</typeparam>
@@ -25,7 +29,7 @@ namespace System.Threading
     {
         private readonly AsyncCache<TKey, TValue> _asyncCache;
 
-        internal AsyncCache_DebugView(AsyncCache<TKey,TValue> asyncCache)
+        internal AsyncCache_DebugView(AsyncCache<TKey, TValue> asyncCache)
         {
             _asyncCache = asyncCache;
         }
@@ -40,12 +44,13 @@ namespace System.Threading
     /// <summary>Caches asynchronously retrieved data.</summary>
     /// <typeparam name="TKey">Specifies the type of the cache's keys.</typeparam>
     /// <typeparam name="TValue">Specifies the type of the cache's values.</typeparam>
-    [DebuggerTypeProxy(typeof(AsyncCache_DebugView<,>))]
+    [DebuggerTypeProxy(typeof (AsyncCache_DebugView<,>))]
     [DebuggerDisplay("Count={Count}")]
-    public class AsyncCache<TKey, TValue> : ICollection<KeyValuePair<TKey,Task<TValue>>>
+    public class AsyncCache<TKey, TValue> : ICollection<KeyValuePair<TKey, Task<TValue>>>
     {
         /// <summary>The factory to use to create tasks.</summary>
         private readonly Func<TKey, Task<TValue>> _valueFactory;
+
         /// <summary>The dictionary to store all of the tasks.</summary>
         private readonly ConcurrentDictionary<TKey, Lazy<Task<TValue>>> _map;
 
@@ -95,10 +100,16 @@ namespace System.Threading
         }
 
         /// <summary>Empties the cache.</summary>
-        public void Clear() { _map.Clear(); }
+        public void Clear()
+        {
+            _map.Clear();
+        }
 
         /// <summary>Gets the number of items in the cache.</summary>
-        public int Count { get { return _map.Count; } }
+        public int Count
+        {
+            get { return _map.Count; }
+        }
 
         /// <summary>Gets an enumerator for the contents of the cache.</summary>
         /// <returns>An enumerator for the contents of the cache.</returns>
@@ -109,7 +120,10 @@ namespace System.Threading
 
         /// <summary>Gets an enumerator for the contents of the cache.</summary>
         /// <returns>An enumerator for the contents of the cache.</returns>
-        IEnumerator IEnumerable.GetEnumerator() { return GetEnumerator(); }
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
 
         /// <summary>Adds or overwrites the specified entry in the cache.</summary>
         /// <param name="item">The item to be added.</param>
@@ -127,22 +141,26 @@ namespace System.Threading
         }
 
         /// <summary>
-        /// Copies the elements of the System.Collections.Generic.ICollection{T} to an
-        /// System.Array, starting at a particular System.Array index.
+        ///     Copies the elements of the System.Collections.Generic.ICollection{T} to an
+        ///     System.Array, starting at a particular System.Array index.
         /// </summary>
         /// <param name="array">
-        /// The one-dimensional System.Array that is the destination of the elements
-        /// copied from System.Collections.Generic.ICollection{T}. The System.Array must
-        /// have zero-based indexing.
+        ///     The one-dimensional System.Array that is the destination of the elements
+        ///     copied from System.Collections.Generic.ICollection{T}. The System.Array must
+        ///     have zero-based indexing.
         /// </param>
         /// <param name="arrayIndex">The zero-based index in array at which copying begins.</param>
-        void ICollection<KeyValuePair<TKey, Task<TValue>>>.CopyTo(KeyValuePair<TKey, Task<TValue>>[] array, int arrayIndex)
+        void ICollection<KeyValuePair<TKey, Task<TValue>>>.CopyTo(KeyValuePair<TKey, Task<TValue>>[] array,
+            int arrayIndex)
         {
-            ((ICollection<KeyValuePair<TKey, Task<TValue>>>)_map).CopyTo(array, arrayIndex);
+            ((ICollection<KeyValuePair<TKey, Task<TValue>>>) _map).CopyTo(array, arrayIndex);
         }
 
         /// <summary>Gets whether the cache is read-only.</summary>
-        bool ICollection<KeyValuePair<TKey, Task<TValue>>>.IsReadOnly { get { return false; } }
+        bool ICollection<KeyValuePair<TKey, Task<TValue>>>.IsReadOnly
+        {
+            get { return false; }
+        }
 
         /// <summary>Removes the specified key from the cache.</summary>
         /// <param name="item">The item containing the key to be removed.</param>
@@ -159,7 +177,9 @@ namespace System.Threading
     {
         /// <summary>Initializes the HtmlCache.</summary>
         public HtmlAsyncCache() :
-            base(uri => new WebClient().DownloadStringTask(uri)) { }
+            base(uri => new WebClient().DownloadStringTask(uri))
+        {
+        }
     }
 }
 

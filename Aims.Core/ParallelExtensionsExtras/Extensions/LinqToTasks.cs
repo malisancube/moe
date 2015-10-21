@@ -8,15 +8,19 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections;
-using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
-
 namespace System.Linq
 {
+    #region References
+
+    using Collections;
+    using Collections.Generic;
+    using Threading;
+    using Threading.Tasks;
+
+    #endregion
+
     /// <summary>
-    /// Provides LINQ support for Tasks by implementing the primary standard query operators.
+    ///     Provides LINQ support for Tasks by implementing the primary standard query operators.
     /// </summary>
     public static class LinqToTasks
     {
@@ -30,7 +34,8 @@ namespace System.Linq
             return source.ContinueWith(t => selector(t.Result), TaskContinuationOptions.NotOnCanceled);
         }
 
-        public static Task<TResult> SelectMany<TSource, TResult>(this Task<TSource> source, Func<TSource, Task<TResult>> selector)
+        public static Task<TResult> SelectMany<TSource, TResult>(this Task<TSource> source,
+            Func<TSource, Task<TResult>> selector)
         {
             // Validate arguments
             if (source == null) throw new ArgumentNullException("source");
@@ -41,8 +46,8 @@ namespace System.Linq
         }
 
         public static Task<TResult> SelectMany<TSource, TCollection, TResult>(
-            this Task<TSource> source, 
-            Func<TSource, Task<TCollection>> collectionSelector, 
+            this Task<TSource> source,
+            Func<TSource, Task<TCollection>> collectionSelector,
             Func<TSource, TCollection, TResult> resultSelector)
         {
             // Validate arguments
@@ -77,9 +82,9 @@ namespace System.Linq
         }
 
         public static Task<TResult> Join<TOuter, TInner, TKey, TResult>(
-            this Task<TOuter> outer, Task<TInner> inner, 
-            Func<TOuter, TKey> outerKeySelector, 
-            Func<TInner, TKey> innerKeySelector, 
+            this Task<TOuter> outer, Task<TInner> inner,
+            Func<TOuter, TKey> outerKeySelector,
+            Func<TInner, TKey> innerKeySelector,
             Func<TOuter, TInner, TResult> resultSelector)
         {
             // Argument validation handled by delegated method call
@@ -87,10 +92,10 @@ namespace System.Linq
         }
 
         public static Task<TResult> Join<TOuter, TInner, TKey, TResult>(
-            this Task<TOuter> outer, Task<TInner> inner, 
-            Func<TOuter, TKey> outerKeySelector, 
-            Func<TInner, TKey> innerKeySelector, 
-            Func<TOuter, TInner, TResult> resultSelector, 
+            this Task<TOuter> outer, Task<TInner> inner,
+            Func<TOuter, TKey> outerKeySelector,
+            Func<TInner, TKey> innerKeySelector,
+            Func<TOuter, TInner, TResult> resultSelector,
             IEqualityComparer<TKey> comparer)
         {
             // Validate arguments
@@ -116,31 +121,29 @@ namespace System.Linq
                     {
                         return resultSelector(outer.Result, inner.Result);
                     }
-                    // Otherwise, cancel this task.  
-                    else
-                    {
-                        cts.CancelAndThrow();
-                        return default(TResult); // won't be reached
-                    }
+                        // Otherwise, cancel this task.  
+                    cts.CancelAndThrow();
+                    return default(TResult); // won't be reached
                 }, cts.Token, TaskContinuationOptions.NotOnCanceled, TaskScheduler.Default);
             }, TaskContinuationOptions.NotOnCanceled).Unwrap();
         }
 
         public static Task<TResult> GroupJoin<TOuter, TInner, TKey, TResult>(
-            this Task<TOuter> outer, Task<TInner> inner, 
-            Func<TOuter, TKey> outerKeySelector, 
+            this Task<TOuter> outer, Task<TInner> inner,
+            Func<TOuter, TKey> outerKeySelector,
             Func<TInner, TKey> innerKeySelector,
             Func<TOuter, Task<TInner>, TResult> resultSelector)
         {
             // Argument validation handled by delegated method call
-            return GroupJoin(outer, inner, outerKeySelector, innerKeySelector, resultSelector, EqualityComparer<TKey>.Default);
+            return GroupJoin(outer, inner, outerKeySelector, innerKeySelector, resultSelector,
+                EqualityComparer<TKey>.Default);
         }
 
         public static Task<TResult> GroupJoin<TOuter, TInner, TKey, TResult>(
-            this Task<TOuter> outer, Task<TInner> inner, 
-            Func<TOuter, TKey> outerKeySelector, 
+            this Task<TOuter> outer, Task<TInner> inner,
+            Func<TOuter, TKey> outerKeySelector,
             Func<TInner, TKey> innerKeySelector,
-            Func<TOuter, Task<TInner>, TResult> resultSelector, 
+            Func<TOuter, Task<TInner>, TResult> resultSelector,
             IEqualityComparer<TKey> comparer)
         {
             // Validate arguments
@@ -166,12 +169,9 @@ namespace System.Linq
                     {
                         return resultSelector(outer.Result, inner);
                     }
-                    // Otherwise, cancel this task.
-                    else
-                    {
-                        cts.CancelAndThrow();
-                        return default(TResult); // won't be reached
-                    }
+                        // Otherwise, cancel this task.
+                    cts.CancelAndThrow();
+                    return default(TResult); // won't be reached
                 }, cts.Token, TaskContinuationOptions.NotOnCanceled, TaskScheduler.Default);
             }, TaskContinuationOptions.NotOnCanceled).Unwrap();
         }
@@ -190,19 +190,27 @@ namespace System.Linq
                 var result = t.Result;
                 var key = keySelector(result);
                 var element = elementSelector(result);
-                return (IGrouping<TKey,TElement>)new OneElementGrouping<TKey,TElement> { Key = key, Element = element };
+                return (IGrouping<TKey, TElement>) new OneElementGrouping<TKey, TElement> {Key = key, Element = element};
             }, TaskContinuationOptions.NotOnCanceled);
         }
 
         /// <summary>Represents a grouping of one element.</summary>
         /// <typeparam name="TKey">The type of the key for the element.</typeparam>
         /// <typeparam name="TElement">The type of the element.</typeparam>
-        private class OneElementGrouping<TKey,TElement> : IGrouping<TKey, TElement>
+        private class OneElementGrouping<TKey, TElement> : IGrouping<TKey, TElement>
         {
             public TKey Key { get; internal set; }
             internal TElement Element { get; set; }
-            public IEnumerator<TElement> GetEnumerator() { yield return Element; }
-            IEnumerator IEnumerable.GetEnumerator() { return GetEnumerator(); }
+
+            public IEnumerator<TElement> GetEnumerator()
+            {
+                yield return Element;
+            }
+
+            IEnumerator IEnumerable.GetEnumerator()
+            {
+                return GetEnumerator();
+            }
         }
 
         public static Task<TSource> OrderBy<TSource, TKey>(this Task<TSource> source, Func<TSource, TKey> keySelector)
@@ -213,7 +221,8 @@ namespace System.Linq
             return source;
         }
 
-        public static Task<TSource> OrderByDescending<TSource, TKey>(this Task<TSource> source, Func<TSource, TKey> keySelector)
+        public static Task<TSource> OrderByDescending<TSource, TKey>(this Task<TSource> source,
+            Func<TSource, TKey> keySelector)
         {
             // A single item is already in sorted order, no matter what the key selector is, so just
             // return the original.
@@ -229,7 +238,8 @@ namespace System.Linq
             return source;
         }
 
-        public static Task<TSource> ThenByDescending<TSource, TKey>(this Task<TSource> source, Func<TSource, TKey> keySelector)
+        public static Task<TSource> ThenByDescending<TSource, TKey>(this Task<TSource> source,
+            Func<TSource, TKey> keySelector)
         {
             // A single item is already in sorted order, no matter what the key selector is, so just
             // return the original.

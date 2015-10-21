@@ -8,12 +8,16 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Concurrent.Partitioners;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-
 namespace System.Threading.Algorithms
 {
+    #region References
+
+    using Collections.Concurrent.Partitioners;
+    using Collections.Generic;
+    using Tasks;
+
+    #endregion
+
     public static partial class ParallelAlgorithms
     {
         /// <summary>Repeatedly executes an operation in parallel while the specified condition evaluates to true.</summary>
@@ -36,7 +40,8 @@ namespace System.Threading.Algorithms
             if (condition == null) throw new ArgumentNullException("condition");
             if (body == null) throw new ArgumentNullException("body");
 
-            Parallel.ForEach(SingleItemPartitioner.Create(IterateUntilFalse(condition)), parallelOptions, ignored => body());
+            Parallel.ForEach(SingleItemPartitioner.Create(IterateUntilFalse(condition)), parallelOptions,
+                ignored => body());
         }
 
         // Continually yield values until condition returns false

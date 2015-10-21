@@ -8,17 +8,21 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-
 namespace System.Threading.Tasks.Schedulers
 {
+    #region References
+
+    using Collections.Generic;
+    using Collections.ObjectModel;
+    using Linq;
+
+    #endregion
+
     /// <summary>Enables the creation of a group of schedulers that support round-robin scheduling for fairness.</summary>
     public sealed class RoundRobinSchedulerGroup
     {
         private readonly List<RoundRobinTaskSchedulerQueue> _queues = new List<RoundRobinTaskSchedulerQueue>();
-        private int _nextQueue = 0;
+        private int _nextQueue;
 
         /// <summary>Creates a new scheduler as part of this group.</summary>
         /// <returns>The new scheduler.</returns>
@@ -32,14 +36,17 @@ namespace System.Threading.Tasks.Schedulers
         /// <summary>Gets a collection of all schedulers in this group.</summary>
         public ReadOnlyCollection<TaskScheduler> Schedulers
         {
-            get { lock(_queues) return new ReadOnlyCollection<TaskScheduler>(_queues.Cast<TaskScheduler>().ToArray()); }
+            get
+            {
+                lock (_queues) return new ReadOnlyCollection<TaskScheduler>(_queues.Cast<TaskScheduler>().ToArray());
+            }
         }
 
         /// <summary>Removes a scheduler from the group.</summary>
         /// <param name="queue">The scheduler to be removed.</param>
         private void RemoveQueue_NeedsLock(RoundRobinTaskSchedulerQueue queue)
         {
-            int index = _queues.IndexOf(queue);
+            var index = _queues.IndexOf(queue);
             if (_nextQueue >= index) _nextQueue--;
             _queues.RemoveAt(index);
         }
@@ -55,10 +62,11 @@ namespace System.Threading.Tasks.Schedulers
                 lock (_queues)
                 {
                     // Determine the order in which we'll search the schedulers for work
-                    var searchOrder = Enumerable.Range(_nextQueue, _queues.Count - _nextQueue).Concat(Enumerable.Range(0, _nextQueue));
+                    var searchOrder =
+                        Enumerable.Range(_nextQueue, _queues.Count - _nextQueue).Concat(Enumerable.Range(0, _nextQueue));
 
                     // Look for the next item to process
-                    foreach (int i in searchOrder)
+                    foreach (var i in searchOrder)
                     {
                         queueForTargetTask = _queues[i];
                         var items = queueForTargetTask._workItems;
@@ -73,7 +81,7 @@ namespace System.Threading.Tasks.Schedulers
                             break;
                         }
                     }
-                    _nextQueue = (_nextQueue + 1) % _queues.Count;
+                    _nextQueue = (_nextQueue + 1)%_queues.Count;
                 }
 
                 // If we found an item, run it
@@ -84,16 +92,19 @@ namespace System.Threading.Tasks.Schedulers
         /// <summary>A scheduler that participates in round-robin scheduling.</summary>
         private sealed class RoundRobinTaskSchedulerQueue : TaskScheduler, IDisposable
         {
-            internal RoundRobinTaskSchedulerQueue(RoundRobinSchedulerGroup pool) { _pool = pool; }
+            internal RoundRobinTaskSchedulerQueue(RoundRobinSchedulerGroup pool)
+            {
+                _pool = pool;
+            }
 
-            private RoundRobinSchedulerGroup _pool;
-            internal Queue<Task> _workItems = new Queue<Task>();
+            private readonly RoundRobinSchedulerGroup _pool;
+            internal readonly Queue<Task> _workItems = new Queue<Task>();
             internal bool _disposed;
 
-            protected override IEnumerable<Task> GetScheduledTasks() 
-            { 
+            protected override IEnumerable<Task> GetScheduledTasks()
+            {
                 object obj = _pool._queues;
-                bool lockTaken = false;
+                var lockTaken = false;
                 try
                 {
                     Monitor.TryEnter(obj, ref lockTaken);
@@ -115,10 +126,13 @@ namespace System.Threading.Tasks.Schedulers
 
             protected override bool TryExecuteTaskInline(Task task, bool taskWasPreviouslyQueued)
             {
-                return base.TryExecuteTask(task);
+                return TryExecuteTask(task);
             }
 
-            internal void RunQueuedTask(Task task) { TryExecuteTask(task); }
+            internal void RunQueuedTask(Task task)
+            {
+                TryExecuteTask(task);
+            }
 
             void IDisposable.Dispose()
             {

@@ -1,30 +1,34 @@
-﻿
-using Aims.Core.DateTimeExtensions;
-
-namespace Aims.Core.FormatParsers.PartParsers
+﻿namespace Aims.Core.FormatParsers.PartParsers
 {
+    #region References
+
     using System;
     using System.Text.RegularExpressions;
+    using DateTimeExtensions;
+
+    #endregion
 
     [Priority(20)]
     public class AmountTimeRelationPartParser : IPartParser
     {
-        private static readonly Regex _parser = new Regex(string.Format(@"\G(?<amount>\d+)\s+(?<size>{0})\s+(?<relation>ago|from now)", Helper.AllTimeNames), RegexOptions.IgnoreCase);
+        private static readonly Regex _parser =
+            new Regex(
+                string.Format(@"\G(?<amount>\d+)\s+(?<size>{0})\s+(?<relation>ago|from now)", Helper.AllTimeNames),
+                RegexOptions.IgnoreCase);
 
         public virtual Regex Regex
         {
-            get
-            {
-                return _parser;
-            }
+            get { return _parser; }
         }
 
         public virtual DateTime? Parse(Match match, DateTime now, bool isUpperLimit)
         {
-            return this.FromRelationAmountTime(match.Groups["relation"].Value, int.Parse(match.Groups["amount"].Value), match.Groups["size"].Value, now, isUpperLimit);
+            return FromRelationAmountTime(match.Groups["relation"].Value, int.Parse(match.Groups["amount"].Value),
+                match.Groups["size"].Value, now, isUpperLimit);
         }
 
-        protected DateTime? FromRelationAmountTime(string relation, int amount, string size, DateTime now, bool isUpperLimit)
+        protected DateTime? FromRelationAmountTime(string relation, int amount, string size, DateTime now,
+            bool isUpperLimit)
         {
             relation = relation.ToLower();
             size = size.ToLower();
@@ -33,17 +37,21 @@ namespace Aims.Core.FormatParsers.PartParsers
                 throw new ArgumentException("Time amount can't be 0.");
             }
 
-            TimeSpan intervalSpan = Helper.GetTimeSpanFromName(size);
+            var intervalSpan = Helper.GetTimeSpanFromName(size);
 
             if (intervalSpan != TimeSpan.Zero)
             {
-                TimeSpan totalSpan = TimeSpan.FromTicks(intervalSpan.Ticks * amount);
+                var totalSpan = TimeSpan.FromTicks(intervalSpan.Ticks*amount);
                 switch (relation)
                 {
                     case "ago":
-                        return isUpperLimit ? now.SafeSubtract(totalSpan).Ceiling(intervalSpan).SubtractMilliseconds(1) : now.SafeSubtract(totalSpan).Floor(intervalSpan);
+                        return isUpperLimit
+                            ? now.SafeSubtract(totalSpan).Ceiling(intervalSpan).SubtractMilliseconds(1)
+                            : now.SafeSubtract(totalSpan).Floor(intervalSpan);
                     case "from now":
-                        return isUpperLimit ? now.SafeAdd(totalSpan).Ceiling(intervalSpan).SubtractMilliseconds(1) : now.SafeAdd(totalSpan).Floor(intervalSpan);
+                        return isUpperLimit
+                            ? now.SafeAdd(totalSpan).Ceiling(intervalSpan).SubtractMilliseconds(1)
+                            : now.SafeAdd(totalSpan).Floor(intervalSpan);
                 }
             }
             else if (size == "week" || size == "weeks")
@@ -51,7 +59,9 @@ namespace Aims.Core.FormatParsers.PartParsers
                 switch (relation)
                 {
                     case "ago":
-                        return isUpperLimit ? now.SubtractWeeks(amount).EndOfDay() : now.SubtractWeeks(amount).StartOfDay();
+                        return isUpperLimit
+                            ? now.SubtractWeeks(amount).EndOfDay()
+                            : now.SubtractWeeks(amount).StartOfDay();
                     case "from now":
                         return isUpperLimit ? now.AddWeeks(amount).EndOfDay() : now.AddWeeks(amount).StartOfDay();
                 }
@@ -61,7 +71,9 @@ namespace Aims.Core.FormatParsers.PartParsers
                 switch (relation)
                 {
                     case "ago":
-                        return isUpperLimit ? now.SubtractMonths(amount).EndOfDay() : now.SubtractMonths(amount).StartOfDay();
+                        return isUpperLimit
+                            ? now.SubtractMonths(amount).EndOfDay()
+                            : now.SubtractMonths(amount).StartOfDay();
                     case "from now":
                         return isUpperLimit ? now.AddMonths(amount).EndOfDay() : now.AddMonths(amount).StartOfDay();
                 }
@@ -71,7 +83,9 @@ namespace Aims.Core.FormatParsers.PartParsers
                 switch (relation)
                 {
                     case "ago":
-                        return isUpperLimit ? now.SubtractYears(amount).EndOfDay() : now.SubtractYears(amount).StartOfDay();
+                        return isUpperLimit
+                            ? now.SubtractYears(amount).EndOfDay()
+                            : now.SubtractYears(amount).StartOfDay();
                     case "from now":
                         return isUpperLimit ? now.AddYears(amount).EndOfDay() : now.AddYears(amount).StartOfDay();
                 }

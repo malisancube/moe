@@ -8,10 +8,14 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-
 namespace System.Collections.Concurrent
 {
+    #region References
+
+    using Generic;
+
+    #endregion
+
     /// <summary>Extension methods for IProducerConsumerCollection.</summary>
     public static class ProducerConsumerCollectionExtensions
     {
@@ -21,7 +25,7 @@ namespace System.Collections.Concurrent
         public static void Clear<T>(this IProducerConsumerCollection<T> collection)
         {
             T ignored;
-            while (collection.TryTake(out ignored));
+            while (collection.TryTake(out ignored)) ;
         }
 
         /// <summary>Creates an enumerable which will consume and return elements from the collection.</summary>
@@ -54,21 +58,19 @@ namespace System.Collections.Concurrent
             if (target == null) throw new ArgumentNullException("target");
             if (source == null) throw new ArgumentNullException("source");
             return source.Subscribe(new DelegateBasedObserver<T>
-            (
-                onNext: item => target.TryAdd(item),
-                onError: error => {},
-                onCompleted: () => {}
-            ));
+                (item => target.TryAdd(item), error => { }, () => { }
+                ));
         }
 
         /// <summary>Creates an add-only facade for the collection.</summary>
         /// <typeparam name="T">Specifies the type of the elements in the collection.</typeparam>
         /// <param name="collection">The collection to be wrapped.</param>
         /// <returns>
-        /// An IProducerConsumerCollection that wraps the target collection and supports only add
-        /// functionality, not take.
+        ///     An IProducerConsumerCollection that wraps the target collection and supports only add
+        ///     functionality, not take.
         /// </returns>
-        public static IProducerConsumerCollection<T> ToProducerOnlyCollection<T>(this IProducerConsumerCollection<T> collection)
+        public static IProducerConsumerCollection<T> ToProducerOnlyCollection<T>(
+            this IProducerConsumerCollection<T> collection)
         {
             return new ProduceOrConsumeOnlyCollection<T>(collection, true);
         }
@@ -77,10 +79,11 @@ namespace System.Collections.Concurrent
         /// <typeparam name="T">Specifies the type of the elements in the collection.</typeparam>
         /// <param name="collection">The collection to be wrapped.</param>
         /// <returns>
-        /// An IProducerConsumerCollection that wraps the target collection and supports only take
-        /// functionality, not add.
+        ///     An IProducerConsumerCollection that wraps the target collection and supports only take
+        ///     functionality, not add.
         /// </returns>
-        public static IProducerConsumerCollection<T> ToConsumerOnlyCollection<T>(this IProducerConsumerCollection<T> collection)
+        public static IProducerConsumerCollection<T> ToConsumerOnlyCollection<T>(
+            this IProducerConsumerCollection<T> collection)
         {
             return new ProduceOrConsumeOnlyCollection<T>(collection, false);
         }

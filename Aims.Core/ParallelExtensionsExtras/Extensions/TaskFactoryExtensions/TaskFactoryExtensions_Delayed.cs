@@ -6,6 +6,7 @@
 //
 //--------------------------------------------------------------------------
 
+
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
 namespace System.Threading.Tasks
@@ -29,7 +30,8 @@ namespace System.Threading.Tasks
         /// <param name="millisecondsDelay">The delay after which the Task should transition to RanToCompletion.</param>
         /// <param name="cancellationToken">The cancellation token that can be used to cancel the timed task.</param>
         /// <returns>A Task that will be completed after the specified duration and that's cancelable with the specified token.</returns>
-        public static Task StartNewDelayed(this TaskFactory factory, int millisecondsDelay, CancellationToken cancellationToken)
+        public static Task StartNewDelayed(this TaskFactory factory, int millisecondsDelay,
+            CancellationToken cancellationToken)
         {
             // Validate arguments
             if (factory == null) throw new ArgumentNullException("factory");
@@ -45,7 +47,7 @@ namespace System.Threading.Tasks
             {
                 // Clean up both the cancellation token and the timer, and try to transition to completed
                 ctr.Dispose();
-                ((Timer)self).Dispose();
+                ((Timer) self).Dispose();
                 tcs.TrySetResult(null);
             });
 
@@ -65,9 +67,11 @@ namespace System.Threading.Tasks
             timer.Change(millisecondsDelay, Timeout.Infinite);
             return tcs.Task;
         }
+
         #endregion
 
         #region TaskFactory with Action
+
         /// <summary>Creates and schedules a task for execution after the specified time delay.</summary>
         /// <param name="factory">The factory to use to create the task.</param>
         /// <param name="millisecondsDelay">The delay after which the task will be scheduled.</param>
@@ -78,7 +82,8 @@ namespace System.Threading.Tasks
             int millisecondsDelay, Action action)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return StartNewDelayed(factory, millisecondsDelay, action, factory.CancellationToken, factory.CreationOptions, factory.GetTargetScheduler());
+            return StartNewDelayed(factory, millisecondsDelay, action, factory.CancellationToken,
+                factory.CreationOptions, factory.GetTargetScheduler());
         }
 
         /// <summary>Creates and schedules a task for execution after the specified time delay.</summary>
@@ -93,7 +98,8 @@ namespace System.Threading.Tasks
             TaskCreationOptions creationOptions)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return StartNewDelayed(factory, millisecondsDelay, action, factory.CancellationToken, creationOptions, factory.GetTargetScheduler());
+            return StartNewDelayed(factory, millisecondsDelay, action, factory.CancellationToken, creationOptions,
+                factory.GetTargetScheduler());
         }
 
         /// <summary>Creates and schedules a task for execution after the specified time delay.</summary>
@@ -108,7 +114,8 @@ namespace System.Threading.Tasks
             CancellationToken cancellationToken)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return StartNewDelayed(factory, millisecondsDelay, action, cancellationToken, factory.CreationOptions, factory.GetTargetScheduler());
+            return StartNewDelayed(factory, millisecondsDelay, action, cancellationToken, factory.CreationOptions,
+                factory.GetTargetScheduler());
         }
 
         /// <summary>Creates and schedules a task for execution after the specified time delay.</summary>
@@ -121,7 +128,7 @@ namespace System.Threading.Tasks
         /// <returns>The created Task.</returns>
         public static Task StartNewDelayed(
             this TaskFactory factory,
-            int millisecondsDelay, Action action, 
+            int millisecondsDelay, Action action,
             CancellationToken cancellationToken, TaskCreationOptions creationOptions, TaskScheduler scheduler)
         {
             if (factory == null) throw new ArgumentNullException("factory");
@@ -145,7 +152,8 @@ namespace System.Threading.Tasks
             int millisecondsDelay, Action<object> action, object state)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return StartNewDelayed(factory, millisecondsDelay, action, state, factory.CancellationToken, factory.CreationOptions, factory.GetTargetScheduler());
+            return StartNewDelayed(factory, millisecondsDelay, action, state, factory.CancellationToken,
+                factory.CreationOptions, factory.GetTargetScheduler());
         }
 
         /// <summary>Creates and schedules a task for execution after the specified time delay.</summary>
@@ -161,7 +169,8 @@ namespace System.Threading.Tasks
             TaskCreationOptions creationOptions)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return StartNewDelayed(factory, millisecondsDelay, action, state, factory.CancellationToken, creationOptions, factory.GetTargetScheduler());
+            return StartNewDelayed(factory, millisecondsDelay, action, state, factory.CancellationToken, creationOptions,
+                factory.GetTargetScheduler());
         }
 
         /// <summary>Creates and schedules a task for execution after the specified time delay.</summary>
@@ -177,7 +186,8 @@ namespace System.Threading.Tasks
             CancellationToken cancellationToken)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return StartNewDelayed(factory, millisecondsDelay, action, state, cancellationToken, factory.CreationOptions, factory.GetTargetScheduler());
+            return StartNewDelayed(factory, millisecondsDelay, action, state, cancellationToken, factory.CreationOptions,
+                factory.GetTargetScheduler());
         }
 
         /// <summary>Creates and schedules a task for execution after the specified time delay.</summary>
@@ -215,16 +225,21 @@ namespace System.Threading.Tasks
                             action(state);
                             result.TrySetResult(null);
                         }
-                        catch (Exception exc) { result.TrySetException(exc); }
+                        catch (Exception exc)
+                        {
+                            result.TrySetException(exc);
+                        }
                     }
                 }, scheduler);
 
             // Return the task
             return result.Task;
         }
+
         #endregion
 
         #region TaskFactory<TResult> with Func
+
         /// <summary>Creates and schedules a task for execution after the specified time delay.</summary>
         /// <param name="factory">The factory to use to create the task.</param>
         /// <param name="millisecondsDelay">The delay after which the task will be scheduled.</param>
@@ -235,7 +250,8 @@ namespace System.Threading.Tasks
             int millisecondsDelay, Func<TResult> function)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return StartNewDelayed(factory, millisecondsDelay, function, factory.CancellationToken, factory.CreationOptions, factory.GetTargetScheduler());
+            return StartNewDelayed(factory, millisecondsDelay, function, factory.CancellationToken,
+                factory.CreationOptions, factory.GetTargetScheduler());
         }
 
         /// <summary>Creates and schedules a task for execution after the specified time delay.</summary>
@@ -250,7 +266,8 @@ namespace System.Threading.Tasks
             TaskCreationOptions creationOptions)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return StartNewDelayed(factory, millisecondsDelay, function, factory.CancellationToken, creationOptions, factory.GetTargetScheduler());
+            return StartNewDelayed(factory, millisecondsDelay, function, factory.CancellationToken, creationOptions,
+                factory.GetTargetScheduler());
         }
 
         /// <summary>Creates and schedules a task for execution after the specified time delay.</summary>
@@ -265,7 +282,8 @@ namespace System.Threading.Tasks
             CancellationToken cancellationToken)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return StartNewDelayed(factory, millisecondsDelay, function, cancellationToken, factory.CreationOptions, factory.GetTargetScheduler());
+            return StartNewDelayed(factory, millisecondsDelay, function, cancellationToken, factory.CreationOptions,
+                factory.GetTargetScheduler());
         }
 
         /// <summary>Creates and schedules a task for execution after the specified time delay.</summary>
@@ -288,7 +306,7 @@ namespace System.Threading.Tasks
 
             // Create the trigger and the timer to start it
             var tcs = new TaskCompletionSource<object>();
-            var timer = new Timer(obj => ((TaskCompletionSource<object>)obj).SetResult(null),
+            var timer = new Timer(obj => ((TaskCompletionSource<object>) obj).SetResult(null),
                 tcs, millisecondsDelay, Timeout.Infinite);
 
             // Return a task that executes the function when the trigger fires
@@ -310,7 +328,8 @@ namespace System.Threading.Tasks
             int millisecondsDelay, Func<object, TResult> function, object state)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return StartNewDelayed(factory, millisecondsDelay, function, state, factory.CancellationToken, factory.CreationOptions, factory.GetTargetScheduler());
+            return StartNewDelayed(factory, millisecondsDelay, function, state, factory.CancellationToken,
+                factory.CreationOptions, factory.GetTargetScheduler());
         }
 
         /// <summary>Creates and schedules a task for execution after the specified time delay.</summary>
@@ -326,7 +345,8 @@ namespace System.Threading.Tasks
             CancellationToken cancellationToken)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return StartNewDelayed(factory, millisecondsDelay, function, state, cancellationToken, factory.CreationOptions, factory.GetTargetScheduler());
+            return StartNewDelayed(factory, millisecondsDelay, function, state, cancellationToken,
+                factory.CreationOptions, factory.GetTargetScheduler());
         }
 
         /// <summary>Creates and schedules a task for execution after the specified time delay.</summary>
@@ -342,7 +362,8 @@ namespace System.Threading.Tasks
             TaskCreationOptions creationOptions)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return StartNewDelayed(factory, millisecondsDelay, function, state, factory.CancellationToken, creationOptions, factory.GetTargetScheduler());
+            return StartNewDelayed(factory, millisecondsDelay, function, state, factory.CancellationToken,
+                creationOptions, factory.GetTargetScheduler());
         }
 
         /// <summary>Creates and schedules a task for execution after the specified time delay.</summary>
@@ -376,14 +397,17 @@ namespace System.Threading.Tasks
             {
                 result.SetFromTask(t);
                 timer.Dispose();
-            }, cancellationToken, ContinuationOptionsFromCreationOptions(creationOptions) | TaskContinuationOptions.ExecuteSynchronously, scheduler);
+            }, cancellationToken,
+                ContinuationOptionsFromCreationOptions(creationOptions) | TaskContinuationOptions.ExecuteSynchronously,
+                scheduler);
 
             // Start the timer for the trigger
-            timer = new Timer(obj => ((Task)obj).Start(scheduler),
+            timer = new Timer(obj => ((Task) obj).Start(scheduler),
                 functionTask, millisecondsDelay, Timeout.Infinite);
 
             return result.Task;
         }
+
         #endregion
     }
 }

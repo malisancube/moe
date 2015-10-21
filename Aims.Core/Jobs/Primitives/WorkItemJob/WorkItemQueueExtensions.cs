@@ -1,18 +1,27 @@
-﻿
-namespace Aims.Jobs
+﻿namespace Aims.Jobs
 {
-    using System;
+    #region References
 
-    using Aims.Queues;
-    using Aims.Serializer;
+    using System;
+    using Queues;
+    using Serializer;
+
+    #endregion
 
     public static class WorkItemQueueExtensions
     {
-        public static string Enqueue<T>(this IQueue<WorkItemData> queue, T workItemData, bool includeProgressReporting = false)
+        public static string Enqueue<T>(this IQueue<WorkItemData> queue, T workItemData,
+            bool includeProgressReporting = false)
         {
-            string id = Guid.NewGuid().ToString("N");
-            string json = queue.Serializer.SerializeToString(workItemData);
-            queue.Enqueue(new WorkItemData { Data = json, WorkItemId = id, Type = typeof(T).AssemblyQualifiedName, SendProgressReports = includeProgressReporting });
+            var id = Guid.NewGuid().ToString("N");
+            var json = queue.Serializer.SerializeToString(workItemData);
+            queue.Enqueue(new WorkItemData
+            {
+                Data = json,
+                WorkItemId = id,
+                Type = typeof (T).AssemblyQualifiedName,
+                SendProgressReports = includeProgressReporting
+            });
 
             return id;
         }

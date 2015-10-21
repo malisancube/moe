@@ -8,11 +8,15 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.IO;
-using System.Threading.Tasks;
-
 namespace System.Net
 {
+    #region References
+
+    using IO;
+    using Threading.Tasks;
+
+    #endregion
+
     /// <summary>Extension methods for working with WebRequest asynchronously.</summary>
     public static class WebRequestExtensions
     {
@@ -33,7 +37,8 @@ namespace System.Net
         {
             if (webRequest == null) throw new ArgumentNullException("webRequest");
             return Task<Stream>.Factory.FromAsync(
-                webRequest.BeginGetRequestStream, webRequest.EndGetRequestStream, webRequest /* object state for debugging */);
+                webRequest.BeginGetRequestStream, webRequest.EndGetRequestStream, webRequest
+                /* object state for debugging */);
         }
 
         /// <summary>Creates a Task that respresents downloading all of the data from a WebRequest.</summary>
@@ -42,10 +47,10 @@ namespace System.Net
         public static Task<byte[]> DownloadDataAsync(this WebRequest webRequest)
         {
             // Asynchronously get the response.  When that's done, asynchronously read the contents.
-            return webRequest.GetResponseAsync().ContinueWith(response =>
-            {
-                return response.Result.GetResponseStream().ReadAllBytesAsync();
-            }).Unwrap();
+            return
+                webRequest.GetResponseAsync()
+                    .ContinueWith(response => { return response.Result.GetResponseStream().ReadAllBytesAsync(); })
+                    .Unwrap();
         }
     }
 }

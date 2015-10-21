@@ -1,16 +1,19 @@
 ﻿namespace Aims.Core
 {
+    #region References
+
     using System;
     using System.Collections.Generic;
     using System.Data.Entity;
-    using System.Data.Entity.Infrastructure;
     using System.Diagnostics;
     using System.Globalization;
     using System.Linq;
     using System.Linq.Expressions;
     using System.Threading;
     using System.Threading.Tasks;
-    using Aims.Models;
+    using Models;
+
+    #endregion
 
     /// <summary>
     ///     The entity repository.
@@ -29,6 +32,7 @@
         ///     The cache client.
         /// </summary>
         private readonly ICacheClient CacheClient;
+
         /// <summary>
         ///     The enable caching.
         /// </summary>
@@ -36,18 +40,12 @@
 
         public Database Database
         {
-            get
-            {
-                return this.entitiesContext.Database;
-            }
+            get { return entitiesContext.Database; }
         }
 
         public DbContext DbContext
         {
-            get
-            {
-                return this.entitiesContext;
-            }
+            get { return entitiesContext; }
         }
 
         /// <summary>
@@ -74,7 +72,7 @@
             }
 
             this.entitiesContext = entitiesContext;
-            this.CacheClient = cacheClient;
+            CacheClient = cacheClient;
         }
 
         /// <summary>
@@ -86,20 +84,20 @@
         public virtual IQueryable<T> GetAll()
         {
             IQueryable<T> all = null;
-            if (this.enableCaching)
+            if (enableCaching)
             {
-                var items = this.CacheClient.Get<List<T>>(this.GetScopedCacheKey(typeof(List<T>).Name)); 
+                var items = CacheClient.Get<List<T>>(GetScopedCacheKey(typeof (List<T>).Name));
                 if (items == null)
                 {
-                    all = this.entitiesContext.Set<T>();
-                    this.CacheClient.Set<List<T>>(this.GetScopedCacheKey(typeof(List<T>).Name), all.ToList());
+                    all = entitiesContext.Set<T>();
+                    CacheClient.Set(GetScopedCacheKey(typeof (List<T>).Name), all.ToList());
                     return all;
                 }
 
                 return items.AsQueryable();
             }
 
-            all = this.entitiesContext.Set<T>();
+            all = entitiesContext.Set<T>();
             return all;
         }
 
@@ -114,7 +112,7 @@
         /// </returns>
         public virtual IQueryable<T> AllIncluding(params Expression<Func<T, object>>[] includeProperties)
         {
-            IQueryable<T> query = this.GetAll();
+            var query = GetAll();
             return includeProperties.Aggregate(query, (current, includeProperty) => current.Include(includeProperty));
         }
 
@@ -129,7 +127,7 @@
         /// </returns>
         public T GetSingle(Guid id)
         {
-            return this.GetAll().FirstOrDefault(x => x.Id == id);
+            return GetAll().FirstOrDefault(x => x.Id == id);
         }
 
         /// <summary>
@@ -143,7 +141,7 @@
         /// </returns>
         public async Task<T> GetSingleAsync(Guid id)
         {
-            return await this.GetAll().FirstOrDefaultAsync(x => x.Id == id);
+            return await GetAll().FirstOrDefaultAsync(x => x.Id == id);
         }
 
         /// <summary>
@@ -157,7 +155,7 @@
         /// </returns>
         public virtual IQueryable<T> FindBy(Expression<Func<T, bool>> predicate)
         {
-            return this.GetAll().Where(predicate);
+            return GetAll().Where(predicate);
         }
 
         /// <summary>
@@ -171,7 +169,7 @@
         /// </returns>
         public bool Exists(Guid id)
         {
-            return this.GetAll().Any(x => x.Id == id);
+            return GetAll().Any(x => x.Id == id);
         }
 
         /// <summary>
@@ -185,7 +183,7 @@
         /// </returns>
         public async Task<bool> ExistsAsync(Guid id)
         {
-            return await this.GetAll().AnyAsync(x => x.Id == id);
+            return await GetAll().AnyAsync(x => x.Id == id);
         }
 
         /// <summary>
@@ -205,9 +203,10 @@
         /// <returns>
         ///     The <see cref="Task" />.
         /// </returns>
-        public virtual async Task<PaginatedList<T>> Paginate<TKey>(int pageIndex, int pageSize, Expression<Func<T, TKey>> keySelector)
+        public virtual async Task<PaginatedList<T>> Paginate<TKey>(int pageIndex, int pageSize,
+            Expression<Func<T, TKey>> keySelector)
         {
-            return await this.Paginate(pageIndex, pageSize, keySelector, null);
+            return await Paginate(pageIndex, pageSize, keySelector, null);
         }
 
         /// <summary>
@@ -234,13 +233,13 @@
         ///     The <see cref="Task" />.
         /// </returns>
         public virtual async Task<PaginatedList<T>> Paginate<TKey>(
-            int pageIndex, 
-            int pageSize, 
-            Expression<Func<T, TKey>> keySelector, 
-            Expression<Func<T, bool>> predicate, 
+            int pageIndex,
+            int pageSize,
+            Expression<Func<T, TKey>> keySelector,
+            Expression<Func<T, bool>> predicate,
             params Expression<Func<T, object>>[] includeProperties)
         {
-            IQueryable<T> query = this.AllIncluding(includeProperties).OrderBy(keySelector);
+            IQueryable<T> query = AllIncluding(includeProperties).OrderBy(keySelector);
 
             query = (predicate == null) ? query : query.Where(predicate);
 
@@ -256,7 +255,7 @@
         /// <param name="addToCache"></param>
         public virtual void Add(T entity, bool addToCache = false)
         {
-            this.entitiesContext.Set<T>().Add(entity);
+            entitiesContext.Set<T>().Add(entity);
             InvalidateCache(entity);
             if (addToCache && CacheClient != null)
                 CacheClient.Set(GetScopedCacheKey(GetId(entity)), entity);
@@ -267,7 +266,7 @@
             var list = entities.ToList();
             foreach (var entity in list)
             {
-                this.entitiesContext.Set<T>().Add(entity);
+                entitiesContext.Set<T>().Add(entity);
                 InvalidateCache(entity);
                 if (addToCache && CacheClient != null)
                     CacheClient.Set(GetScopedCacheKey(GetId(entity)), entity);
@@ -288,17 +287,19 @@
         /// <param name="locatorMap">
         ///     The locator map.
         /// </param>
-        public virtual void Edit(T entity, Expression<Func<T, bool>> predicate, params Expression<Func<T, object>>[] includeProperties)
+        public virtual void Edit(T entity, Expression<Func<T, bool>> predicate,
+            params Expression<Func<T, object>>[] includeProperties)
         {
-            DbEntityEntry<T> entry = this.entitiesContext.Entry(entity);
+            var entry = entitiesContext.Entry(entity);
             if (entry.State == EntityState.Detached)
             {
-                IQueryable<T> set = includeProperties.Aggregate(this.entitiesContext.Set<T>().Where(predicate), (current, includeProperty) => current.Include(includeProperty));
-                T attachedEntity = set.SingleOrDefault(predicate); // You need to have access to key
+                var set = includeProperties.Aggregate(entitiesContext.Set<T>().Where(predicate),
+                    (current, includeProperty) => current.Include(includeProperty));
+                var attachedEntity = set.SingleOrDefault(predicate); // You need to have access to key
 
                 if (set != null)
                 {
-                    DbEntityEntry<T> attachedEntry = this.entitiesContext.Entry(attachedEntity);
+                    var attachedEntry = entitiesContext.Entry(attachedEntity);
                     attachedEntry.CurrentValues.SetValues(entity);
                 }
                 else
@@ -306,10 +307,10 @@
                     entry.State = EntityState.Modified; // This should attach entity
                 }
 
-                this.entitiesContext.SaveChanges();
+                entitiesContext.SaveChanges();
             }
 
-            this.InvalidateCache(entity);
+            InvalidateCache(entity);
             if (enableCaching && CacheClient != null)
                 CacheClient.Set(GetScopedCacheKey(GetId(entity)), entity);
         }
@@ -322,10 +323,10 @@
         /// </param>
         public virtual void Delete(T entity)
         {
-            DbEntityEntry<T> entry = this.entitiesContext.Entry(entity);
+            var entry = entitiesContext.Entry(entity);
             entry.State = EntityState.Deleted;
             if (enableCaching && CacheClient != null)
-                this.InvalidateCache(entity);
+                InvalidateCache(entity);
         }
 
         /// <summary>
@@ -336,11 +337,11 @@
         /// </param>
         public virtual void DeleteGraph(T entity)
         {
-            DbSet<T> dbSet = this.entitiesContext.Set<T>();
+            var dbSet = entitiesContext.Set<T>();
             dbSet.Attach(entity);
             dbSet.Remove(entity);
             if (enableCaching && CacheClient != null)
-                this.InvalidateCache(entity);
+                InvalidateCache(entity);
         }
 
         /// <summary>
@@ -351,7 +352,7 @@
         /// </returns>
         public virtual async Task SaveAsync()
         {
-            await this.entitiesContext.SaveChangesAsync();
+            await entitiesContext.SaveChangesAsync();
         }
 
         /// <summary>
@@ -365,9 +366,9 @@
         /// </returns>
         public virtual async Task SaveAsync(CancellationToken cancellationToken)
         {
-            await this.entitiesContext.SaveChangesAsync(cancellationToken);
+            await entitiesContext.SaveChangesAsync(cancellationToken);
             if (enableCaching && CacheClient != null)
-                this.InvalidateCache(null);
+                InvalidateCache(null);
         }
 
         /// <summary>
@@ -375,9 +376,9 @@
         /// </summary>
         public void Save()
         {
-            this.entitiesContext.SaveChanges();
+            entitiesContext.SaveChanges();
             if (enableCaching && CacheClient != null)
-                this.InvalidateCache(null);
+                InvalidateCache(null);
         }
 
         /// <summary>
@@ -394,13 +395,13 @@
         /// </returns>
         public T GetByIdCached(Guid id, bool usePrimary = false)
         {
-            string key = this.GetScopedCacheKey(id);
-            var item = (T)this.CacheClient.Get<T>(key);
+            var key = GetScopedCacheKey(id);
+            var item = CacheClient.Get<T>(key);
             if (item == null)
             {
-                item = this.GetSingle(id);
+                item = GetSingle(id);
                 Debug.WriteLine(string.Format("Cache Miss: {0}", key));
-                this.CacheClient.Set(GetScopedCacheKey(id), item);
+                CacheClient.Set(GetScopedCacheKey(id), item);
             }
 
             Debug.WriteLine(string.Format("Cache Hit: {0}", key));
@@ -421,13 +422,13 @@
         /// </returns>
         public async Task<T> GetByIdCachedAsync(Guid id, bool usePrimary = false)
         {
-            string key = this.GetScopedCacheKey(id);
-            var item = (T)this.CacheClient.Get<T>(key);
+            var key = GetScopedCacheKey(id);
+            var item = CacheClient.Get<T>(key);
             if (item == null)
             {
-                item = await this.GetSingleAsync(id);
+                item = await GetSingleAsync(id);
                 Debug.WriteLine(string.Format("Cache Miss: {0}", key));
-                this.CacheClient.Set(GetScopedCacheKey(id), item);
+                CacheClient.Set(GetScopedCacheKey(id), item);
             }
             Debug.WriteLine(string.Format("Cache Hit: {0}", key));
             return item;
@@ -441,20 +442,20 @@
         /// </param>
         public void InvalidateCache(T entity)
         {
-            if (!this.enableCaching)
+            if (!enableCaching)
             {
                 return;
             }
 
-            if (this.CacheClient == null)
+            if (CacheClient == null)
             {
                 return;
             }
 
-            this.CacheClient.Remove(this.GetScopedCacheKey(typeof(List<T>).Name));
+            CacheClient.Remove(GetScopedCacheKey(typeof (List<T>).Name));
             if (entity != null)
             {
-                this.CacheClient.Remove(this.GetScopedCacheKey(entity.Id));
+                CacheClient.Remove(GetScopedCacheKey(entity.Id));
             }
         }
 
@@ -469,12 +470,12 @@
         /// </returns>
         public string GetScopedCacheKey(object cacheKey)
         {
-            return string.Concat(typeof(T).Name.ToLower(CultureInfo.InvariantCulture), "-", cacheKey.ToString());
+            return string.Concat(typeof (T).Name.ToLower(CultureInfo.InvariantCulture), "-", cacheKey.ToString());
         }
 
         public void UseCaching(bool enabled)
         {
-            this.enableCaching = enabled;
+            enableCaching = enabled;
         }
     }
 }

@@ -1,7 +1,10 @@
-﻿
-namespace Aims.Core.DateTimeExtensions
+﻿namespace Aims.Core.DateTimeExtensions
 {
+    #region References
+
     using System;
+
+    #endregion
 
     public static class DateTimeExtensions
     {
@@ -37,7 +40,7 @@ namespace Aims.Core.DateTimeExtensions
 
         public static string ToApproximateAgeString(this DateTime fromDate)
         {
-            AgeSpan age = GetAge(fromDate);
+            var age = GetAge(fromDate);
             if (Math.Abs(age.TotalMinutes) <= 1d)
             {
                 return age.TotalSeconds > 0 ? "Just now" : "Right now";
@@ -68,13 +71,13 @@ namespace Aims.Core.DateTimeExtensions
 
         public static string ToAgeString(this DateTime fromDate, DateTime toDate, int maxSpans)
         {
-            AgeSpan age = GetAge(fromDate, toDate);
+            var age = GetAge(fromDate, toDate);
             return age.ToString(maxSpans, false);
         }
 
         public static string ToAgeString(this DateTime fromDate, DateTime toDate, int maxSpans, bool shortForm)
         {
-            AgeSpan age = GetAge(fromDate, toDate);
+            var age = GetAge(fromDate, toDate);
             return age.ToString(maxSpans, shortForm);
         }
 
@@ -90,7 +93,7 @@ namespace Aims.Core.DateTimeExtensions
 
         public static int ToEpoch(this DateTime fromDate)
         {
-            long utc = (fromDate.ToUniversalTime().Ticks - EPOCH_TICKS) / TimeSpan.TicksPerSecond;
+            var utc = (fromDate.ToUniversalTime().Ticks - EPOCH_TICKS)/TimeSpan.TicksPerSecond;
             return Convert.ToInt32(utc);
         }
 
@@ -108,12 +111,12 @@ namespace Aims.Core.DateTimeExtensions
 
         public static DateTime ToDateTime(this int secondsSinceEpoch)
         {
-            return new DateTime(EPOCH_TICKS + (secondsSinceEpoch * TimeSpan.TicksPerSecond));
+            return new DateTime(EPOCH_TICKS + (secondsSinceEpoch*TimeSpan.TicksPerSecond));
         }
 
         public static DateTime ToDateTime(this double milliSecondsSinceEpoch)
         {
-            return new DateTime(EPOCH_TICKS + ((long)milliSecondsSinceEpoch * TimeSpan.TicksPerMillisecond));
+            return new DateTime(EPOCH_TICKS + ((long) milliSecondsSinceEpoch*TimeSpan.TicksPerMillisecond));
         }
 
         public static DateTime ChangeMillisecond(this DateTime date, int millisecond)
@@ -186,9 +189,10 @@ namespace Aims.Core.DateTimeExtensions
             return date.AddYears(year - date.Year);
         }
 
-        public static DateTime Change(this DateTime date, int? year = null, int? month = null, int? day = null, int? hour = null, int? minute = null, int? second = null)
+        public static DateTime Change(this DateTime date, int? year = null, int? month = null, int? day = null,
+            int? hour = null, int? minute = null, int? second = null)
         {
-            DateTime result = date;
+            var result = date;
 
             if (year.HasValue)
             {
@@ -265,13 +269,13 @@ namespace Aims.Core.DateTimeExtensions
 
         public static DateTime StartOfWeek(this DateTime date, DayOfWeek startOfWeek = DayOfWeek.Sunday)
         {
-            int diff = date.DayOfWeek - startOfWeek;
+            var diff = date.DayOfWeek - startOfWeek;
             if (diff < 0)
             {
                 diff += 7;
             }
 
-            return date.Date.AddDays(-1 * diff);
+            return date.Date.AddDays(-1*diff);
         }
 
         public static DateTime EndOfWeek(this DateTime date, DayOfWeek startOfWeek = DayOfWeek.Sunday)
@@ -301,18 +305,18 @@ namespace Aims.Core.DateTimeExtensions
 
         public static DateTime Floor(this DateTime date, TimeSpan interval)
         {
-            return date.AddTicks(-(date.Ticks % interval.Ticks));
+            return date.AddTicks(-(date.Ticks%interval.Ticks));
         }
 
         public static DateTime Ceiling(this DateTime date, TimeSpan interval)
         {
-            return date.AddTicks(interval.Ticks - (date.Ticks % interval.Ticks));
+            return date.AddTicks(interval.Ticks - (date.Ticks%interval.Ticks));
         }
 
         public static DateTime Round(this DateTime date, TimeSpan roundingInterval)
         {
-            long halfIntervalTicks = (roundingInterval.Ticks + 1) >> 1;
-            return date.AddTicks(halfIntervalTicks - ((date.Ticks + halfIntervalTicks) % roundingInterval.Ticks));
+            var halfIntervalTicks = (roundingInterval.Ticks + 1) >> 1;
+            return date.AddTicks(halfIntervalTicks - ((date.Ticks + halfIntervalTicks)%roundingInterval.Ticks));
         }
 
         public static DateTime NextSecond(this DateTime date)
@@ -392,7 +396,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Value cannot be less than 0.", "value");
             }
 
-            return date.AddTicks(value * -1);
+            return date.AddTicks(value*-1);
         }
 
         public static DateTime SubtractMilliseconds(this DateTime date, double value)
@@ -402,7 +406,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Value cannot be less than 0.", "value");
             }
 
-            return date.AddMilliseconds(value * -1);
+            return date.AddMilliseconds(value*-1);
         }
 
         public static DateTime SubtractSeconds(this DateTime date, double value)
@@ -412,7 +416,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Value cannot be less than 0.", "value");
             }
 
-            return date.AddSeconds(value * -1);
+            return date.AddSeconds(value*-1);
         }
 
         public static DateTime SubtractMinutes(this DateTime date, double value)
@@ -422,7 +426,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Value cannot be less than 0.", "value");
             }
 
-            return date.AddMinutes(value * -1);
+            return date.AddMinutes(value*-1);
         }
 
         public static DateTime SubtractHours(this DateTime date, double value)
@@ -432,7 +436,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Value cannot be less than 0.", "value");
             }
 
-            return date.AddHours(value * -1);
+            return date.AddHours(value*-1);
         }
 
         public static DateTime SubtractDays(this DateTime date, double value)
@@ -442,12 +446,12 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Value cannot be less than 0.", "value");
             }
 
-            return date.AddDays(value * -1);
+            return date.AddDays(value*-1);
         }
 
         public static DateTime AddWeeks(this DateTime date, double value)
         {
-            return date.AddDays(value * 7);
+            return date.AddDays(value*7);
         }
 
         public static DateTime SubtractWeeks(this DateTime date, double value)
@@ -457,7 +461,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Value cannot be less than 0.", "value");
             }
 
-            return date.AddWeeks(value * -1);
+            return date.AddWeeks(value*-1);
         }
 
         public static DateTime SubtractMonths(this DateTime date, int months)
@@ -467,7 +471,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Months cannot be less than 0.", "months");
             }
 
-            return date.AddMonths(months * -1);
+            return date.AddMonths(months*-1);
         }
 
         public static DateTime SubtractYears(this DateTime date, int value)
@@ -477,7 +481,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Value cannot be less than 0.", "value");
             }
 
-            return date.AddYears(value * -1);
+            return date.AddYears(value*-1);
         }
     }
 }

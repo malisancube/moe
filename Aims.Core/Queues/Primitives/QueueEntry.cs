@@ -1,8 +1,11 @@
-﻿
-namespace Aims.Queues
+﻿namespace Aims.Queues
 {
+    #region References
+
     using System;
     using System.Threading.Tasks;
+
+    #endregion
 
     public class QueueEntry<T> : IDisposable
         where T : class
@@ -13,9 +16,9 @@ namespace Aims.Queues
 
         public QueueEntry(string id, T value, IQueue<T> queue)
         {
-            this.Id = id;
-            this.Value = value;
-            this._queue = queue;
+            Id = id;
+            Value = value;
+            _queue = queue;
         }
 
         public string Id { get; private set; }
@@ -24,25 +27,25 @@ namespace Aims.Queues
 
         public void Complete()
         {
-            if (this._isCompleted)
+            if (_isCompleted)
             {
                 return;
             }
 
-            this._isCompleted = true;
-            this._queue.Complete(this.Id);
+            _isCompleted = true;
+            _queue.Complete(Id);
         }
 
         public void Abandon()
         {
-            this._queue.Abandon(this.Id);
+            _queue.Abandon(Id);
         }
 
         public virtual void Dispose()
         {
-            if (!this._isCompleted)
+            if (!_isCompleted)
             {
-                this.Abandon();
+                Abandon();
             }
         }
     }
@@ -56,9 +59,9 @@ namespace Aims.Queues
 
         public QueueEntry2(string id, T value, IQueue2<T> queue)
         {
-            this.Id = id;
-            this.Value = value;
-            this._queue = queue;
+            Id = id;
+            Value = value;
+            _queue = queue;
         }
 
         public string Id { get; private set; }
@@ -67,25 +70,25 @@ namespace Aims.Queues
 
         public async Task CompleteAsync()
         {
-            if (this._isCompleted)
+            if (_isCompleted)
             {
                 return;
             }
 
-            this._isCompleted = true;
-            await this._queue.CompleteAsync(this.Id);
+            _isCompleted = true;
+            await _queue.CompleteAsync(Id);
         }
 
         public async Task AbandonAsync()
         {
-            await this._queue.AbandonAsync(this.Id);
+            await _queue.AbandonAsync(Id);
         }
 
         public virtual void Dispose()
         {
-            if (!this._isCompleted)
+            if (!_isCompleted)
             {
-                this.AbandonAsync().Wait();
+                AbandonAsync().Wait();
             }
         }
     }

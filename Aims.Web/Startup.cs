@@ -1,14 +1,21 @@
-﻿using Aims.Core.Mail;
-using Aims.Storage;
+﻿#region References
+
 using Aims.Web;
 using Microsoft.Owin;
-using Owin;
-using RazorSharpEmail;
 
-[assembly: OwinStartup(typeof(Aims.Web.Startup))]
+#endregion
+
+[assembly: OwinStartup(typeof (Startup))]
+
 namespace Aims.Web
 {
-    public partial class Startup
+    #region References
+
+    using Owin;
+
+    #endregion
+
+    public class Startup
     {
         public void Configuration(IAppBuilder app)
         {

@@ -8,24 +8,30 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Runtime.CompilerServices;
-
 namespace System.Threading
 {
+    #region References
+
+    using Collections.Concurrent;
+    using Collections.Generic;
+    using Diagnostics;
+    using Linq;
+    using Runtime.CompilerServices;
+
+    #endregion
+
     /// <summary>Provides a reduction variable for aggregating data across multiple threads involved in a computation.</summary>
     /// <typeparam name="T">Specifies the type of the data being aggregated.</typeparam>
     [DebuggerDisplay("Count={_values.Count}")]
-    [DebuggerTypeProxy(typeof(ReductionVariable_DebugView<>))]
+    [DebuggerTypeProxy(typeof (ReductionVariable_DebugView<>))]
     public sealed class ReductionVariable<T>
     {
         /// <summary>The factory used to initialize a value on a thread.</summary>
         private readonly Func<T> _seedFactory;
+
         /// <summary>Thread-local storage for each thread's value.</summary>
         private readonly ThreadLocal<StrongBox<T>> _threadLocal;
+
         /// <summary>The list of all thread-local values for later enumeration.</summary>
         private readonly ConcurrentQueue<StrongBox<T>> _values = new ConcurrentQueue<StrongBox<T>>();
 
@@ -37,8 +43,8 @@ namespace System.Threading
 
         /// <summary>Initializes the instances.</summary>
         /// <param name="seedFactory">
-        /// The function invoked to provide the initial value for a thread.  
-        /// If null, the default value of T will be used as the seed.
+        ///     The function invoked to provide the initial value for a thread.
+        ///     If null, the default value of T will be used as the seed.
         /// </param>
         public ReductionVariable(Func<T> seedFactory) : this()
         {
@@ -62,7 +68,10 @@ namespace System.Threading
         }
 
         /// <summary>Gets the values for all of the threads that have used this instance.</summary>
-        public IEnumerable<T> Values { get { return _values.Select(s => s.Value); } }
+        public IEnumerable<T> Values
+        {
+            get { return _values.Select(s => s.Value); }
+        }
 
         /// <summary>Applies an accumulator function over the values in this variable.</summary>
         /// <param name="function">An accumulator function to be invoked on each value.</param>
@@ -73,8 +82,8 @@ namespace System.Threading
         }
 
         /// <summary>
-        /// Applies an accumulator function over the values in this variable.
-        /// The specified seed is used as the initial accumulator value.
+        ///     Applies an accumulator function over the values in this variable.
+        ///     The specified seed is used as the initial accumulator value.
         /// </summary>
         /// <param name="seed"></param>
         /// <param name="function">An accumulator function to be invoked on each value.</param>
@@ -89,7 +98,7 @@ namespace System.Threading
     /// <typeparam name="T">Specifies the type of the data being aggregated.</typeparam>
     internal sealed class ReductionVariable_DebugView<T>
     {
-        private ReductionVariable<T> _variable;
+        private readonly ReductionVariable<T> _variable;
 
         public ReductionVariable_DebugView(ReductionVariable<T> variable)
         {
@@ -97,7 +106,10 @@ namespace System.Threading
         }
 
         [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
-        public T[] Values { get { return _variable.Values.ToArray(); } }
+        public T[] Values
+        {
+            get { return _variable.Values.ToArray(); }
+        }
     }
 }
 

@@ -6,6 +6,7 @@
 //
 //--------------------------------------------------------------------------
 
+
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
 namespace System.Threading.Tasks
@@ -23,7 +24,8 @@ namespace System.Threading.Tasks
             if (waitHandle == null) throw new ArgumentNullException("waitHandle");
 
             var tcs = new TaskCompletionSource<object>();
-            var rwh = ThreadPool.RegisterWaitForSingleObject(waitHandle, delegate { tcs.TrySetResult(null); }, null, -1, true);
+            var rwh = ThreadPool.RegisterWaitForSingleObject(waitHandle, delegate { tcs.TrySetResult(null); }, null, -1,
+                true);
             var t = tcs.Task;
             t.ContinueWith(_ => rwh.Unregister(null), TaskContinuationOptions.ExecuteSynchronously);
             return t;

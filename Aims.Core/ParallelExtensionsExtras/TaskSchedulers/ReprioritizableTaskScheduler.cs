@@ -8,11 +8,15 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Linq;
-
 namespace System.Threading.Tasks.Schedulers
 {
+    #region References
+
+    using Collections.Generic;
+    using Linq;
+
+    #endregion
+
     /// <summary>Provides a task scheduler that supports reprioritizing previously queued tasks.</summary>
     public sealed class ReprioritizableTaskScheduler : TaskScheduler
     {
@@ -85,7 +89,7 @@ namespace System.Threading.Tasks.Schedulers
                 }
                 else return;
             }
-            base.TryExecuteTask(t);
+            TryExecuteTask(t);
         }
 
         /// <summary>Executes the specified task inline.</summary>
@@ -101,7 +105,7 @@ namespace System.Threading.Tasks.Schedulers
         /// <returns>An enumerable of the tasks currently queued to the scheduler.</returns>
         protected override IEnumerable<Task> GetScheduledTasks()
         {
-            bool lockTaken = false;
+            var lockTaken = false;
             try
             {
                 Monitor.TryEnter(_tasks, ref lockTaken);

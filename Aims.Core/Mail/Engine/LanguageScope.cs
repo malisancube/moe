@@ -1,8 +1,11 @@
-
 namespace RazorSharpEmail
 {
+    #region References
+
     using System;
     using System.Globalization;
+
+    #endregion
 
     public class LanguageScope : IDisposable
     {
@@ -27,23 +30,16 @@ namespace RazorSharpEmail
 
         private static string DefaultLanguage { get; set; }
 
-        [ThreadStatic]
-        private static string _currentLanguage;
+        [ThreadStatic] private static string _currentLanguage;
 
         public static CultureInfo CurrentCulture
         {
-            get
-            {
-                return CurrentLanguage != null ? CultureInfo.GetCultureInfo(CurrentLanguage) : null;
-            }
+            get { return CurrentLanguage != null ? CultureInfo.GetCultureInfo(CurrentLanguage) : null; }
         }
 
         public static string CurrentLanguage
         {
-            get
-            {
-                return _currentLanguage ?? DefaultLanguage;
-            }
+            get { return _currentLanguage ?? DefaultLanguage; }
         }
 
         public LanguageScope(string language)
@@ -53,20 +49,20 @@ namespace RazorSharpEmail
                 throw new ArgumentNullException("language");
             }
 
-            this._languageForThisScopeInstance = language;
-            this._previousLanguageForThisScopeInstance = _currentLanguage;
-            _currentLanguage = this._languageForThisScopeInstance;
+            _languageForThisScopeInstance = language;
+            _previousLanguageForThisScopeInstance = _currentLanguage;
+            _currentLanguage = _languageForThisScopeInstance;
         }
 
         public void Dispose()
         {
-            if (this._languageForThisScopeInstance == null)
+            if (_languageForThisScopeInstance == null)
             {
                 // we weren't initialized properly
                 return;
             }
 
-            _currentLanguage = this._previousLanguageForThisScopeInstance;
+            _currentLanguage = _previousLanguageForThisScopeInstance;
         }
     }
 }

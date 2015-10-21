@@ -8,22 +8,28 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Diagnostics;
-
 namespace System.Collections.Concurrent
 {
+    #region References
+
+    using Diagnostics;
+    using Generic;
+
+    #endregion
+
     /// <summary>Provides a thread-safe object pool.</summary>
     /// <typeparam name="T">Specifies the type of the elements stored in the pool.</typeparam>
     [DebuggerDisplay("Count={Count}")]
-    [DebuggerTypeProxy(typeof(IProducerConsumerCollection_DebugView<>))]
+    [DebuggerTypeProxy(typeof (IProducerConsumerCollection_DebugView<>))]
     public sealed class ObjectPool<T> : ProducerConsumerCollectionBase<T>
     {
         private readonly Func<T> _generator;
 
         /// <summary>Initializes an instance of the ObjectPool class.</summary>
         /// <param name="generator">The function used to create items when no items exist in the pool.</param>
-        public ObjectPool(Func<T> generator) : this(generator, new ConcurrentQueue<T>()) { }
+        public ObjectPool(Func<T> generator) : this(generator, new ConcurrentQueue<T>())
+        {
+        }
 
         /// <summary>Initializes an instance of the ObjectPool class.</summary>
         /// <param name="generator">The function used to create items when no items exist in the pool.</param>
@@ -37,7 +43,10 @@ namespace System.Collections.Concurrent
 
         /// <summary>Adds the provided item into the pool.</summary>
         /// <param name="item">The item to be added.</param>
-        public void PutObject(T item) { base.TryAdd(item); }
+        public void PutObject(T item)
+        {
+            base.TryAdd(item);
+        }
 
         /// <summary>Gets an item from the pool.</summary>
         /// <returns>The removed or created item.</returns>

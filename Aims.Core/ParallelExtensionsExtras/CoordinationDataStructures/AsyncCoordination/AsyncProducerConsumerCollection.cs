@@ -8,23 +8,30 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Concurrent;
-using System.Diagnostics;
-using System.Threading.Tasks;
-
 namespace System.Threading.Async
 {
+    #region References
+
+    using Collections.Concurrent;
+    using Diagnostics;
+    using Tasks;
+
+    #endregion
+
     /// <summary>Provides an asynchronous producer/consumer collection.</summary>
     [DebuggerDisplay("Count={CurrentCount}")]
     public sealed class AsyncProducerConsumerCollection<T> : IDisposable
     {
         /// <summary>Asynchronous semaphore used to keep track of asynchronous work.</summary>
         private AsyncSemaphore _semaphore = new AsyncSemaphore();
+
         /// <summary>The data stored in the collection.</summary>
-        private IProducerConsumerCollection<T> _collection;
+        private readonly IProducerConsumerCollection<T> _collection;
 
         /// <summary>Initializes the asynchronous producer/consumer collection to store data in a first-in-first-out (FIFO) order.</summary>
-        public AsyncProducerConsumerCollection() : this(new ConcurrentQueue<T>()) { }
+        public AsyncProducerConsumerCollection() : this(new ConcurrentQueue<T>())
+        {
+        }
 
         /// <summary>Initializes the asynchronous producer/consumer collection.</summary>
         /// <param name="collection">The underlying collection to use to store data.</param>
@@ -55,7 +62,10 @@ namespace System.Threading.Async
         }
 
         /// <summary>Gets the number of elements in the collection.</summary>
-        public int Count { get { return _collection.Count; } }
+        public int Count
+        {
+            get { return _collection.Count; }
+        }
 
         /// <summary>Disposes of the collection.</summary>
         public void Dispose()

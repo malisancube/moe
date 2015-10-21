@@ -8,12 +8,16 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-
 namespace System.Linq
 {
+    #region References
+
+    using Collections.Concurrent;
+    using Collections.Generic;
+    using Threading.Tasks;
+
+    #endregion
+
     /// <summary>Extension methods for Parallel LINQ.</summary>
     public static class ParallelLinqExtensions
     {
@@ -35,28 +39,29 @@ namespace System.Linq
             // then merge those at the end.
             return source.Aggregate(
                 () => new SortedTopN<TKey, TSource>(count, comparer),
-
                 (accum, item) =>
                 {
                     accum.Add(keySelector(item), item);
                     return accum;
                 },
-
                 (accum1, accum2) =>
                 {
                     foreach (var item in accum2) accum1.Add(item);
                     return accum1;
                 },
-
-                (accum) => accum.Values);
+                accum => accum.Values);
         }
 
         /// <summary>A comparer that comparers using the inverse of the default comparer.</summary>
         /// <typeparam name="T">Specifies the type being compared.</typeparam>
         private class DescendingDefaultComparer<T> : IComparer<T>
         {
-            private static Comparer<T> _defaultComparer = Comparer<T>.Default;
-            public int Compare(T x, T y) { return _defaultComparer.Compare(y, x); }
+            private static readonly Comparer<T> _defaultComparer = Comparer<T>.Default;
+
+            public int Compare(T x, T y)
+            {
+                return _defaultComparer.Compare(y, x);
+            }
         }
 
         /// <summary>Implements a map-reduce operation.</summary>

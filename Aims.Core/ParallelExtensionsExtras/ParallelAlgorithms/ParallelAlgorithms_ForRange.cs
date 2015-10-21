@@ -8,21 +8,26 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Concurrent;
-using System.Threading.Tasks;
-
 namespace System.Threading.Algorithms
 {
+    #region References
+
+    using Collections.Concurrent;
+    using Tasks;
+
+    #endregion
+
     public static partial class ParallelAlgorithms
     {
         #region Int32, No Options
+
         /// <summary>Executes a for loop over ranges in which iterations may run in parallel. </summary>
         /// <param name="fromInclusive">The start index, inclusive.</param>
         /// <param name="toExclusive">The end index, exclusive.</param>
         /// <param name="body">The delegate that is invoked once per range.</param>
         /// <returns>A ParallelLoopResult structure that contains information on what portion of the loop completed.</returns>
         public static ParallelLoopResult ForRange(
-            int fromInclusive, int toExclusive, 
+            int fromInclusive, int toExclusive,
             Action<int, int> body)
         {
             return ForRange(fromInclusive, toExclusive, s_defaultParallelOptions, body);
@@ -56,9 +61,11 @@ namespace System.Threading.Algorithms
             return ForRange(fromInclusive, toExclusive, s_defaultParallelOptions,
                 localInit, body, localFinally);
         }
+
         #endregion
 
         #region Int64, No Options
+
         /// <summary>Executes a for loop over ranges in which iterations may run in parallel. </summary>
         /// <param name="fromInclusive">The start index, inclusive.</param>
         /// <param name="toExclusive">The end index, exclusive.</param>
@@ -99,9 +106,11 @@ namespace System.Threading.Algorithms
             return ForRange(fromInclusive, toExclusive, s_defaultParallelOptions,
                 localInit, body, localFinally);
         }
+
         #endregion
 
         #region Int32, Parallel Options
+
         /// <summary>Executes a for loop over ranges in which iterations may run in parallel. </summary>
         /// <param name="fromInclusive">The start index, inclusive.</param>
         /// <param name="toExclusive">The end index, exclusive.</param>
@@ -116,10 +125,8 @@ namespace System.Threading.Algorithms
             if (parallelOptions == null) throw new ArgumentNullException("parallelOptions");
             if (body == null) throw new ArgumentNullException("body");
 
-            return Parallel.ForEach(Partitioner.Create(fromInclusive, toExclusive), parallelOptions, range =>
-            {
-                body(range.Item1, range.Item2);
-            });
+            return Parallel.ForEach(Partitioner.Create(fromInclusive, toExclusive), parallelOptions,
+                range => { body(range.Item1, range.Item2); });
         }
 
         /// <summary>Executes a for loop over ranges in which iterations may run in parallel. </summary>
@@ -136,10 +143,8 @@ namespace System.Threading.Algorithms
             if (parallelOptions == null) throw new ArgumentNullException("parallelOptions");
             if (body == null) throw new ArgumentNullException("body");
 
-            return Parallel.ForEach(Partitioner.Create(fromInclusive, toExclusive), parallelOptions, (range, loopState) =>
-            {
-                body(range.Item1, range.Item2, loopState);
-            });
+            return Parallel.ForEach(Partitioner.Create(fromInclusive, toExclusive), parallelOptions,
+                (range, loopState) => { body(range.Item1, range.Item2, loopState); });
         }
 
         /// <summary>Executes a for loop over ranges in which iterations may run in parallel. </summary>
@@ -162,14 +167,14 @@ namespace System.Threading.Algorithms
             if (body == null) throw new ArgumentNullException("body");
             if (localFinally == null) throw new ArgumentNullException("localFinally");
 
-            return Parallel.ForEach(Partitioner.Create(fromInclusive, toExclusive), parallelOptions, localInit, (range, loopState, x) =>
-            {
-                return body(range.Item1, range.Item2, loopState, x);
-            }, localFinally);
+            return Parallel.ForEach(Partitioner.Create(fromInclusive, toExclusive), parallelOptions, localInit,
+                (range, loopState, x) => { return body(range.Item1, range.Item2, loopState, x); }, localFinally);
         }
+
         #endregion
 
         #region Int64, Parallel Options
+
         /// <summary>Executes a for loop over ranges in which iterations may run in parallel. </summary>
         /// <param name="fromInclusive">The start index, inclusive.</param>
         /// <param name="toExclusive">The end index, exclusive.</param>
@@ -184,10 +189,8 @@ namespace System.Threading.Algorithms
             if (parallelOptions == null) throw new ArgumentNullException("parallelOptions");
             if (body == null) throw new ArgumentNullException("body");
 
-            return Parallel.ForEach(Partitioner.Create(fromInclusive, toExclusive), parallelOptions, range =>
-            {
-                body(range.Item1, range.Item2);
-            });
+            return Parallel.ForEach(Partitioner.Create(fromInclusive, toExclusive), parallelOptions,
+                range => { body(range.Item1, range.Item2); });
         }
 
         /// <summary>Executes a for loop over ranges in which iterations may run in parallel. </summary>
@@ -204,10 +207,8 @@ namespace System.Threading.Algorithms
             if (parallelOptions == null) throw new ArgumentNullException("parallelOptions");
             if (body == null) throw new ArgumentNullException("body");
 
-            return Parallel.ForEach(Partitioner.Create(fromInclusive, toExclusive), parallelOptions, (range, loopState) =>
-            {
-                body(range.Item1, range.Item2, loopState);
-            });
+            return Parallel.ForEach(Partitioner.Create(fromInclusive, toExclusive), parallelOptions,
+                (range, loopState) => { body(range.Item1, range.Item2, loopState); });
         }
 
         /// <summary>Executes a for loop over ranges in which iterations may run in parallel. </summary>
@@ -230,11 +231,10 @@ namespace System.Threading.Algorithms
             if (body == null) throw new ArgumentNullException("body");
             if (localFinally == null) throw new ArgumentNullException("localFinally");
 
-            return Parallel.ForEach(Partitioner.Create(fromInclusive, toExclusive), parallelOptions, localInit, (range, loopState, x) =>
-            {
-                return body(range.Item1, range.Item2, loopState, x);
-            }, localFinally);
+            return Parallel.ForEach(Partitioner.Create(fromInclusive, toExclusive), parallelOptions, localInit,
+                (range, loopState, x) => { return body(range.Item1, range.Item2, loopState, x); }, localFinally);
         }
+
         #endregion
     }
 }

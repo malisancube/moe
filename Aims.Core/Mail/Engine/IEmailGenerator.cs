@@ -1,7 +1,10 @@
-
 namespace RazorSharpEmail
 {
+    #region References
+
     using System.Net.Mail;
+
+    #endregion
 
     public interface IEmailGenerator
     {

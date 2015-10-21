@@ -8,9 +8,6 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Concurrent.Partitioners;
-using System.Collections.Generic;
-
 namespace System.Threading
 {
     /// <summary>Extension methods for CancellationToken.</summary>
@@ -25,7 +22,7 @@ namespace System.Threading
         }
 
         /// <summary>
-        /// Creates a CancellationTokenSource that will be canceled when the specified token has cancellation requested.
+        ///     Creates a CancellationTokenSource that will be canceled when the specified token has cancellation requested.
         /// </summary>
         /// <param name="token">The token.</param>
         /// <returns>The created CancellationTokenSource.</returns>

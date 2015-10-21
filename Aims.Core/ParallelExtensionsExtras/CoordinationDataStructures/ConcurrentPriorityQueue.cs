@@ -8,26 +8,35 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Diagnostics;
-
 namespace System.Collections.Concurrent
 {
+    #region References
+
+    using Diagnostics;
+    using Generic;
+
+    #endregion
+
     /// <summary>Provides a thread-safe priority queue data structure.</summary>
     /// <typeparam name="TKey">Specifies the type of keys used to prioritize values.</typeparam>
     /// <typeparam name="TValue">Specifies the type of elements in the queue.</typeparam>
     [DebuggerDisplay("Count={Count}")]
     public class ConcurrentPriorityQueue<TKey, TValue> :
-        IProducerConsumerCollection<KeyValuePair<TKey,TValue>> 
+        IProducerConsumerCollection<KeyValuePair<TKey, TValue>>
         where TKey : IComparable<TKey>
     {
         private readonly object _syncLock = new object();
         private readonly MinBinaryHeap _minHeap = new MinBinaryHeap();
 
         /// <summary>Initializes a new instance of the ConcurrentPriorityQueue class.</summary>
-        public ConcurrentPriorityQueue() {}
+        public ConcurrentPriorityQueue()
+        {
+        }
 
-        /// <summary>Initializes a new instance of the ConcurrentPriorityQueue class that contains elements copied from the specified collection.</summary>
+        /// <summary>
+        ///     Initializes a new instance of the ConcurrentPriorityQueue class that contains elements copied from the
+        ///     specified collection.
+        /// </summary>
         /// <param name="collection">The collection whose elements are copied to the new ConcurrentPriorityQueue.</param>
         public ConcurrentPriorityQueue(IEnumerable<KeyValuePair<TKey, TValue>> collection)
         {
@@ -52,11 +61,11 @@ namespace System.Collections.Concurrent
 
         /// <summary>Attempts to remove and return the next prioritized item in the queue.</summary>
         /// <param name="result">
-        /// When this method returns, if the operation was successful, result contains the object removed. If
-        /// no object was available to be removed, the value is unspecified.
+        ///     When this method returns, if the operation was successful, result contains the object removed. If
+        ///     no object was available to be removed, the value is unspecified.
         /// </param>
         /// <returns>
-        /// true if an element was removed and returned from the queue succesfully; otherwise, false.
+        ///     true if an element was removed and returned from the queue succesfully; otherwise, false.
         /// </returns>
         public bool TryDequeue(out KeyValuePair<TKey, TValue> result)
         {
@@ -74,11 +83,11 @@ namespace System.Collections.Concurrent
 
         /// <summary>Attempts to return the next prioritized item in the queue.</summary>
         /// <param name="result">
-        /// When this method returns, if the operation was successful, result contains the object.
-        /// The queue was not modified by the operation.
+        ///     When this method returns, if the operation was successful, result contains the object.
+        ///     The queue was not modified by the operation.
         /// </param>
         /// <returns>
-        /// true if an element was returned from the queue succesfully; otherwise, false.
+        ///     true if an element was returned from the queue succesfully; otherwise, false.
         /// </returns>
         public bool TryPeek(out KeyValuePair<TKey, TValue> result)
         {
@@ -95,10 +104,16 @@ namespace System.Collections.Concurrent
         }
 
         /// <summary>Empties the queue.</summary>
-        public void Clear() { lock(_syncLock) _minHeap.Clear(); }
+        public void Clear()
+        {
+            lock (_syncLock) _minHeap.Clear();
+        }
 
         /// <summary>Gets whether the queue is empty.</summary>
-        public bool IsEmpty { get { return Count == 0; } }
+        public bool IsEmpty
+        {
+            get { return Count == 0; }
+        }
 
         /// <summary>Gets the number of elements contained in the queue.</summary>
         public int Count
@@ -108,10 +123,10 @@ namespace System.Collections.Concurrent
 
         /// <summary>Copies the elements of the collection to an array, starting at a particular array index.</summary>
         /// <param name="array">
-        /// The one-dimensional array that is the destination of the elements copied from the queue.
+        ///     The one-dimensional array that is the destination of the elements copied from the queue.
         /// </param>
         /// <param name="index">
-        /// The zero-based index in array at which copying begins.
+        ///     The zero-based index in array at which copying begins.
         /// </param>
         /// <remarks>The elements will not be copied to the array in any guaranteed order.</remarks>
         public void CopyTo(KeyValuePair<TKey, TValue>[] array, int index)
@@ -127,7 +142,7 @@ namespace System.Collections.Concurrent
             {
                 var clonedHeap = new MinBinaryHeap(_minHeap);
                 var result = new KeyValuePair<TKey, TValue>[_minHeap.Count];
-                for (int i = 0; i < result.Length; i++)
+                for (var i = 0; i < result.Length; i++)
                 {
                     result[i] = clonedHeap.Remove();
                 }
@@ -138,7 +153,7 @@ namespace System.Collections.Concurrent
         /// <summary>Attempts to add an item in the queue.</summary>
         /// <param name="item">The key/value pair to be added.</param>
         /// <returns>
-        /// true if the pair was added; otherwise, false.
+        ///     true if the pair was added; otherwise, false.
         /// </returns>
         bool IProducerConsumerCollection<KeyValuePair<TKey, TValue>>.TryAdd(KeyValuePair<TKey, TValue> item)
         {
@@ -148,11 +163,11 @@ namespace System.Collections.Concurrent
 
         /// <summary>Attempts to remove and return the next prioritized item in the queue.</summary>
         /// <param name="item">
-        /// When this method returns, if the operation was successful, result contains the object removed. If
-        /// no object was available to be removed, the value is unspecified.
+        ///     When this method returns, if the operation was successful, result contains the object removed. If
+        ///     no object was available to be removed, the value is unspecified.
         /// </param>
         /// <returns>
-        /// true if an element was removed and returned from the queue succesfully; otherwise, false.
+        ///     true if an element was removed and returned from the queue succesfully; otherwise, false.
         /// </returns>
         bool IProducerConsumerCollection<KeyValuePair<TKey, TValue>>.TryTake(out KeyValuePair<TKey, TValue> item)
         {
@@ -162,41 +177,50 @@ namespace System.Collections.Concurrent
         /// <summary>Returns an enumerator that iterates through the collection.</summary>
         /// <returns>An enumerator for the contents of the queue.</returns>
         /// <remarks>
-        /// The enumeration represents a moment-in-time snapshot of the contents of the queue. It does not
-        /// reflect any updates to the collection after GetEnumerator was called. The enumerator is safe to
-        /// use concurrently with reads from and writes to the queue.
+        ///     The enumeration represents a moment-in-time snapshot of the contents of the queue. It does not
+        ///     reflect any updates to the collection after GetEnumerator was called. The enumerator is safe to
+        ///     use concurrently with reads from and writes to the queue.
         /// </remarks>
         public IEnumerator<KeyValuePair<TKey, TValue>> GetEnumerator()
         {
             var arr = ToArray();
-            return ((IEnumerable<KeyValuePair<TKey, TValue>>)arr).GetEnumerator();
+            return ((IEnumerable<KeyValuePair<TKey, TValue>>) arr).GetEnumerator();
         }
 
         /// <summary>Returns an enumerator that iterates through a collection.</summary>
         /// <returns>An IEnumerator that can be used to iterate through the collection.</returns>
-        IEnumerator IEnumerable.GetEnumerator() { return GetEnumerator(); }
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
 
         /// <summary>Copies the elements of the collection to an array, starting at a particular array index.</summary>
         /// <param name="array">
-        /// The one-dimensional array that is the destination of the elements copied from the queue.
+        ///     The one-dimensional array that is the destination of the elements copied from the queue.
         /// </param>
         /// <param name="index">
-        /// The zero-based index in array at which copying begins.
+        ///     The zero-based index in array at which copying begins.
         /// </param>
         void ICollection.CopyTo(Array array, int index)
         {
-            lock (_syncLock) ((ICollection)_minHeap.Items).CopyTo(array, index);
+            lock (_syncLock) ((ICollection) _minHeap.Items).CopyTo(array, index);
         }
 
         /// <summary>
-        /// Gets a value indicating whether access to the ICollection is synchronized with the SyncRoot.
+        ///     Gets a value indicating whether access to the ICollection is synchronized with the SyncRoot.
         /// </summary>
-        bool ICollection.IsSynchronized { get { return true; } }
+        bool ICollection.IsSynchronized
+        {
+            get { return true; }
+        }
 
         /// <summary>
-        /// Gets an object that can be used to synchronize access to the collection.
+        ///     Gets an object that can be used to synchronize access to the collection.
         /// </summary>
-        object ICollection.SyncRoot { get { return _syncLock; } }
+        object ICollection.SyncRoot
+        {
+            get { return _syncLock; }
+        }
 
         /// <summary>Implements a binary heap that prioritizes smaller values.</summary>
         private sealed class MinBinaryHeap
@@ -218,7 +242,10 @@ namespace System.Collections.Concurrent
             }
 
             /// <summary>Empties the heap.</summary>
-            public void Clear() { _items.Clear(); }
+            public void Clear()
+            {
+                _items.Clear();
+            }
 
             /// <summary>Adds an item to the heap.</summary>
             public void Insert(TKey key, TValue value)
@@ -228,11 +255,11 @@ namespace System.Collections.Concurrent
             }
 
             /// <summary>Adds an item to the heap.</summary>
-            public void Insert(KeyValuePair<TKey,TValue> entry)
+            public void Insert(KeyValuePair<TKey, TValue> entry)
             {
                 // Add the item to the list, making sure to keep track of where it was added.
                 _items.Add(entry);
-                int pos = _items.Count - 1;
+                var pos = _items.Count - 1;
 
                 // If the new item is the only item, we're done.
                 if (pos == 0) return;
@@ -242,7 +269,7 @@ namespace System.Collections.Concurrent
                 while (pos > 0)
                 {
                     // Get the next position to check
-                    int nextPos = (pos-1) / 2;
+                    var nextPos = (pos - 1)/2;
 
                     // Extract the entry at the next position
                     var toCheck = _items[nextPos];
@@ -274,7 +301,7 @@ namespace System.Collections.Concurrent
             {
                 // Get the first item and save it for later (this is what will be returned).
                 if (_items.Count == 0) throw new InvalidOperationException("The heap is empty.");
-                KeyValuePair<TKey, TValue> toReturn = _items[0];
+                var toReturn = _items[0];
 
                 // Remove the first item if there will only be 0 or 1 items left after doing so.  
                 if (_items.Count <= 2) _items.RemoveAt(0);
@@ -292,8 +319,8 @@ namespace System.Collections.Concurrent
                     while (true)
                     {
                         // Get the positions of the node's children
-                        int leftChildPos = 2 * current + 1;
-                        int rightChildPos = leftChildPos + 1;
+                        var leftChildPos = 2*current + 1;
+                        var rightChildPos = leftChildPos + 1;
 
                         // Should we swap with the left child?
                         if (leftChildPos < _items.Count)
@@ -338,9 +365,15 @@ namespace System.Collections.Concurrent
             }
 
             /// <summary>Gets the number of objects stored in the heap.</summary>
-            public int Count { get { return _items.Count; } }
+            public int Count
+            {
+                get { return _items.Count; }
+            }
 
-            internal List<KeyValuePair<TKey, TValue>> Items { get { return _items; } }
+            internal List<KeyValuePair<TKey, TValue>> Items
+            {
+                get { return _items; }
+            }
         }
     }
 }

@@ -8,17 +8,21 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-
 namespace System.Threading.Tasks.Schedulers
 {
+    #region References
+
+    using Collections.Concurrent;
+    using Collections.Generic;
+    using Diagnostics;
+    using Linq;
+
+    #endregion
+
     /// <summary>
-    /// Provides a TaskScheduler that provides control over priorities, fairness, and the underlying threads utilized.
+    ///     Provides a TaskScheduler that provides control over priorities, fairness, and the underlying threads utilized.
     /// </summary>
-    [DebuggerTypeProxy(typeof(QueuedTaskSchedulerDebugView))]
+    [DebuggerTypeProxy(typeof (QueuedTaskSchedulerDebugView))]
     [DebuggerDisplay("Id={Id}, Queues={DebugQueueCount}, ScheduledTasks = {DebugTaskCount}")]
     public sealed class QueuedTaskScheduler : TaskScheduler, IDisposable
     {
@@ -26,7 +30,7 @@ namespace System.Threading.Tasks.Schedulers
         private class QueuedTaskSchedulerDebugView
         {
             /// <summary>The scheduler.</summary>
-            private QueuedTaskScheduler _scheduler;
+            private readonly QueuedTaskScheduler _scheduler;
 
             /// <summary>Initializes the debug view.</summary>
             /// <param name="scheduler">The scheduler.</param>
@@ -41,9 +45,9 @@ namespace System.Threading.Tasks.Schedulers
             {
                 get
                 {
-                    var tasks = (_scheduler._targetScheduler != null) ?
-                        (IEnumerable<Task>)_scheduler._nonthreadsafeTaskQueue :
-                        (IEnumerable<Task>)_scheduler._blockingTaskQueue;
+                    var tasks = (_scheduler._targetScheduler != null)
+                        ? _scheduler._nonthreadsafeTaskQueue
+                        : (IEnumerable<Task>) _scheduler._blockingTaskQueue;
                     return tasks.Where(t => t != null).ToList();
                 }
             }
@@ -53,7 +57,7 @@ namespace System.Threading.Tasks.Schedulers
             {
                 get
                 {
-                    List<TaskScheduler> queues = new List<TaskScheduler>();
+                    var queues = new List<TaskScheduler>();
                     foreach (var group in _scheduler._queueGroups) queues.AddRange(group.Value);
                     return queues;
                 }
@@ -61,19 +65,22 @@ namespace System.Threading.Tasks.Schedulers
         }
 
         /// <summary>
-        /// A sorted list of round-robin queue lists.  Tasks with the smallest priority value
-        /// are preferred.  Priority groups are round-robin'd through in order of priority.
+        ///     A sorted list of round-robin queue lists.  Tasks with the smallest priority value
+        ///     are preferred.  Priority groups are round-robin'd through in order of priority.
         /// </summary>
         private readonly SortedList<int, QueueGroup> _queueGroups = new SortedList<int, QueueGroup>();
+
         /// <summary>Cancellation token used for disposal.</summary>
         private readonly CancellationTokenSource _disposeCancellation = new CancellationTokenSource();
+
         /// <summary>
-        /// The maximum allowed concurrency level of this scheduler.  If custom threads are
-        /// used, this represents the number of created threads.
+        ///     The maximum allowed concurrency level of this scheduler.  If custom threads are
+        ///     used, this represents the number of created threads.
         /// </summary>
         private readonly int _concurrencyLevel;
+
         /// <summary>Whether we're processing tasks on the current thread.</summary>
-        private static ThreadLocal<bool> _taskProcessingThread = new ThreadLocal<bool>();
+        private static readonly ThreadLocal<bool> _taskProcessingThread = new ThreadLocal<bool>();
 
         // ***
         // *** For when using a target scheduler
@@ -81,10 +88,12 @@ namespace System.Threading.Tasks.Schedulers
 
         /// <summary>The scheduler onto which actual work is scheduled.</summary>
         private readonly TaskScheduler _targetScheduler;
+
         /// <summary>The queue of tasks to process when using an underlying target scheduler.</summary>
         private readonly Queue<Task> _nonthreadsafeTaskQueue;
+
         /// <summary>The number of Tasks that have been queued or that are running whiel using an underlying scheduler.</summary>
-        private int _delegatesQueuedOrRunning = 0;
+        private int _delegatesQueuedOrRunning;
 
         // ***
         // *** For when using our own threads
@@ -92,17 +101,22 @@ namespace System.Threading.Tasks.Schedulers
 
         /// <summary>The threads used by the scheduler to process work.</summary>
         private readonly Thread[] _threads;
+
         /// <summary>The collection of tasks to be executed on our custom threads.</summary>
         private readonly BlockingCollection<Task> _blockingTaskQueue;
 
         // ***
 
         /// <summary>Initializes the scheduler.</summary>
-        public QueuedTaskScheduler() : this(TaskScheduler.Default, 0) { }
+        public QueuedTaskScheduler() : this(Default, 0)
+        {
+        }
 
         /// <summary>Initializes the scheduler.</summary>
         /// <param name="targetScheduler">The target underlying scheduler onto which this sceduler's work is queued.</param>
-        public QueuedTaskScheduler(TaskScheduler targetScheduler) : this(targetScheduler, 0) { }
+        public QueuedTaskScheduler(TaskScheduler targetScheduler) : this(targetScheduler, 0)
+        {
+        }
 
         /// <summary>Initializes the scheduler.</summary>
         /// <param name="targetScheduler">The target underlying scheduler onto which this sceduler's work is queued.</param>
@@ -123,7 +137,7 @@ namespace System.Threading.Tasks.Schedulers
             // If 0, use the number of logical processors.  But make sure whatever value we pick
             // is not greater than the degree of parallelism allowed by the underlying scheduler.
             _concurrencyLevel = maxConcurrencyLevel != 0 ? maxConcurrencyLevel : Environment.ProcessorCount;
-            if (targetScheduler.MaximumConcurrencyLevel > 0 && 
+            if (targetScheduler.MaximumConcurrencyLevel > 0 &&
                 targetScheduler.MaximumConcurrencyLevel < _concurrencyLevel)
             {
                 _concurrencyLevel = targetScheduler.MaximumConcurrencyLevel;
@@ -132,12 +146,18 @@ namespace System.Threading.Tasks.Schedulers
 
         /// <summary>Initializes the scheduler.</summary>
         /// <param name="threadCount">The number of threads to create and use for processing work items.</param>
-        public QueuedTaskScheduler(int threadCount) : this(threadCount, String.Empty, false, ThreadPriority.Normal, ApartmentState.MTA, 0, null, null) { }
+        public QueuedTaskScheduler(int threadCount)
+            : this(threadCount, String.Empty, false, ThreadPriority.Normal, ApartmentState.MTA, 0, null, null)
+        {
+        }
 
         /// <summary>Initializes the scheduler.</summary>
         /// <param name="threadCount">The number of threads to create and use for processing work items.</param>
         /// <param name="threadName">The name to use for each of the created threads.</param>
-        /// <param name="useForegroundThreads">A Boolean value that indicates whether to use foreground threads instead of background.</param>
+        /// <param name="useForegroundThreads">
+        ///     A Boolean value that indicates whether to use foreground threads instead of
+        ///     background.
+        /// </param>
         /// <param name="threadPriority">The priority to assign to each thread.</param>
         /// <param name="threadApartmentState">The apartment state to use for each thread.</param>
         /// <param name="threadMaxStackSize">The stack size to use for each thread.</param>
@@ -156,7 +176,7 @@ namespace System.Threading.Tasks.Schedulers
             // Validates arguments (some validation is left up to the Thread type itself).
             // If the thread count is 0, default to the number of logical processors.
             if (threadCount < 0) throw new ArgumentOutOfRangeException("concurrencyLevel");
-            else if (threadCount == 0) _concurrencyLevel = Environment.ProcessorCount;
+            if (threadCount == 0) _concurrencyLevel = Environment.ProcessorCount;
             else _concurrencyLevel = threadCount;
 
             // Initialize the queue used for storing tasks
@@ -164,12 +184,12 @@ namespace System.Threading.Tasks.Schedulers
 
             // Create all of the threads
             _threads = new Thread[threadCount];
-            for (int i = 0; i < threadCount; i++)
+            for (var i = 0; i < threadCount; i++)
             {
                 _threads[i] = new Thread(() => ThreadBasedDispatchLoop(threadInit, threadFinally), threadMaxStackSize)
                 {
                     Priority = threadPriority,
-                    IsBackground = !useForegroundThreads,
+                    IsBackground = !useForegroundThreads
                 };
                 if (threadName != null) _threads[i].Name = threadName + " (" + i + ")";
                 _threads[i].SetApartmentState(threadApartmentState);
@@ -233,7 +253,9 @@ namespace System.Threading.Tasks.Schedulers
                         }
                     }
                 }
-                catch (OperationCanceledException) { }
+                catch (OperationCanceledException)
+                {
+                }
             }
             finally
             {
@@ -248,7 +270,7 @@ namespace System.Threading.Tasks.Schedulers
         {
             get
             {
-                int count = 0;
+                var count = 0;
                 foreach (var group in _queueGroups) count += group.Value.Count;
                 return count;
             }
@@ -259,8 +281,9 @@ namespace System.Threading.Tasks.Schedulers
         {
             get
             {
-                return (_targetScheduler != null ? 
-                    (IEnumerable<Task>)_nonthreadsafeTaskQueue : (IEnumerable<Task>)_blockingTaskQueue)
+                return (_targetScheduler != null
+                    ? _nonthreadsafeTaskQueue
+                    : (IEnumerable<Task>) _blockingTaskQueue)
                     .Where(t => t != null).Count();
             }
         }
@@ -268,8 +291,8 @@ namespace System.Threading.Tasks.Schedulers
         /// <summary>Find the next task that should be executed, based on priorities and fairness and the like.</summary>
         /// <param name="targetTask">The found task, or null if none was found.</param>
         /// <param name="queueForTargetTask">
-        /// The scheduler associated with the found task.  Due to security checks inside of TPL,  
-        /// this scheduler needs to be used to execute that task.
+        ///     The scheduler associated with the found task.  Due to security checks inside of TPL,
+        ///     this scheduler needs to be used to execute that task.
         /// </param>
         private void FindNextTask_NeedsLock(out Task targetTask, out QueuedTaskSchedulerQueue queueForTargetTask)
         {
@@ -285,7 +308,7 @@ namespace System.Threading.Tasks.Schedulers
                 // Within each group, iterate through the queues in a round-robin
                 // fashion.  Every time we iterate again and successfully find a task, 
                 // we'll start in the next location in the group.
-                foreach (int i in queues.CreateSearchOrder())
+                foreach (var i in queues.CreateSearchOrder())
                 {
                     queueForTargetTask = queues[i];
                     var items = queueForTargetTask._workItems;
@@ -296,7 +319,7 @@ namespace System.Threading.Tasks.Schedulers
                         {
                             RemoveQueue_NeedsLock(queueForTargetTask);
                         }
-                        queues.NextQueueIndex = (queues.NextQueueIndex + 1) % queueGroup.Value.Count;
+                        queues.NextQueueIndex = (queues.NextQueueIndex + 1)%queueGroup.Value.Count;
                         return;
                     }
                 }
@@ -324,7 +347,7 @@ namespace System.Threading.Tasks.Schedulers
                 // Queue the task and check whether we should launch a processing
                 // task (noting it if we do, so that other threads don't result
                 // in queueing up too many).
-                bool launchTask = false;
+                var launchTask = false;
                 lock (_nonthreadsafeTaskQueue)
                 {
                     _nonthreadsafeTaskQueue.Enqueue(task);
@@ -345,13 +368,13 @@ namespace System.Threading.Tasks.Schedulers
         }
 
         /// <summary>
-        /// Process tasks one at a time in the best order.  
-        /// This should be run in a Task generated by QueueTask.
-        /// It's been separated out into its own method to show up better in Parallel Tasks.
+        ///     Process tasks one at a time in the best order.
+        ///     This should be run in a Task generated by QueueTask.
+        ///     It's been separated out into its own method to show up better in Parallel Tasks.
         /// </summary>
         private void ProcessPrioritizedAndBatchedTasks()
         {
-            bool continueProcessing = true;
+            var continueProcessing = true;
             while (!_disposeCancellation.IsCancellationRequested && continueProcessing)
             {
                 try
@@ -407,7 +430,10 @@ namespace System.Threading.Tasks.Schedulers
         }
 
         /// <summary>Notifies the pool that there's a new item to be executed in one of the round-robin queues.</summary>
-        private void NotifyNewWorkItem() { QueueTask(null); }
+        private void NotifyNewWorkItem()
+        {
+            QueueTask(null);
+        }
 
         /// <summary>Tries to execute a task synchronously on the current thread.</summary>
         /// <param name="task">The task to execute.</param>
@@ -431,15 +457,15 @@ namespace System.Threading.Tasks.Schedulers
                 // for tasks in other sub-schedulers
                 return _blockingTaskQueue.Where(t => t != null).ToList();
             }
-            // otherwise get them from the non-blocking queue...
-            else
-            {
-                return _nonthreadsafeTaskQueue.Where(t => t != null).ToList();
-            }
+                // otherwise get them from the non-blocking queue...
+            return _nonthreadsafeTaskQueue.Where(t => t != null).ToList();
         }
 
         /// <summary>Gets the maximum concurrency level to use when processing tasks.</summary>
-        public override int MaximumConcurrencyLevel { get { return _concurrencyLevel; } }
+        public override int MaximumConcurrencyLevel
+        {
+            get { return _concurrencyLevel; }
+        }
 
         /// <summary>Initiates shutdown of the scheduler.</summary>
         public void Dispose()
@@ -449,7 +475,10 @@ namespace System.Threading.Tasks.Schedulers
 
         /// <summary>Creates and activates a new scheduling queue for this scheduler.</summary>
         /// <returns>The newly created and activated queue at priority 0.</returns>
-        public TaskScheduler ActivateNewQueue() { return ActivateNewQueue(0); }
+        public TaskScheduler ActivateNewQueue()
+        {
+            return ActivateNewQueue(0);
+        }
 
         /// <summary>Creates and activates a new scheduling queue for this scheduler.</summary>
         /// <param name="priority">The priority level for the new queue.</param>
@@ -481,7 +510,7 @@ namespace System.Threading.Tasks.Schedulers
         {
             // Find the group that contains the queue and the queue's index within the group
             var queueGroup = _queueGroups[queue._priority];
-            int index = queueGroup.IndexOf(queue);
+            var index = queueGroup.IndexOf(queue);
 
             // We're about to remove the queue, so adjust the index of the next
             // round-robin starting location if it'll be affected by the removal
@@ -495,20 +524,20 @@ namespace System.Threading.Tasks.Schedulers
         private class QueueGroup : List<QueuedTaskSchedulerQueue>
         {
             /// <summary>The starting index for the next round-robin traversal.</summary>
-            public int NextQueueIndex = 0;
+            public int NextQueueIndex;
 
             /// <summary>Creates a search order through this group.</summary>
             /// <returns>An enumerable of indices for this group.</returns>
             public IEnumerable<int> CreateSearchOrder()
             {
-                for (int i = NextQueueIndex; i < Count; i++) yield return i;
-                for (int i = 0; i < NextQueueIndex; i++) yield return i;
+                for (var i = NextQueueIndex; i < Count; i++) yield return i;
+                for (var i = 0; i < NextQueueIndex; i++) yield return i;
             }
         }
 
         /// <summary>Provides a scheduling queue associatd with a QueuedTaskScheduler.</summary>
         [DebuggerDisplay("QueuePriority = {_priority}, WaitingTasks = {WaitingTasks}")]
-        [DebuggerTypeProxy(typeof(QueuedTaskSchedulerQueueDebugView))]
+        [DebuggerTypeProxy(typeof (QueuedTaskSchedulerQueueDebugView))]
         private sealed class QueuedTaskSchedulerQueue : TaskScheduler, IDisposable
         {
             /// <summary>A debug view for the queue.</summary>
@@ -526,23 +555,41 @@ namespace System.Threading.Tasks.Schedulers
                 }
 
                 /// <summary>Gets the priority of this queue in its associated scheduler.</summary>
-                public int Priority { get { return _queue._priority; } }
+                public int Priority
+                {
+                    get { return _queue._priority; }
+                }
+
                 /// <summary>Gets the ID of this scheduler.</summary>
-                public int Id { get { return _queue.Id; } }
+                public int Id
+                {
+                    get { return _queue.Id; }
+                }
+
                 /// <summary>Gets all of the tasks scheduled to this queue.</summary>
-                public IEnumerable<Task> ScheduledTasks { get { return _queue.GetScheduledTasks(); } }
+                public IEnumerable<Task> ScheduledTasks
+                {
+                    get { return _queue.GetScheduledTasks(); }
+                }
+
                 /// <summary>Gets the QueuedTaskScheduler with which this queue is associated.</summary>
-                public QueuedTaskScheduler AssociatedScheduler { get { return _queue._pool; } }
+                public QueuedTaskScheduler AssociatedScheduler
+                {
+                    get { return _queue._pool; }
+                }
             }
 
             /// <summary>The scheduler with which this pool is associated.</summary>
             private readonly QueuedTaskScheduler _pool;
+
             /// <summary>The work items stored in this queue.</summary>
             internal readonly Queue<Task> _workItems;
+
             /// <summary>Whether this queue has been disposed.</summary>
             internal bool _disposed;
+
             /// <summary>Gets the priority for this queue.</summary>
-            internal int _priority;
+            internal readonly int _priority;
 
             /// <summary>Initializes the queue.</summary>
             /// <param name="priority">The priority associated with this queue.</param>
@@ -555,11 +602,17 @@ namespace System.Threading.Tasks.Schedulers
             }
 
             /// <summary>Gets the number of tasks waiting in this scheduler.</summary>
-            internal int WaitingTasks { get { return _workItems.Count; } }
+            internal int WaitingTasks
+            {
+                get { return _workItems.Count; }
+            }
 
             /// <summary>Gets the tasks scheduled to this scheduler.</summary>
             /// <returns>An enumerable of all tasks queued to this scheduler.</returns>
-            protected override IEnumerable<Task> GetScheduledTasks() { return _workItems.ToList(); }
+            protected override IEnumerable<Task> GetScheduledTasks()
+            {
+                return _workItems.ToList();
+            }
 
             /// <summary>Queues a task to the scheduler.</summary>
             /// <param name="task">The task to be queued.</param>
@@ -586,10 +639,16 @@ namespace System.Threading.Tasks.Schedulers
 
             /// <summary>Runs the specified ask.</summary>
             /// <param name="task">The task to execute.</param>
-            internal void ExecuteTask(Task task) { TryExecuteTask(task); }
+            internal void ExecuteTask(Task task)
+            {
+                TryExecuteTask(task);
+            }
 
             /// <summary>Gets the maximum concurrency level to use when processing tasks.</summary>
-            public override int MaximumConcurrencyLevel { get { return _pool.MaximumConcurrencyLevel; } }
+            public override int MaximumConcurrencyLevel
+            {
+                get { return _pool.MaximumConcurrencyLevel; }
+            }
 
             /// <summary>Signals that the queue should be removed from the scheduler as soon as the queue is empty.</summary>
             public void Dispose()

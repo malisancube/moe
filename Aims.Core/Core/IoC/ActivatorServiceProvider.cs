@@ -1,7 +1,11 @@
-using System;
-
 namespace Aims.Core
 {
+    #region References
+
+    using System;
+
+    #endregion
+
     public class ActivatorServiceProvider : IServiceProvider
     {
         public object GetService(Type serviceType)

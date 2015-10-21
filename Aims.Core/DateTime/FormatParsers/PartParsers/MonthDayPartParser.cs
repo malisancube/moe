@@ -1,10 +1,12 @@
-
-using Aims.Core.DateTimeExtensions;
-
 namespace Aims.Core.FormatParsers.PartParsers
 {
+    #region References
+
     using System;
     using System.Text.RegularExpressions;
+    using DateTimeExtensions;
+
+    #endregion
 
     [Priority(60)]
     public class MonthDayPartParser : IPartParser
@@ -13,20 +15,19 @@ namespace Aims.Core.FormatParsers.PartParsers
 
         public Regex Regex
         {
-            get
-            {
-                return _parser;
-            }
+            get { return _parser; }
         }
 
         public DateTime? Parse(Match match, DateTime now, bool isUpperLimit)
         {
-            int month = int.Parse(match.Groups["month"].Value);
-            int day = int.Parse(match.Groups["day"].Value);
+            var month = int.Parse(match.Groups["month"].Value);
+            var day = int.Parse(match.Groups["day"].Value);
 
             try
             {
-                return isUpperLimit ? now.Date.ChangeMonth(month).ChangeDay(day).EndOfDay() : now.Date.ChangeMonth(month).ChangeDay(day);
+                return isUpperLimit
+                    ? now.Date.ChangeMonth(month).ChangeDay(day).EndOfDay()
+                    : now.Date.ChangeMonth(month).ChangeDay(day);
             }
             catch
             {

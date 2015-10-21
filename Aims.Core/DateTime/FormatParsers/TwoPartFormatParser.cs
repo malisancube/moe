@@ -1,14 +1,14 @@
-﻿
-using Aims.Core.DateTimeExtensions;
-using Aims.Core.FormatParsers.PartParsers;
-
-namespace Aims.Core.FormatParsers
+﻿namespace Aims.Core.FormatParsers
 {
+    #region References
+
     using System;
     using System.Collections.Generic;
     using System.Text.RegularExpressions;
+    using DateTimeExtensions;
+    using PartParsers;
 
-    using Core.FormatParsers.PartParsers;
+    #endregion
 
     [Priority(25)]
     public class TwoPartFormatParser : IFormatParser
@@ -21,15 +21,15 @@ namespace Aims.Core.FormatParsers
 
         public TwoPartFormatParser()
         {
-            this.Parsers = new List<IPartParser>(DateTimeRange.PartParsers);
+            Parsers = new List<IPartParser>(DateTimeRange.PartParsers);
         }
 
         public TwoPartFormatParser(IEnumerable<IPartParser> parsers, bool includeDefaults = false)
         {
-            this.Parsers = new List<IPartParser>(parsers);
+            Parsers = new List<IPartParser>(parsers);
             if (includeDefaults)
             {
-                this.Parsers.AddRange(DateTimeRange.PartParsers);
+                Parsers.AddRange(DateTimeRange.PartParsers);
             }
         }
 
@@ -37,8 +37,8 @@ namespace Aims.Core.FormatParsers
 
         public DateTimeRange Parse(string content, DateTime now)
         {
-            int index = 0;
-            Match begin = _beginRegex.Match(content, index);
+            var index = 0;
+            var begin = _beginRegex.Match(content, index);
             if (!begin.Success)
             {
                 return null;
@@ -47,9 +47,9 @@ namespace Aims.Core.FormatParsers
             index += begin.Length;
 
             DateTime? start = null;
-            foreach (IPartParser parser in this.Parsers)
+            foreach (var parser in Parsers)
             {
-                Match match = parser.Regex.Match(content, index);
+                var match = parser.Regex.Match(content, index);
                 if (!match.Success)
                 {
                     continue;
@@ -65,7 +65,7 @@ namespace Aims.Core.FormatParsers
                 break;
             }
 
-            Match delimiter = _delimiterRegex.Match(content, index);
+            var delimiter = _delimiterRegex.Match(content, index);
             if (!delimiter.Success)
             {
                 return null;
@@ -74,9 +74,9 @@ namespace Aims.Core.FormatParsers
             index += delimiter.Length;
 
             DateTime? end = null;
-            foreach (IPartParser parser in this.Parsers)
+            foreach (var parser in Parsers)
             {
-                Match match = parser.Regex.Match(content, index);
+                var match = parser.Regex.Match(content, index);
                 if (!match.Success)
                 {
                     continue;

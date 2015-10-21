@@ -8,17 +8,20 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Threading;
-using System.Threading.Tasks;
-
 namespace System.Linq
 {
+    #region References
+
+    using Threading.Tasks;
+
+    #endregion
+
     /// <summary>Provides a grouping for common Parallel LINQ options.</summary>
     public sealed class ParallelLinqOptions : ParallelOptions
     {
         private ParallelExecutionMode _executionMode = ParallelExecutionMode.Default;
         private ParallelMergeOptions _mergeOptions = ParallelMergeOptions.Default;
-        private bool _ordered = false;
+        private bool _ordered;
 
         /// <summary>Gets or sets the execution mode.</summary>
         public ParallelExecutionMode ExecutionMode
@@ -27,7 +30,8 @@ namespace System.Linq
             set
             {
                 if (value != ParallelExecutionMode.Default &&
-                    value != ParallelExecutionMode.ForceParallelism) throw new ArgumentOutOfRangeException("ExecutionMode");
+                    value != ParallelExecutionMode.ForceParallelism)
+                    throw new ArgumentOutOfRangeException("ExecutionMode");
                 _executionMode = value;
             }
         }

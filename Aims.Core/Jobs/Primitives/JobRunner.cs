@@ -1,23 +1,25 @@
-﻿
-using Aims.Core;
-using Aims.Utility;
-
-namespace Aims.Jobs
+﻿namespace Aims.Jobs
 {
+    #region References
+
     using System;
     using System.Collections.Generic;
     using System.IO;
     using System.Threading;
     using System.Threading.Tasks;
+    using Core;
     using NLog.Fluent;
+    using Utility;
+
+    #endregion
 
     public class JobRunOptions
     {
         public JobRunOptions()
         {
-            this.IterationLimit = -1;
-            this.InstanceCount = 1;
-            this.RunContinuous = true;
+            IterationLimit = -1;
+            InstanceCount = 1;
+            RunContinuous = true;
         }
 
         public string JobTypeName { get; set; }
@@ -39,19 +41,22 @@ namespace Aims.Jobs
 
     public class JobRunner
     {
-        public static JobResult Run<T>(CancellationToken cancellationToken = default(CancellationToken)) where T : JobBase
+        public static JobResult Run<T>(CancellationToken cancellationToken = default(CancellationToken))
+            where T : JobBase
         {
-            return CreateJobInstance(typeof(T)).Run(cancellationToken);
+            return CreateJobInstance(typeof (T)).Run(cancellationToken);
         }
 
-        public static Task<JobResult> RunAsync(Type jobType, Type serviceProviderType = null, CancellationToken cancellationToken = default(CancellationToken))
+        public static Task<JobResult> RunAsync(Type jobType, Type serviceProviderType = null,
+            CancellationToken cancellationToken = default(CancellationToken))
         {
             return CreateJobInstance(jobType, serviceProviderType).RunAsync(cancellationToken);
         }
 
-        public static void RunUntilEmpty<T>(CancellationToken cancellationToken = default(CancellationToken)) where T : IQueueProcessorJob
+        public static void RunUntilEmpty<T>(CancellationToken cancellationToken = default(CancellationToken))
+            where T : IQueueProcessorJob
         {
-            var jobInstance = CreateJobInstance(typeof(T)) as IQueueProcessorJob;
+            var jobInstance = CreateJobInstance(typeof (T)) as IQueueProcessorJob;
             if (jobInstance == null)
             {
                 throw new ArgumentException("Type T must derive from IQueueProcessorJob.");
@@ -61,23 +66,27 @@ namespace Aims.Jobs
         }
 
         public static Task RunContinuousAsync(
-            Type jobType, 
-            Type serviceProviderType = null, 
-            TimeSpan? interval = null, 
-            int iterationLimit = -1, 
-            int instanceCount = 1, 
+            Type jobType,
+            Type serviceProviderType = null,
+            TimeSpan? interval = null,
+            int iterationLimit = -1,
+            int instanceCount = 1,
             CancellationToken cancellationToken = default(CancellationToken))
         {
             if (instanceCount > 1)
             {
                 var tasks = new List<Task>();
-                for (int i = 0; i < instanceCount; i++)
+                for (var i = 0; i < instanceCount; i++)
                 {
                     tasks.Add(
                         Task.Factory.StartNew(
-                            () => { CreateJobInstance(jobType, serviceProviderType).RunContinuous(interval, iterationLimit, cancellationToken); }, 
-                            cancellationToken, 
-                            TaskCreationOptions.LongRunning, 
+                            () =>
+                            {
+                                CreateJobInstance(jobType, serviceProviderType)
+                                    .RunContinuous(interval, iterationLimit, cancellationToken);
+                            },
+                            cancellationToken,
+                            TaskCreationOptions.LongRunning,
                             TaskScheduler.Default));
                 }
 
@@ -85,18 +94,22 @@ namespace Aims.Jobs
             }
 
             return Task.Factory.StartNew(
-                () => CreateJobInstance(jobType, serviceProviderType).RunContinuous(interval, iterationLimit, cancellationToken), 
-                cancellationToken, 
-                TaskCreationOptions.LongRunning, 
+                () =>
+                    CreateJobInstance(jobType, serviceProviderType)
+                        .RunContinuous(interval, iterationLimit, cancellationToken),
+                cancellationToken,
+                TaskCreationOptions.LongRunning,
                 TaskScheduler.Default);
         }
 
-        public static Task RunContinuousAsync<T>(TimeSpan? interval = null, int iterationLimit = -1, int instanceCount = 1, CancellationToken cancellationToken = default(CancellationToken))
+        public static Task RunContinuousAsync<T>(TimeSpan? interval = null, int iterationLimit = -1,
+            int instanceCount = 1, CancellationToken cancellationToken = default(CancellationToken))
         {
-            return RunContinuousAsync(typeof(T), null, interval, iterationLimit, instanceCount, cancellationToken);
+            return RunContinuousAsync(typeof (T), null, interval, iterationLimit, instanceCount, cancellationToken);
         }
 
-        public static async Task<int> RunAsync(JobRunOptions options, CancellationToken cancellationToken = default(CancellationToken))
+        public static async Task<int> RunAsync(JobRunOptions options,
+            CancellationToken cancellationToken = default(CancellationToken))
         {
             ResolveJobTypes(options);
             if (options.JobType == null)
@@ -104,12 +117,18 @@ namespace Aims.Jobs
                 return -1;
             }
 
-            Log.Info().Message("Starting {0}job type \"{1}\" on machine \"{2}\"...", options.RunContinuous ? "continuous " : String.Empty, options.JobType.Name, Environment.MachineName).Write();
+            Log.Info()
+                .Message("Starting {0}job type \"{1}\" on machine \"{2}\"...",
+                    options.RunContinuous ? "continuous " : String.Empty, options.JobType.Name, Environment.MachineName)
+                .Write();
             WatchForShutdown();
-            CancellationToken linkedToken = CancellationTokenSource.CreateLinkedTokenSource(_cancellationTokenSource.Token, cancellationToken).Token;
+            var linkedToken =
+                CancellationTokenSource.CreateLinkedTokenSource(_cancellationTokenSource.Token, cancellationToken).Token;
             if (options.RunContinuous)
             {
-                await RunContinuousAsync(options.JobType, options.ServiceProviderType, options.Interval, options.IterationLimit, options.InstanceCount, linkedToken);
+                await
+                    RunContinuousAsync(options.JobType, options.ServiceProviderType, options.Interval,
+                        options.IterationLimit, options.InstanceCount, linkedToken);
             }
             else
             {
@@ -123,18 +142,19 @@ namespace Aims.Jobs
         {
             if (options.JobType == null)
             {
-                options.JobType = TypeHelper.ResolveType(options.JobTypeName, typeof(JobBase));
+                options.JobType = TypeHelper.ResolveType(options.JobTypeName, typeof (JobBase));
             }
 
             if (options.ServiceProviderType == null && !string.IsNullOrEmpty(options.ServiceProviderTypeName))
             {
-                options.ServiceProviderType = TypeHelper.ResolveType(options.ServiceProviderTypeName, typeof(IServiceProvider));
+                options.ServiceProviderType = TypeHelper.ResolveType(options.ServiceProviderTypeName,
+                    typeof (IServiceProvider));
             }
         }
 
         public static JobBase CreateJobInstance(string jobTypeName, string serviceProviderTypeName = null)
         {
-            Type jobType = TypeHelper.ResolveType(jobTypeName, typeof(JobBase));
+            var jobType = TypeHelper.ResolveType(jobTypeName, typeof (JobBase));
             if (jobType == null)
             {
                 return null;
@@ -143,7 +163,7 @@ namespace Aims.Jobs
             Type serviceProviderType = null;
             if (!string.IsNullOrEmpty(serviceProviderTypeName))
             {
-                serviceProviderType = TypeHelper.ResolveType(serviceProviderTypeName, typeof(IServiceProvider));
+                serviceProviderType = TypeHelper.ResolveType(serviceProviderTypeName, typeof (IServiceProvider));
                 if (serviceProviderType == null)
                 {
                     return null;
@@ -155,7 +175,7 @@ namespace Aims.Jobs
 
         public static JobBase CreateJobInstance(Type jobType, Type serviceProviderType = null)
         {
-            if (!typeof(JobBase).IsAssignableFrom(jobType))
+            if (!typeof (JobBase).IsAssignableFrom(jobType))
             {
                 Log.Info().Message("Job Type must derive from Job.").Write();
                 return null;
@@ -179,10 +199,10 @@ namespace Aims.Jobs
         private static void WatchForShutdown()
         {
             ShutdownEventCatcher.Shutdown += args =>
-                {
-                    _cancellationTokenSource.Cancel();
-                    Log.Info().Message("Job shutdown event signaled: {0}", args.Reason).Write();
-                };
+            {
+                _cancellationTokenSource.Cancel();
+                Log.Info().Message("Job shutdown event signaled: {0}", args.Reason).Write();
+            };
 
             _webJobsShutdownFile = Environment.GetEnvironmentVariable("WEBJOBS_SHUTDOWN_FILE");
             if (string.IsNullOrEmpty(_webJobsShutdownFile))

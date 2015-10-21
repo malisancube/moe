@@ -8,18 +8,21 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Linq;
-using System.ComponentModel;
-
 namespace System.Threading.Tasks.Schedulers
 {
+    #region References
+
+    using Collections.Concurrent;
+    using Collections.Generic;
+
+    #endregion
+
     /// <summary>Provides a task scheduler that targets a specific SynchronizationContext.</summary>
     public sealed class SynchronizationContextTaskScheduler : TaskScheduler
     {
         /// <summary>The queue of tasks to execute, maintained for debugging purposes.</summary>
         private readonly ConcurrentQueue<Task> _tasks;
+
         /// <summary>The target context under which to execute the queued tasks.</summary>
         private readonly SynchronizationContext _context;
 
@@ -30,8 +33,8 @@ namespace System.Threading.Tasks.Schedulers
         }
 
         /// <summary>
-        /// Initializes an instance of the SynchronizationContextTaskScheduler class
-        /// with the specified SynchronizationContext.
+        ///     Initializes an instance of the SynchronizationContextTaskScheduler class
+        ///     with the specified SynchronizationContext.
         /// </summary>
         /// <param name="context">The SynchronizationContext under which to execute tasks.</param>
         public SynchronizationContextTaskScheduler(SynchronizationContext context)
@@ -70,7 +73,10 @@ namespace System.Threading.Tasks.Schedulers
         }
 
         /// <summary>Gets the maximum concurrency level supported by this scheduler.</summary>
-        public override int MaximumConcurrencyLevel { get { return 1; } }
+        public override int MaximumConcurrencyLevel
+        {
+            get { return 1; }
+        }
     }
 }
 

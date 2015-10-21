@@ -1,8 +1,10 @@
-
-using Aims.Core.Mail.Models;
-
 namespace Aims.Core.Mail
 {
+    #region References
+
+    using Models;
+
+    #endregion
 
     public interface IMailer
     {

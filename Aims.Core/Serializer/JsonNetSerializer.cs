@@ -1,15 +1,12 @@
-﻿
-
-using System.Collections.Generic;
-using System.Reflection;
-using Newtonsoft.Json.Serialization;
-
-namespace Aims.Serializer
+﻿namespace Aims.Serializer
 {
+    #region References
+
     using System;
     using System.Text;
-
     using Newtonsoft.Json;
+
+    #endregion
 
     public class JsonNetSerializer : ISerializer
     {
@@ -17,17 +14,17 @@ namespace Aims.Serializer
 
         public JsonNetSerializer(JsonSerializerSettings settings = null)
         {
-            this._settings = settings ?? new JsonSerializerSettings();
+            _settings = settings ?? new JsonSerializerSettings();
         }
 
         public object Deserialize(byte[] value, Type objectType)
         {
-            return JsonConvert.DeserializeObject(Encoding.UTF8.GetString(value), objectType, this._settings);
+            return JsonConvert.DeserializeObject(Encoding.UTF8.GetString(value), objectType, _settings);
         }
 
         public byte[] Serialize(object value)
         {
-            return Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(value, this._settings));
+            return Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(value, _settings));
         }
     }
 }

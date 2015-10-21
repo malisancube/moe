@@ -1,10 +1,13 @@
-﻿
-namespace Aims.Messaging
+﻿namespace Aims.Messaging
 {
+    #region References
+
     using System;
     using System.Collections.Generic;
     using System.Linq;
     using System.Threading;
+
+    #endregion
 
     public abstract class MessageBusBase : IMessagePublisher, IDisposable
     {
@@ -14,19 +17,20 @@ namespace Aims.Messaging
 
         public MessageBusBase()
         {
-            this._maintenanceTimer = new Timer(this.DoMaintenance, null, TimeSpan.FromMilliseconds(100), TimeSpan.FromMilliseconds(500));
+            _maintenanceTimer = new Timer(DoMaintenance, null, TimeSpan.FromMilliseconds(100),
+                TimeSpan.FromMilliseconds(500));
         }
 
         private readonly object _lock = new object();
 
         private void DoMaintenance(object state)
         {
-            lock (this._lock)
+            lock (_lock)
             {
-                foreach (DelayedMessage message in this._delayedMessages.Where(m => m.SendTime <= DateTime.Now).ToList())
+                foreach (var message in _delayedMessages.Where(m => m.SendTime <= DateTime.Now).ToList())
                 {
-                    this._delayedMessages.Remove(message);
-                    this.Publish(message.MessageType, message.Message);
+                    _delayedMessages.Remove(message);
+                    Publish(message.MessageType, message.Message);
                 }
             }
         }
@@ -40,7 +44,13 @@ namespace Aims.Messaging
                 throw new ArgumentNullException("message");
             }
 
-            lock (this._lock) this._delayedMessages.Add(new DelayedMessage { Message = message, MessageType = messageType, SendTime = DateTime.Now.Add(delay) });
+            lock (_lock)
+                _delayedMessages.Add(new DelayedMessage
+                {
+                    Message = message,
+                    MessageType = messageType,
+                    SendTime = DateTime.Now.Add(delay)
+                });
         }
 
         protected class DelayedMessage
@@ -54,9 +64,9 @@ namespace Aims.Messaging
 
         public virtual void Dispose()
         {
-            if (this._maintenanceTimer != null)
+            if (_maintenanceTimer != null)
             {
-                this._maintenanceTimer.Dispose();
+                _maintenanceTimer.Dispose();
             }
         }
     }

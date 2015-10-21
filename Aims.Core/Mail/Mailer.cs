@@ -1,15 +1,15 @@
-
 namespace Aims.Core.Mail
 {
-    using System;
+    #region References
+
     using System.Collections.Generic;
     using System.Net.Mail;
-    using Aims.Core.Mail.Models;
     using Aims.Queues;
-
+    using Models;
     using RazorSharpEmail;
+    using MailMessage = Queues.Models.MailMessage;
 
-    using MailMessage = Aims.Core.Queues.Models.MailMessage;
+    #endregion
 
     public class Mailer : IMailer
     {
@@ -19,8 +19,8 @@ namespace Aims.Core.Mail
 
         public Mailer(IEmailGenerator emailGenerator, IQueue<MailMessage> queue)
         {
-            this._emailGenerator = emailGenerator;
-            this._queue = queue;
+            _emailGenerator = emailGenerator;
+            _queue = queue;
         }
 
         public void SendPasswordReset(UserModel user)
@@ -30,34 +30,38 @@ namespace Aims.Core.Mail
                 return;
             }
 
-            System.Net.Mail.MailMessage msg = this._emailGenerator.GenerateMessage(
-                new UserModel { User = user, 
-                        
-                                // BaseUrl = Settings.Current.BaseURL
-                              }, 
+            var msg = _emailGenerator.GenerateMessage(
+                new UserModel
+                {
+                    User = user
+
+                    // BaseUrl = Settings.Current.BaseURL
+                },
                 "PasswordReset");
             msg.To.Add(user.EmailAddress);
 
-            this.QueueMessage(msg);
+            QueueMessage(msg);
         }
 
         public void SendVerifyEmail(UserModel user)
         {
-            System.Net.Mail.MailMessage msg = this._emailGenerator.GenerateMessage(
-                new UserModel { User = user, 
-                        
-                                // BaseUrl = Settings.Current.BaseURL
-                              }, 
+            var msg = _emailGenerator.GenerateMessage(
+                new UserModel
+                {
+                    User = user
+
+                    // BaseUrl = Settings.Current.BaseURL
+                },
                 "VerifyEmail");
             msg.To.Add(user.EmailAddress);
 
-            this.QueueMessage(msg);
+            QueueMessage(msg);
         }
 
         private void QueueMessage(System.Net.Mail.MailMessage message)
         {
             CleanAddresses(message);
-            this._queue.Enqueue(message.ToMailMessage());
+            _queue.Enqueue(message.ToMailMessage());
         }
 
         private static void CleanAddresses(System.Net.Mail.MailMessage msg)
@@ -90,7 +94,7 @@ namespace Aims.Core.Mail
         private static IEnumerable<string> CleanAddresses(MailAddressCollection mac)
         {
             var invalid = new List<string>();
-            for (int i = 0; i < mac.Count; i++)
+            for (var i = 0; i < mac.Count; i++)
             {
                 // if (!Settings.Current.AllowedOutboundAddresses.Contains(v => mac[i].Address.ToLowerInvariant().Contains(v))) {
                 // invalid.Add(mac[i].Address);

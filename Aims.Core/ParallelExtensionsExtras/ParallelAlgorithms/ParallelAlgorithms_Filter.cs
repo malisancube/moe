@@ -8,11 +8,15 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Threading.Tasks;
-
 namespace System.Threading.Algorithms
 {
+    #region References
+
+    using Collections.Generic;
+    using Tasks;
+
+    #endregion
+
     public static partial class ParallelAlgorithms
     {
         /// <summary>Filters an input list, running a predicate over each element of the input.</summary>
@@ -44,7 +48,7 @@ namespace System.Threading.Algorithms
                 if (predicate(item)) localList.Add(item);
                 return localList;
             },
-            localList => { lock (results) results.AddRange(localList); });
+                localList => { lock (results) results.AddRange(localList); });
             return results;
         }
     }

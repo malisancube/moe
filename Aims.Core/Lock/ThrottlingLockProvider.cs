@@ -1,17 +1,24 @@
-﻿using System;
-using System.Threading;
-using Aims.Core;
-using Aims.Core.DateTimeExtensions;
-using NLog;
-using NLog.Fluent;
+﻿namespace Core
+{
+    #region References
 
-namespace Core {
-    public class ThrottlingLockProvider : ILockProvider {
+    using System;
+    using System.Threading;
+    using Aims.Core;
+    using Aims.Core.DateTimeExtensions;
+    using NLog.Fluent;
+
+    #endregion
+
+    public class ThrottlingLockProvider : ILockProvider
+    {
         private readonly ICacheClient _cacheClient;
         private readonly TimeSpan _throttlingPeriod = TimeSpan.FromMinutes(15);
         private readonly int _maxHitsPerPeriod;
 
-        public ThrottlingLockProvider(ICacheClient cacheClient, int maxHitsPerPeriod = 100, TimeSpan? throttlingPeriod = null) {
+        public ThrottlingLockProvider(ICacheClient cacheClient, int maxHitsPerPeriod = 100,
+            TimeSpan? throttlingPeriod = null)
+        {
             _cacheClient = cacheClient;
             _maxHitsPerPeriod = maxHitsPerPeriod;
 
@@ -22,61 +29,81 @@ namespace Core {
                 _throttlingPeriod = throttlingPeriod.Value;
         }
 
-        public IDisposable AcquireLock(string name, TimeSpan? lockTimeout = null, TimeSpan? acquireTimeout = null) {
+        public IDisposable AcquireLock(string name, TimeSpan? lockTimeout = null, TimeSpan? acquireTimeout = null)
+        {
             Log.Trace().Message("AcquireLock: {0}", name).Write();
             if (!acquireTimeout.HasValue)
                 acquireTimeout = TimeSpan.FromMinutes(1);
 
             var timeoutTime = DateTime.UtcNow.Add(acquireTimeout.Value);
             Log.Trace().Message("Timeout time: {0}", timeoutTime.ToString("mm:ss.fff")).Write();
-            bool allowLock = false;
+            var allowLock = false;
 
-            do {
+            do
+            {
                 var now = DateTime.UtcNow;
-                string cacheKey = GetCacheKey(name, now);
+                var cacheKey = GetCacheKey(name, now);
 
-                try {
-                    Log.Trace().Message("Current time: {0} throttle: {1}", now.ToString("mm:ss.fff"), now.Floor(_throttlingPeriod).ToString("mm:ss.fff")).Write();
+                try
+                {
+                    Log.Trace()
+                        .Message("Current time: {0} throttle: {1}", now.ToString("mm:ss.fff"),
+                            now.Floor(_throttlingPeriod).ToString("mm:ss.fff"))
+                        .Write();
                     var hitCount = _cacheClient.Get<long?>(cacheKey) ?? 0;
                     Log.Trace().Message("Current hit count: {0} max: {1}", hitCount, _maxHitsPerPeriod).Write();
 
-                    if (hitCount <= _maxHitsPerPeriod - 1) {
+                    if (hitCount <= _maxHitsPerPeriod - 1)
+                    {
                         hitCount = _cacheClient.Increment(cacheKey, 1, now.Ceiling(_throttlingPeriod));
-                        
+
                         // make sure some didn't beat us to it.
-                        if (hitCount <= _maxHitsPerPeriod) {
+                        if (hitCount <= _maxHitsPerPeriod)
+                        {
                             allowLock = true;
                             break;
                         }
 
                         Log.Trace().Message("Max hits exceeded after increment for {0}.", name).Write();
-                    } else {
+                    }
+                    else
+                    {
                         Log.Trace().Message("Max hits exceeded for {0}.", name).Write();
                     }
 
                     var sleepUntil = now.Ceiling(_throttlingPeriod);
-                    if (sleepUntil > timeoutTime) {
+                    if (sleepUntil > timeoutTime)
+                    {
                         // next period is too far away
                         Log.Trace().Message("Next period is too far away.").Write();
                         break;
                     }
 
-                    if (now > timeoutTime) {
+                    if (now > timeoutTime)
+                    {
                         // timeout exceeded
                         Log.Trace().Message("Timeout exceeded.").Write();
                         break;
                     }
 
-                    if (sleepUntil > now) {
+                    if (sleepUntil > now)
+                    {
                         Log.Trace().Message("Sleeping until key expires: {0}", sleepUntil - now).Write();
                         Thread.Sleep(sleepUntil - now);
-                    } else {
-                        Log.Trace().Message("Default sleep.").Write();
-                        Thread.Sleep((int)(acquireTimeout.Value.TotalMilliseconds / 10));
                     }
-                } catch (Exception ex) {
-                    Log.Error().Message("Error acquiring throttled lock: name={0} message={1}", name, ex.Message).Exception(ex).Write();
-                    Thread.Sleep((int)(acquireTimeout.Value.TotalMilliseconds / 10));
+                    else
+                    {
+                        Log.Trace().Message("Default sleep.").Write();
+                        Thread.Sleep((int) (acquireTimeout.Value.TotalMilliseconds/10));
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Log.Error()
+                        .Message("Error acquiring throttled lock: name={0} message={1}", name, ex.Message)
+                        .Exception(ex)
+                        .Write();
+                    Thread.Sleep((int) (acquireTimeout.Value.TotalMilliseconds/10));
                 }
             } while (DateTime.UtcNow <= timeoutTime);
 
@@ -87,19 +114,25 @@ namespace Core {
             return new DisposableLock(name, this);
         }
 
-        public bool IsLocked(string name) {
-            string cacheKey = GetCacheKey(name, DateTime.UtcNow);
+        public bool IsLocked(string name)
+        {
+            var cacheKey = GetCacheKey(name, DateTime.UtcNow);
             var hitCount = _cacheClient.Get<long?>(cacheKey) ?? 0;
 
             return hitCount >= _maxHitsPerPeriod;
         }
 
-        public void ReleaseLock(string name) {}
+        public void ReleaseLock(string name)
+        {
+        }
 
-        private string GetCacheKey(string name, DateTime now) {
+        private string GetCacheKey(string name, DateTime now)
+        {
             return String.Concat("throttling-lock:", name, ":", now.Floor(_throttlingPeriod).Ticks);
         }
 
-        public void Dispose() {}
+        public void Dispose()
+        {
+        }
     }
 }

@@ -6,6 +6,7 @@
 //
 //--------------------------------------------------------------------------
 
+
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
 namespace System.Threading
@@ -36,10 +37,10 @@ namespace System.Threading
         }
 
         /// <summary>Increments the current count by one.</summary>
-        public void AddCount() 
+        public void AddCount()
         {
             // Just delegate to the underlying event
-            _event.AddCount(); 
+            _event.AddCount();
         }
 
         /// <summary>Registers a signal with the event, decrementing its count.</summary>
@@ -67,7 +68,7 @@ namespace System.Threading
 
         /// <summary>Releases all resources used by the current instance.</summary>
         /// <param name="disposing">
-        /// true if called because the object is being disposed; otherwise, false.
+        ///     true if called because the object is being disposed; otherwise, false.
         /// </param>
         protected void Dispose(bool disposing)
         {

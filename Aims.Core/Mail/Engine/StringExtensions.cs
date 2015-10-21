@@ -1,8 +1,5 @@
-﻿
-namespace RazorSharpEmail
+﻿namespace RazorSharpEmail
 {
-    using System;
-
     internal static class StringExtensions
     {
         public static string FormatWith(this string value, params object[] values)

@@ -6,6 +6,7 @@
 //
 //--------------------------------------------------------------------------
 
+
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
 namespace System.Threading.Tasks
@@ -18,7 +19,7 @@ namespace System.Threading.Tasks
         /// <returns>The shallow clone.</returns>
         public static ParallelOptions ShallowClone(this ParallelOptions options)
         {
-            return new ParallelOptions()
+            return new ParallelOptions
             {
                 CancellationToken = options.CancellationToken,
                 MaxDegreeOfParallelism = options.MaxDegreeOfParallelism,

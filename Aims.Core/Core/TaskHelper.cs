@@ -1,11 +1,15 @@
 ﻿namespace Aims.Core
 {
+    #region References
+
     using System;
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.Runtime.InteropServices;
     using System.Threading;
     using System.Threading.Tasks;
+
+    #endregion
 
     public static class TaskHelper
     {
@@ -126,41 +130,43 @@
             return tcs.TrySetResult(result ?? FromResult(default(TResult)));
         }
 
-        public static Task RunPeriodic(Func<Task> action, TimeSpan interval, CancellationToken cancellationToken = default(CancellationToken), TimeSpan? initialDelay = null)
+        public static Task RunPeriodic(Func<Task> action, TimeSpan interval,
+            CancellationToken cancellationToken = default(CancellationToken), TimeSpan? initialDelay = null)
         {
             return Task.Factory.StartNew(
                 async () =>
+                {
+                    if (initialDelay.HasValue && initialDelay.Value > TimeSpan.Zero)
                     {
-                        if (initialDelay.HasValue && initialDelay.Value > TimeSpan.Zero)
+                        await Task.Delay(initialDelay.Value, cancellationToken);
+                    }
+
+                    while (!cancellationToken.IsCancellationRequested)
+                    {
+                        try
                         {
-                            await Task.Delay(initialDelay.Value, cancellationToken);
+                            await action();
+                        }
+                        catch (Exception ex)
+                        {
+                            Trace.TraceError(ex.Message);
                         }
 
-                        while (!cancellationToken.IsCancellationRequested)
-                        {
-                            try
-                            {
-                                await action();
-                            }
-                            catch (Exception ex)
-                            {
-                                Trace.TraceError(ex.Message);
-                            }
-
-                            await Task.Delay(interval, cancellationToken);
-                        }
-                    }, 
-                cancellationToken, 
-                TaskCreationOptions.LongRunning, 
+                        await Task.Delay(interval, cancellationToken);
+                    }
+                },
+                cancellationToken,
+                TaskCreationOptions.LongRunning,
                 TaskScheduler.Current);
         }
 
-        public static async Task<bool> DelayUntil(Func<bool> condition, TimeSpan? timeout = null, int checkInterval = 100)
+        public static async Task<bool> DelayUntil(Func<bool> condition, TimeSpan? timeout = null,
+            int checkInterval = 100)
         {
-            System.DateTime start = System.DateTime.Now;
+            var start = DateTime.Now;
             while (!condition())
             {
-                if (timeout.HasValue && System.DateTime.Now.Subtract(start) > timeout.Value)
+                if (timeout.HasValue && DateTime.Now.Subtract(start) > timeout.Value)
                 {
                     return false;
                 }
@@ -188,25 +194,25 @@
 
             var timer = new Timer(
                 state =>
-                    {
-                        var myTcs = (TaskCompletionSource<AsyncVoid>)state;
-                        myTcs.TrySetException(new TimeoutException());
-                    }, 
-                tcs, 
-                timeout, 
+                {
+                    var myTcs = (TaskCompletionSource<AsyncVoid>) state;
+                    myTcs.TrySetException(new TimeoutException());
+                },
+                tcs,
+                timeout,
                 Timeout.InfiniteTimeSpan);
 
             task.ContinueWith(
                 (antecedent, state) =>
-                    {
-                        var tuple = (Tuple<Timer, TaskCompletionSource<AsyncVoid>>)state;
-                        tuple.Item1.Dispose();
+                {
+                    var tuple = (Tuple<Timer, TaskCompletionSource<AsyncVoid>>) state;
+                    tuple.Item1.Dispose();
 
-                        MarshalTaskResults(antecedent, tuple.Item2);
-                    }, 
-                Tuple.Create(timer, tcs), 
-                CancellationToken.None, 
-                TaskContinuationOptions.ExecuteSynchronously, 
+                    MarshalTaskResults(antecedent, tuple.Item2);
+                },
+                Tuple.Create(timer, tcs),
+                CancellationToken.None,
+                TaskContinuationOptions.ExecuteSynchronously,
                 TaskScheduler.Default);
 
             return tcs.Task;

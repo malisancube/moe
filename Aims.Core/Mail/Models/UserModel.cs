@@ -1,5 +1,4 @@
-﻿
-namespace Aims.Core.Mail.Models
+﻿namespace Aims.Core.Mail.Models
 {
     public class UserModel : MailModelBase
     {

@@ -1,27 +1,32 @@
-
-using Aims.Core.DateTimeExtensions;
-
 namespace Aims.Core.FormatParsers
 {
+    #region References
+
     using System;
     using System.Text.RegularExpressions;
+    using DateTimeExtensions;
+
+    #endregion
 
     [Priority(40)]
     public class MonthRelationFormatParser : IFormatParser
     {
-        private static readonly Regex _parser = new Regex(string.Format(@"^\s*(?<relation>{0})\s+(?<month>{1})\s*$", Helper.RelationNames, Helper.GetMonthNames()), RegexOptions.IgnoreCase);
+        private static readonly Regex _parser =
+            new Regex(
+                string.Format(@"^\s*(?<relation>{0})\s+(?<month>{1})\s*$", Helper.RelationNames, Helper.GetMonthNames()),
+                RegexOptions.IgnoreCase);
 
         public virtual DateTimeRange Parse(string content, DateTime now)
         {
-            Match m = _parser.Match(content);
+            var m = _parser.Match(content);
             if (!m.Success)
             {
                 return null;
             }
 
-            string relation = m.Groups["relation"].Value.ToLower();
-            int month = Helper.GetMonthNumber(m.Groups["month"].Value);
-            return this.FromMonthRelation(relation, month, now);
+            var relation = m.Groups["relation"].Value.ToLower();
+            var month = Helper.GetMonthNumber(m.Groups["month"].Value);
+            return FromMonthRelation(relation, month, now);
         }
 
         protected DateTimeRange FromMonthRelation(string relation, int month, DateTime now)
@@ -29,24 +34,32 @@ namespace Aims.Core.FormatParsers
             switch (relation)
             {
                 case "this":
-                    {
-                        DateTime start = now.Month == month ? now.StartOfMonth() : now.Month < month ? now.StartOfMonth().ChangeMonth(month) : now.StartOfMonth().AddYears(1).ChangeMonth(month);
-                        return new DateTimeRange(start, start.EndOfMonth());
-                    }
+                {
+                    var start = now.Month == month
+                        ? now.StartOfMonth()
+                        : now.Month < month
+                            ? now.StartOfMonth().ChangeMonth(month)
+                            : now.StartOfMonth().AddYears(1).ChangeMonth(month);
+                    return new DateTimeRange(start, start.EndOfMonth());
+                }
 
                 case "last":
                 case "past":
                 case "previous":
-                    {
-                        DateTime start = now.Month > month ? now.StartOfMonth().ChangeMonth(month) : now.StartOfMonth().SubtractYears(1).ChangeMonth(month);
-                        return new DateTimeRange(start, start.EndOfMonth());
-                    }
+                {
+                    var start = now.Month > month
+                        ? now.StartOfMonth().ChangeMonth(month)
+                        : now.StartOfMonth().SubtractYears(1).ChangeMonth(month);
+                    return new DateTimeRange(start, start.EndOfMonth());
+                }
 
                 case "next":
-                    {
-                        DateTime start = now.Month < month ? now.StartOfMonth().ChangeMonth(month) : now.StartOfMonth().AddYears(1).ChangeMonth(month);
-                        return new DateTimeRange(start, start.EndOfMonth());
-                    }
+                {
+                    var start = now.Month < month
+                        ? now.StartOfMonth().ChangeMonth(month)
+                        : now.StartOfMonth().AddYears(1).ChangeMonth(month);
+                    return new DateTimeRange(start, start.EndOfMonth());
+                }
             }
 
             return null;

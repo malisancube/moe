@@ -1,4 +1,3 @@
-
 namespace Aims.Messaging
 {
     public class MessageBusData

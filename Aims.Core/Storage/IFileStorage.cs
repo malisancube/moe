@@ -1,14 +1,16 @@
-﻿
-namespace Aims.Storage
+﻿namespace Aims.Storage
 {
+    #region References
+
     using System;
     using System.Collections.Generic;
     using System.IO;
     using System.Text;
     using System.Threading;
     using System.Threading.Tasks;
-
     using Newtonsoft.Json;
+
+    #endregion
 
     public interface IFileStorage : IDisposable
     {
@@ -18,15 +20,19 @@ namespace Aims.Storage
 
         Task<bool> ExistsAsync(string path);
 
-        Task<bool> SaveFileAsync(string path, Stream stream, CancellationToken cancellationToken = default(CancellationToken));
+        Task<bool> SaveFileAsync(string path, Stream stream,
+            CancellationToken cancellationToken = default(CancellationToken));
 
-        Task<bool> RenameFileAsync(string path, string newpath, CancellationToken cancellationToken = default(CancellationToken));
+        Task<bool> RenameFileAsync(string path, string newpath,
+            CancellationToken cancellationToken = default(CancellationToken));
 
-        Task<bool> CopyFileAsync(string path, string targetpath, CancellationToken cancellationToken = default(CancellationToken));
+        Task<bool> CopyFileAsync(string path, string targetpath,
+            CancellationToken cancellationToken = default(CancellationToken));
 
         Task<bool> DeleteFileAsync(string path, CancellationToken cancellationToken = default(CancellationToken));
 
-        Task<IEnumerable<FileSpec>> GetFileListAsync(string searchPattern = null, int? limit = null, int? skip = null, CancellationToken cancellationToken = default(CancellationToken));
+        Task<IEnumerable<FileSpec>> GetFileListAsync(string searchPattern = null, int? limit = null, int? skip = null,
+            CancellationToken cancellationToken = default(CancellationToken));
     }
 
     public class FileSpec
@@ -49,9 +55,10 @@ namespace Aims.Storage
             return storage.SaveObjectAsync(path, data).Result;
         }
 
-        public static async Task<bool> SaveObjectAsync<T>(this IFileStorage storage, string path, T data, CancellationToken cancellationToken = default(CancellationToken))
+        public static async Task<bool> SaveObjectAsync<T>(this IFileStorage storage, string path, T data,
+            CancellationToken cancellationToken = default(CancellationToken))
         {
-            string json = JsonConvert.SerializeObject(data);
+            var json = JsonConvert.SerializeObject(data);
             return await storage.SaveFileAsync(path, new MemoryStream(Encoding.UTF8.GetBytes(json)), cancellationToken);
         }
 
@@ -60,10 +67,12 @@ namespace Aims.Storage
             return storage.GetObjectAsync<T>(path).Result;
         }
 
-        public static async Task<T> GetObjectAsync<T>(this IFileStorage storage, string path, CancellationToken cancellationToken = default(CancellationToken))
+        public static async Task<T> GetObjectAsync<T>(this IFileStorage storage, string path,
+            CancellationToken cancellationToken = default(CancellationToken))
         {
             string fileContents;
-            using (Stream result = await storage.GetFileStreamAsync(path, cancellationToken)) fileContents = await new StreamReader(result).ReadToEndAsync();
+            using (var result = await storage.GetFileStreamAsync(path, cancellationToken))
+                fileContents = await new StreamReader(result).ReadToEndAsync();
 
             if (string.IsNullOrEmpty(fileContents))
             {
@@ -75,7 +84,7 @@ namespace Aims.Storage
 
         public static void DeleteFiles(this IFileStorage storage, IEnumerable<FileSpec> files)
         {
-            foreach (FileSpec file in files)
+            foreach (var file in files)
             {
                 storage.DeleteFile(file.Path);
             }
@@ -83,18 +92,18 @@ namespace Aims.Storage
 
         public static string GetFileContents(this IFileStorage storage, string path)
         {
-            using (Stream stream = storage.GetFileStreamAsync(path).Result) return new StreamReader(stream).ReadToEnd();
+            using (var stream = storage.GetFileStreamAsync(path).Result) return new StreamReader(stream).ReadToEnd();
         }
 
         public static byte[] GetFileContentsRaw(this IFileStorage storage, string path)
         {
-            Stream stream = storage.GetFileStreamAsync(path).Result;
+            var stream = storage.GetFileStreamAsync(path).Result;
             return ReadFully(stream);
         }
 
         private static byte[] ReadFully(Stream input)
         {
-            var buffer = new byte[16 * 1024];
+            var buffer = new byte[16*1024];
             using (var ms = new MemoryStream())
             {
                 int read;
@@ -132,7 +141,8 @@ namespace Aims.Storage
             return storage.DeleteFileAsync(path).Result;
         }
 
-        public static IEnumerable<FileSpec> GetFileList(this IFileStorage storage, string searchPattern = null, int? limit = null)
+        public static IEnumerable<FileSpec> GetFileList(this IFileStorage storage, string searchPattern = null,
+            int? limit = null)
         {
             return storage.GetFileListAsync(searchPattern, limit).Result;
         }

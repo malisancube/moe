@@ -1,8 +1,11 @@
-﻿
-namespace Aims.Core.FormatParsers.PartParsers
+﻿namespace Aims.Core.FormatParsers.PartParsers
 {
+    #region References
+
     using System;
     using System.Text.RegularExpressions;
+
+    #endregion
 
     public interface IPartParser
     {

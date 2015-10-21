@@ -1,5 +1,4 @@
-﻿
-namespace Aims.Queues
+﻿namespace Aims.Queues
 {
     public interface IQueueEventHandler<T>
         where T : class

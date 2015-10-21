@@ -1,36 +1,32 @@
 namespace Aims.Core
 {
+    #region References
 
-    using Aims.Core.Mail;
-    using Aims.Core.Queues.Models;
-    using Aims.Messaging;
-    using Aims.Models;
     using Aims.Queues;
-    using Aims.Storage;
+    using Mail;
+    using Messaging;
+    using Queues.Models;
     using RazorSharpEmail;
-    using System.Data.Entity;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Serialization;
-    using SimpleInjector.Extensions;
-    using SimpleInjector.Packaging;
-    using System;
     using SimpleInjector;
-    //using SimpleInjectorDependencyResolver = Aims.Core.SimpleInjectorDependencyResolver;
+    using SimpleInjector.Packaging;
+    using Storage;
+
+    #endregion
 
     public class Bootstrapper : IPackage
     {
-        public void RegisterServices(SimpleInjector.Container container)
+        public void RegisterServices(Container container)
         {
             ServiceProvider.Current = container;
-            //container.Register<System.Web.Http.Dependencies.IDependencyResolver>(() => new Core.SimpleInjectorDependencyResolver(container), Lifestyle.Singleton);
 
             // Generic Entity repository
-            container.Register(typeof(IEntityRepository<>), typeof(EntityRepository<>));
+            container.Register(typeof (IEntityRepository<>), typeof (EntityRepository<>));
 
             // Currently use inmemory file storage. Later change to folder storage
             container.Register<IFileStorage>(() => new InMemoryFileStorage(), Lifestyle.Singleton);
 
-            container.Register<IQueue<MailMessage>>(() => new InMemoryQueue<MailMessage>(statName: "EmailsQueueSize"), Lifestyle.Singleton);
+            container.Register<IQueue<MailMessage>>(() => new InMemoryQueue<MailMessage>(statName: "EmailsQueueSize"),
+                Lifestyle.Singleton);
             container.Register<IQueue<StatusMessage>>(() => new InMemoryQueue<StatusMessage>(), Lifestyle.Singleton);
             container.Register<IQueue<MessageBusData>>(() => new InMemoryQueue<MessageBusData>(), Lifestyle.Singleton);
 

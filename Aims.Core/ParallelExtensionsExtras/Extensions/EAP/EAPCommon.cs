@@ -8,10 +8,14 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.ComponentModel;
-
 namespace System.Threading.Tasks
 {
+    #region References
+
+    using ComponentModel;
+
+    #endregion
+
     internal class EAPCommon
     {
         internal static void HandleCompletion<T>(

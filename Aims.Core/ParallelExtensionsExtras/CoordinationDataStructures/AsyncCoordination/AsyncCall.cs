@@ -8,63 +8,91 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Diagnostics;
-
 namespace System.Threading.Tasks
 {
+    #region References
+
+    using Collections.Concurrent;
+    using Collections.Generic;
+    using Diagnostics;
+    using Reflection;
+
+    #endregion
+
     /// <summary>Asynchronously invokes a handler for every posted item.</summary>
     /// <typeparam name="T">Specifies the type of data processed by the instance.</typeparam>
     public sealed class AsyncCall<T> : MarshalByRefObject
     {
         /// <summary>
-        /// A queue that stores the posted data.  Also serves as the syncObj for protected instance state.
-        /// A ConcurrentQueue is used to enable lock-free dequeues while running with a single consumer task.
+        ///     A queue that stores the posted data.  Also serves as the syncObj for protected instance state.
+        ///     A ConcurrentQueue is used to enable lock-free dequeues while running with a single consumer task.
         /// </summary>
         private readonly ConcurrentQueue<T> _queue;
+
         /// <summary>The delegate to invoke for every element.</summary>
         private readonly Delegate _handler;
+
         /// <summary>The maximum number of items that should be processed by an individual task.</summary>
         private readonly int _maxItemsPerTask;
+
         /// <summary>The TaskFactory to use to launch new tasks.</summary>
         private readonly TaskFactory _tf;
+
         /// <summary>The options to use for parallel processing of data.</summary>
         private readonly ParallelOptions _parallelOptions;
+
         /// <summary>Whether a processing task has been scheduled.</summary>
         private int _processingCount;
 
         /// <summary>Initializes the AsyncCall with an action to execute for each element.</summary>
         /// <param name="actionHandler">The action to run for every posted item.</param>
-        /// <param name="maxDegreeOfParallelism">The maximum degree of parallelism to use.  If not specified, 1 is used for serial execution.</param>
+        /// <param name="maxDegreeOfParallelism">
+        ///     The maximum degree of parallelism to use.  If not specified, 1 is used for serial
+        ///     execution.
+        /// </param>
         /// <param name="scheduler">The scheduler to use.  If null, the default scheduler is used.</param>
-        /// <param name="maxItemsPerTask">The maximum number of items to be processed per task.  If not specified, Int32.MaxValue is used.</param>
-        public AsyncCall(Action<T> actionHandler, int maxDegreeOfParallelism = 1, int maxItemsPerTask = Int32.MaxValue, TaskScheduler scheduler = null) :
-            this(maxDegreeOfParallelism, maxItemsPerTask, scheduler)
+        /// <param name="maxItemsPerTask">
+        ///     The maximum number of items to be processed per task.  If not specified, Int32.MaxValue
+        ///     is used.
+        /// </param>
+        public AsyncCall(Action<T> actionHandler, int maxDegreeOfParallelism = 1, int maxItemsPerTask = Int32.MaxValue,
+            TaskScheduler scheduler = null) :
+                this(maxDegreeOfParallelism, maxItemsPerTask, scheduler)
         {
             if (actionHandler == null) throw new ArgumentNullException("handler");
             _handler = actionHandler;
         }
 
         /// <summary>
-        /// Initializes the AsyncCall with a function to execute for each element.  The function returns an Task 
-        /// that represents the asynchronous completion of that element's processing.
+        ///     Initializes the AsyncCall with a function to execute for each element.  The function returns an Task
+        ///     that represents the asynchronous completion of that element's processing.
         /// </summary>
         /// <param name="functionHandler">The function to run for every posted item.</param>
-        /// <param name="maxDegreeOfParallelism">The maximum degree of parallelism to use.  If not specified, 1 is used for serial execution.</param>
+        /// <param name="maxDegreeOfParallelism">
+        ///     The maximum degree of parallelism to use.  If not specified, 1 is used for serial
+        ///     execution.
+        /// </param>
         /// <param name="scheduler">The scheduler to use.  If null, the default scheduler is used.</param>
-        public AsyncCall(Func<T,Task> functionHandler, int maxDegreeOfParallelism = 1, TaskScheduler scheduler = null) :
-            this(maxDegreeOfParallelism, 1, scheduler)
+        public AsyncCall(Func<T, Task> functionHandler, int maxDegreeOfParallelism = 1, TaskScheduler scheduler = null)
+            :
+                this(maxDegreeOfParallelism, 1, scheduler)
         {
             if (functionHandler == null) throw new ArgumentNullException("handler");
             _handler = functionHandler;
         }
 
         /// <summary>General initialization of the AsyncCall.  Another constructor must initialize the delegate.</summary>
-        /// <param name="maxDegreeOfParallelism">The maximum degree of parallelism to use.  If not specified, 1 is used for serial execution.</param>
-        /// <param name="maxItemsPerTask">The maximum number of items to be processed per task.  If not specified, Int32.MaxValue is used.</param>
+        /// <param name="maxDegreeOfParallelism">
+        ///     The maximum degree of parallelism to use.  If not specified, 1 is used for serial
+        ///     execution.
+        /// </param>
+        /// <param name="maxItemsPerTask">
+        ///     The maximum number of items to be processed per task.  If not specified, Int32.MaxValue
+        ///     is used.
+        /// </param>
         /// <param name="scheduler">The scheduler to use.  If null, the default scheduler is used.</param>
-        private AsyncCall(int maxDegreeOfParallelism = 1, int maxItemsPerTask = Int32.MaxValue, TaskScheduler scheduler = null)
+        private AsyncCall(int maxDegreeOfParallelism = 1, int maxItemsPerTask = Int32.MaxValue,
+            TaskScheduler scheduler = null)
         {
             // Validate arguments
             if (maxDegreeOfParallelism < 1) throw new ArgumentOutOfRangeException("maxDegreeOfParallelism");
@@ -77,7 +105,11 @@ namespace System.Threading.Tasks
             _tf = new TaskFactory(scheduler);
             if (maxDegreeOfParallelism != 1)
             {
-                _parallelOptions = new ParallelOptions { MaxDegreeOfParallelism = maxDegreeOfParallelism, TaskScheduler = scheduler };
+                _parallelOptions = new ParallelOptions
+                {
+                    MaxDegreeOfParallelism = maxDegreeOfParallelism,
+                    TaskScheduler = scheduler
+                };
             }
         }
 
@@ -102,9 +134,11 @@ namespace System.Threading.Tasks
                 }
                 else if (_handler is Func<T, Task>)
                 {
-                    if (_processingCount == 0 ||  // is anyone at all currently processing?
-                        (_parallelOptions != null && _processingCount < _parallelOptions.MaxDegreeOfParallelism && // are enough workers currently processing?
-                        !_queue.IsEmpty)) // and, as an optimization, double check to make sure the item hasn't already been picked up by another worker
+                    if (_processingCount == 0 || // is anyone at all currently processing?
+                        (_parallelOptions != null && _processingCount < _parallelOptions.MaxDegreeOfParallelism &&
+                         // are enough workers currently processing?
+                         !_queue.IsEmpty))
+                        // and, as an optimization, double check to make sure the item hasn't already been picked up by another worker
                     {
                         _processingCount++;
                         _tf.StartNew(ProcessItemFunctionTaskBody, null);
@@ -120,7 +154,7 @@ namespace System.Threading.Tasks
         {
             // Yield the next elements to be processed until either there are no more elements
             // or we've reached the maximum number of elements that an individual task should process.
-            int processedCount = 0;
+            var processedCount = 0;
             T nextItem;
             while (processedCount < _maxItemsPerTask && _queue.TryDequeue(out nextItem))
             {
@@ -135,7 +169,7 @@ namespace System.Threading.Tasks
             try
             {
                 // Get the handler
-                Action<T> handler = (Action<T>)_handler;
+                var handler = (Action<T>) _handler;
 
                 // Process up to _maxItemsPerTask items, either serially or in parallel
                 // based on the provided maxDegreeOfParallelism (which determines
@@ -160,11 +194,11 @@ namespace System.Threading.Tasks
         /// <summary>Used as the body of a function task to process items in the queue.</summary>
         private void ProcessItemFunctionTaskBody(object ignored)
         {
-            bool anotherTaskQueued = false;
+            var anotherTaskQueued = false;
             try
             {
                 // Get the handler
-                Func<T, Task> handler = (Func<T, Task>)_handler;
+                var handler = (Func<T, Task>) _handler;
 
                 // Get the next item from the queue to process
                 T nextItem;
@@ -206,22 +240,33 @@ namespace System.Threading.Tasks
     {
         /// <summary>Initializes the AsyncCall with an action to execute for each element.</summary>
         /// <param name="actionHandler">The action to run for every posted item.</param>
-        /// <param name="maxDegreeOfParallelism">The maximum degree of parallelism to use.  If not specified, 1 is used for serial execution.</param>
+        /// <param name="maxDegreeOfParallelism">
+        ///     The maximum degree of parallelism to use.  If not specified, 1 is used for serial
+        ///     execution.
+        /// </param>
         /// <param name="scheduler">The scheduler to use.  If null, the default scheduler is used.</param>
-        /// <param name="maxItemsPerTask">The maximum number of items to be processed per task.  If not specified, Int32.MaxValue is used.</param>
-        public static AsyncCall<T> Create<T>(Action<T> actionHandler, int maxDegreeOfParallelism = 1, int maxItemsPerTask = Int32.MaxValue, TaskScheduler scheduler = null)
+        /// <param name="maxItemsPerTask">
+        ///     The maximum number of items to be processed per task.  If not specified, Int32.MaxValue
+        ///     is used.
+        /// </param>
+        public static AsyncCall<T> Create<T>(Action<T> actionHandler, int maxDegreeOfParallelism = 1,
+            int maxItemsPerTask = Int32.MaxValue, TaskScheduler scheduler = null)
         {
             return new AsyncCall<T>(actionHandler, maxDegreeOfParallelism, maxItemsPerTask, scheduler);
         }
 
         /// <summary>
-        /// Initializes the AsyncCall with a function to execute for each element.  The function returns an Task 
-        /// that represents the asynchronous completion of that element's processing.
+        ///     Initializes the AsyncCall with a function to execute for each element.  The function returns an Task
+        ///     that represents the asynchronous completion of that element's processing.
         /// </summary>
         /// <param name="functionHandler">The function to run for every posted item.</param>
-        /// <param name="maxDegreeOfParallelism">The maximum degree of parallelism to use.  If not specified, 1 is used for serial execution.</param>
+        /// <param name="maxDegreeOfParallelism">
+        ///     The maximum degree of parallelism to use.  If not specified, 1 is used for serial
+        ///     execution.
+        /// </param>
         /// <param name="scheduler">The scheduler to use.  If null, the default scheduler is used.</param>
-        public static AsyncCall<T> Create<T>(Func<T, Task> functionHandler, int maxDegreeOfParallelism = 1, TaskScheduler scheduler = null)
+        public static AsyncCall<T> Create<T>(Func<T, Task> functionHandler, int maxDegreeOfParallelism = 1,
+            TaskScheduler scheduler = null)
         {
             return new AsyncCall<T>(functionHandler, maxDegreeOfParallelism, scheduler);
         }
@@ -229,30 +274,41 @@ namespace System.Threading.Tasks
         /// <summary>Initializes the AsyncCall in the specified AppDomain with an action to execute for each element.</summary>
         /// <param name="targetDomain"></param>
         /// <param name="actionHandler">The action to run for every posted item.</param>
-        /// <param name="maxDegreeOfParallelism">The maximum degree of parallelism to use.  If not specified, 1 is used for serial execution.</param>
-        /// <param name="maxItemsPerTask">The maximum number of items to be processed per task.  If not specified, Int32.MaxValue is used.</param>
-        public static AsyncCall<T> CreateInTargetAppDomain<T>(AppDomain targetDomain, Action<T> actionHandler, int maxDegreeOfParallelism = 1, int maxItemsPerTask = Int32.MaxValue)
+        /// <param name="maxDegreeOfParallelism">
+        ///     The maximum degree of parallelism to use.  If not specified, 1 is used for serial
+        ///     execution.
+        /// </param>
+        /// <param name="maxItemsPerTask">
+        ///     The maximum number of items to be processed per task.  If not specified, Int32.MaxValue
+        ///     is used.
+        /// </param>
+        public static AsyncCall<T> CreateInTargetAppDomain<T>(AppDomain targetDomain, Action<T> actionHandler,
+            int maxDegreeOfParallelism = 1, int maxItemsPerTask = Int32.MaxValue)
         {
-            return (AsyncCall<T>)targetDomain.CreateInstanceAndUnwrap(
-                typeof(AsyncCall<T>).Assembly.FullName, typeof(AsyncCall<T>).FullName,
-                false, Reflection.BindingFlags.CreateInstance, null,
-                new object[] { actionHandler, maxDegreeOfParallelism, maxItemsPerTask, null },
+            return (AsyncCall<T>) targetDomain.CreateInstanceAndUnwrap(
+                typeof (AsyncCall<T>).Assembly.FullName, typeof (AsyncCall<T>).FullName,
+                false, BindingFlags.CreateInstance, null,
+                new object[] {actionHandler, maxDegreeOfParallelism, maxItemsPerTask, null},
                 null, null);
         }
 
         /// <summary>
-        /// Initializes the AsyncCall in the specified AppDomain with a function to execute for each element.  
-        /// The function returns an Task that represents the asynchronous completion of that element's processing.
+        ///     Initializes the AsyncCall in the specified AppDomain with a function to execute for each element.
+        ///     The function returns an Task that represents the asynchronous completion of that element's processing.
         /// </summary>
         /// <param name="targetDomain"></param>
         /// <param name="functionHandler">The action to run for every posted item.</param>
-        /// <param name="maxDegreeOfParallelism">The maximum degree of parallelism to use.  If not specified, 1 is used for serial execution.</param>
-        public static AsyncCall<T> CreateInTargetAppDomain<T>(AppDomain targetDomain, Func<T, Task> functionHandler, int maxDegreeOfParallelism = 1)
+        /// <param name="maxDegreeOfParallelism">
+        ///     The maximum degree of parallelism to use.  If not specified, 1 is used for serial
+        ///     execution.
+        /// </param>
+        public static AsyncCall<T> CreateInTargetAppDomain<T>(AppDomain targetDomain, Func<T, Task> functionHandler,
+            int maxDegreeOfParallelism = 1)
         {
-            return (AsyncCall<T>)targetDomain.CreateInstanceAndUnwrap(
-                typeof(AsyncCall<T>).Assembly.FullName, typeof(AsyncCall<T>).FullName,
-                false, Reflection.BindingFlags.CreateInstance, null,
-                new object[] { functionHandler, maxDegreeOfParallelism, null },
+            return (AsyncCall<T>) targetDomain.CreateInstanceAndUnwrap(
+                typeof (AsyncCall<T>).Assembly.FullName, typeof (AsyncCall<T>).FullName,
+                false, BindingFlags.CreateInstance, null,
+                new object[] {functionHandler, maxDegreeOfParallelism, null},
                 null, null);
         }
     }

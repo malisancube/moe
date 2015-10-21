@@ -8,14 +8,18 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-
 namespace System.Threading.Tasks
 {
+    #region References
+
+    using Collections.Generic;
+
+    #endregion
+
     public static partial class TaskFactoryExtensions
     {
         #region No Object State Overloads
+
         /// <summary>Asynchronously iterates through an enumerable of tasks.</summary>
         /// <param name="factory">The target factory.</param>
         /// <param name="source">The enumerable containing the tasks to be iterated through.</param>
@@ -25,7 +29,8 @@ namespace System.Threading.Tasks
             IEnumerable<object> source)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return Iterate(factory, source, null, factory.CancellationToken, factory.CreationOptions, factory.GetTargetScheduler());
+            return Iterate(factory, source, null, factory.CancellationToken, factory.CreationOptions,
+                factory.GetTargetScheduler());
         }
 
         /// <summary>Asynchronously iterates through an enumerable of tasks.</summary>
@@ -35,11 +40,12 @@ namespace System.Threading.Tasks
         /// <returns>A Task that represents the complete asynchronous operation.</returns>
         public static Task Iterate(
             this TaskFactory factory,
-            IEnumerable<object> source, 
+            IEnumerable<object> source,
             CancellationToken cancellationToken)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return Iterate(factory, source, null, cancellationToken, factory.CreationOptions, factory.GetTargetScheduler());
+            return Iterate(factory, source, null, cancellationToken, factory.CreationOptions,
+                factory.GetTargetScheduler());
         }
 
         /// <summary>Asynchronously iterates through an enumerable of tasks.</summary>
@@ -49,11 +55,12 @@ namespace System.Threading.Tasks
         /// <returns>A Task that represents the complete asynchronous operation.</returns>
         public static Task Iterate(
             this TaskFactory factory,
-            IEnumerable<object> source, 
+            IEnumerable<object> source,
             TaskCreationOptions creationOptions)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return Iterate(factory, source, null, factory.CancellationToken, creationOptions, factory.GetTargetScheduler());
+            return Iterate(factory, source, null, factory.CancellationToken, creationOptions,
+                factory.GetTargetScheduler());
         }
 
         /// <summary>Asynchronously iterates through an enumerable of tasks.</summary>
@@ -63,7 +70,7 @@ namespace System.Threading.Tasks
         /// <returns>A Task that represents the complete asynchronous operation.</returns>
         public static Task Iterate(
             this TaskFactory factory,
-            IEnumerable<object> source, 
+            IEnumerable<object> source,
             TaskScheduler scheduler)
         {
             if (factory == null) throw new ArgumentNullException("factory");
@@ -84,9 +91,11 @@ namespace System.Threading.Tasks
         {
             return Iterate(factory, source, null, cancellationToken, creationOptions, scheduler);
         }
+
         #endregion
 
         #region Object State Overloads and Full Implementation
+
         /// <summary>Asynchronously iterates through an enumerable of tasks.</summary>
         /// <param name="factory">The target factory.</param>
         /// <param name="source">The enumerable containing the tasks to be iterated through.</param>
@@ -97,7 +106,8 @@ namespace System.Threading.Tasks
             IEnumerable<object> source, object state)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return Iterate(factory, source, state, factory.CancellationToken, factory.CreationOptions, factory.GetTargetScheduler());
+            return Iterate(factory, source, state, factory.CancellationToken, factory.CreationOptions,
+                factory.GetTargetScheduler());
         }
 
         /// <summary>Asynchronously iterates through an enumerable of tasks.</summary>
@@ -112,7 +122,8 @@ namespace System.Threading.Tasks
             CancellationToken cancellationToken)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return Iterate(factory, source, state, cancellationToken, factory.CreationOptions, factory.GetTargetScheduler());
+            return Iterate(factory, source, state, cancellationToken, factory.CreationOptions,
+                factory.GetTargetScheduler());
         }
 
         /// <summary>Asynchronously iterates through an enumerable of tasks.</summary>
@@ -127,7 +138,8 @@ namespace System.Threading.Tasks
             TaskCreationOptions creationOptions)
         {
             if (factory == null) throw new ArgumentNullException("factory");
-            return Iterate(factory, source, state, factory.CancellationToken, creationOptions, factory.GetTargetScheduler());
+            return Iterate(factory, source, state, factory.CancellationToken, creationOptions,
+                factory.GetTargetScheduler());
         }
 
         /// <summary>Asynchronously iterates through an enumerable of tasks.</summary>
@@ -155,7 +167,7 @@ namespace System.Threading.Tasks
         /// <returns>A Task that represents the complete asynchronous operation.</returns>
         public static Task Iterate(
             this TaskFactory factory,
-            IEnumerable<object> source, object state, 
+            IEnumerable<object> source, object state,
             CancellationToken cancellationToken, TaskCreationOptions creationOptions, TaskScheduler scheduler)
         {
             // Validate/update parameters
@@ -165,12 +177,14 @@ namespace System.Threading.Tasks
 
             // Get an enumerator from the enumerable
             var enumerator = source.GetEnumerator();
-            if (enumerator == null) throw new InvalidOperationException("Invalid enumerable - GetEnumerator returned null");
+            if (enumerator == null)
+                throw new InvalidOperationException("Invalid enumerable - GetEnumerator returned null");
 
             // Create the task to be returned to the caller.  And ensure
             // that when everything is done, the enumerator is cleaned up.
             var trs = new TaskCompletionSource<object>(state, creationOptions);
-            trs.Task.ContinueWith(_ => enumerator.Dispose(), CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+            trs.Task.ContinueWith(_ => enumerator.Dispose(), CancellationToken.None,
+                TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
 
             // This will be called every time more work can be done.
             Action<Task> recursiveBody = null;
@@ -185,46 +199,51 @@ namespace System.Threading.Tasks
                     if (enumerator.MoveNext())
                     {
                         var nextItem = enumerator.Current;
-                        
+
                         // If we got a Task, continue from it to continue iterating
                         if (nextItem is Task)
                         {
-                            var nextTask = (Task)nextItem;
+                            var nextTask = (Task) nextItem;
                             nextTask.IgnoreExceptions(); // TODO: Is this a good idea?
                             nextTask.ContinueWith(recursiveBody).IgnoreExceptions();
                         }
-                            // If we got a scheduler, continue iterating under the new scheduler,
-                            // enabling hopping between contexts.
+                        // If we got a scheduler, continue iterating under the new scheduler,
+                        // enabling hopping between contexts.
                         else if (nextItem is TaskScheduler)
                         {
-                            Task.Factory.StartNew(() => recursiveBody(null), CancellationToken.None, TaskCreationOptions.None, (TaskScheduler)nextItem).IgnoreExceptions();
+                            Task.Factory.StartNew(() => recursiveBody(null), CancellationToken.None,
+                                TaskCreationOptions.None, (TaskScheduler) nextItem).IgnoreExceptions();
                         }
-                            // Anything else is invalid
-                        else trs.TrySetException(new InvalidOperationException("Task or TaskScheduler object expected in Iterate"));
+                        // Anything else is invalid
+                        else
+                            trs.TrySetException(
+                                new InvalidOperationException("Task or TaskScheduler object expected in Iterate"));
                     }
 
                     // Otherwise, we're done!
                     else trs.TrySetResult(null);
                 }
-                // If MoveNext throws an exception, propagate that to the user,
-                // either as cancellation or as a fault
-                catch (Exception exc) 
+                    // If MoveNext throws an exception, propagate that to the user,
+                    // either as cancellation or as a fault
+                catch (Exception exc)
                 {
                     var oce = exc as OperationCanceledException;
                     if (oce != null && oce.CancellationToken == cancellationToken)
                     {
                         trs.TrySetCanceled();
                     }
-                    else trs.TrySetException(exc); 
+                    else trs.TrySetException(exc);
                 }
             };
 
             // Get things started by launching the first task
-            factory.StartNew(() => recursiveBody(null), CancellationToken.None, TaskCreationOptions.None, scheduler).IgnoreExceptions();
-            
+            factory.StartNew(() => recursiveBody(null), CancellationToken.None, TaskCreationOptions.None, scheduler)
+                .IgnoreExceptions();
+
             // Return the representative task to the user
             return trs.Task;
         }
+
         #endregion
     }
 }

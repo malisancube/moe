@@ -17,7 +17,7 @@ using System.Web.Mvc;
 using Aims.Core;
 using Newtonsoft.Json.Serialization;
 using SimpleInjector.Integration.Web;
-using SimpleInjectorDependencyResolver = Aims.Core.SimpleInjectorDependencyResolver;
+using SimpleInjector.Integration.Web.Mvc;
 
 namespace Aims
 {
@@ -34,7 +34,6 @@ namespace Aims
                 throw new ArgumentNullException("container");
             Config = new HttpConfiguration();
 
-            Config.DependencyResolver = new SimpleInjectorDependencyResolver(container);
             Config.Formatters.Remove(Config.Formatters.XmlFormatter);
             Config.Formatters.JsonFormatter.SerializerSettings.Formatting = Formatting.Indented;
             Config.Formatters.JsonFormatter.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();

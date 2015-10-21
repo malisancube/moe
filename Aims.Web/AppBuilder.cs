@@ -1,24 +1,20 @@
-﻿using Microsoft.Owin;
-using Newtonsoft.Json;
-using Owin;
-using SimpleInjector;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Reflection;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Web.Http;
-using System.Web.Mvc;
-using Aims.Core;
-using Newtonsoft.Json.Serialization;
-using SimpleInjector.Integration.Web;
-using SimpleInjector.Integration.Web.Mvc;
-
-namespace Aims.Web
+﻿namespace Aims.Web
 {
+    #region References
+
+    using System;
+    using System.Diagnostics;
+    using System.Reflection;
+    using System.Threading;
+    using System.Web.Mvc;
+    using Microsoft.Owin;
+    using Owin;
+    using SimpleInjector;
+    using SimpleInjector.Integration.Web;
+    using SimpleInjector.Integration.Web.Mvc;
+
+    #endregion
+
     public static class AppBuilder
     {
         public static void Build(IAppBuilder app)
@@ -30,8 +26,6 @@ namespace Aims.Web
         {
             if (container == null)
                 throw new ArgumentNullException(nameof(container));
-            Config = new HttpConfiguration();
-
             DependencyResolver.SetResolver(new SimpleInjectorDependencyResolver(container));
 
             container.RegisterMvcIntegratedFilterProvider();
@@ -84,8 +78,5 @@ namespace Aims.Web
                 throw;
             }
         }
-
-        public static HttpConfiguration Config { get; private set; }
     }
-
 }

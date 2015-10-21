@@ -1,9 +1,12 @@
-﻿
-namespace Aims.Core.DateTimeExtensions
+﻿namespace Aims.Core.DateTimeExtensions
 {
+    #region References
+
     using System;
     using System.Collections.Generic;
     using System.Linq;
+
+    #endregion
 
     /// <summary>
     ///     A class representing a business week.
@@ -15,7 +18,7 @@ namespace Aims.Core.DateTimeExtensions
         /// </summary>
         public BusinessWeek()
         {
-            this.BusinessDays = new List<BusinessDay>();
+            BusinessDays = new List<BusinessDay>();
         }
 
         /// <summary>
@@ -33,7 +36,7 @@ namespace Aims.Core.DateTimeExtensions
         /// </returns>
         public bool IsBusinessDay(DateTime date)
         {
-            return this.BusinessDays.Any(day => day.IsBusinessDay(date));
+            return BusinessDays.Any(day => day.IsBusinessDay(date));
         }
 
         /// <summary>
@@ -50,10 +53,10 @@ namespace Aims.Core.DateTimeExtensions
         /// </remarks>
         public TimeSpan GetBusinessTime(DateTime startDate, DateTime endDate)
         {
-            this.Validate(true);
+            Validate(true);
 
-            TimeSpan businessTime = TimeSpan.Zero;
-            DateTime workingDate = startDate;
+            var businessTime = TimeSpan.Zero;
+            var workingDate = startDate;
 
             while (workingDate < endDate)
             {
@@ -61,7 +64,7 @@ namespace Aims.Core.DateTimeExtensions
                 BusinessDay businessDay;
 
                 // get start date
-                if (!this.NextBusinessDay(workingDate, out businessStart, out businessDay))
+                if (!NextBusinessDay(workingDate, out businessStart, out businessDay))
                 {
                     break;
                 }
@@ -77,8 +80,8 @@ namespace Aims.Core.DateTimeExtensions
                     break;
                 }
 
-                TimeSpan timeToEndOfDay = businessDay.EndTime.Subtract(businessStart.TimeOfDay);
-                DateTime businessEnd = businessStart.SafeAdd(timeToEndOfDay);
+                var timeToEndOfDay = businessDay.EndTime.Subtract(businessStart.TimeOfDay);
+                var businessEnd = businessStart.SafeAdd(timeToEndOfDay);
 
                 if (endDate <= businessEnd)
                 {
@@ -103,10 +106,10 @@ namespace Aims.Core.DateTimeExtensions
         /// <returns></returns>
         public DateTime GetBusinessEndDate(DateTime startDate, TimeSpan businessTime)
         {
-            this.Validate(true);
+            Validate(true);
 
-            DateTime endDate = startDate;
-            TimeSpan remainingTime = businessTime;
+            var endDate = startDate;
+            var remainingTime = businessTime;
 
             while (remainingTime > TimeSpan.Zero)
             {
@@ -114,12 +117,12 @@ namespace Aims.Core.DateTimeExtensions
                 BusinessDay businessDay;
 
                 // get start date
-                if (!this.NextBusinessDay(endDate, out businessStart, out businessDay))
+                if (!NextBusinessDay(endDate, out businessStart, out businessDay))
                 {
                     break;
                 }
 
-                TimeSpan timeForDay = businessDay.EndTime.Subtract(businessStart.TimeOfDay);
+                var timeForDay = businessDay.EndTime.Subtract(businessStart.TimeOfDay);
                 if (remainingTime <= timeForDay)
                 {
                     return businessStart.SafeAdd(remainingTime);
@@ -140,7 +143,7 @@ namespace Aims.Core.DateTimeExtensions
         /// <returns><c>true</c> if valid; otherwise <c>false</c>.</returns>
         protected virtual bool Validate(bool throwExcption)
         {
-            if (this.BusinessDays.Any())
+            if (BusinessDays.Any())
             {
                 return true;
             }
@@ -158,12 +161,12 @@ namespace Aims.Core.DateTimeExtensions
             nextDate = startDate;
             businessDay = null;
 
-            Dictionary<DayOfWeek, IList<BusinessDay>> tree = this.GetDayTree();
+            var tree = GetDayTree();
 
             // loop no more then 7 times
-            for (int x = 0; x < 7; x++)
+            for (var x = 0; x < 7; x++)
             {
-                DayOfWeek dayOfWeek = nextDate.DayOfWeek;
+                var dayOfWeek = nextDate.DayOfWeek;
 
                 if (!tree.ContainsKey(dayOfWeek))
                 {
@@ -172,20 +175,20 @@ namespace Aims.Core.DateTimeExtensions
                     continue;
                 }
 
-                IList<BusinessDay> businessDays = tree[dayOfWeek];
+                var businessDays = tree[dayOfWeek];
                 if (businessDays == null)
                 {
                     continue;
                 }
 
-                foreach (BusinessDay day in businessDays)
+                foreach (var day in businessDays)
                 {
                     if (day == null)
                     {
                         continue;
                     }
 
-                    TimeSpan timeOfDay = nextDate.TimeOfDay;
+                    var timeOfDay = nextDate.TimeOfDay;
 
                     if (timeOfDay >= day.StartTime && timeOfDay < day.EndTime)
                     {
@@ -219,25 +222,25 @@ namespace Aims.Core.DateTimeExtensions
 
         private Dictionary<DayOfWeek, IList<BusinessDay>> GetDayTree()
         {
-            if (this._dayTree != null)
+            if (_dayTree != null)
             {
-                return this._dayTree;
+                return _dayTree;
             }
 
-            this._dayTree = new Dictionary<DayOfWeek, IList<BusinessDay>>();
-            List<BusinessDay> days = this.BusinessDays.OrderBy(b => b.DayOfWeek).ThenBy(b => b.StartTime).ToList();
+            _dayTree = new Dictionary<DayOfWeek, IList<BusinessDay>>();
+            var days = BusinessDays.OrderBy(b => b.DayOfWeek).ThenBy(b => b.StartTime).ToList();
 
-            foreach (BusinessDay day in days)
+            foreach (var day in days)
             {
-                if (!this._dayTree.ContainsKey(day.DayOfWeek))
+                if (!_dayTree.ContainsKey(day.DayOfWeek))
                 {
-                    this._dayTree.Add(day.DayOfWeek, new List<BusinessDay>());
+                    _dayTree.Add(day.DayOfWeek, new List<BusinessDay>());
                 }
 
-                this._dayTree[day.DayOfWeek].Add(day);
+                _dayTree[day.DayOfWeek].Add(day);
             }
 
-            return this._dayTree;
+            return _dayTree;
         }
 
         /// <summary>
@@ -245,10 +248,7 @@ namespace Aims.Core.DateTimeExtensions
         /// </summary>
         public static BusinessWeek DefaultWeek
         {
-            get
-            {
-                return Nested.Current;
-            }
+            get { return Nested.Current; }
         }
 
         /// <summary>

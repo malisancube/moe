@@ -8,21 +8,27 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Concurrent;
-using System.IO;
-using System.Threading.Tasks;
-
 namespace System.Threading
 {
+    #region References
+
+    using Collections.Concurrent;
+    using IO;
+    using Tasks;
+
+    #endregion
+
     /// <summary>Writeable stream for using a separate thread in a producer/consumer scenario.</summary>
     public sealed class TransferStream : AbstractStreamBase
     {
         /// <summary>The underlying stream to target.</summary>
-        private Stream _writeableStream;
+        private readonly Stream _writeableStream;
+
         /// <summary>The collection of chunks to be written.</summary>
-        private BlockingCollection<byte[]> _chunks;
+        private readonly BlockingCollection<byte[]> _chunks;
+
         /// <summary>The Task to use for background writing.</summary>
-        private Task _processingTask;
+        private readonly Task _processingTask;
 
         /// <summary>Initializes a new instance of the TransferStream.</summary>
         /// <param name="writeableStream">The underlying stream to which to write.</param>
@@ -44,7 +50,10 @@ namespace System.Threading
         }
 
         /// <summary>Determines whether data can be written to the stream.</summary>
-        public override bool CanWrite { get { return true; } }
+        public override bool CanWrite
+        {
+            get { return true; }
+        }
 
         /// <summary>Writes a sequence of bytes to the stream.</summary>
         /// <param name="buffer">An array of bytes. Write copies count bytes from buffer to the stream.</param>
@@ -69,8 +78,14 @@ namespace System.Threading
         {
             // Complete the collection and waits for the consumer to process all of the data
             _chunks.CompleteAdding();
-            try { _processingTask.Wait(); }
-            finally { base.Close(); }
+            try
+            {
+                _processingTask.Wait();
+            }
+            finally
+            {
+                base.Close();
+            }
         }
     }
 }

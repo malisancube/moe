@@ -8,17 +8,21 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Threading.Tasks;
-
 namespace System.Threading.Algorithms
 {
+    #region References
+
+    using Tasks;
+
+    #endregion
+
     /// <summary>
-    /// Provides parallelized algorithms for common operations.
+    ///     Provides parallelized algorithms for common operations.
     /// </summary>
     public static partial class ParallelAlgorithms
     {
         // Default, shared instance of the ParallelOptions class.  This should not be modified.
-        private static ParallelOptions s_defaultParallelOptions = new ParallelOptions();
+        private static readonly ParallelOptions s_defaultParallelOptions = new ParallelOptions();
     }
 }
 

@@ -1,12 +1,14 @@
-﻿
-namespace Aims.Queues
+﻿namespace Aims.Queues
 {
+    #region References
+
     using System;
     using System.Collections.Generic;
     using System.Threading;
     using System.Threading.Tasks;
+    using Serializer;
 
-    using Aims.Serializer;
+    #endregion
 
     public interface IQueue<T> : IHaveSerializer, IDisposable
         where T : class
@@ -56,11 +58,13 @@ namespace Aims.Queues
     {
         Task<string> EnqueueAsync(T data);
 
-        Task StartWorking(Func<QueueEntry2<T>, Task> handler, bool autoComplete = false, CancellationToken cancellationToken = default(CancellationToken));
+        Task StartWorking(Func<QueueEntry2<T>, Task> handler, bool autoComplete = false,
+            CancellationToken cancellationToken = default(CancellationToken));
 
         void StopWorking();
 
-        Task<QueueEntry2<T>> DequeueAsync(TimeSpan? timeout = null, CancellationToken cancellationToken = default(CancellationToken));
+        Task<QueueEntry2<T>> DequeueAsync(TimeSpan? timeout = null,
+            CancellationToken cancellationToken = default(CancellationToken));
 
         Task CompleteAsync(string id);
 

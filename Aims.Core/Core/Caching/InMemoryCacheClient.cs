@@ -1,5 +1,7 @@
 ﻿namespace Aims.Core
 {
+    #region References
+
     using System;
     using System.Collections.Concurrent;
     using System.Collections.Generic;
@@ -7,6 +9,8 @@
     using System.Text.RegularExpressions;
     using System.Threading;
     using System.Threading.Tasks;
+
+    #endregion
 
     public class InMemoryCacheClient : ICacheClient
     {
@@ -18,20 +22,18 @@
 
         public InMemoryCacheClient()
         {
-            this._memory = new ConcurrentDictionary<string, CacheEntry>();
+            _memory = new ConcurrentDictionary<string, CacheEntry>();
 
-            this._cacheDisposedCancellationTokenSource = new CancellationTokenSource();
-            TaskHelper.RunPeriodic(this.DoMaintenanceWork, TimeSpan.FromMilliseconds(50), this._cacheDisposedCancellationTokenSource.Token);
+            _cacheDisposedCancellationTokenSource = new CancellationTokenSource();
+            TaskHelper.RunPeriodic(DoMaintenanceWork, TimeSpan.FromMilliseconds(50),
+                _cacheDisposedCancellationTokenSource.Token);
         }
 
         public bool FlushOnDispose { get; set; }
 
         public int Count
         {
-            get
-            {
-                return this._memory.Count;
-            }
+            get { return _memory.Count; }
         }
 
         public int? MaxItems { get; set; }
@@ -40,57 +42,67 @@
         {
             get
             {
-                return this._memory.ToArray().OrderBy(kvp => kvp.Value.LastAccessTicks).ThenBy(kvp => kvp.Value.InstanceNumber).Select(kvp => kvp.Key).ToList();
+                return
+                    _memory.ToArray()
+                        .OrderBy(kvp => kvp.Value.LastAccessTicks)
+                        .ThenBy(kvp => kvp.Value.InstanceNumber)
+                        .Select(kvp => kvp.Key)
+                        .ToList();
             }
         }
 
         private bool CacheAdd(string key, object value)
         {
-            return this.CacheAdd(key, value, DateTime.MaxValue);
+            return CacheAdd(key, value, DateTime.MaxValue);
         }
 
         private bool TryGetValue(string key, out CacheEntry entry)
         {
-            return this._memory.TryGetValue(key, out entry);
+            return _memory.TryGetValue(key, out entry);
         }
 
         private void Set(string key, CacheEntry entry)
         {
-            if (entry.ExpiresAt < System.DateTime.UtcNow)
+            if (entry.ExpiresAt < DateTime.UtcNow)
             {
-                this.Remove(key);
+                Remove(key);
                 return;
             }
 
-            lock (this._lock) this._memory[key] = entry;
+            lock (_lock) _memory[key] = entry;
 
-            if (this.MaxItems.HasValue && this._memory.Count > this.MaxItems.Value)
+            if (MaxItems.HasValue && _memory.Count > MaxItems.Value)
             {
-                string oldest = this._memory.ToArray().OrderBy(kvp => kvp.Value.LastAccessTicks).ThenBy(kvp => kvp.Value.InstanceNumber).First().Key;
+                var oldest =
+                    _memory.ToArray()
+                        .OrderBy(kvp => kvp.Value.LastAccessTicks)
+                        .ThenBy(kvp => kvp.Value.InstanceNumber)
+                        .First()
+                        .Key;
                 CacheEntry cacheEntry;
-                this._memory.TryRemove(oldest, out cacheEntry);
+                _memory.TryRemove(oldest, out cacheEntry);
             }
         }
 
-        private bool CacheAdd(string key, object value, System.DateTime expiresAt)
+        private bool CacheAdd(string key, object value, DateTime expiresAt)
         {
             expiresAt = expiresAt.ToUniversalTime();
             if (expiresAt < DateTime.UtcNow)
             {
-                this.Remove(key);
+                Remove(key);
                 return false;
             }
 
-            lock (this._lock)
+            lock (_lock)
             {
                 CacheEntry entry;
-                if (this.TryGetValue(key, out entry))
+                if (TryGetValue(key, out entry))
                 {
                     return false;
                 }
 
                 entry = new CacheEntry(value, expiresAt);
-                this.Set(key, entry);
+                Set(key, entry);
 
                 return true;
             }
@@ -98,28 +110,28 @@
 
         private bool CacheSet(string key, object value)
         {
-            return this.CacheSet(key, value, DateTime.MaxValue);
+            return CacheSet(key, value, DateTime.MaxValue);
         }
 
-        private bool CacheSet(string key, object value, System.DateTime expiresAt)
+        private bool CacheSet(string key, object value, DateTime expiresAt)
         {
-            return this.CacheSet(key, value, expiresAt, null);
+            return CacheSet(key, value, expiresAt, null);
         }
 
-        private bool CacheSet(string key, object value, System.DateTime expiresAt, long? checkLastModified)
+        private bool CacheSet(string key, object value, DateTime expiresAt, long? checkLastModified)
         {
             expiresAt = expiresAt.ToUniversalTime();
-            if (expiresAt < System.DateTime.UtcNow)
+            if (expiresAt < DateTime.UtcNow)
             {
-                this.Remove(key);
+                Remove(key);
                 return false;
             }
 
             CacheEntry entry;
-            if (!this.TryGetValue(key, out entry))
+            if (!TryGetValue(key, out entry))
             {
                 entry = new CacheEntry(value, expiresAt);
-                this.Set(key, entry);
+                Set(key, entry);
                 return true;
             }
 
@@ -136,27 +148,27 @@
 
         private bool CacheReplace(string key, object value)
         {
-            return this.CacheReplace(key, value, System.DateTime.MaxValue);
+            return CacheReplace(key, value, DateTime.MaxValue);
         }
 
-        private bool CacheReplace(string key, object value, System.DateTime expiresAt)
+        private bool CacheReplace(string key, object value, DateTime expiresAt)
         {
-            return !this.CacheSet(key, value, expiresAt);
+            return !CacheSet(key, value, expiresAt);
         }
 
         public void Dispose()
         {
-            if (this._cacheDisposedCancellationTokenSource != null)
+            if (_cacheDisposedCancellationTokenSource != null)
             {
-                this._cacheDisposedCancellationTokenSource.Cancel();
+                _cacheDisposedCancellationTokenSource.Cancel();
             }
 
-            if (!this.FlushOnDispose)
+            if (!FlushOnDispose)
             {
                 return;
             }
 
-            this._memory = new ConcurrentDictionary<string, CacheEntry>();
+            _memory = new ConcurrentDictionary<string, CacheEntry>();
         }
 
         public bool Remove(string key)
@@ -167,16 +179,16 @@
             }
 
             CacheEntry item;
-            return this._memory.TryRemove(key, out item);
+            return _memory.TryRemove(key, out item);
         }
 
         public void RemoveAll(IEnumerable<string> keys)
         {
-            foreach (string key in keys)
+            foreach (var key in keys)
             {
                 try
                 {
-                    this.Remove(key);
+                    Remove(key);
                 }
                 catch (Exception ex)
                 {
@@ -188,7 +200,7 @@
         public object Get(string key)
         {
             long lastModifiedTicks;
-            return this.Get(key, out lastModifiedTicks);
+            return Get(key, out lastModifiedTicks);
         }
 
         public object Get(string key, out long lastModifiedTicks)
@@ -196,14 +208,14 @@
             lastModifiedTicks = 0;
 
             CacheEntry cacheEntry;
-            if (!this._memory.TryGetValue(key, out cacheEntry))
+            if (!_memory.TryGetValue(key, out cacheEntry))
             {
                 return null;
             }
 
-            if (cacheEntry.ExpiresAt < System.DateTime.UtcNow)
+            if (cacheEntry.ExpiresAt < DateTime.UtcNow)
             {
-                this._memory.TryRemove(key, out cacheEntry);
+                _memory.TryRemove(key, out cacheEntry);
                 return null;
             }
 
@@ -213,10 +225,10 @@
 
         public T Get<T>(string key)
         {
-            object value = this.Get(key);
+            var value = Get(key);
             if (value != null)
             {
-                return (T)value;
+                return (T) value;
             }
 
             return default(T);
@@ -225,14 +237,14 @@
         public bool TryGet<T>(string key, out T value)
         {
             value = default(T);
-            if (!this._memory.ContainsKey(key))
+            if (!_memory.ContainsKey(key))
             {
                 return false;
             }
 
             try
             {
-                value = this.Get<T>(key);
+                value = Get<T>(key);
                 return true;
             }
             catch
@@ -247,13 +259,13 @@
         {
             if (expiresIn.HasValue && expiresIn.Value.Ticks < 0)
             {
-                this.Remove(key);
+                Remove(key);
                 return -1;
             }
 
-            lock (this._lockObject)
+            lock (_lockObject)
             {
-                if (!this._memory.ContainsKey(key))
+                if (!_memory.ContainsKey(key))
                 {
                     if (expiresIn.HasValue)
                     {
@@ -267,7 +279,7 @@
                     return value;
                 }
 
-                var current = this.Get<long>(key);
+                var current = Get<long>(key);
                 if (expiresIn.HasValue)
                 {
                     Set(key, current += value, expiresIn.Value);
@@ -283,90 +295,90 @@
 
         public long Increment(string key, uint amount)
         {
-            return this.UpdateCounter(key, amount);
+            return UpdateCounter(key, amount);
         }
 
-        public long Increment(string key, uint amount, System.DateTime expiresAt)
+        public long Increment(string key, uint amount, DateTime expiresAt)
         {
-            return this.UpdateCounter(key, amount, expiresAt.ToUniversalTime().Subtract(System.DateTime.UtcNow));
+            return UpdateCounter(key, amount, expiresAt.ToUniversalTime().Subtract(DateTime.UtcNow));
         }
 
         public long Increment(string key, uint amount, TimeSpan expiresIn)
         {
-            return this.UpdateCounter(key, amount, expiresIn);
+            return UpdateCounter(key, amount, expiresIn);
         }
 
         public long Decrement(string key, uint amount)
         {
-            return this.UpdateCounter(key, amount * -1);
+            return UpdateCounter(key, amount*-1);
         }
 
-        public long Decrement(string key, uint amount, System.DateTime expiresAt)
+        public long Decrement(string key, uint amount, DateTime expiresAt)
         {
-            return this.UpdateCounter(key, amount * -1, expiresAt.ToUniversalTime().Subtract(System.DateTime.UtcNow));
+            return UpdateCounter(key, amount*-1, expiresAt.ToUniversalTime().Subtract(DateTime.UtcNow));
         }
 
         public long Decrement(string key, uint amount, TimeSpan expiresIn)
         {
-            return this.UpdateCounter(key, amount * -1, expiresIn);
+            return UpdateCounter(key, amount*-1, expiresIn);
         }
 
         public bool Add<T>(string key, T value)
         {
-            return this.CacheAdd(key, value);
+            return CacheAdd(key, value);
         }
 
         public bool Set<T>(string key, T value)
         {
-            return this.CacheSet(key, value);
+            return CacheSet(key, value);
         }
 
         public bool Replace<T>(string key, T value)
         {
-            return this.CacheReplace(key, value);
+            return CacheReplace(key, value);
         }
 
-        public bool Add<T>(string key, T value, System.DateTime expiresAt)
+        public bool Add<T>(string key, T value, DateTime expiresAt)
         {
-            return this.CacheAdd(key, value, expiresAt);
+            return CacheAdd(key, value, expiresAt);
         }
 
-        public bool Set<T>(string key, T value, System.DateTime expiresAt)
+        public bool Set<T>(string key, T value, DateTime expiresAt)
         {
-            return this.CacheSet(key, value, expiresAt);
+            return CacheSet(key, value, expiresAt);
         }
 
-        public bool Replace<T>(string key, T value, System.DateTime expiresAt)
+        public bool Replace<T>(string key, T value, DateTime expiresAt)
         {
-            return this.CacheReplace(key, value, expiresAt);
+            return CacheReplace(key, value, expiresAt);
         }
 
         public bool Add<T>(string key, T value, TimeSpan expiresIn)
         {
-            return this.CacheAdd(key, value, System.DateTime.UtcNow.Add(expiresIn));
+            return CacheAdd(key, value, DateTime.UtcNow.Add(expiresIn));
         }
 
         public bool Set<T>(string key, T value, TimeSpan expiresIn)
         {
-            return this.CacheSet(key, value, System.DateTime.UtcNow.Add(expiresIn));
+            return CacheSet(key, value, DateTime.UtcNow.Add(expiresIn));
         }
 
         public bool Replace<T>(string key, T value, TimeSpan expiresIn)
         {
-            return this.CacheReplace(key, value, System.DateTime.UtcNow.Add(expiresIn));
+            return CacheReplace(key, value, DateTime.UtcNow.Add(expiresIn));
         }
 
         public void FlushAll()
         {
-            this._memory.Clear();
+            _memory.Clear();
         }
 
         public IDictionary<string, T> GetAll<T>(IEnumerable<string> keys)
         {
             var valueMap = new Dictionary<string, T>();
-            foreach (string key in keys)
+            foreach (var key in keys)
             {
-                var value = this.Get<T>(key);
+                var value = Get<T>(key);
                 valueMap[key] = value;
             }
 
@@ -382,38 +394,38 @@
 
             foreach (var entry in values)
             {
-                this.Set(entry.Key, entry.Value);
+                Set(entry.Key, entry.Value);
             }
         }
 
         public DateTime? GetExpiration(string key)
         {
             CacheEntry value;
-            if (!this._memory.TryGetValue(key, out value))
+            if (!_memory.TryGetValue(key, out value))
             {
                 return null;
             }
 
-            if (value.ExpiresAt >= System.DateTime.UtcNow)
+            if (value.ExpiresAt >= DateTime.UtcNow)
             {
                 return value.ExpiresAt;
             }
 
-            this._memory.TryRemove(key, out value);
+            _memory.TryRemove(key, out value);
             return null;
         }
 
-        public void SetExpiration(string key, System.DateTime expiresAt)
+        public void SetExpiration(string key, DateTime expiresAt)
         {
             expiresAt = expiresAt.ToUniversalTime();
-            if (expiresAt < System.DateTime.UtcNow)
+            if (expiresAt < DateTime.UtcNow)
             {
-                this.Remove(key);
+                Remove(key);
                 return;
             }
 
             CacheEntry value;
-            if (this._memory.TryGetValue(key, out value))
+            if (_memory.TryGetValue(key, out value))
             {
                 value.ExpiresAt = expiresAt;
             }
@@ -421,26 +433,26 @@
 
         public void SetExpiration(string key, TimeSpan expiresIn)
         {
-            this.SetExpiration(key, System.DateTime.UtcNow.Add(expiresIn));
+            SetExpiration(key, DateTime.UtcNow.Add(expiresIn));
         }
 
         public void RemoveByPattern(string pattern)
         {
-            this.RemoveByRegex(pattern.Replace("*", ".*").Replace("?", ".+"));
+            RemoveByRegex(pattern.Replace("*", ".*").Replace("?", ".+"));
         }
 
         public void RemoveByRegex(string pattern)
         {
             var regex = new Regex(pattern);
-            IEnumerator<KeyValuePair<string, CacheEntry>> enumerator = this._memory.GetEnumerator();
+            var enumerator = _memory.GetEnumerator();
             try
             {
                 while (enumerator.MoveNext())
                 {
-                    KeyValuePair<string, CacheEntry> current = enumerator.Current;
-                    if (regex.IsMatch(current.Key) || current.Value.ExpiresAt < System.DateTime.UtcNow)
+                    var current = enumerator.Current;
+                    if (regex.IsMatch(current.Key) || current.Value.ExpiresAt < DateTime.UtcNow)
                     {
-                        this.Remove(current.Key);
+                        Remove(current.Key);
                     }
                 }
             }
@@ -452,17 +464,17 @@
 
         private Task DoMaintenanceWork()
         {
-            IEnumerator<KeyValuePair<string, CacheEntry>> enumerator = this._memory.GetEnumerator();
+            var enumerator = _memory.GetEnumerator();
             try
             {
-                System.DateTime now = System.DateTime.UtcNow;
+                var now = DateTime.UtcNow;
                 while (enumerator.MoveNext())
                 {
-                    KeyValuePair<string, CacheEntry> current = enumerator.Current;
+                    var current = enumerator.Current;
                     if (current.Value.ExpiresAt < now)
                     {
-                        this.Remove(current.Key);
-                        this.OnItemExpired(current.Key);
+                        Remove(current.Key);
+                        OnItemExpired(current.Key);
 
                         // Message("Removing expired key: key={0} expiresat={1} now={2}", current.Key, current.Value.ExpiresAt, now);
                     }
@@ -480,35 +492,35 @@
 
         protected void OnItemExpired(string key)
         {
-            if (this.ItemExpired == null)
+            if (ItemExpired == null)
             {
                 return;
             }
 
-            this.ItemExpired(this, key);
+            ItemExpired(this, key);
         }
 
         private class CacheEntry
         {
             private object _cacheValue;
 
-            private static long _instanceCount = 0;
+            private static long _instanceCount;
 
 #if DEBUG
-            private long _usageCount = 0;
+            private long _usageCount;
 #endif
 
-            public CacheEntry(object value, System.DateTime expiresAt)
+            public CacheEntry(object value, DateTime expiresAt)
             {
-                this.Value = value;
-                this.ExpiresAt = expiresAt;
-                this.LastModifiedTicks = System.DateTime.UtcNow.Ticks;
-                this.InstanceNumber = Interlocked.Increment(ref _instanceCount);
+                Value = value;
+                ExpiresAt = expiresAt;
+                LastModifiedTicks = DateTime.UtcNow.Ticks;
+                InstanceNumber = Interlocked.Increment(ref _instanceCount);
             }
 
             internal long InstanceNumber { get; private set; }
 
-            internal System.DateTime ExpiresAt { get; set; }
+            internal DateTime ExpiresAt { get; set; }
 
             internal long LastAccessTicks { get; private set; }
 
@@ -518,10 +530,7 @@
 
             internal long UsageCount
             {
-                get
-                {
-                    return this._usageCount;
-                }
+                get { return _usageCount; }
             }
 
 #endif
@@ -530,18 +539,18 @@
             {
                 get
                 {
-                    this.LastAccessTicks = System.DateTime.UtcNow.Ticks;
+                    LastAccessTicks = DateTime.UtcNow.Ticks;
 #if DEBUG
-                    Interlocked.Increment(ref this._usageCount);
+                    Interlocked.Increment(ref _usageCount);
 #endif
-                    return this._cacheValue;
+                    return _cacheValue;
                 }
 
                 set
                 {
-                    this._cacheValue = value;
-                    this.LastAccessTicks = System.DateTime.UtcNow.Ticks;
-                    this.LastModifiedTicks = System.DateTime.UtcNow.Ticks;
+                    _cacheValue = value;
+                    LastAccessTicks = DateTime.UtcNow.Ticks;
+                    LastModifiedTicks = DateTime.UtcNow.Ticks;
                 }
             }
         }

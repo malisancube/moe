@@ -1,11 +1,13 @@
-
-using Aims.Core;
-
 namespace Aims.Jobs
 {
+    #region References
+
     using System;
     using System.Collections.Concurrent;
     using System.Threading.Tasks;
+    using Core;
+
+    #endregion
 
     public class WorkItemHandlers
     {
@@ -13,38 +15,40 @@ namespace Aims.Jobs
 
         public WorkItemHandlers()
         {
-            this._handlers = new ConcurrentDictionary<Type, Lazy<IWorkItemHandler>>();
+            _handlers = new ConcurrentDictionary<Type, Lazy<IWorkItemHandler>>();
         }
 
         public void Register<TWorkItem, THandler>() where TWorkItem : class where THandler : IWorkItemHandler
         {
-            this._handlers.TryAdd(typeof(TWorkItem), new Lazy<IWorkItemHandler>(() => ServiceProvider.Current.GetService(typeof(THandler)) as IWorkItemHandler));
+            _handlers.TryAdd(typeof (TWorkItem),
+                new Lazy<IWorkItemHandler>(
+                    () => ServiceProvider.Current.GetService(typeof (THandler)) as IWorkItemHandler));
         }
 
         public void Register<T>(IWorkItemHandler handler)
         {
-            this._handlers.TryAdd(typeof(T), new Lazy<IWorkItemHandler>(() => handler));
+            _handlers.TryAdd(typeof (T), new Lazy<IWorkItemHandler>(() => handler));
         }
 
         public void Register<T>(Func<WorkItemContext, Task> handler) where T : class
         {
-            this._handlers.TryAdd(typeof(T), new Lazy<IWorkItemHandler>(() => new DelegateWorkItemHandler(handler)));
+            _handlers.TryAdd(typeof (T), new Lazy<IWorkItemHandler>(() => new DelegateWorkItemHandler(handler)));
         }
 
         public void Register<T>(Func<WorkItemContext> handler) where T : class
         {
-            this.Register<T>(
+            Register<T>(
                 ctx =>
-                    {
-                        handler();
-                        return TaskHelper.Completed();
-                    });
+                {
+                    handler();
+                    return TaskHelper.Completed();
+                });
         }
 
         public IWorkItemHandler GetHandler(Type jobDataType)
         {
             Lazy<IWorkItemHandler> handler;
-            if (!this._handlers.TryGetValue(jobDataType, out handler))
+            if (!_handlers.TryGetValue(jobDataType, out handler))
             {
                 return null;
             }
@@ -64,17 +68,17 @@ namespace Aims.Jobs
 
         public DelegateWorkItemHandler(Func<WorkItemContext, Task> handler)
         {
-            this._handler = handler;
+            _handler = handler;
         }
 
         public Task HandleItem(WorkItemContext context)
         {
-            if (this._handler == null)
+            if (_handler == null)
             {
                 return TaskHelper.Completed();
             }
 
-            return this._handler(context);
+            return _handler(context);
         }
     }
 }

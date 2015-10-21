@@ -6,6 +6,7 @@
 //
 //--------------------------------------------------------------------------
 
+
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
 namespace System.Threading.Tasks
@@ -15,7 +16,7 @@ namespace System.Threading.Tasks
     public static class CompletedTask
     {
         /// <summary>Gets a completed Task.</summary>
-        public readonly static Task Default = CompletedTask<object>.Default;
+        public static readonly Task Default = CompletedTask<object>.Default;
     }
 
     /// <summary>Provides access to an already completed task.</summary>
@@ -31,7 +32,7 @@ namespace System.Threading.Tasks
         }
 
         /// <summary>Gets a completed Task.</summary>
-        public readonly static Task<TResult> Default;
+        public static readonly Task<TResult> Default;
     }
 }
 

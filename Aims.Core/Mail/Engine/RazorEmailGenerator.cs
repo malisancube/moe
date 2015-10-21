@@ -1,14 +1,17 @@
 
-
 #pragma warning disable 618
 
 namespace RazorSharpEmail
 {
+    #region References
+
     using System;
     using System.Net.Mail;
     using System.Reflection;
     using RazorEngine.Configuration;
     using RazorEngine.Templating;
+
+    #endregion
 
     public class RazorEmailGenerator : IEmailGenerator, IDisposable
     {
@@ -23,13 +26,17 @@ namespace RazorSharpEmail
         /// </param>
         public RazorEmailGenerator(Type templateModelType)
         {
-            string templateNamespace = templateModelType.Namespace ?? string.Empty;
+            var templateNamespace = templateModelType.Namespace ?? string.Empty;
             if (templateNamespace.EndsWith(".Models"))
             {
                 templateNamespace = templateNamespace.Replace(".Models", ".Templates");
             }
 
-            this._templateService = new TemplateService(new TemplateServiceConfiguration { Resolver = new EmbeddedTemplateResolver(templateModelType.Assembly, templateNamespace) });
+            _templateService =
+                new TemplateService(new TemplateServiceConfiguration
+                {
+                    Resolver = new EmbeddedTemplateResolver(templateModelType.Assembly, templateNamespace)
+                });
         }
 
         /// <summary>
@@ -39,7 +46,11 @@ namespace RazorSharpEmail
         /// <param name="templateNamespace">The namespace that the embedded templates are located in.</param>
         public RazorEmailGenerator(Assembly templateAssembly, string templateNamespace)
         {
-            this._templateService = new TemplateService(new TemplateServiceConfiguration { Resolver = new EmbeddedTemplateResolver(templateAssembly, templateNamespace) });
+            _templateService =
+                new TemplateService(new TemplateServiceConfiguration
+                {
+                    Resolver = new EmbeddedTemplateResolver(templateAssembly, templateNamespace)
+                });
         }
 
         /// <summary>
@@ -48,7 +59,11 @@ namespace RazorSharpEmail
         /// <param name="directory">The directory that the templates are located in.</param>
         public RazorEmailGenerator(string directory = null)
         {
-            this._templateService = new TemplateService(new TemplateServiceConfiguration { Resolver = new DirectoryTemplateResolver(directory) });
+            _templateService =
+                new TemplateService(new TemplateServiceConfiguration
+                {
+                    Resolver = new DirectoryTemplateResolver(directory)
+                });
         }
 
         /// <summary>
@@ -57,22 +72,22 @@ namespace RazorSharpEmail
         /// <param name="templateService">The template service to use for resolving and rendering templates.</param>
         public RazorEmailGenerator(ITemplateService templateService)
         {
-            this._templateService = templateService;
+            _templateService = templateService;
         }
 
         public MailMessage GenerateMessage<TModel>(TModel model, string templateName = null)
         {
-            return this.GenerateMessage(this.Generate(model, templateName));
+            return GenerateMessage(Generate(model, templateName));
         }
 
         public TemplatedEmail Generate<TModel>(TModel model, string templateName = null)
         {
-            string language = GetCurrentLanguage();
+            var language = GetCurrentLanguage();
 
             var templatedEmail = new TemplatedEmail();
             if (string.IsNullOrEmpty(templateName))
             {
-                templateName = typeof(TModel).Name;
+                templateName = typeof (TModel).Name;
             }
 
             if (language.Length > 0)
@@ -80,16 +95,18 @@ namespace RazorSharpEmail
                 templateName = "{0}.{1}".FormatWith(language, templateName);
             }
 
-            ITemplate subjectTemplate = this._templateService.Resolve("{0}\\Subject.cshtml".FormatWith(templateName), model);
-            ITemplate plainTextBodyTemplate = this._templateService.Resolve("{0}\\PlainText.cshtml".FormatWith(templateName), model);
-            ITemplate htmlBodyTemplate = this._templateService.Resolve("{0}\\Html.cshtml".FormatWith(templateName), model);
+            var subjectTemplate = _templateService.Resolve("{0}\\Subject.cshtml".FormatWith(templateName), model);
+            var plainTextBodyTemplate = _templateService.Resolve("{0}\\PlainText.cshtml".FormatWith(templateName), model);
+            var htmlBodyTemplate = _templateService.Resolve("{0}\\Html.cshtml".FormatWith(templateName), model);
 
             // Todo: Format email better
-            templatedEmail.Subject = this._templateService.Run(subjectTemplate, null); //.HtmlEntityDecode().RemoveLineFeeds();
+            templatedEmail.Subject = _templateService.Run(subjectTemplate, null);
+                //.HtmlEntityDecode().RemoveLineFeeds();
             dynamic viewBag = new DynamicViewBag();
             viewBag.Subject = templatedEmail.Subject;
-            templatedEmail.PlainTextBody = ((string)this._templateService.Run(plainTextBodyTemplate, viewBag)); //.HtmlEntityDecode();
-            templatedEmail.HtmlBody = this._templateService.Run(htmlBodyTemplate, viewBag);
+            templatedEmail.PlainTextBody = ((string) _templateService.Run(plainTextBodyTemplate, viewBag));
+                //.HtmlEntityDecode();
+            templatedEmail.HtmlBody = _templateService.Run(htmlBodyTemplate, viewBag);
 
             return templatedEmail;
         }
@@ -97,10 +114,11 @@ namespace RazorSharpEmail
         public MailMessage GenerateMessage(TemplatedEmail templatedEmail)
         {
             // Create the mail message and set the subject
-            var mailMessage = new MailMessage { Subject = templatedEmail.Subject };
+            var mailMessage = new MailMessage {Subject = templatedEmail.Subject};
 
-            AlternateView plainTextView = AlternateView.CreateAlternateViewFromString(templatedEmail.PlainTextBody, null, "text/plain");
-            AlternateView htmlView = AlternateView.CreateAlternateViewFromString(templatedEmail.HtmlBody, null, "text/html");
+            var plainTextView = AlternateView.CreateAlternateViewFromString(templatedEmail.PlainTextBody, null,
+                "text/plain");
+            var htmlView = AlternateView.CreateAlternateViewFromString(templatedEmail.HtmlBody, null, "text/html");
 
             // Add the views
             mailMessage.AlternateViews.Add(plainTextView);
@@ -116,9 +134,9 @@ namespace RazorSharpEmail
 
         public void Dispose()
         {
-            if (this._templateService != null)
+            if (_templateService != null)
             {
-                this._templateService.Dispose();
+                _templateService.Dispose();
             }
         }
     }

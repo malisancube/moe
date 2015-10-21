@@ -1,8 +1,11 @@
-﻿
-namespace Aims.Serializer
+﻿namespace Aims.Serializer
 {
+    #region References
+
     using System;
     using System.Text;
+
+    #endregion
 
     public interface ISerializer
     {
@@ -20,7 +23,7 @@ namespace Aims.Serializer
 
         public static T Deserialize<T>(this ISerializer serializer, byte[] data)
         {
-            return (T)serializer.Deserialize(data, typeof(T));
+            return (T) serializer.Deserialize(data, typeof (T));
         }
 
         public static T Deserialize<T>(this ISerializer serializer, string data)

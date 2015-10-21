@@ -8,12 +8,16 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-
 namespace System.Threading.Algorithms
 {
+    #region References
+
+    using Collections.Concurrent;
+    using Collections.Generic;
+    using Tasks;
+
+    #endregion
+
     public static partial class ParallelAlgorithms
     {
         /// <summary>Processes data in parallel, allowing the processing function to add more data to be processed.</summary>
@@ -41,13 +45,13 @@ namespace System.Threading.Algorithms
             if (body == null) throw new ArgumentNullException("body");
 
             // Create two lists to alternate between as source and destination.
-            var lists = new[] { new ConcurrentStack<T>(initialValues), new ConcurrentStack<T>() };
+            var lists = new[] {new ConcurrentStack<T>(initialValues), new ConcurrentStack<T>()};
 
             // Iterate until no more items to be processed
-            for (int i = 0; ; i++)
+            for (var i = 0;; i++)
             {
                 // Determine which list is the source and which is the destination
-                int fromIndex = i % 2;
+                var fromIndex = i%2;
                 var from = lists[fromIndex];
                 var to = lists[fromIndex ^ 1];
 

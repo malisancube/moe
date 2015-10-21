@@ -1,14 +1,16 @@
-﻿
-namespace Aims.Storage
+﻿namespace Aims.Storage
 {
+    #region References
+
     using System;
     using System.Collections.Generic;
     using System.IO;
     using System.Linq;
     using System.Threading;
     using System.Threading.Tasks;
+    using Utility;
 
-    using Aims.Utility;
+    #endregion
 
     public class FolderFileStorage : IFileStorage
     {
@@ -28,7 +30,7 @@ namespace Aims.Storage
                 folder += "\\";
             }
 
-            this.Folder = folder;
+            Folder = folder;
 
             if (!Directory.Exists(folder))
             {
@@ -38,7 +40,8 @@ namespace Aims.Storage
 
         public string Folder { get; set; }
 
-        public async Task<Stream> GetFileStreamAsync(string path, CancellationToken cancellationToken = new CancellationToken())
+        public async Task<Stream> GetFileStreamAsync(string path,
+            CancellationToken cancellationToken = new CancellationToken())
         {
             if (string.IsNullOrWhiteSpace(path))
             {
@@ -47,12 +50,12 @@ namespace Aims.Storage
 
             try
             {
-                if (!await this.ExistsAsync(path))
+                if (!await ExistsAsync(path))
                 {
                     return null;
                 }
 
-                return File.OpenRead(Path.Combine(this.Folder, path));
+                return File.OpenRead(Path.Combine(Folder, path));
             }
             catch (FileNotFoundException)
             {
@@ -68,22 +71,29 @@ namespace Aims.Storage
                 return null;
             }
 
-            return new FileSpec { Path = path.Replace(this.Folder, string.Empty), Created = info.CreationTime, Modified = info.LastWriteTime, Size = info.Length };
+            return new FileSpec
+            {
+                Path = path.Replace(Folder, string.Empty),
+                Created = info.CreationTime,
+                Modified = info.LastWriteTime,
+                Size = info.Length
+            };
         }
 
         public async Task<bool> ExistsAsync(string path)
         {
-            return File.Exists(Path.Combine(this.Folder, path));
+            return File.Exists(Path.Combine(Folder, path));
         }
 
-        public async Task<bool> SaveFileAsync(string path, Stream stream, CancellationToken cancellationToken = new CancellationToken())
+        public async Task<bool> SaveFileAsync(string path, Stream stream,
+            CancellationToken cancellationToken = new CancellationToken())
         {
             if (string.IsNullOrWhiteSpace(path))
             {
                 throw new ArgumentNullException("path");
             }
 
-            string directory = Path.GetDirectoryName(Path.Combine(this.Folder, path));
+            var directory = Path.GetDirectoryName(Path.Combine(Folder, path));
             if (!Directory.Exists(directory))
             {
                 Directory.CreateDirectory(directory);
@@ -91,7 +101,7 @@ namespace Aims.Storage
 
             try
             {
-                using (FileStream fileStream = File.Create(Path.Combine(this.Folder, path)))
+                using (var fileStream = File.Create(Path.Combine(Folder, path)))
                 {
                     if (stream.CanSeek)
                     {
@@ -109,7 +119,8 @@ namespace Aims.Storage
             return true;
         }
 
-        public async Task<bool> RenameFileAsync(string path, string newpath, CancellationToken cancellationToken = new CancellationToken())
+        public async Task<bool> RenameFileAsync(string path, string newpath,
+            CancellationToken cancellationToken = new CancellationToken())
         {
             if (string.IsNullOrWhiteSpace(path))
             {
@@ -123,15 +134,15 @@ namespace Aims.Storage
 
             try
             {
-                lock (this._lockObject)
+                lock (_lockObject)
                 {
-                    string directory = Path.GetDirectoryName(newpath);
-                    if (directory != null && !Directory.Exists(Path.Combine(this.Folder, directory)))
+                    var directory = Path.GetDirectoryName(newpath);
+                    if (directory != null && !Directory.Exists(Path.Combine(Folder, directory)))
                     {
-                        Directory.CreateDirectory(Path.Combine(this.Folder, directory));
+                        Directory.CreateDirectory(Path.Combine(Folder, directory));
                     }
 
-                    File.Move(Path.Combine(this.Folder, path), Path.Combine(this.Folder, newpath));
+                    File.Move(Path.Combine(Folder, path), Path.Combine(Folder, newpath));
                 }
             }
             catch (Exception)
@@ -142,7 +153,8 @@ namespace Aims.Storage
             return true;
         }
 
-        public async Task<bool> CopyFileAsync(string path, string targetpath, CancellationToken cancellationToken = new CancellationToken())
+        public async Task<bool> CopyFileAsync(string path, string targetpath,
+            CancellationToken cancellationToken = new CancellationToken())
         {
             if (string.IsNullOrWhiteSpace(path))
             {
@@ -156,15 +168,15 @@ namespace Aims.Storage
 
             try
             {
-                lock (this._lockObject)
+                lock (_lockObject)
                 {
-                    string directory = Path.GetDirectoryName(targetpath);
-                    if (directory != null && !Directory.Exists(Path.Combine(this.Folder, directory)))
+                    var directory = Path.GetDirectoryName(targetpath);
+                    if (directory != null && !Directory.Exists(Path.Combine(Folder, directory)))
                     {
-                        Directory.CreateDirectory(Path.Combine(this.Folder, directory));
+                        Directory.CreateDirectory(Path.Combine(Folder, directory));
                     }
 
-                    File.Copy(Path.Combine(this.Folder, path), Path.Combine(this.Folder, targetpath));
+                    File.Copy(Path.Combine(Folder, path), Path.Combine(Folder, targetpath));
                 }
             }
             catch (Exception)
@@ -175,7 +187,8 @@ namespace Aims.Storage
             return true;
         }
 
-        public async Task<bool> DeleteFileAsync(string path, CancellationToken cancellationToken = new CancellationToken())
+        public async Task<bool> DeleteFileAsync(string path,
+            CancellationToken cancellationToken = new CancellationToken())
         {
             if (string.IsNullOrWhiteSpace(path))
             {
@@ -184,7 +197,7 @@ namespace Aims.Storage
 
             try
             {
-                File.Delete(Path.Combine(this.Folder, path));
+                File.Delete(Path.Combine(Folder, path));
             }
             catch (Exception)
             {
@@ -194,7 +207,8 @@ namespace Aims.Storage
             return true;
         }
 
-        public async Task<IEnumerable<FileSpec>> GetFileListAsync(string searchPattern = null, int? limit = null, int? skip = null, CancellationToken cancellationToken = new CancellationToken())
+        public async Task<IEnumerable<FileSpec>> GetFileListAsync(string searchPattern = null, int? limit = null,
+            int? skip = null, CancellationToken cancellationToken = new CancellationToken())
         {
             if (limit.HasValue && limit.Value <= 0)
             {
@@ -207,12 +221,16 @@ namespace Aims.Storage
             }
 
             var list = new List<FileSpec>();
-            if (!Directory.Exists(Path.GetDirectoryName(Path.Combine(this.Folder, searchPattern))))
+            if (!Directory.Exists(Path.GetDirectoryName(Path.Combine(Folder, searchPattern))))
             {
                 return list;
             }
 
-            foreach (string path in Directory.GetFiles(this.Folder, searchPattern, SearchOption.AllDirectories).Skip(skip ?? 0).Take(limit ?? int.MaxValue))
+            foreach (
+                var path in
+                    Directory.GetFiles(Folder, searchPattern, SearchOption.AllDirectories)
+                        .Skip(skip ?? 0)
+                        .Take(limit ?? int.MaxValue))
             {
                 var info = new FileInfo(path);
                 if (!info.Exists)
@@ -220,7 +238,13 @@ namespace Aims.Storage
                     continue;
                 }
 
-                list.Add(new FileSpec { Path = path.Replace(this.Folder, string.Empty), Created = info.CreationTime, Modified = info.LastWriteTime, Size = info.Length });
+                list.Add(new FileSpec
+                {
+                    Path = path.Replace(Folder, string.Empty),
+                    Created = info.CreationTime,
+                    Modified = info.LastWriteTime,
+                    Size = info.Length
+                });
             }
 
             return list;

@@ -8,12 +8,15 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Diagnostics;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace System.IO
 {
+    #region References
+
+    using Text;
+    using Threading.Tasks;
+
+    #endregion
+
     /// <summary>Provides asynchronous counterparts to members of the File class.</summary>
     public static class FileAsync
     {
@@ -38,7 +41,8 @@ namespace System.IO
         }
 
         /// <summary>
-        /// Opens a binary file for asynchronosu operation, reads the contents of the file into a byte array, and then closes the file.
+        ///     Opens a binary file for asynchronosu operation, reads the contents of the file into a byte array, and then closes
+        ///     the file.
         /// </summary>
         /// <param name="path">The path to the file to be read.</param>
         /// <returns>A task that will contain the contents of the file.</returns>
@@ -63,7 +67,8 @@ namespace System.IO
         }
 
         /// <summary>
-        /// Opens a binary file for asynchronous operation, writes the contents of the byte array into the file, and then closes the file.
+        ///     Opens a binary file for asynchronous operation, writes the contents of the byte array into the file, and then
+        ///     closes the file.
         /// </summary>
         /// <param name="path">The path to the file to be written.</param>
         /// <param name="bytes"></param>
@@ -77,7 +82,7 @@ namespace System.IO
             var asyncWrite = fs.WriteAsync(bytes, 0, bytes.Length);
 
             // When complete, close the file and propagate any exceptions
-            var closedFile = asyncWrite.ContinueWith(t => 
+            var closedFile = asyncWrite.ContinueWith(t =>
             {
                 var e = t.Exception;
                 fs.Close();
@@ -89,7 +94,8 @@ namespace System.IO
         }
 
         /// <summary>
-        /// Opens a text file for asynchronosu operation, reads the contents of the file into a string, and then closes the file.
+        ///     Opens a text file for asynchronosu operation, reads the contents of the file into a string, and then closes the
+        ///     file.
         /// </summary>
         /// <param name="path">The path to the file to be read.</param>
         /// <returns>A task that will contain the contents of the file.</returns>
@@ -104,7 +110,8 @@ namespace System.IO
             var fs = OpenRead(path);
 
             // Continually read buffers from the file, decoding them and storing the results into the StringBuilder
-            var asyncRead = fs.ReadBuffersAsync(BUFFER_SIZE, (buffer, count) => text.Append(encoding.GetString(buffer, 0, count)));
+            var asyncRead = fs.ReadBuffersAsync(BUFFER_SIZE,
+                (buffer, count) => text.Append(encoding.GetString(buffer, 0, count)));
 
             // When done, close the file, propagate any exceptions, and return the decoded text
             return asyncRead.ContinueWith(t =>
@@ -117,7 +124,7 @@ namespace System.IO
         }
 
         /// <summary>
-        /// Opens a text file for asynchronous operation, writes a string into the file, and then closes the file.
+        ///     Opens a text file for asynchronous operation, writes a string into the file, and then closes the file.
         /// </summary>
         /// <param name="path">The path to the file to be written.</param>
         /// <param name="contents"></param>
@@ -126,7 +133,7 @@ namespace System.IO
         {
             // First encode the string contents into a byte array
             var encoded = Task.Factory.StartNew(
-                state => Encoding.UTF8.GetBytes((string)state), 
+                state => Encoding.UTF8.GetBytes((string) state),
                 contents);
 
             // When encoding is done, write all of the contents to the file.  Return

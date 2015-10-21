@@ -1,11 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Web.Http.Dependencies;
-using SimpleInjector;
-
-
 namespace Aims.Core
 {
     //public sealed class SimpleInjectorDependencyResolver

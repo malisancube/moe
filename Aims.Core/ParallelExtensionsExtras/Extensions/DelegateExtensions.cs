@@ -8,11 +8,15 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Diagnostics;
-using System.Linq;
-
 namespace System
 {
+    #region References
+
+    using Diagnostics;
+    using Linq;
+
+    #endregion
+
     /// <summary>Parallel extensions for the Delegate class.</summary>
     public static class DelegateExtensions
     {
@@ -25,13 +29,13 @@ namespace System
             if (multicastDelegate == null) throw new ArgumentNullException("multicastDelegate");
             if (args == null) throw new ArgumentNullException("args");
             return multicastDelegate.GetInvocationList()
-                   .AsParallel().AsOrdered()
-                   .Select(d => d.DynamicInvoke(args))
-                   .Last();
+                .AsParallel().AsOrdered()
+                .Select(d => d.DynamicInvoke(args))
+                .Last();
         }
 
         /// <summary>
-        /// Provides a delegate that runs the specified action and fails fast if the action throws an exception.
+        ///     Provides a delegate that runs the specified action and fails fast if the action throws an exception.
         /// </summary>
         /// <param name="action">The action to invoke.</param>
         /// <returns>The wrapper delegate.</returns>
@@ -39,17 +43,20 @@ namespace System
         {
             return () =>
             {
-                try { action(); }
-                catch (Exception exc) 
+                try
+                {
+                    action();
+                }
+                catch (Exception exc)
                 {
                     if (Debugger.IsAttached) Debugger.Break();
-                    else Environment.FailFast("An unhandled exception occurred.", exc); 
+                    else Environment.FailFast("An unhandled exception occurred.", exc);
                 }
             };
         }
 
         /// <summary>
-        /// Provides a delegate that runs the specified function and fails fast if the function throws an exception.
+        ///     Provides a delegate that runs the specified function and fails fast if the function throws an exception.
         /// </summary>
         /// <param name="function">The function to invoke.</param>
         /// <returns>The wrapper delegate.</returns>
@@ -57,11 +64,14 @@ namespace System
         {
             return () =>
             {
-                try { return function(); }
-                catch (Exception exc) 
+                try
+                {
+                    return function();
+                }
+                catch (Exception exc)
                 {
                     if (Debugger.IsAttached) Debugger.Break();
-                    else Environment.FailFast("An unhandled exception occurred.", exc); 
+                    else Environment.FailFast("An unhandled exception occurred.", exc);
                 }
                 throw new Exception("Will never get here");
             };

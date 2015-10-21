@@ -1,13 +1,16 @@
-﻿
-namespace Aims.Core.DateTimeExtensions
+﻿namespace Aims.Core.DateTimeExtensions
 {
+    #region References
+
     using System;
+
+    #endregion
 
     public static class DateTimeOffsetExtensions
     {
         public static string ToApproximateAgeString(this DateTimeOffset fromDate)
         {
-            AgeSpan age = GetAge(fromDate);
+            var age = GetAge(fromDate);
             if (Math.Abs(age.TotalMinutes) <= 1d)
             {
                 return age.TotalSeconds > 0 ? "Just now" : "Right now";
@@ -38,13 +41,14 @@ namespace Aims.Core.DateTimeExtensions
 
         public static string ToAgeString(this DateTimeOffset fromDate, DateTimeOffset toDate, int maxSpans)
         {
-            AgeSpan age = GetAge(fromDate, toDate);
+            var age = GetAge(fromDate, toDate);
             return age.ToString(maxSpans, false);
         }
 
-        public static string ToAgeString(this DateTimeOffset fromDate, DateTimeOffset toDate, int maxSpans, bool shortForm)
+        public static string ToAgeString(this DateTimeOffset fromDate, DateTimeOffset toDate, int maxSpans,
+            bool shortForm)
         {
-            AgeSpan age = GetAge(fromDate, toDate);
+            var age = GetAge(fromDate, toDate);
             return age.ToString(maxSpans, shortForm);
         }
 
@@ -60,7 +64,7 @@ namespace Aims.Core.DateTimeExtensions
 
         public static int ToEpoch(this DateTimeOffset fromDate)
         {
-            long utc = (fromDate.ToUniversalTime().Ticks - EPOCH_TICKS) / TimeSpan.TicksPerSecond;
+            var utc = (fromDate.ToUniversalTime().Ticks - EPOCH_TICKS)/TimeSpan.TicksPerSecond;
             return Convert.ToInt32(utc);
         }
 
@@ -78,12 +82,12 @@ namespace Aims.Core.DateTimeExtensions
 
         public static DateTimeOffset ToDateTimeOffset(this int secondsSinceEpoch, TimeSpan offset)
         {
-            return new DateTimeOffset(EPOCH_TICKS + (secondsSinceEpoch * TimeSpan.TicksPerSecond), offset);
+            return new DateTimeOffset(EPOCH_TICKS + (secondsSinceEpoch*TimeSpan.TicksPerSecond), offset);
         }
 
         public static DateTimeOffset ToDateTimeOffset(this double milliSecondsSinceEpoch, TimeSpan offset)
         {
-            return new DateTimeOffset(EPOCH_TICKS + ((long)milliSecondsSinceEpoch * TimeSpan.TicksPerMillisecond), offset);
+            return new DateTimeOffset(EPOCH_TICKS + ((long) milliSecondsSinceEpoch*TimeSpan.TicksPerMillisecond), offset);
         }
 
         public static DateTimeOffset ChangeDay(this DateTimeOffset dateTime, int day)
@@ -133,18 +137,18 @@ namespace Aims.Core.DateTimeExtensions
 
         public static DateTimeOffset Floor(this DateTimeOffset date, TimeSpan interval)
         {
-            return date.AddTicks(-(date.Ticks % interval.Ticks));
+            return date.AddTicks(-(date.Ticks%interval.Ticks));
         }
 
         public static DateTimeOffset Ceiling(this DateTimeOffset date, TimeSpan interval)
         {
-            return date.AddTicks(interval.Ticks - (date.Ticks % interval.Ticks));
+            return date.AddTicks(interval.Ticks - (date.Ticks%interval.Ticks));
         }
 
         public static DateTimeOffset Round(this DateTimeOffset date, TimeSpan roundingInterval)
         {
-            long halfIntervalTicks = (roundingInterval.Ticks + 1) >> 1;
-            return date.AddTicks(halfIntervalTicks - ((date.Ticks + halfIntervalTicks) % roundingInterval.Ticks));
+            var halfIntervalTicks = (roundingInterval.Ticks + 1) >> 1;
+            return date.AddTicks(halfIntervalTicks - ((date.Ticks + halfIntervalTicks)%roundingInterval.Ticks));
         }
 
         #region Subtract Extensions
@@ -156,7 +160,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Value cannot be less than 0.", "value");
             }
 
-            return date.AddDays(value * -1);
+            return date.AddDays(value*-1);
         }
 
         public static DateTimeOffset SubtractHours(this DateTimeOffset date, double value)
@@ -166,7 +170,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Value cannot be less than 0.", "value");
             }
 
-            return date.AddHours(value * -1);
+            return date.AddHours(value*-1);
         }
 
         public static DateTimeOffset SubtractMilliseconds(this DateTimeOffset date, double value)
@@ -176,7 +180,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Value cannot be less than 0.", "value");
             }
 
-            return date.AddMilliseconds(value * -1);
+            return date.AddMilliseconds(value*-1);
         }
 
         public static DateTimeOffset SubtractMinutes(this DateTimeOffset date, double value)
@@ -186,7 +190,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Value cannot be less than 0.", "value");
             }
 
-            return date.AddMinutes(value * -1);
+            return date.AddMinutes(value*-1);
         }
 
         public static DateTimeOffset SubtractMonths(this DateTimeOffset date, int months)
@@ -196,7 +200,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Months cannot be less than 0.", "months");
             }
 
-            return date.AddMonths(months * -1);
+            return date.AddMonths(months*-1);
         }
 
         public static DateTimeOffset SubtractSeconds(this DateTimeOffset date, double value)
@@ -206,7 +210,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Value cannot be less than 0.", "value");
             }
 
-            return date.AddSeconds(value * -1);
+            return date.AddSeconds(value*-1);
         }
 
         public static DateTimeOffset SubtractTicks(this DateTimeOffset date, long value)
@@ -216,7 +220,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Value cannot be less than 0.", "value");
             }
 
-            return date.AddTicks(value * -1);
+            return date.AddTicks(value*-1);
         }
 
         public static DateTimeOffset SubtractYears(this DateTimeOffset date, int value)
@@ -226,7 +230,7 @@ namespace Aims.Core.DateTimeExtensions
                 throw new ArgumentException("Value cannot be less than 0.", "value");
             }
 
-            return date.AddYears(value * -1);
+            return date.AddYears(value*-1);
         }
 
         #endregion

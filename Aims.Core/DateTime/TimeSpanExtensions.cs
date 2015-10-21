@@ -1,8 +1,11 @@
-﻿
-namespace Aims.Core.DateTimeExtensions
+﻿namespace Aims.Core.DateTimeExtensions
 {
+    #region References
+
     using System;
     using System.Text;
+
+    #endregion
 
     public static class TimeSpanExtensions
     {
@@ -12,62 +15,69 @@ namespace Aims.Core.DateTimeExtensions
 
         public static int GetYears(this TimeSpan timespan)
         {
-            return (int)(timespan.TotalDays / AvgDaysInAYear);
+            return (int) (timespan.TotalDays/AvgDaysInAYear);
         }
 
         public static double GetTotalYears(this TimeSpan timespan)
         {
-            return timespan.TotalDays / AvgDaysInAYear;
+            return timespan.TotalDays/AvgDaysInAYear;
         }
 
         public static int GetMonths(this TimeSpan timespan)
         {
-            return (int)((timespan.TotalDays % AvgDaysInAYear) / AvgDaysInAMonth);
+            return (int) ((timespan.TotalDays%AvgDaysInAYear)/AvgDaysInAMonth);
         }
 
         public static double GetTotalMonths(this TimeSpan timespan)
         {
-            return timespan.TotalDays / AvgDaysInAMonth;
+            return timespan.TotalDays/AvgDaysInAMonth;
         }
 
         public static int GetWeeks(this TimeSpan timespan)
         {
-            return (int)(((timespan.TotalDays % AvgDaysInAYear) % AvgDaysInAMonth) / 7d);
+            return (int) (((timespan.TotalDays%AvgDaysInAYear)%AvgDaysInAMonth)/7d);
         }
 
         public static double GetTotalWeeks(this TimeSpan timespan)
         {
-            return timespan.TotalDays / 7d;
+            return timespan.TotalDays/7d;
         }
 
         public static int GetDays(this TimeSpan timespan)
         {
-            return (int)(timespan.TotalDays % 7d);
+            return (int) (timespan.TotalDays%7d);
         }
 
         public static double GetMicroseconds(this TimeSpan span)
         {
-            return span.Ticks / 10d;
+            return span.Ticks/10d;
         }
 
         public static double GetNanoseconds(this TimeSpan span)
         {
-            return span.Ticks / 100d;
+            return span.Ticks/100d;
         }
 
-        public static TimeSpan Round(this TimeSpan time, TimeSpan roundingInterval, MidpointRounding roundingType = MidpointRounding.ToEven)
+        public static TimeSpan Round(this TimeSpan time, TimeSpan roundingInterval,
+            MidpointRounding roundingType = MidpointRounding.ToEven)
         {
-            return new TimeSpan(Convert.ToInt64(Math.Round(time.Ticks / (double)roundingInterval.Ticks, roundingType)) * roundingInterval.Ticks);
+            return
+                new TimeSpan(Convert.ToInt64(Math.Round(time.Ticks/(double) roundingInterval.Ticks, roundingType))*
+                             roundingInterval.Ticks);
         }
 
         public static TimeSpan Floor(this TimeSpan time, TimeSpan roundingInterval)
         {
-            return new TimeSpan(Convert.ToInt64(Math.Floor(time.Ticks / (double)roundingInterval.Ticks)) * roundingInterval.Ticks);
+            return
+                new TimeSpan(Convert.ToInt64(Math.Floor(time.Ticks/(double) roundingInterval.Ticks))*
+                             roundingInterval.Ticks);
         }
 
         public static TimeSpan Ceiling(this TimeSpan time, TimeSpan roundingInterval)
         {
-            return new TimeSpan(Convert.ToInt64(Math.Ceiling(time.Ticks / (double)roundingInterval.Ticks)) * roundingInterval.Ticks);
+            return
+                new TimeSpan(Convert.ToInt64(Math.Ceiling(time.Ticks/(double) roundingInterval.Ticks))*
+                             roundingInterval.Ticks);
         }
 
         public static string ToWords(this TimeSpan span)
@@ -97,14 +107,14 @@ namespace Aims.Core.DateTimeExtensions
         public AgeSpan(TimeSpan span)
             : this()
         {
-            this.TotalYears = span.GetTotalYears();
-            this.Years = span.GetYears();
-            this.TotalMonths = span.GetTotalMonths();
-            this.Months = span.GetMonths();
-            this.TotalWeeks = span.GetTotalWeeks();
-            this.Weeks = span.GetWeeks();
-            this.Days = span.GetDays();
-            this.TimeSpan = span;
+            TotalYears = span.GetTotalYears();
+            Years = span.GetYears();
+            TotalMonths = span.GetTotalMonths();
+            Months = span.GetMonths();
+            TotalWeeks = span.GetTotalWeeks();
+            Weeks = span.GetWeeks();
+            Days = span.GetDays();
+            TimeSpan = span;
         }
 
         public double TotalYears { get; private set; }
@@ -121,88 +131,61 @@ namespace Aims.Core.DateTimeExtensions
 
         public double TotalDays
         {
-            get
-            {
-                return this.TimeSpan.TotalDays;
-            }
+            get { return TimeSpan.TotalDays; }
         }
 
         public int Days { get; private set; }
 
         public double TotalHours
         {
-            get
-            {
-                return this.TimeSpan.TotalHours;
-            }
+            get { return TimeSpan.TotalHours; }
         }
 
         public int Hours
         {
-            get
-            {
-                return this.TimeSpan.Hours;
-            }
+            get { return TimeSpan.Hours; }
         }
 
         public double TotalMinutes
         {
-            get
-            {
-                return this.TimeSpan.TotalMinutes;
-            }
+            get { return TimeSpan.TotalMinutes; }
         }
 
         public int Minutes
         {
-            get
-            {
-                return this.TimeSpan.Minutes;
-            }
+            get { return TimeSpan.Minutes; }
         }
 
         public double TotalSeconds
         {
-            get
-            {
-                return this.TimeSpan.TotalSeconds;
-            }
+            get { return TimeSpan.TotalSeconds; }
         }
 
         public int Seconds
         {
-            get
-            {
-                return this.TimeSpan.Seconds;
-            }
+            get { return TimeSpan.Seconds; }
         }
 
         public double TotalMilliseconds
         {
-            get
-            {
-                return this.TimeSpan.TotalMilliseconds;
-            }
+            get { return TimeSpan.TotalMilliseconds; }
         }
 
         public int Milliseconds
         {
-            get
-            {
-                return this.TimeSpan.Milliseconds;
-            }
+            get { return TimeSpan.Milliseconds; }
         }
 
         public TimeSpan TimeSpan { get; private set; }
 
         public override string ToString()
         {
-            return this.ToString(int.MaxValue, false);
+            return ToString(int.MaxValue, false);
         }
 
         public string ToString(int maxParts, bool shortForm = false, bool includeMilliseconds = false)
         {
-            int partCount = 0;
+            var partCount = 0;
             if (maxParts <= 0)
             {
                 maxParts = int.MaxValue;
@@ -210,7 +193,7 @@ namespace Aims.Core.DateTimeExtensions
 
             var sb = new StringBuilder();
 
-            if (AppendPart(sb, "year", this.Years, shortForm, ref partCount))
+            if (AppendPart(sb, "year", Years, shortForm, ref partCount))
             {
                 if (maxParts > 0 && partCount >= maxParts)
                 {
@@ -218,7 +201,7 @@ namespace Aims.Core.DateTimeExtensions
                 }
             }
 
-            if (AppendPart(sb, "month", this.Months, shortForm, ref partCount))
+            if (AppendPart(sb, "month", Months, shortForm, ref partCount))
             {
                 if (maxParts > 0 && partCount >= maxParts)
                 {
@@ -226,7 +209,7 @@ namespace Aims.Core.DateTimeExtensions
                 }
             }
 
-            if (AppendPart(sb, "week", this.Weeks, shortForm, ref partCount))
+            if (AppendPart(sb, "week", Weeks, shortForm, ref partCount))
             {
                 if (maxParts > 0 && partCount >= maxParts)
                 {
@@ -234,7 +217,7 @@ namespace Aims.Core.DateTimeExtensions
                 }
             }
 
-            if (AppendPart(sb, "day", this.Days, shortForm, ref partCount))
+            if (AppendPart(sb, "day", Days, shortForm, ref partCount))
             {
                 if (maxParts > 0 && partCount >= maxParts)
                 {
@@ -242,7 +225,7 @@ namespace Aims.Core.DateTimeExtensions
                 }
             }
 
-            if (AppendPart(sb, "hour", this.Hours, shortForm, ref partCount))
+            if (AppendPart(sb, "hour", Hours, shortForm, ref partCount))
             {
                 if (maxParts > 0 && partCount >= maxParts)
                 {
@@ -250,7 +233,7 @@ namespace Aims.Core.DateTimeExtensions
                 }
             }
 
-            if (AppendPart(sb, "minute", this.Minutes, shortForm, ref partCount))
+            if (AppendPart(sb, "minute", Minutes, shortForm, ref partCount))
             {
                 if (maxParts > 0 && partCount >= maxParts)
                 {
@@ -258,7 +241,7 @@ namespace Aims.Core.DateTimeExtensions
                 }
             }
 
-            double seconds = includeMilliseconds || Math.Abs(this.TotalMinutes) > 1d ? this.Seconds : Math.Round(this.TotalSeconds, 2);
+            var seconds = includeMilliseconds || Math.Abs(TotalMinutes) > 1d ? Seconds : Math.Round(TotalSeconds, 2);
             if (seconds > 10)
             {
                 seconds = Math.Round(seconds);
@@ -272,7 +255,7 @@ namespace Aims.Core.DateTimeExtensions
                 }
             }
 
-            if (includeMilliseconds && AppendPart(sb, "millisecond", this.Milliseconds, shortForm, ref partCount))
+            if (includeMilliseconds && AppendPart(sb, "millisecond", Milliseconds, shortForm, ref partCount))
             {
                 if (maxParts > 0 && partCount >= maxParts)
                 {
@@ -283,7 +266,8 @@ namespace Aims.Core.DateTimeExtensions
             return sb.ToString();
         }
 
-        private static bool AppendPart(StringBuilder builder, string partName, double partValue, bool shortForm, ref int partCount)
+        private static bool AppendPart(StringBuilder builder, string partName, double partValue, bool shortForm,
+            ref int partCount)
         {
             const string spacer = " ";
 
@@ -297,7 +281,7 @@ namespace Aims.Core.DateTimeExtensions
                 builder.Append(spacer);
             }
 
-            string partValueString = partCount > 0 ? Math.Abs(partValue).ToString("0.##") : partValue.ToString("0.##");
+            var partValueString = partCount > 0 ? Math.Abs(partValue).ToString("0.##") : partValue.ToString("0.##");
 
             if (shortForm && partName == "millisecond")
             {

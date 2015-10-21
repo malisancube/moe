@@ -1,15 +1,15 @@
-﻿
-namespace Aims.Jobs
+﻿namespace Aims.Jobs
 {
+    #region References
+
     using System;
-    using System.Diagnostics;
     using System.Threading;
     using System.Threading.Tasks;
-
-    using Aims.Utility;
-
     using NLog;
     using NLog.Fluent;
+    using Utility;
+
+    #endregion
 
     public abstract class JobBase : IDisposable
     {
@@ -22,14 +22,14 @@ namespace Aims.Jobs
         {
             try
             {
-                IDisposable lockValue = this.GetJobLock();
+                var lockValue = GetJobLock();
                 if (lockValue == null)
                 {
                     Log.Info().Message("Unable to acquire job lock").Write();
                     return Task.FromResult(JobResult.FailedWithMessage("Unable to acquire job lock."));
                 }
 
-                using (lockValue) return this.TryRunAsync(cancellationToken);
+                using (lockValue) return TryRunAsync(cancellationToken);
             }
             catch (TimeoutException)
             {
@@ -41,7 +41,7 @@ namespace Aims.Jobs
         {
             try
             {
-                return this.RunInternalAsync(token);
+                return RunInternalAsync(token);
             }
             catch (Exception ex)
             {
@@ -54,21 +54,25 @@ namespace Aims.Jobs
 
         public JobResult Run(CancellationToken token = default(CancellationToken))
         {
-            return this.RunAsync(token).Result;
+            return RunAsync(token).Result;
         }
 
-        public async Task RunContinuousAsync(TimeSpan? interval = null, int iterationLimit = -1, CancellationToken cancellationToken = default(CancellationToken))
+        public async Task RunContinuousAsync(TimeSpan? interval = null, int iterationLimit = -1,
+            CancellationToken cancellationToken = default(CancellationToken))
         {
             GlobalDiagnosticsContext.Set("job", GetType().FullName);
-            int iterations = 0;
+            var iterations = 0;
             while (!cancellationToken.IsCancellationRequested && (iterationLimit < 0 || iterations < iterationLimit))
             {
                 Log.Info().Message("Job \"{0}\" starting...", GetType().Name).Write();
-                JobResult result = await this.RunAsync(cancellationToken);
+                var result = await RunAsync(cancellationToken);
                 if (result != null)
                 {
                     if (!result.IsSuccess)
-                        Log.Error().Message("Job \"{0}\" failed: {1}", GetType().Name, result.Message).Exception(result.Error).Write();
+                        Log.Error()
+                            .Message("Job \"{0}\" failed: {1}", GetType().Name, result.Message)
+                            .Exception(result.Error)
+                            .Write();
                     else if (!String.IsNullOrEmpty(result.Message))
                         Log.Info().Message("Job \"{0}\" succeeded: {1}", GetType().Name, result.Message).Write();
                     else
@@ -76,7 +80,7 @@ namespace Aims.Jobs
                 }
                 else
                 {
-                    Log.Info().Message("Null job result for \"{0}\".", this.GetType().Name);
+                    Log.Info().Message("Null job result for \"{0}\".", GetType().Name);
                 }
 
                 iterations++;
@@ -87,9 +91,10 @@ namespace Aims.Jobs
             }
         }
 
-        public void RunContinuous(TimeSpan? delay = null, int iterationLimit = -1, CancellationToken token = default(CancellationToken))
+        public void RunContinuous(TimeSpan? delay = null, int iterationLimit = -1,
+            CancellationToken token = default(CancellationToken))
         {
-            this.RunContinuousAsync(delay, iterationLimit, token).Wait(token);
+            RunContinuousAsync(delay, iterationLimit, token).Wait(token);
         }
 
         public virtual void Dispose()

@@ -8,20 +8,24 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-
 namespace System.Threading.Tasks
 {
+    #region References
+
+    using Collections.Generic;
+
+    #endregion
+
     public static partial class TaskFactoryExtensions
     {
         /// <summary>Asynchronously executes a sequence of tasks, maintaining a list of all tasks processed.</summary>
         /// <param name="factory">The TaskFactory to use to create the task.</param>
         /// <param name="functions">
-        /// The functions that generate the tasks through which to iterate sequentially.
-        /// Iteration will cease if a task faults.
+        ///     The functions that generate the tasks through which to iterate sequentially.
+        ///     Iteration will cease if a task faults.
         /// </param>
         /// <returns>A Task that will return the list of tracked tasks iterated.</returns>
-        public static Task<IList<Task>> TrackedSequence(this TaskFactory factory, params Func<Task> [] functions)
+        public static Task<IList<Task>> TrackedSequence(this TaskFactory factory, params Func<Task>[] functions)
         {
             var tcs = new TaskCompletionSource<IList<Task>>();
             factory.Iterate(TrackedSequenceInternal(functions, tcs));
@@ -30,8 +34,8 @@ namespace System.Threading.Tasks
 
         /// <summary>Creates the enumerable to iterate through with Iterate.</summary>
         /// <param name="functions">
-        /// The functions that generate the tasks through which to iterate sequentially.
-        /// Iteration will cease if a task faults.
+        ///     The functions that generate the tasks through which to iterate sequentially.
+        ///     Iteration will cease if a task faults.
         /// </param>
         /// <param name="tcs">The TaskCompletionSource to resolve with the asynchronous results.</param>
         /// <returns>The enumerable through which to iterate.</returns>
@@ -48,7 +52,14 @@ namespace System.Threading.Tasks
                 // Get the next task.  If we get an exception while trying to do so,
                 // an invalid function was provided.  Fault the TCS and break out.
                 Task nextTask = null;
-                try { nextTask = func(); } catch (Exception exc) { tcs.TrySetException(exc); }
+                try
+                {
+                    nextTask = func();
+                }
+                catch (Exception exc)
+                {
+                    tcs.TrySetException(exc);
+                }
                 if (nextTask == null) yield break;
 
                 // Store the task that was generated and yield it from the sequence.  If the task

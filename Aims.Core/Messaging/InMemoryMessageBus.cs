@@ -1,10 +1,13 @@
-﻿
-namespace Aims.Messaging
+﻿namespace Aims.Messaging
 {
+    #region References
+
     using System;
     using System.Collections.Concurrent;
     using System.Linq;
     using System.Threading.Tasks;
+
+    #endregion
 
     public class InMemoryMessageBus : MessageBusBase, IMessageBus
     {
@@ -14,43 +17,43 @@ namespace Aims.Messaging
         {
             if (delay.HasValue && delay.Value > TimeSpan.Zero)
             {
-                this.AddDelayedMessage(messageType, message, delay.Value);
+                AddDelayedMessage(messageType, message, delay.Value);
                 return;
             }
 
             Task.Factory.StartNew(
                 () =>
+                {
+                    foreach (var subscriber in _subscribers.Where(s => s.Type.IsAssignableFrom(messageType)).ToList())
                     {
-                        foreach (Subscriber subscriber in this._subscribers.Where(s => s.Type.IsAssignableFrom(messageType)).ToList())
+                        try
                         {
-                            try
-                            {
-                                subscriber.Action(message);
-                            }
-                            catch (Exception ex)
-                            {
-                                // Message("Error sending message to subscriber: {0}", ex.Message);
-                            }
+                            subscriber.Action(message);
                         }
-                    });
+                        catch (Exception ex)
+                        {
+                            // Message("Error sending message to subscriber: {0}", ex.Message);
+                        }
+                    }
+                });
         }
 
         public void Subscribe<T>(Action<T> handler) where T : class
         {
-            this._subscribers.Add(
+            _subscribers.Add(
                 new Subscriber
+                {
+                    Type = typeof (T),
+                    Action = m =>
                     {
-                        Type = typeof(T), 
-                        Action = m =>
-                            {
-                                if (!(m is T))
-                                {
-                                    return;
-                                }
+                        if (!(m is T))
+                        {
+                            return;
+                        }
 
-                                handler(m as T);
-                            }
-                    });
+                        handler(m as T);
+                    }
+                });
         }
 
         private class Subscriber

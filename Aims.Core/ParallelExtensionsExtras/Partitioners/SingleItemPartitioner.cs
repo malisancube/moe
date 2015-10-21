@@ -8,13 +8,17 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Threading;
-
 namespace System.Collections.Concurrent.Partitioners
 {
+    #region References
+
+    using Generic;
+    using Linq;
+    using Runtime.CompilerServices;
+    using Threading;
+
+    #endregion
+
     /// <summary>Partitions a data source one item at a time.</summary>
     public static class SingleItemPartitioner
     {
@@ -25,8 +29,8 @@ namespace System.Collections.Concurrent.Partitioners
         public static OrderablePartitioner<T> Create<T>(IEnumerable<T> source)
         {
             if (source == null) throw new ArgumentNullException("source");
-            else if (source is IList<T>) return new SingleItemIListPartitioner<T>((IList<T>)source);
-            else return new SingleItemEnumerablePartitioner<T>(source);
+            if (source is IList<T>) return new SingleItemIListPartitioner<T>((IList<T>) source);
+            return new SingleItemEnumerablePartitioner<T>(source);
         }
 
         /// <summary>Partitions an enumerable one item at a time.</summary>
@@ -38,16 +42,23 @@ namespace System.Collections.Concurrent.Partitioners
 
             /// <summary>Initializes the partitioner.</summary>
             /// <param name="source">The enumerable to be partitioned.</param>
-            internal SingleItemEnumerablePartitioner(IEnumerable<T> source) : base(true, false, true) { _source = source; }
+            internal SingleItemEnumerablePartitioner(IEnumerable<T> source) : base(true, false, true)
+            {
+                _source = source;
+            }
 
             /// <summary>Gets whether this partitioner supports dynamic partitioning (it does).</summary>
-            public override bool SupportsDynamicPartitions { get { return true; } }
+            public override bool SupportsDynamicPartitions
+            {
+                get { return true; }
+            }
 
             public override IList<IEnumerator<KeyValuePair<long, T>>> GetOrderablePartitions(int partitionCount)
             {
                 if (partitionCount < 1) throw new ArgumentOutOfRangeException("partitionCount");
                 var dynamicPartitioner = new DynamicGenerator(_source.GetEnumerator(), false);
-                return (from i in Enumerable.Range(0, partitionCount) select dynamicPartitioner.GetEnumerator()).ToList();
+                return
+                    (from i in Enumerable.Range(0, partitionCount) select dynamicPartitioner.GetEnumerator()).ToList();
             }
 
             /// <summary>Gets a list of the specified static number of partitions.</summary>
@@ -62,10 +73,13 @@ namespace System.Collections.Concurrent.Partitioners
             {
                 /// <summary>The source enumerator shared amongst all partitions.</summary>
                 private readonly IEnumerator<T> _sharedEnumerator;
+
                 /// <summary>The next available position to be yielded.</summary>
                 private long _nextAvailablePosition;
+
                 /// <summary>The number of partitions remaining to be disposed, potentially including this dynamic generator.</summary>
                 private int _remainingPartitions;
+
                 /// <summary>Whether this dynamic partitioner has been disposed.</summary>
                 private bool _disposed;
 
@@ -96,7 +110,11 @@ namespace System.Collections.Concurrent.Partitioners
                     Interlocked.Increment(ref _remainingPartitions);
                     return GetEnumeratorCore();
                 }
-                IEnumerator IEnumerable.GetEnumerator() { return GetEnumerator(); }
+
+                IEnumerator IEnumerable.GetEnumerator()
+                {
+                    return GetEnumerator();
+                }
 
                 /// <summary>Creates a partition.</summary>
                 /// <returns>The new partition.</returns>
@@ -117,10 +135,13 @@ namespace System.Collections.Concurrent.Partitioners
                                 }
                                 else yield break;
                             }
-                            yield return new KeyValuePair<long,T>(position, nextItem);
+                            yield return new KeyValuePair<long, T>(position, nextItem);
                         }
                     }
-                    finally { if (Interlocked.Decrement(ref _remainingPartitions) == 0) _sharedEnumerator.Dispose(); }
+                    finally
+                    {
+                        if (Interlocked.Decrement(ref _remainingPartitions) == 0) _sharedEnumerator.Dispose();
+                    }
                 }
             }
         }
@@ -134,10 +155,16 @@ namespace System.Collections.Concurrent.Partitioners
 
             /// <summary>Initializes the partitioner.</summary>
             /// <param name="source">The list to be partitioned.</param>
-            internal SingleItemIListPartitioner(IList<T> source) : base(true, false, true) { _source = source; }
+            internal SingleItemIListPartitioner(IList<T> source) : base(true, false, true)
+            {
+                _source = source;
+            }
 
             /// <summary>Gets whether this partitioner supports dynamic partitioning (it does).</summary>
-            public override bool SupportsDynamicPartitions { get { return true; } }
+            public override bool SupportsDynamicPartitions
+            {
+                get { return true; }
+            }
 
             /// <summary>Gets a list of the specified static number of partitions.</summary>
             /// <param name="partitionCount">The static number of partitions to create.</param>
@@ -146,7 +173,8 @@ namespace System.Collections.Concurrent.Partitioners
             {
                 if (partitionCount < 1) throw new ArgumentOutOfRangeException("partitionCount");
                 var dynamicPartitioner = GetOrderableDynamicPartitions();
-                return (from i in Enumerable.Range(0, partitionCount) select dynamicPartitioner.GetEnumerator()).ToList();
+                return
+                    (from i in Enumerable.Range(0, partitionCount) select dynamicPartitioner.GetEnumerator()).ToList();
             }
 
             /// <summary>Creates a dynamic partitioner for creating a dynamic number of partitions.</summary>
@@ -160,12 +188,14 @@ namespace System.Collections.Concurrent.Partitioners
             /// <param name="source">The list being partitioned.</param>
             /// <param name="nextIteration">An integer shared between partitions denoting the next available index in the source.</param>
             /// <returns>An enumerable that generates enumerators which participate in partitioning the list.</returns>
-            private static IEnumerable<KeyValuePair<long, T>> GetOrderableDynamicPartitionsCore(IList<T> source, StrongBox<int> nextIteration)
+            private static IEnumerable<KeyValuePair<long, T>> GetOrderableDynamicPartitionsCore(IList<T> source,
+                StrongBox<int> nextIteration)
             {
                 while (true)
                 {
                     var iteration = Interlocked.Increment(ref nextIteration.Value) - 1;
-                    if (iteration >= 0 && iteration < source.Count) yield return new KeyValuePair<long, T>(iteration, source[iteration]);
+                    if (iteration >= 0 && iteration < source.Count)
+                        yield return new KeyValuePair<long, T>(iteration, source[iteration]);
                     else yield break;
                 }
             }

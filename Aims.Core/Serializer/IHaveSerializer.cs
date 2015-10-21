@@ -1,5 +1,4 @@
-﻿
-namespace Aims.Serializer
+﻿namespace Aims.Serializer
 {
     public interface IHaveSerializer
     {

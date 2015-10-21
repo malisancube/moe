@@ -1,25 +1,31 @@
-
-using Aims.Core.DateTimeExtensions;
-
 namespace Aims.Core.FormatParsers
 {
+    #region References
+
     using System;
     using System.Text.RegularExpressions;
+    using DateTimeExtensions;
+
+    #endregion
 
     [Priority(10)]
     public class RelationAmountTimeFormatParser : IFormatParser
     {
-        private static readonly Regex _parser = new Regex(string.Format(@"^\s*(?<relation>{0})\s+(?<amount>\d+)\s+(?<size>{1})\s*$", Helper.RelationNames, Helper.AllTimeNames), RegexOptions.IgnoreCase);
+        private static readonly Regex _parser =
+            new Regex(
+                string.Format(@"^\s*(?<relation>{0})\s+(?<amount>\d+)\s+(?<size>{1})\s*$", Helper.RelationNames,
+                    Helper.AllTimeNames), RegexOptions.IgnoreCase);
 
         public virtual DateTimeRange Parse(string content, DateTime now)
         {
-            Match m = _parser.Match(content);
+            var m = _parser.Match(content);
             if (!m.Success)
             {
                 return null;
             }
 
-            return this.FromRelationAmountTime(m.Groups["relation"].Value, int.Parse(m.Groups["amount"].Value), m.Groups["size"].Value, now);
+            return FromRelationAmountTime(m.Groups["relation"].Value, int.Parse(m.Groups["amount"].Value),
+                m.Groups["size"].Value, now);
         }
 
         protected DateTimeRange FromRelationAmountTime(string relation, int amount, string size, DateTime now)
@@ -31,11 +37,11 @@ namespace Aims.Core.FormatParsers
                 throw new ArgumentException("Time amount can't be 0.");
             }
 
-            TimeSpan intervalSpan = Helper.GetTimeSpanFromName(size);
+            var intervalSpan = Helper.GetTimeSpanFromName(size);
 
             if (intervalSpan != TimeSpan.Zero)
             {
-                TimeSpan totalSpan = TimeSpan.FromTicks(intervalSpan.Ticks * amount);
+                var totalSpan = TimeSpan.FromTicks(intervalSpan.Ticks*amount);
                 switch (relation)
                 {
                     case "last":
@@ -44,7 +50,8 @@ namespace Aims.Core.FormatParsers
                         return new DateTimeRange(now.Floor(intervalSpan).SafeSubtract(totalSpan), now);
                     case "this":
                     case "next":
-                        return new DateTimeRange(now, now.SafeAdd(totalSpan).Ceiling(intervalSpan).SubtractMilliseconds(1));
+                        return new DateTimeRange(now,
+                            now.SafeAdd(totalSpan).Ceiling(intervalSpan).SubtractMilliseconds(1));
                 }
             }
             else if (size == "week" || size == "weeks")

@@ -1,8 +1,12 @@
 ﻿namespace Aims.Core
 {
+    #region References
+
     using System;
     using System.Collections.Generic;
     using System.Linq;
+
+    #endregion
 
     /// <summary>
     ///     The paginated list.
@@ -48,12 +52,12 @@
         /// </param>
         public PaginatedList(int pageIndex, int pageSize, int totalCount, IQueryable<T> source)
         {
-            this.AddRange(source);
+            AddRange(source);
 
-            this.PageIndex = pageIndex;
-            this.PageSize = pageSize;
-            this.TotalCount = totalCount;
-            this.TotalPageCount = (int)Math.Ceiling(totalCount / (double)pageSize);
+            PageIndex = pageIndex;
+            PageSize = pageSize;
+            TotalCount = totalCount;
+            TotalPageCount = (int) Math.Ceiling(totalCount/(double) pageSize);
         }
 
         /// <summary>
@@ -61,10 +65,7 @@
         /// </summary>
         public bool HasPreviousPage
         {
-            get
-            {
-                return this.PageIndex > 1;
-            }
+            get { return PageIndex > 1; }
         }
 
         /// <summary>
@@ -72,10 +73,7 @@
         /// </summary>
         public bool HasNextPage
         {
-            get
-            {
-                return this.PageIndex < this.TotalPageCount;
-            }
+            get { return PageIndex < TotalPageCount; }
         }
     }
 }

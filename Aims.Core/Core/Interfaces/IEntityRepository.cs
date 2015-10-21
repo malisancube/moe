@@ -1,12 +1,16 @@
 ﻿namespace Aims.Core
 {
+    #region References
+
     using System;
     using System.Data.Entity;
     using System.Linq;
     using System.Linq.Expressions;
     using System.Threading;
     using System.Threading.Tasks;
-    using Aims.Models;
+    using Models;
+
+    #endregion
 
     /// <summary>
     ///     The EntityRepository interface.
@@ -136,7 +140,8 @@
         /// <returns>
         ///     The <see cref="Task" />.
         /// </returns>
-        Task<PaginatedList<T>> Paginate<TKey>(int pageIndex, int pageSize, Expression<Func<T, TKey>> keySelector, Expression<Func<T, bool>> predicate, params Expression<Func<T, object>>[] includeProperties);
+        Task<PaginatedList<T>> Paginate<TKey>(int pageIndex, int pageSize, Expression<Func<T, TKey>> keySelector,
+            Expression<Func<T, bool>> predicate, params Expression<Func<T, object>>[] includeProperties);
 
         /// <summary>
         ///     The add.

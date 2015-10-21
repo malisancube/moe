@@ -1,14 +1,17 @@
-
 namespace RazorSharpEmail
 {
+    #region References
+
     using System.Collections.Generic;
     using System.Net.Mail;
+
+    #endregion
 
     public class TemplatedEmail
     {
         public TemplatedEmail()
         {
-            this.Attachments = new List<Attachment>();
+            Attachments = new List<Attachment>();
         }
 
         public string Subject { get; set; }

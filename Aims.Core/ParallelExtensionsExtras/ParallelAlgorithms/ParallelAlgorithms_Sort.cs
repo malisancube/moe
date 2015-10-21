@@ -8,19 +8,23 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Threading.Tasks;
-
 namespace System.Threading.Algorithms
 {
+    #region References
+
+    using Collections.Generic;
+    using Tasks;
+
+    #endregion
+
     public static partial class ParallelAlgorithms
     {
         /// <summary>Sorts an array in parallel.</summary>
         /// <typeparam name="T">Specifies the type of data in the array.</typeparam>
         /// <param name="array">The array to be sorted.</param>
-        public static void Sort<T>(T [] array)
+        public static void Sort<T>(T[] array)
         {
-            Sort(array, (IComparer<T>)null);
+            Sort(array, null);
         }
 
         /// <summary>Sorts an array in parallel.</summary>
@@ -38,9 +42,9 @@ namespace System.Threading.Algorithms
         /// <param name="array">The array to be sorted.</param>
         /// <param name="index">The index at which to start the sort, inclusive.</param>
         /// <param name="length">The number of elements to be sorted, starting at the start index.</param>
-        public static void Sort<T>(T [] array, Int32 index, Int32 length)
+        public static void Sort<T>(T[] array, Int32 index, Int32 length)
         {
-            Sort<T, object>(array, null, index, length, (IComparer<T>)null);
+            Sort<T, object>(array, null, index, length, null);
         }
 
         /// <summary>Sorts an array in parallel.</summary>
@@ -51,7 +55,7 @@ namespace System.Threading.Algorithms
         /// <param name="comparer">The comparer used to compare two elements during the sort operation.</param>
         public static void Sort<T>(T[] array, Int32 index, Int32 length, IComparer<T> comparer)
         {
-            Sort<T,object>(array, null, index, length, comparer);
+            Sort<T, object>(array, null, index, length, comparer);
         }
 
         /// <summary>Sorts key/value arrays in parallel.</summary>
@@ -61,7 +65,7 @@ namespace System.Threading.Algorithms
         /// <param name="items">The items to be sorted based on the corresponding keys.</param>
         public static void Sort<TKey, TValue>(TKey[] keys, TValue[] items)
         {
-            Sort(keys, items, 0, keys.Length, (IComparer<TKey>)null);
+            Sort(keys, items, 0, keys.Length, null);
         }
 
         /// <summary>Sorts key/value arrays in parallel.</summary>
@@ -85,7 +89,7 @@ namespace System.Threading.Algorithms
         /// <param name="length">The number of elements to be sorted, starting at the start index.</param>
         public static void Sort<TKey, TValue>(TKey[] keys, TValue[] items, Int32 index, Int32 length)
         {
-            Sort(keys, items, index, length, (IComparer<TKey>)null);
+            Sort(keys, items, index, length, null);
         }
 
         /// <summary>Sorts key/value arrays in parallel.</summary>
@@ -96,11 +100,13 @@ namespace System.Threading.Algorithms
         /// <param name="index">The index at which to start the sort, inclusive.</param>
         /// <param name="length">The number of elements to be sorted, starting at the start index.</param>
         /// <param name="comparer">The comparer used to compare two elements during the sort operation.</param>
-        public static void Sort<TKey, TValue>(TKey [] keys, TValue [] items, Int32 index, Int32 length, IComparer<TKey> comparer)
+        public static void Sort<TKey, TValue>(TKey[] keys, TValue[] items, Int32 index, Int32 length,
+            IComparer<TKey> comparer)
         {
             if (keys == null) throw new ArgumentNullException("keys");
             if ((index < 0) || (length < 0)) throw new ArgumentOutOfRangeException(length < 0 ? "length" : "index");
-            if (((keys.Length - index) < length) || ((items != null) && (index > (items.Length - length)))) throw new ArgumentException("index");
+            if (((keys.Length - index) < length) || ((items != null) && (index > (items.Length - length))))
+                throw new ArgumentException("index");
 
             // Run the core sort operation
             new Sorter<TKey, TValue>(keys, items, comparer).QuickSort(index, index + length - 1);
@@ -109,9 +115,9 @@ namespace System.Threading.Algorithms
         // Stores the data necessary for the sort, and provides the core sorting method
         private sealed class Sorter<TKey, TItem>
         {
-            private TKey[] _keys;
-            private TItem[] _items;
-            private IComparer<TKey> _comparer;
+            private readonly TKey[] _keys;
+            private readonly TItem[] _items;
+            private readonly IComparer<TKey> _comparer;
 
             public Sorter(TKey[] keys, TItem[] items, IComparer<TKey> comparer)
             {
@@ -126,7 +132,7 @@ namespace System.Threading.Algorithms
             // it's a "good enough" approximation.
             private static int GetMaxDepth()
             {
-                return (int)Math.Log(Environment.ProcessorCount, 2);
+                return (int) Math.Log(Environment.ProcessorCount, 2);
             }
 
             // Swaps the items at the two specified indexes if they need to be swapped
@@ -136,12 +142,12 @@ namespace System.Threading.Algorithms
                 {
                     if (_comparer.Compare(_keys[a], _keys[b]) > 0)
                     {
-                        TKey temp = _keys[a];
+                        var temp = _keys[a];
                         _keys[a] = _keys[b];
                         _keys[b] = temp;
                         if (_items != null)
                         {
-                            TItem item = _items[a];
+                            var item = _items[a];
                             _items[a] = _items[b];
                             _items[b] = item;
                         }
@@ -150,7 +156,10 @@ namespace System.Threading.Algorithms
             }
 
             // Gets the middle value between the provided low and high
-            private static int GetMiddle(int low, int high) { return low + ((high - low) >> 1); }
+            private static int GetMiddle(int low, int high)
+            {
+                return low + ((high - low) >> 1);
+            }
 
             // Does a quicksort of the stored data, between the positions (inclusive specified by left and right)
             internal void QuickSort(int left, int right)
@@ -174,22 +183,22 @@ namespace System.Threading.Algorithms
                 }
 
                 // Store all tasks generated to process subarrays
-                List<Task> tasks = new List<Task>();
+                var tasks = new List<Task>();
 
                 // Run the same basic algorithm used by Array.Sort, but spawning Tasks for all recursive calls
                 do
                 {
-                    int i = left;
-                    int j = right;
+                    var i = left;
+                    var j = right;
 
                     // Pre-sort the low, middle (pivot), and high values in place.
-                    int middle = GetMiddle(i, j);
+                    var middle = GetMiddle(i, j);
                     SwapIfGreaterWithItems(i, middle); // swap the low with the mid point
-                    SwapIfGreaterWithItems(i, j);      // swap the low with the high
+                    SwapIfGreaterWithItems(i, j); // swap the low with the high
                     SwapIfGreaterWithItems(middle, j); // swap the middle with the high
 
                     // Get the pivot
-                    TKey x = _keys[middle];
+                    var x = _keys[middle];
 
                     // Move all data around the pivot value
                     do
@@ -200,12 +209,12 @@ namespace System.Threading.Algorithms
                         if (i > j) break;
                         if (i < j)
                         {
-                            TKey key = _keys[i];
+                            var key = _keys[i];
                             _keys[i] = _keys[j];
                             _keys[j] = key;
                             if (_items != null)
                             {
-                                TItem item = _items[i];
+                                var item = _items[i];
                                 _items[i] = _items[j];
                                 _items[j] = item;
                             }

@@ -8,11 +8,15 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Threading.Tasks;
-
 namespace System.Threading.Algorithms
 {
+    #region References
+
+    using Collections.Generic;
+    using Tasks;
+
+    #endregion
+
     public static partial class ParallelAlgorithms
     {
         /// <summary>Executes a function for each element in a source, returning the first result achieved and ceasing execution.</summary>
@@ -21,7 +25,8 @@ namespace System.Threading.Algorithms
         /// <param name="source">The input elements to be processed.</param>
         /// <param name="body">The function to execute for each element.</param>
         /// <returns>The result computed.</returns>
-        public static TResult SpeculativeForEach<TSource, TResult>(IEnumerable<TSource> source, Func<TSource, TResult> body)
+        public static TResult SpeculativeForEach<TSource, TResult>(IEnumerable<TSource> source,
+            Func<TSource, TResult> body)
         {
             // Run with default options
             return SpeculativeForEach(source, s_defaultParallelOptions, body);
@@ -49,12 +54,12 @@ namespace System.Threading.Algorithms
             {
                 // Run an iteration.  When it completes, store (box) 
                 // the result, and cancel the rest
-                Interlocked.CompareExchange(ref result, (object)body(item), null);
+                Interlocked.CompareExchange(ref result, body(item), null);
                 loopState.Stop();
             });
 
             // Return the computed result
-            return (TResult)result;
+            return (TResult) result;
         }
     }
 }

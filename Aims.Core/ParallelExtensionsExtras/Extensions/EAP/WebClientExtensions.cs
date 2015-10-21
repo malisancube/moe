@@ -8,12 +8,16 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.ComponentModel;
-using System.IO;
-using System.Threading.Tasks;
-
 namespace System.Net
 {
+    #region References
+
+    using ComponentModel;
+    using IO;
+    using Threading.Tasks;
+
+    #endregion
+
     /// <summary>Extension methods for working with WebClient asynchronously.</summary>
     public static class WebClientExtensions
     {
@@ -37,7 +41,9 @@ namespace System.Net
 
             // Setup the callback event handler
             DownloadDataCompletedEventHandler handler = null;
-            handler = (sender, e) => EAPCommon.HandleCompletion(tcs, e, () => e.Result, () => webClient.DownloadDataCompleted -= handler);
+            handler =
+                (sender, e) =>
+                    EAPCommon.HandleCompletion(tcs, e, () => e.Result, () => webClient.DownloadDataCompleted -= handler);
             webClient.DownloadDataCompleted += handler;
 
             // Start the async work
@@ -45,7 +51,7 @@ namespace System.Net
             {
                 webClient.DownloadDataAsync(address, tcs);
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 // If something goes wrong kicking off the async work,
                 // unregister the callback and cancel the created task
@@ -76,10 +82,12 @@ namespace System.Net
         {
             // Create the task to be returned
             var tcs = new TaskCompletionSource<object>(address);
-            
+
             // Setup the callback event handler
             AsyncCompletedEventHandler handler = null;
-            handler = (sender, e) => EAPCommon.HandleCompletion(tcs, e, () => null, () => webClient.DownloadFileCompleted -= handler);
+            handler =
+                (sender, e) =>
+                    EAPCommon.HandleCompletion(tcs, e, () => null, () => webClient.DownloadFileCompleted -= handler);
             webClient.DownloadFileCompleted += handler;
 
             // Start the async work
@@ -87,7 +95,7 @@ namespace System.Net
             {
                 webClient.DownloadFileAsync(address, fileName, tcs);
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 // If something goes wrong kicking off the async work,
                 // unregister the callback and cancel the created task
@@ -119,7 +127,10 @@ namespace System.Net
 
             // Setup the callback event handler
             DownloadStringCompletedEventHandler handler = null;
-            handler = (sender, e) => EAPCommon.HandleCompletion(tcs, e, () => e.Result, () => webClient.DownloadStringCompleted -= handler);
+            handler =
+                (sender, e) =>
+                    EAPCommon.HandleCompletion(tcs, e, () => e.Result,
+                        () => webClient.DownloadStringCompleted -= handler);
             webClient.DownloadStringCompleted += handler;
 
             // Start the async work
@@ -127,7 +138,7 @@ namespace System.Net
             {
                 webClient.DownloadStringAsync(address, tcs);
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 // If something goes wrong kicking off the async work,
                 // unregister the callback and cancel the created task
@@ -159,7 +170,9 @@ namespace System.Net
 
             // Setup the callback event handler
             OpenReadCompletedEventHandler handler = null;
-            handler = (sender, e) => EAPCommon.HandleCompletion(tcs, e, () => e.Result, () => webClient.OpenReadCompleted -= handler);
+            handler =
+                (sender, e) =>
+                    EAPCommon.HandleCompletion(tcs, e, () => e.Result, () => webClient.OpenReadCompleted -= handler);
             webClient.OpenReadCompleted += handler;
 
             // Start the async work
@@ -167,7 +180,7 @@ namespace System.Net
             {
                 webClient.OpenReadAsync(address, tcs);
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 // If something goes wrong kicking off the async work,
                 // unregister the callback and cancel the created task
@@ -201,7 +214,9 @@ namespace System.Net
 
             // Setup the callback event handler
             OpenWriteCompletedEventHandler handler = null;
-            handler = (sender, e) => EAPCommon.HandleCompletion(tcs, e, () => e.Result, () => webClient.OpenWriteCompleted -= handler);
+            handler =
+                (sender, e) =>
+                    EAPCommon.HandleCompletion(tcs, e, () => e.Result, () => webClient.OpenWriteCompleted -= handler);
             webClient.OpenWriteCompleted += handler;
 
             // Start the async work
@@ -209,14 +224,14 @@ namespace System.Net
             {
                 webClient.OpenWriteAsync(address, method, tcs);
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 // If something goes wrong kicking off the async work,
                 // unregister the callback and cancel the created task
                 webClient.OpenWriteCompleted -= handler;
                 tcs.TrySetException(exc);
             }
-            
+
             // Return the task that represents the async operation
             return tcs.Task;
         }
@@ -238,14 +253,16 @@ namespace System.Net
         /// <param name="method">The HTTP method that should be used to upload the data.</param>
         /// <param name="data">The data to upload.</param>
         /// <returns>A Task containing the data in the response from the upload.</returns>
-        public static Task<byte[]> UploadDataTask(this WebClient webClient, Uri address, string method, byte [] data)
+        public static Task<byte[]> UploadDataTask(this WebClient webClient, Uri address, string method, byte[] data)
         {
             // Create the task to be returned
             var tcs = new TaskCompletionSource<byte[]>(address);
 
             // Setup the callback event handler
             UploadDataCompletedEventHandler handler = null;
-            handler = (sender, e) => EAPCommon.HandleCompletion(tcs, e, () => e.Result, () => webClient.UploadDataCompleted -= handler);
+            handler =
+                (sender, e) =>
+                    EAPCommon.HandleCompletion(tcs, e, () => e.Result, () => webClient.UploadDataCompleted -= handler);
             webClient.UploadDataCompleted += handler;
 
             // Start the async work
@@ -253,7 +270,7 @@ namespace System.Net
             {
                 webClient.UploadDataAsync(address, method, data, tcs);
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 // If something goes wrong kicking off the async work,
                 // unregister the callback and cancel the created task
@@ -271,7 +288,8 @@ namespace System.Net
         /// <param name="method">The HTTP method that should be used to upload the file.</param>
         /// <param name="fileName">A path to the file to upload.</param>
         /// <returns>A Task containing the data in the response from the upload.</returns>
-        public static Task<byte[]> UploadFileTask(this WebClient webClient, string address, string method, string fileName)
+        public static Task<byte[]> UploadFileTask(this WebClient webClient, string address, string method,
+            string fileName)
         {
             return UploadFileTask(webClient, new Uri(address), method, fileName);
         }
@@ -289,7 +307,9 @@ namespace System.Net
 
             // Setup the callback event handler
             UploadFileCompletedEventHandler handler = null;
-            handler = (sender, e) => EAPCommon.HandleCompletion(tcs, e, () => e.Result, () => webClient.UploadFileCompleted -= handler);
+            handler =
+                (sender, e) =>
+                    EAPCommon.HandleCompletion(tcs, e, () => e.Result, () => webClient.UploadFileCompleted -= handler);
             webClient.UploadFileCompleted += handler;
 
             // Start the async work
@@ -297,7 +317,7 @@ namespace System.Net
             {
                 webClient.UploadFileAsync(address, method, fileName, tcs);
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 // If something goes wrong kicking off the async work,
                 // unregister the callback and cancel the created task
@@ -333,7 +353,9 @@ namespace System.Net
 
             // Setup the callback event handler
             UploadStringCompletedEventHandler handler = null;
-            handler = (sender, e) => EAPCommon.HandleCompletion(tcs, e, () => e.Result, ()=> webClient.UploadStringCompleted -= handler);
+            handler =
+                (sender, e) =>
+                    EAPCommon.HandleCompletion(tcs, e, () => e.Result, () => webClient.UploadStringCompleted -= handler);
             webClient.UploadStringCompleted += handler;
 
             // Start the async work
@@ -341,7 +363,7 @@ namespace System.Net
             {
                 webClient.UploadStringAsync(address, method, data, tcs);
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 // If something goes wrong kicking off the async work,
                 // unregister the callback and cancel the created task

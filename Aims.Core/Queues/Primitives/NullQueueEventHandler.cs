@@ -1,4 +1,3 @@
-
 namespace Aims.Queues
 {
     public class NullQueueEventHandler<T> : IQueueEventHandler<T>

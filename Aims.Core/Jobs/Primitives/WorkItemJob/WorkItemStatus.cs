@@ -1,5 +1,4 @@
-﻿
-namespace Aims.Jobs
+﻿namespace Aims.Jobs
 {
     public class WorkItemStatus
     {

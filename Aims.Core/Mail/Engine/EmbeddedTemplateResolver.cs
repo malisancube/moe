@@ -1,15 +1,17 @@
 ﻿
-
 #pragma warning disable 618
 
 namespace RazorSharpEmail
 {
+    #region References
+
     using System;
     using System.IO;
     using System.Reflection;
     using System.Text;
-
     using RazorEngine.Templating;
+
+    #endregion
 
     /// <summary>
     ///     Resolves templates embedded as resources in a target assembly.
@@ -37,8 +39,8 @@ namespace RazorSharpEmail
                 throw new ArgumentNullException("templateNamespace");
             }
 
-            this._assembly = assembly;
-            this._templateNamespace = templateNamespace;
+            _assembly = assembly;
+            _templateNamespace = templateNamespace;
         }
 
         /// <summary>
@@ -52,8 +54,8 @@ namespace RazorSharpEmail
                 throw new ArgumentNullException("type");
             }
 
-            this._assembly = Assembly.GetAssembly(type);
-            this._templateNamespace = type.Namespace;
+            _assembly = Assembly.GetAssembly(type);
+            _templateNamespace = type.Namespace;
         }
 
         public string Resolve(string name)
@@ -65,14 +67,14 @@ namespace RazorSharpEmail
 
             name = name.Replace('\\', '.').Replace('-', '_');
 
-            Stream stream = this._assembly.GetManifestResourceStream("{0}.{1}".FormatWith(this._templateNamespace, name));
+            var stream = _assembly.GetManifestResourceStream("{0}.{1}".FormatWith(_templateNamespace, name));
 
             if (stream == null)
             {
                 throw new ArgumentException("EmbeddedResourceNotFound");
             }
 
-            string template = this.ReadToEnd(stream);
+            var template = ReadToEnd(stream);
             return template;
         }
 
@@ -83,7 +85,7 @@ namespace RazorSharpEmail
             var ms = new MemoryStream();
             while (true)
             {
-                int read = stream.Read(buffer, 0, buffer.Length);
+                var read = stream.Read(buffer, 0, buffer.Length);
                 if (read <= 0)
                 {
                     break;

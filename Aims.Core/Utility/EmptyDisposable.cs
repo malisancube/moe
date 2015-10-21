@@ -1,7 +1,10 @@
-﻿
-namespace Aims.Utility
+﻿namespace Aims.Utility
 {
+    #region References
+
     using System;
+
+    #endregion
 
     public class EmptyDisposable : IDisposable
     {

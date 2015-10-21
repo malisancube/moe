@@ -8,13 +8,16 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-
 namespace System.Threading.Algorithms
 {
+    #region References
+
+    using Collections.Generic;
+    using Linq;
+    using Tasks;
+
+    #endregion
+
     public static partial class ParallelAlgorithms
     {
         /// <summary>Computes a parallel prefix scan over the source enumerable using the specified function.</summary>
@@ -23,13 +26,13 @@ namespace System.Threading.Algorithms
         /// <param name="function">The function to use for the scan.</param>
         /// <returns>The results of the scan operation.</returns>
         /// <remarks>
-        /// For very small functions, such as additions, an implementation targeted
-        /// at the relevant type and operation will perform significantly better than
-        /// this generalized implementation.
+        ///     For very small functions, such as additions, an implementation targeted
+        ///     at the relevant type and operation will perform significantly better than
+        ///     this generalized implementation.
         /// </remarks>
         public static T[] Scan<T>(IEnumerable<T> source, Func<T, T, T> function)
         {
-            return Scan(source, function, loadBalance: false);
+            return Scan(source, function, false);
         }
 
         /// <summary>Computes a parallel prefix scan over the source enumerable using the specified function.</summary>
@@ -39,9 +42,9 @@ namespace System.Threading.Algorithms
         /// <param name="loadBalance">Whether to load-balance during process.</param>
         /// <returns>The results of the scan operation.</returns>
         /// <remarks>
-        /// For very small functions, such as additions, an implementation targeted
-        /// at the relevant type and operation will perform significantly better than
-        /// this generalized implementation.
+        ///     For very small functions, such as additions, an implementation targeted
+        ///     at the relevant type and operation will perform significantly better than
+        ///     this generalized implementation.
         /// </remarks>
         public static T[] Scan<T>(IEnumerable<T> source, Func<T, T, T> function, bool loadBalance)
         {
@@ -62,13 +65,13 @@ namespace System.Threading.Algorithms
         /// <param name="function">The function to use for the scan.</param>
         /// <returns>The results of the scan operation.</returns>
         /// <remarks>
-        /// For very small functions, such as additions, an implementation targeted
-        /// at the relevant type and operation will perform significantly better than
-        /// this generalized implementation.
+        ///     For very small functions, such as additions, an implementation targeted
+        ///     at the relevant type and operation will perform significantly better than
+        ///     this generalized implementation.
         /// </remarks>
         public static void ScanInPlace<T>(T[] data, Func<T, T, T> function)
         {
-            ScanInPlace(data, function, loadBalance:false);
+            ScanInPlace(data, function, false);
         }
 
         /// <summary>Computes a parallel prefix scan in-place on an array using the specified function.</summary>
@@ -78,11 +81,11 @@ namespace System.Threading.Algorithms
         /// <param name="loadBalance">Whether to load-balance during process.</param>
         /// <returns>The results of the scan operation.</returns>
         /// <remarks>
-        /// For very small functions, such as additions, an implementation targeted
-        /// at the relevant type and operation will perform significantly better than
-        /// this generalized implementation.
+        ///     For very small functions, such as additions, an implementation targeted
+        ///     at the relevant type and operation will perform significantly better than
+        ///     this generalized implementation.
         /// </remarks>
-        public static void ScanInPlace<T>(T [] data, Func<T, T, T> function, bool loadBalance)
+        public static void ScanInPlace<T>(T[] data, Func<T, T, T> function, bool loadBalance)
         {
             // Validate arguments
             if (data == null) throw new ArgumentNullException("data");
@@ -114,9 +117,10 @@ namespace System.Threading.Algorithms
         /// <param name="arrLength">The length of the data in arr over which the scan is being computed.</param>
         /// <param name="skip">The inclusive distance between elements over which the scan is being computed.</param>
         /// <remarks>No parameter validation is performed.</remarks>
-        private static void InclusiveScanInPlaceSerial<T>(T[] arr, Func<T, T, T> function, int arrStart, int arrLength, int skip)
+        private static void InclusiveScanInPlaceSerial<T>(T[] arr, Func<T, T, T> function, int arrStart, int arrLength,
+            int skip)
         {
-            for (int i = arrStart; i + skip < arrLength; i += skip)
+            for (var i = arrStart; i + skip < arrLength; i += skip)
             {
                 arr[i + skip] = function(arr[i], arr[i + skip]);
             }
@@ -127,13 +131,14 @@ namespace System.Threading.Algorithms
         /// <param name="function">The function to use for the scan.</param>
         /// <param name="lowerBoundInclusive">The inclusive lower bound of the array at which to start the scan.</param>
         /// <param name="upperBoundExclusive">The exclusive upper bound of the array at which to end the scan.</param>
-        public static void ExclusiveScanInPlaceSerial<T>(T[] arr, Func<T, T, T> function, int lowerBoundInclusive, int upperBoundExclusive)
+        public static void ExclusiveScanInPlaceSerial<T>(T[] arr, Func<T, T, T> function, int lowerBoundInclusive,
+            int upperBoundExclusive)
         {
-            T total = arr[lowerBoundInclusive];
+            var total = arr[lowerBoundInclusive];
             arr[lowerBoundInclusive] = default(T);
-            for (int i = lowerBoundInclusive + 1; i < upperBoundExclusive; i++)
+            for (var i = lowerBoundInclusive + 1; i < upperBoundExclusive; i++)
             {
-                T prevTotal = total;
+                var prevTotal = total;
                 total = function(total, arr[i]);
                 arr[i] = prevTotal;
             }
@@ -147,28 +152,28 @@ namespace System.Threading.Algorithms
         /// <param name="arrLength">The length of the data in arr over which the scan is being computed.</param>
         /// <param name="skip">The inclusive distance between elements over which the scan is being computed.</param>
         /// <remarks>No parameter validation is performed.</remarks>
-        private static void InclusiveScanInPlaceWithLoadBalancingParallel<T>(T[] arr, Func<T, T, T> function, 
+        private static void InclusiveScanInPlaceWithLoadBalancingParallel<T>(T[] arr, Func<T, T, T> function,
             int arrStart, int arrLength, int skip)
         {
             // If the length is 0 or 1, just return a copy of the original array.
             if (arrLength <= 1) return;
-            int halfInputLength = arrLength / 2;
+            var halfInputLength = arrLength/2;
 
             // Pairwise combine. Use static partitioning, as the function
             // is likely to be very small.
             Parallel.For(0, halfInputLength, i =>
             {
-                int loc = arrStart + (i * 2 * skip);
+                var loc = arrStart + (i*2*skip);
                 arr[loc + skip] = function(arr[loc], arr[loc + skip]);
             });
 
             // Recursively prefix scan the pairwise computations.
-            InclusiveScanInPlaceWithLoadBalancingParallel(arr, function, arrStart + skip, halfInputLength, skip * 2);
+            InclusiveScanInPlaceWithLoadBalancingParallel(arr, function, arrStart + skip, halfInputLength, skip*2);
 
             // Generate output. As before, use static partitioning.
-            Parallel.For(0, (arrLength % 2) == 0 ? halfInputLength - 1 : halfInputLength, i =>
+            Parallel.For(0, (arrLength%2) == 0 ? halfInputLength - 1 : halfInputLength, i =>
             {
-                int loc = arrStart + (i * 2 * skip) + skip;
+                var loc = arrStart + (i*2*skip) + skip;
                 arr[loc + skip] = function(arr[loc], arr[loc + skip]);
             });
         }
@@ -176,23 +181,23 @@ namespace System.Threading.Algorithms
         /// <summary>Computes a parallel inclusive prefix scan over the array using the specified function.</summary>
         public static void InclusiveScanInPlaceParallel<T>(T[] arr, Func<T, T, T> function)
         {
-            int procCount = Environment.ProcessorCount;
-            T[] intermediatePartials = new T[procCount];
-            using (var phaseBarrier = new Barrier(procCount, 
+            var procCount = Environment.ProcessorCount;
+            var intermediatePartials = new T[procCount];
+            using (var phaseBarrier = new Barrier(procCount,
                 _ => ExclusiveScanInPlaceSerial(intermediatePartials, function, 0, intermediatePartials.Length)))
             {
                 // Compute the size of each range
-                int rangeSize = arr.Length / procCount;
-                int nextRangeStart = 0;
+                var rangeSize = arr.Length/procCount;
+                var nextRangeStart = 0;
 
                 // Create, store, and wait on all of the tasks
                 var tasks = new Task[procCount];
-                for (int i = 0; i < procCount; i++, nextRangeStart += rangeSize)
+                for (var i = 0; i < procCount; i++, nextRangeStart += rangeSize)
                 {
                     // Get the range for each task, then start it
-                    int rangeNum = i;
-                    int lowerRangeInclusive = nextRangeStart;
-                    int upperRangeExclusive = i < procCount - 1 ? nextRangeStart + rangeSize : arr.Length;
+                    var rangeNum = i;
+                    var lowerRangeInclusive = nextRangeStart;
+                    var upperRangeExclusive = i < procCount - 1 ? nextRangeStart + rangeSize : arr.Length;
                     tasks[rangeNum] = Task.Factory.StartNew(() =>
                     {
                         // Phase 1: Prefix scan assigned range, and copy upper bound to intermediate partials
@@ -205,7 +210,7 @@ namespace System.Threading.Algorithms
                         // Phase 3: Incorporate partials
                         if (rangeNum != 0)
                         {
-                            for (int j = lowerRangeInclusive; j < upperRangeExclusive; j++)
+                            for (var j = lowerRangeInclusive; j < upperRangeExclusive; j++)
                             {
                                 arr[j] = function(intermediatePartials[rangeNum], arr[j]);
                             }

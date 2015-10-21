@@ -8,23 +8,30 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Linq;
-
 namespace System.Threading.Tasks.Schedulers
 {
+    #region References
+
+    using Collections.Generic;
+    using Linq;
+
+    #endregion
+
     /// <summary>Provides a task scheduler that dedicates a thread per task.</summary>
     public class ThreadPerTaskScheduler : TaskScheduler
     {
         /// <summary>Gets the tasks currently scheduled to this scheduler.</summary>
         /// <remarks>This will always return an empty enumerable, as tasks are launched as soon as they're queued.</remarks>
-        protected override IEnumerable<Task> GetScheduledTasks() { return Enumerable.Empty<Task>(); }
+        protected override IEnumerable<Task> GetScheduledTasks()
+        {
+            return Enumerable.Empty<Task>();
+        }
 
         /// <summary>Starts a new thread to process the provided task.</summary>
         /// <param name="task">The task to be executed.</param>
         protected override void QueueTask(Task task)
         {
-            new Thread(() => TryExecuteTask(task)) { IsBackground = true }.Start();
+            new Thread(() => TryExecuteTask(task)) {IsBackground = true}.Start();
         }
 
         /// <summary>Runs the provided task on the current thread.</summary>

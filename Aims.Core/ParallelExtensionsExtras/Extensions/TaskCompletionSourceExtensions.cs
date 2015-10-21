@@ -6,6 +6,7 @@
 //
 //--------------------------------------------------------------------------
 
+
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
 namespace System.Threading.Tasks
@@ -21,10 +22,17 @@ namespace System.Threading.Tasks
         {
             switch (task.Status)
             {
-                case TaskStatus.RanToCompletion: resultSetter.SetResult(task is Task<TResult> ? ((Task<TResult>)task).Result : default(TResult)); break;
-                case TaskStatus.Faulted: resultSetter.SetException(task.Exception.InnerExceptions); break;
-                case TaskStatus.Canceled: resultSetter.SetCanceled(); break;
-                default: throw new InvalidOperationException("The task was not completed.");
+                case TaskStatus.RanToCompletion:
+                    resultSetter.SetResult(task is Task<TResult> ? ((Task<TResult>) task).Result : default(TResult));
+                    break;
+                case TaskStatus.Faulted:
+                    resultSetter.SetException(task.Exception.InnerExceptions);
+                    break;
+                case TaskStatus.Canceled:
+                    resultSetter.SetCanceled();
+                    break;
+                default:
+                    throw new InvalidOperationException("The task was not completed.");
             }
         }
 
@@ -34,7 +42,7 @@ namespace System.Threading.Tasks
         /// <param name="task">The task whose completion results should be transfered.</param>
         public static void SetFromTask<TResult>(this TaskCompletionSource<TResult> resultSetter, Task<TResult> task)
         {
-            SetFromTask(resultSetter, (Task)task);
+            SetFromTask(resultSetter, (Task) task);
         }
 
         /// <summary>Attempts to transfer the result of a Task to the TaskCompletionSource.</summary>
@@ -46,10 +54,17 @@ namespace System.Threading.Tasks
         {
             switch (task.Status)
             {
-                case TaskStatus.RanToCompletion: return resultSetter.TrySetResult(task is Task<TResult> ? ((Task<TResult>)task).Result : default(TResult));
-                case TaskStatus.Faulted: return resultSetter.TrySetException(task.Exception.InnerExceptions);
-                case TaskStatus.Canceled: return resultSetter.TrySetCanceled();
-                default: throw new InvalidOperationException("The task was not completed.");
+                case TaskStatus.RanToCompletion:
+                    return
+                        resultSetter.TrySetResult(task is Task<TResult>
+                            ? ((Task<TResult>) task).Result
+                            : default(TResult));
+                case TaskStatus.Faulted:
+                    return resultSetter.TrySetException(task.Exception.InnerExceptions);
+                case TaskStatus.Canceled:
+                    return resultSetter.TrySetCanceled();
+                default:
+                    throw new InvalidOperationException("The task was not completed.");
             }
         }
 
@@ -60,7 +75,7 @@ namespace System.Threading.Tasks
         /// <returns>Whether the transfer could be completed.</returns>
         public static bool TrySetFromTask<TResult>(this TaskCompletionSource<TResult> resultSetter, Task<TResult> task)
         {
-            return TrySetFromTask(resultSetter, (Task)task);
+            return TrySetFromTask(resultSetter, (Task) task);
         }
     }
 }

@@ -8,29 +8,43 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Diagnostics;
-
 namespace System.Threading.Tasks
 {
+    #region References
+
+    using Collections.Generic;
+
+    #endregion
+
     /// <summary>Represents a queue of tasks to be started and executed serially.</summary>
     public class SerialTaskQueue
     {
         /// <summary>The ordered queue of tasks to be executed. Also serves as a lock protecting all shared state.</summary>
-        private Queue<object> _tasks = new Queue<object>();
+        private readonly Queue<object> _tasks = new Queue<object>();
+
         /// <summary>The task currently executing, or null if there is none.</summary>
         private Task _taskInFlight;
 
         /// <summary>Enqueues the task to be processed serially and in order.</summary>
         /// <param name="taskGenerator">The function that generates a non-started task.</param>
-        public void Enqueue(Func<Task> taskGenerator) { EnqueueInternal(taskGenerator); }
+        public void Enqueue(Func<Task> taskGenerator)
+        {
+            EnqueueInternal(taskGenerator);
+        }
 
         /// <summary>Enqueues the non-started task to be processed serially and in order.</summary>
         /// <param name="task">The task.</param>
-        public Task Enqueue(Task task) { EnqueueInternal(task); return task; }
+        public Task Enqueue(Task task)
+        {
+            EnqueueInternal(task);
+            return task;
+        }
 
         /// <summary>Gets a Task that represents the completion of all previously queued tasks.</summary>
-        public Task Completed() { return Enqueue(new Task(() => { })); }
+        public Task Completed()
+        {
+            return Enqueue(new Task(() => { }));
+        }
 
         /// <summary>Enqueues the task to be processed serially and in order.</summary>
         /// <param name="taskOrFunction">The task or functino that generates a task.</param>
@@ -39,11 +53,11 @@ namespace System.Threading.Tasks
         {
             // Validate the task
             if (taskOrFunction == null) throw new ArgumentNullException("task");
-            lock(_tasks)
+            lock (_tasks)
             {
                 // If there is currently no task in flight, we'll start this one
                 if (_taskInFlight == null) StartTask_CallUnderLock(taskOrFunction);
-                    // Otherwise, just queue the task to be started later
+                // Otherwise, just queue the task to be started later
                 else _tasks.Enqueue(taskOrFunction);
             }
         }
@@ -65,8 +79,8 @@ namespace System.Threading.Tasks
         /// <param name="nextItem">The next task or function that returns a task.</param>
         private void StartTask_CallUnderLock(object nextItem)
         {
-            Task next = nextItem as Task;
-            if (next == null) next = ((Func<Task>)nextItem)();
+            var next = nextItem as Task;
+            if (next == null) next = ((Func<Task>) nextItem)();
 
             if (next.Status == TaskStatus.Created) next.Start();
             _taskInFlight = next;

@@ -1,16 +1,15 @@
-﻿
-using Aims.Core.FormatParsers;
-using Aims.Core.FormatParsers.PartParsers;
-
-namespace Aims.Core.DateTimeExtensions
+﻿namespace Aims.Core.DateTimeExtensions
 {
+    #region References
+
     using System;
     using System.Collections.Generic;
     using System.Globalization;
     using System.Linq;
+    using FormatParsers;
+    using FormatParsers.PartParsers;
 
-    using Core.FormatParsers;
-    using Core.FormatParsers.PartParsers;
+    #endregion
 
     public class DateTimeRange : IEquatable<DateTimeRange>, IComparable<DateTimeRange>
     {
@@ -24,40 +23,28 @@ namespace Aims.Core.DateTimeExtensions
 
         public DateTimeRange(DateTime start, DateTime end)
         {
-            this._start = start < end ? start : end;
-            this._end = end > start ? end : start;
+            _start = start < end ? start : end;
+            _end = end > start ? end : start;
         }
 
         public DateTime Start
         {
-            get
-            {
-                return this._start;
-            }
+            get { return _start; }
         }
 
         public DateTime End
         {
-            get
-            {
-                return this._end;
-            }
+            get { return _end; }
         }
 
         public DateTime UtcStart
         {
-            get
-            {
-                return this.Start != DateTime.MinValue ? this.Start.ToUniversalTime() : this.Start;
-            }
+            get { return Start != DateTime.MinValue ? Start.ToUniversalTime() : Start; }
         }
 
         public DateTime UtcEnd
         {
-            get
-            {
-                return this.End != DateTime.MaxValue ? this.End.ToUniversalTime() : this.End;
-            }
+            get { return End != DateTime.MaxValue ? End.ToUniversalTime() : End; }
         }
 
         public static bool operator ==(DateTimeRange left, DateTimeRange right)
@@ -67,7 +54,7 @@ namespace Aims.Core.DateTimeExtensions
                 return true;
             }
 
-            if (((object)left == null) || ((object)right == null))
+            if (((object) left == null) || ((object) right == null))
             {
                 return false;
             }
@@ -88,37 +75,37 @@ namespace Aims.Core.DateTimeExtensions
             }
 
             var other = obj as DateTimeRange;
-            if ((object)other == null)
+            if ((object) other == null)
             {
                 return false;
             }
 
-            return (this.Start == other.Start) && (this.End == other.End);
+            return (Start == other.Start) && (End == other.End);
         }
 
         public bool Equals(DateTimeRange other)
         {
-            if ((object)other == null)
+            if ((object) other == null)
             {
                 return false;
             }
 
-            return (this.Start == other.Start) && (this.End == other.End);
+            return (Start == other.Start) && (End == other.End);
         }
 
         public override int GetHashCode()
         {
-            return (this.Start.Ticks + this.End.Ticks).GetHashCode();
+            return (Start.Ticks + End.Ticks).GetHashCode();
         }
 
         public override string ToString()
         {
-            return this.ToString(DefaultSeparator);
+            return ToString(DefaultSeparator);
         }
 
         public string ToString(string separator)
         {
-            return this.Start + separator + this.End;
+            return Start + separator + End;
         }
 
         public int CompareTo(DateTimeRange other)
@@ -128,33 +115,33 @@ namespace Aims.Core.DateTimeExtensions
                 return 1;
             }
 
-            if (this.Equals(other))
+            if (Equals(other))
             {
                 return 0;
             }
 
-            return this.Start.CompareTo(other.End);
+            return Start.CompareTo(other.End);
         }
 
         public DateTimeRange Add(TimeSpan timeSpan)
         {
-            return new DateTimeRange(this.Start.SafeAdd(timeSpan), this.End.SafeAdd(timeSpan));
+            return new DateTimeRange(Start.SafeAdd(timeSpan), End.SafeAdd(timeSpan));
         }
 
         public DateTimeRange Subtract(TimeSpan timeSpan)
         {
-            return new DateTimeRange(this.Start.SafeSubtract(timeSpan), this.End.SafeSubtract(timeSpan));
+            return new DateTimeRange(Start.SafeSubtract(timeSpan), End.SafeSubtract(timeSpan));
         }
 
         public bool Intersects(DateTimeRange other)
         {
-            return this.Contains(other.Start) || this.Contains(other.End);
+            return Contains(other.Start) || Contains(other.End);
         }
 
         public DateTimeRange Intersection(DateTimeRange other)
         {
-            DateTime greatestStart = this.Start > other.Start ? this.Start : other.Start;
-            DateTime smallestEnd = this.End < other.End ? this.End : other.End;
+            var greatestStart = Start > other.Start ? Start : other.Start;
+            var smallestEnd = End < other.End ? End : other.End;
 
             if (greatestStart > smallestEnd)
             {
@@ -166,10 +153,10 @@ namespace Aims.Core.DateTimeExtensions
 
         public bool Contains(DateTime time)
         {
-            return time >= this.Start && time <= this.End;
+            return time >= Start && time <= End;
         }
 
-        private static List<IFormatParser> _formatParsers = null;
+        private static List<IFormatParser> _formatParsers;
 
         public static List<IFormatParser> FormatParsers
         {
@@ -177,15 +164,17 @@ namespace Aims.Core.DateTimeExtensions
             {
                 if (_formatParsers == null)
                 {
-                    IList<Type> formatParserTypes = TypeHelper.GetDerivedTypes<IFormatParser>().SortByPriority();
-                    _formatParsers = new List<IFormatParser>(formatParserTypes.Select(t => Activator.CreateInstance(t) as IFormatParser));
+                    var formatParserTypes = TypeHelper.GetDerivedTypes<IFormatParser>().SortByPriority();
+                    _formatParsers =
+                        new List<IFormatParser>(
+                            formatParserTypes.Select(t => Activator.CreateInstance(t) as IFormatParser));
                 }
 
                 return _formatParsers;
             }
         }
 
-        private static List<IPartParser> _partParsers = null;
+        private static List<IPartParser> _partParsers;
 
         public static List<IPartParser> PartParsers
         {
@@ -193,8 +182,9 @@ namespace Aims.Core.DateTimeExtensions
             {
                 if (_partParsers == null)
                 {
-                    IList<Type> partParserTypes = TypeHelper.GetDerivedTypes<IPartParser>().SortByPriority();
-                    _partParsers = new List<IPartParser>(partParserTypes.Select(t => Activator.CreateInstance(t) as IPartParser));
+                    var partParserTypes = TypeHelper.GetDerivedTypes<IPartParser>().SortByPriority();
+                    _partParsers =
+                        new List<IPartParser>(partParserTypes.Select(t => Activator.CreateInstance(t) as IPartParser));
                 }
 
                 return _partParsers;
@@ -213,9 +203,9 @@ namespace Aims.Core.DateTimeExtensions
                 return Empty;
             }
 
-            foreach (IFormatParser parser in FormatParsers)
+            foreach (var parser in FormatParsers)
             {
-                DateTimeRange range = parser.Parse(content, now);
+                var range = parser.Parse(content, now);
                 if (range != null)
                 {
                     return range;
@@ -226,8 +216,8 @@ namespace Aims.Core.DateTimeExtensions
         }
 
         public static IEnumerable<Tuple<string, int>> MonthsBetween(
-           DateTime startDate,
-           DateTime endDate)
+            DateTime startDate,
+            DateTime endDate)
         {
             DateTime iterator;
             DateTime limit;

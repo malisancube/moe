@@ -8,15 +8,13 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-
 namespace System.Threading.Tasks
 {
     public static partial class TaskFactoryExtensions
     {
         /// <summary>
-        /// Creates a continuation Task that will compplete upon
-        /// the completion of a set of provided Tasks.
+        ///     Creates a continuation Task that will compplete upon
+        ///     the completion of a set of provided Tasks.
         /// </summary>
         /// <param name="factory">The TaskFactory to use to create the continuation task.</param>
         /// <param name="tasks">The array of tasks from which to continue.</param>
@@ -28,8 +26,8 @@ namespace System.Threading.Tasks
         }
 
         /// <summary>
-        /// Creates a continuation Task that will compplete upon
-        /// the completion of a set of provided Tasks.
+        ///     Creates a continuation Task that will compplete upon
+        ///     the completion of a set of provided Tasks.
         /// </summary>
         /// <param name="factory">The TaskFactory to use to create the continuation task.</param>
         /// <param name="tasks">The array of tasks from which to continue.</param>
@@ -41,8 +39,8 @@ namespace System.Threading.Tasks
         }
 
         /// <summary>
-        /// Creates a continuation Task that will complete upon
-        /// the completion of any one of a set of provided Tasks.
+        ///     Creates a continuation Task that will complete upon
+        ///     the completion of any one of a set of provided Tasks.
         /// </summary>
         /// <param name="factory">The TaskFactory to use to create the continuation task.</param>
         /// <param name="tasks">The array of tasks from which to continue.</param>
@@ -54,8 +52,8 @@ namespace System.Threading.Tasks
         }
 
         /// <summary>
-        /// Creates a continuation Task that will complete upon
-        /// the completion of any one of a set of provided Tasks.
+        ///     Creates a continuation Task that will complete upon
+        ///     the completion of any one of a set of provided Tasks.
         /// </summary>
         /// <param name="factory">The TaskFactory to use to create the continuation task.</param>
         /// <param name="tasks">The array of tasks from which to continue.</param>

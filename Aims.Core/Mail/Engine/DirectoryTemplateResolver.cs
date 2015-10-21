@@ -1,14 +1,16 @@
 ﻿
-
 #pragma warning disable 618
 
 namespace RazorSharpEmail
 {
+    #region References
+
     using System;
     using System.IO;
     using System.Reflection;
-
     using RazorEngine.Templating;
+
+    #endregion
 
     /// <summary>
     ///     Resolves templates from a root directory.
@@ -30,13 +32,16 @@ namespace RazorSharpEmail
                 rootDirectory = "Templates";
             }
 
-            string resolvedRootDirectory = Path.IsPathRooted(rootDirectory) ? rootDirectory : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, rootDirectory);
+            var resolvedRootDirectory = Path.IsPathRooted(rootDirectory)
+                ? rootDirectory
+                : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, rootDirectory);
             if (!Path.IsPathRooted(rootDirectory))
             {
-                string assemblyDirectory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-                string binDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"bin", rootDirectory);
+                var assemblyDirectory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+                var binDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"bin", rootDirectory);
 
-                if (!Directory.Exists(resolvedRootDirectory) && assemblyDirectory != null && Directory.Exists(Path.Combine(assemblyDirectory, rootDirectory)))
+                if (!Directory.Exists(resolvedRootDirectory) && assemblyDirectory != null &&
+                    Directory.Exists(Path.Combine(assemblyDirectory, rootDirectory)))
                 {
                     resolvedRootDirectory = Path.Combine(assemblyDirectory, rootDirectory);
                 }
@@ -47,7 +52,7 @@ namespace RazorSharpEmail
                 }
             }
 
-            this._directoryFolder = resolvedRootDirectory;
+            _directoryFolder = resolvedRootDirectory;
         }
 
         public string Resolve(string name)
@@ -57,7 +62,7 @@ namespace RazorSharpEmail
                 throw new ArgumentNullException("name");
             }
 
-            return File.ReadAllText(Path.Combine(this._directoryFolder, name));
+            return File.ReadAllText(Path.Combine(_directoryFolder, name));
         }
     }
 }

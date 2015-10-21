@@ -1,9 +1,12 @@
-using Aims.Core.DateTimeExtensions;
-
 namespace Aims.Core.FormatParsers
 {
+    #region References
+
     using System;
     using System.Text.RegularExpressions;
+    using DateTimeExtensions;
+
+    #endregion
 
     [Priority(80)]
     public class YearFormatParser : IFormatParser
@@ -12,13 +15,13 @@ namespace Aims.Core.FormatParsers
 
         public DateTimeRange Parse(string content, DateTime now)
         {
-            Match m = _parser.Match(content);
+            var m = _parser.Match(content);
             if (!m.Success)
             {
                 return null;
             }
 
-            int year = int.Parse(m.Groups["year"].Value);
+            var year = int.Parse(m.Groups["year"].Value);
             return new DateTimeRange(now.ChangeYear(year).StartOfYear(), now.ChangeYear(year).EndOfYear());
         }
     }

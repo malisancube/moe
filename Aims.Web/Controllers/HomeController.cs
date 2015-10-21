@@ -1,11 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-
-namespace Aims.Web.Controllers
+﻿namespace Aims.Web.Controllers
 {
+    #region References
+
+    using System.Web.Mvc;
+
+    #endregion
+
     public class HomeController : Controller
     {
         public ActionResult Index()

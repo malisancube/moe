@@ -8,29 +8,39 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using System.Diagnostics;
-
 namespace System.Threading.Async
 {
+    #region References
+
+    using Collections.Generic;
+    using Diagnostics;
+    using Tasks;
+
+    #endregion
+
     /// <summary>Provides an asynchronous semaphore.</summary>
     [DebuggerDisplay("CurrentCount={CurrentCount}, MaximumCount={MaximumCount}, WaitingCount={WaitingCount}")]
     public sealed class AsyncSemaphore : IDisposable
     {
         /// <summary>The current count.</summary>
         private int _currentCount;
+
         /// <summary>The maximum count. If _maxCount isn't positive, the instance has been disposed.</summary>
         private int _maxCount;
+
         /// <summary>Tasks waiting to be completed when the semaphore has count available.</summary>
-        private Queue<TaskCompletionSource<object>> _waitingTasks;
+        private readonly Queue<TaskCompletionSource<object>> _waitingTasks;
 
         /// <summary>Initializes the SemaphoreAsync with a count of zero and a maximum count of Int32.MaxValue.</summary>
-        public AsyncSemaphore() : this(0) { }
+        public AsyncSemaphore() : this(0)
+        {
+        }
 
         /// <summary>Initializes the SemaphoreAsync with the specified count and a maximum count of Int32.MaxValue.</summary>
         /// <param name="initialCount">The initial count to use as the current count.</param>
-        public AsyncSemaphore(int initialCount) : this(initialCount, Int32.MaxValue) { }
+        public AsyncSemaphore(int initialCount) : this(initialCount, Int32.MaxValue)
+        {
+        }
 
         /// <summary>Initializes the SemaphoreAsync with the specified counts.</summary>
         /// <param name="initialCount">The initial count to use as the current count.</param>
@@ -45,11 +55,22 @@ namespace System.Threading.Async
         }
 
         /// <summary>Gets the current count.</summary>
-        public int CurrentCount { get { return _currentCount; } }
+        public int CurrentCount
+        {
+            get { return _currentCount; }
+        }
+
         /// <summary>Gets the maximum count.</summary>
-        public int MaximumCount { get { return _maxCount; } }
+        public int MaximumCount
+        {
+            get { return _maxCount; }
+        }
+
         /// <summary>Gets the number of operations currently waiting on the semaphore.</summary>
-        public int WaitingCount { get { lock(_waitingTasks) return _waitingTasks.Count; } }
+        public int WaitingCount
+        {
+            get { lock (_waitingTasks) return _waitingTasks.Count; }
+        }
 
         /// <summary>Waits for a unit to be available in the semaphore.</summary>
         /// <returns>A Task that will be completed when a unit is available and this Wait operation succeeds.</returns>
@@ -64,55 +85,64 @@ namespace System.Threading.Async
                     _currentCount--;
                     return CompletedTask.Default;
                 }
-                else
-                {
-                    // Otherwise, cache a new task and return it
-                    var tcs = new TaskCompletionSource<object>();
-                    _waitingTasks.Enqueue(tcs);
-                    return tcs.Task;
-                }
+                // Otherwise, cache a new task and return it
+                var tcs = new TaskCompletionSource<object>();
+                _waitingTasks.Enqueue(tcs);
+                return tcs.Task;
             }
         }
 
         /// <summary>
-        /// Queues an action that will be executed when space is available
-        /// in the semaphore.
+        ///     Queues an action that will be executed when space is available
+        ///     in the semaphore.
         /// </summary>
         /// <param name="action">The action to be executed.</param>
         /// <returns>
-        /// A Task that represents the execution of the action.
+        ///     A Task that represents the execution of the action.
         /// </returns>
         /// <remarks>
-        /// Release does not need to be called for this action, as it will be handled implicitly
-        /// by the Queue method.
+        ///     Release does not need to be called for this action, as it will be handled implicitly
+        ///     by the Queue method.
         /// </remarks>
         public Task Queue(Action action)
         {
             return WaitAsync().ContinueWith(_ =>
             {
-                try { action(); }
-                finally { Release(); }
+                try
+                {
+                    action();
+                }
+                finally
+                {
+                    Release();
+                }
             });
         }
 
         /// <summary>
-        /// Queues a function that will be executed when space is available
-        /// in the semaphore.
+        ///     Queues a function that will be executed when space is available
+        ///     in the semaphore.
         /// </summary>
         /// <param name="function">The function to be executed.</param>
         /// <returns>
-        /// A Task that represents the execution of the function.
+        ///     A Task that represents the execution of the function.
         /// </returns>
         /// <remarks>
-        /// Release does not need to be called for this function, as it will be handled implicitly
-        /// by the Queue method.
+        ///     Release does not need to be called for this function, as it will be handled implicitly
+        ///     by the Queue method.
         /// </remarks>
         public Task<TResult> Queue<TResult>(Func<TResult> function)
         {
             return WaitAsync().ContinueWith(_ =>
             {
-                try { return function(); }
-                finally { Release(); }
+                try
+                {
+                    return function();
+                }
+                finally
+                {
+                    Release();
+                }
             });
         }
 
@@ -131,7 +161,7 @@ namespace System.Threading.Async
                     var tcs = _waitingTasks.Dequeue();
                     tcs.SetResult(null);
                 }
-                    // Otherwise, increment the available count
+                // Otherwise, increment the available count
                 else _currentCount++;
             }
         }

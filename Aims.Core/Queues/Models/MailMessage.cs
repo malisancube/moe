@@ -1,5 +1,4 @@
-﻿
-namespace Aims.Core.Queues.Models
+﻿namespace Aims.Core.Queues.Models
 {
     public class MailMessage
     {

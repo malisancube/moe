@@ -1,18 +1,21 @@
-﻿
-namespace Aims.Core.Extensions
+﻿namespace Aims.Core.Extensions
 {
+    #region References
+
     using System;
+
+    #endregion
 
     public static class NumericExtensions
     {
         public static string ToFileSizeDisplay(this int i)
         {
-            return ToFileSizeDisplay((long)i, 2);
+            return ToFileSizeDisplay((long) i, 2);
         }
 
         public static string ToFileSizeDisplay(this int i, int decimals)
         {
-            return ToFileSizeDisplay((long)i, decimals);
+            return ToFileSizeDisplay((long) i, decimals);
         }
 
         public static string ToFileSizeDisplay(this long i)
@@ -22,10 +25,10 @@ namespace Aims.Core.Extensions
 
         public static string ToFileSizeDisplay(this long i, int decimals)
         {
-            if (i < 1024 * 1024 * 1024)
+            if (i < 1024*1024*1024)
             {
                 // 1 GB
-                string value = Math.Round((decimal)i / 1024m / 1024m, decimals).ToString("N" + decimals);
+                var value = Math.Round(i/1024m/1024m, decimals).ToString("N" + decimals);
                 if (decimals > 0 && value.EndsWith(new string('0', decimals)))
                 {
                     value = value.Substring(0, value.Length - decimals - 1);
@@ -35,7 +38,7 @@ namespace Aims.Core.Extensions
             }
             else
             {
-                string value = Math.Round((decimal)i / 1024m / 1024m / 1024m, decimals).ToString("N" + decimals);
+                var value = Math.Round(i/1024m/1024m/1024m, decimals).ToString("N" + decimals);
                 if (decimals > 0 && value.EndsWith(new string('0', decimals)))
                 {
                     value = value.Substring(0, value.Length - decimals - 1);
@@ -57,7 +60,7 @@ namespace Aims.Core.Extensions
 
         public static string ToOrdinal(this int num)
         {
-            switch (num % 100)
+            switch (num%100)
             {
                 case 11:
                 case 12:
@@ -65,7 +68,7 @@ namespace Aims.Core.Extensions
                     return num.ToString("#,###0") + "th";
             }
 
-            switch (num % 10)
+            switch (num%10)
             {
                 case 1:
                     return num.ToString("#,###0") + "st";
@@ -83,8 +86,8 @@ namespace Aims.Core.Extensions
 
         public static double Truncate(this double value, int digits)
         {
-            double mult = Math.Pow(10.0, digits);
-            double result = Math.Truncate(mult * value) / mult;
+            var mult = Math.Pow(10.0, digits);
+            var result = Math.Truncate(mult*value)/mult;
             return result;
         }
     }

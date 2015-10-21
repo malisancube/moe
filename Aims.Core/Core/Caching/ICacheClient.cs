@@ -1,8 +1,12 @@
 ﻿namespace Aims.Core
 {
+    #region References
+
     using System;
     using System.Collections.Generic;
     using System.Threading.Tasks;
+
+    #endregion
 
     public interface ICacheClient : IDisposable
     {
@@ -84,7 +88,7 @@
     {
         public static bool Remove(this ICacheClient2 client, string key)
         {
-            return client.RemoveAllAsync(new[] { key }).Result == 1;
+            return client.RemoveAllAsync(new[] {key}).Result == 1;
         }
 
         public static void RemoveAll(this ICacheClient2 client, IEnumerable<string> keys)
@@ -106,27 +110,27 @@
 
         public static long Increment(this ICacheClient2 client, string key, uint amount)
         {
-            return client.IncrementAsync(key, (int)amount).Result;
+            return client.IncrementAsync(key, (int) amount).Result;
         }
 
         public static long Increment(this ICacheClient2 client, string key, uint amount, DateTime expiresAt)
         {
-            return client.IncrementAsync(key, (int)amount, expiresAt.Subtract(DateTime.Now)).Result;
+            return client.IncrementAsync(key, (int) amount, expiresAt.Subtract(DateTime.Now)).Result;
         }
 
         public static long Increment(this ICacheClient2 client, string key, uint amount, TimeSpan expiresIn)
         {
-            return client.IncrementAsync(key, (int)amount, expiresIn).Result;
+            return client.IncrementAsync(key, (int) amount, expiresIn).Result;
         }
 
         public static long Decrement(this ICacheClient2 client, string key, uint amount)
         {
-            return client.IncrementAsync(key, -(int)amount).Result;
+            return client.IncrementAsync(key, -(int) amount).Result;
         }
 
         public static long Decrement(this ICacheClient2 client, string key, uint amount, DateTime expiresAt)
         {
-            return client.IncrementAsync(key, -(int)amount, expiresAt.Subtract(DateTime.Now)).Result;
+            return client.IncrementAsync(key, -(int) amount, expiresAt.Subtract(DateTime.Now)).Result;
         }
 
         // public static long Decrement(this ICacheClient2 client, string key, uint amount, TimeSpan expiresIn) {}

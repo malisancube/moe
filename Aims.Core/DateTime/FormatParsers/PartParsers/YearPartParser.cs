@@ -1,10 +1,12 @@
-
-using Aims.Core.DateTimeExtensions;
-
 namespace Aims.Core.FormatParsers.PartParsers
 {
+    #region References
+
     using System;
     using System.Text.RegularExpressions;
+    using DateTimeExtensions;
+
+    #endregion
 
     [Priority(70)]
     public class YearPartParser : IPartParser
@@ -13,15 +15,12 @@ namespace Aims.Core.FormatParsers.PartParsers
 
         public Regex Regex
         {
-            get
-            {
-                return _parser;
-            }
+            get { return _parser; }
         }
 
         public DateTime? Parse(Match match, DateTime now, bool isUpperLimit)
         {
-            int year = int.Parse(match.Groups["year"].Value);
+            var year = int.Parse(match.Groups["year"].Value);
             return isUpperLimit ? now.ChangeYear(year).EndOfYear() : now.ChangeYear(year).StartOfYear();
         }
     }

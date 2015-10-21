@@ -6,6 +6,7 @@
 //
 //--------------------------------------------------------------------------
 
+
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
 namespace System.Threading.Tasks
@@ -14,6 +15,7 @@ namespace System.Threading.Tasks
     public static partial class TaskFactoryExtensions
     {
         #region TaskFactory
+
         /// <summary>Creates a Task that has completed in the Faulted state with the specified exception.</summary>
         /// <param name="factory">The target TaskFactory.</param>
         /// <param name="exception">The exception with which the Task should fault.</param>
@@ -64,7 +66,8 @@ namespace System.Threading.Tasks
         /// <param name="factory">The target TaskFactory.</param>
         /// <param name="cancellationToken">The CancellationToken with which the Task should complete.</param>
         /// <returns>The completed Task.</returns>
-        public static Task<TResult> FromCancellation<TResult>(this TaskFactory factory, CancellationToken cancellationToken)
+        public static Task<TResult> FromCancellation<TResult>(this TaskFactory factory,
+            CancellationToken cancellationToken)
         {
             if (!cancellationToken.IsCancellationRequested) throw new ArgumentOutOfRangeException("cancellationToken");
             return new Task<TResult>(DelegateCache<TResult>.DefaultResult, cancellationToken);
@@ -77,9 +80,11 @@ namespace System.Threading.Tasks
             /// <summary>Function that returns default(TResult).</summary>
             internal static readonly Func<TResult> DefaultResult = () => default(TResult);
         }
+
         #endregion
 
         #region TaskFactory<TResult>
+
         /// <summary>Creates a Task that has completed in the Faulted state with the specified exception.</summary>
         /// <param name="factory">The target TaskFactory.</param>
         /// <param name="exception">The exception with which the Task should fault.</param>
@@ -108,11 +113,13 @@ namespace System.Threading.Tasks
         /// <param name="factory">The target TaskFactory.</param>
         /// <param name="cancellationToken">The CancellationToken with which the Task should complete.</param>
         /// <returns>The completed Task.</returns>
-        public static Task<TResult> FromCancellation<TResult>(this TaskFactory<TResult> factory, CancellationToken cancellationToken)
+        public static Task<TResult> FromCancellation<TResult>(this TaskFactory<TResult> factory,
+            CancellationToken cancellationToken)
         {
             if (!cancellationToken.IsCancellationRequested) throw new ArgumentOutOfRangeException("cancellationToken");
             return new Task<TResult>(DelegateCache<TResult>.DefaultResult, cancellationToken);
         }
+
         #endregion
     }
 }

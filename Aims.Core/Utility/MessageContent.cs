@@ -1,5 +1,4 @@
-﻿
-namespace Aims.Core.Utility
+﻿namespace Aims.Core.Utility
 {
     /// <summary>
     ///     The message content.
@@ -28,8 +27,8 @@ namespace Aims.Core.Utility
         /// </param>
         public MessageContent(string id, string message)
         {
-            this.Id = id;
-            this.Message = message;
+            Id = id;
+            Message = message;
         }
 
         /// <summary>

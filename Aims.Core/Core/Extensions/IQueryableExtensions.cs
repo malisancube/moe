@@ -1,9 +1,12 @@
 namespace Aims.Core
 {
-    using System.Collections.Generic;
+    #region References
+
     using System.Data.Entity;
     using System.Linq;
     using System.Threading.Tasks;
+
+    #endregion
 
     /// <summary>
     ///     The i queryable extensions.
@@ -27,10 +30,11 @@ namespace Aims.Core
         /// <returns>
         ///     The <see cref="Task" />.
         /// </returns>
-        public static async Task<PaginatedList<T>> ToPaginatedList<T>(this IQueryable<T> query, int pageIndex, int pageSize)
+        public static async Task<PaginatedList<T>> ToPaginatedList<T>(this IQueryable<T> query, int pageIndex,
+            int pageSize)
         {
-            int totalCount = await query.CountAsync();
-            IQueryable<T> collection = query.Skip((pageIndex - 1) * pageSize).Take(pageSize);
+            var totalCount = await query.CountAsync();
+            var collection = query.Skip((pageIndex - 1)*pageSize).Take(pageSize);
 
             return new PaginatedList<T>(pageIndex, pageSize, totalCount, collection);
         }

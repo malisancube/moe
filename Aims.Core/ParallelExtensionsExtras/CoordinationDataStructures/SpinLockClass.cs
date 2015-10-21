@@ -6,6 +6,7 @@
 //
 //--------------------------------------------------------------------------
 
+
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
 namespace System.Threading
@@ -23,8 +24,8 @@ namespace System.Threading
 
         /// <summary>Initializes an instance of the SpinLockClass class.</summary>
         /// <param name="enableThreadOwnerTracking">
-        /// Controls whether the SpinLockClass should track
-        /// thread-ownership fo the lock.
+        ///     Controls whether the SpinLockClass should track
+        ///     thread-ownership fo the lock.
         /// </param>
         public SpinLockClass(bool enableThreadOwnerTracking)
         {
@@ -35,7 +36,7 @@ namespace System.Threading
         /// <param name="runUnderLock">The delegate to be executed while holding the lock.</param>
         public void Execute(Action runUnderLock)
         {
-            bool lockTaken = false;
+            var lockTaken = false;
             try
             {
                 Enter(ref lockTaken);
@@ -49,8 +50,8 @@ namespace System.Threading
 
         /// <summary>Enters the lock.</summary>
         /// <param name="lockTaken">
-        /// Upon exit of the Enter method, specifies whether the lock was acquired. 
-        /// The variable passed by reference must be initialized to false.
+        ///     Upon exit of the Enter method, specifies whether the lock was acquired.
+        ///     The variable passed by reference must be initialized to false.
         /// </param>
         public void Enter(ref bool lockTaken)
         {
@@ -65,8 +66,8 @@ namespace System.Threading
 
         /// <summary>Exits the SpinLock.</summary>
         /// <param name="useMemoryBarrier">
-        /// A Boolean value that indicates whether a memory fence should be issued in
-        /// order to immediately publish the exit operation to other threads.
+        ///     A Boolean value that indicates whether a memory fence should be issued in
+        ///     order to immediately publish the exit operation to other threads.
         /// </param>
         public void Exit(bool useMemoryBarrier)
         {

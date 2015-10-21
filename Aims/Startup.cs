@@ -15,13 +15,3 @@ namespace Aims
         }
     }
 }
-namespace Aims.Core
-{
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Serialization;
-    using SimpleInjector.Extensions;
-    using System;
-    using SimpleInjector;
-    using SimpleInjectorDependencyResolver = Aims.Core.SimpleInjectorDependencyResolver;
-
-}

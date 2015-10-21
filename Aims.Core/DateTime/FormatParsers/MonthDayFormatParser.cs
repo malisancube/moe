@@ -1,10 +1,12 @@
-
-using Aims.Core.DateTimeExtensions;
-
 namespace Aims.Core.FormatParsers
 {
+    #region References
+
     using System;
     using System.Text.RegularExpressions;
+    using DateTimeExtensions;
+
+    #endregion
 
     [Priority(50)]
     public class MonthDayFormatParser : IFormatParser
@@ -13,17 +15,18 @@ namespace Aims.Core.FormatParsers
 
         public DateTimeRange Parse(string content, DateTime now)
         {
-            Match m = _parser.Match(content);
+            var m = _parser.Match(content);
             if (!m.Success)
             {
                 return null;
             }
 
-            int month = int.Parse(m.Groups["month"].Value);
-            int day = int.Parse(m.Groups["day"].Value);
+            var month = int.Parse(m.Groups["month"].Value);
+            var day = int.Parse(m.Groups["day"].Value);
             try
             {
-                return new DateTimeRange(now.Date.ChangeMonth(month).ChangeDay(day), now.Date.ChangeMonth(month).ChangeDay(day).EndOfDay());
+                return new DateTimeRange(now.Date.ChangeMonth(month).ChangeDay(day),
+                    now.Date.ChangeMonth(month).ChangeDay(day).EndOfDay());
             }
             catch
             {

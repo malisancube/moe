@@ -1,8 +1,11 @@
-﻿
-namespace Aims.Messaging
+﻿namespace Aims.Messaging
 {
+    #region References
+
     using System;
     using System.Threading.Tasks;
+
+    #endregion
 
     public interface IMessagePublisher
     {
@@ -16,9 +19,10 @@ namespace Aims.Messaging
 
     public static class MessagePublisherExtensions
     {
-        public static void Publish<T>(this IMessagePublisher publisher, T message, TimeSpan? delay = null) where T : class
+        public static void Publish<T>(this IMessagePublisher publisher, T message, TimeSpan? delay = null)
+            where T : class
         {
-            publisher.Publish(typeof(T), message, delay);
+            publisher.Publish(typeof (T), message, delay);
         }
     }
 }

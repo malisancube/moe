@@ -1,22 +1,22 @@
-﻿
-namespace Aims.Core.Mail
+﻿namespace Aims.Core.Mail
 {
+    #region References
+
     using System;
     using System.Net.Mail;
     using System.Threading;
     using System.Threading.Tasks;
-    using MailMessage = Aims.Core.Queues.Models.MailMessage;
+    using MailMessage = Queues.Models.MailMessage;
+
+    #endregion
 
     public class SmtpMailSender : IMailSender
     {
-        private long _messagesSent = 0;
+        private long _messagesSent;
 
         public long SentCount
         {
-            get
-            {
-                return this._messagesSent;
-            }
+            get { return _messagesSent; }
         }
 
         public async Task SendAsync(MailMessage model)
@@ -28,7 +28,7 @@ namespace Aims.Core.Mail
 
             await client.SendMailAsync(message);
 
-            Interlocked.Increment(ref this._messagesSent);
+            Interlocked.Increment(ref _messagesSent);
         }
     }
 }

@@ -1,9 +1,11 @@
-﻿
-namespace Aims.Core.Mail
+﻿namespace Aims.Core.Mail
 {
-    using System.Threading.Tasks;
+    #region References
 
-    using Aims.Core.Queues.Models;
+    using System.Threading.Tasks;
+    using Queues.Models;
+
+    #endregion
 
     public interface IMailSender
     {

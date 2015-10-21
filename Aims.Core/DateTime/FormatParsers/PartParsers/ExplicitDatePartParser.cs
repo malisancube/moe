@@ -1,27 +1,27 @@
-
-using Aims.Core.DateTimeExtensions;
-
 namespace Aims.Core.FormatParsers.PartParsers
 {
+    #region References
+
     using System;
     using System.Text.RegularExpressions;
+    using DateTimeExtensions;
+
+    #endregion
 
     [Priority(50)]
     public class ExplicitDatePartParser : IPartParser
     {
-        private static readonly Regex _parser = new Regex(@"\G(?<date>\d{4}-\d{2}-\d{2}(?:T(?:\d{2}\:\d{2}\:\d{2}|\d{2}\:\d{2}|\d{2}))?)");
+        private static readonly Regex _parser =
+            new Regex(@"\G(?<date>\d{4}-\d{2}-\d{2}(?:T(?:\d{2}\:\d{2}\:\d{2}|\d{2}\:\d{2}|\d{2}))?)");
 
         public Regex Regex
         {
-            get
-            {
-                return _parser;
-            }
+            get { return _parser; }
         }
 
         public DateTime? Parse(Match match, DateTime now, bool isUpperLimit)
         {
-            string value = match.Groups["date"].Value;
+            var value = match.Groups["date"].Value;
             if (value.Length == 13)
             {
                 value += ":00:00";

@@ -1,25 +1,28 @@
-
-using Aims.Core.DateTimeExtensions;
-
 namespace Aims.Core.FormatParsers
 {
+    #region References
+
     using System;
     using System.Text.RegularExpressions;
+    using DateTimeExtensions;
+
+    #endregion
 
     [Priority(20)]
     public class NamedDayFormatParser : IFormatParser
     {
-        private static readonly Regex _parser = new Regex(@"^\s*(?<name>today|yesterday|tomorrow)\s*$", RegexOptions.IgnoreCase);
+        private static readonly Regex _parser = new Regex(@"^\s*(?<name>today|yesterday|tomorrow)\s*$",
+            RegexOptions.IgnoreCase);
 
         public DateTimeRange Parse(string content, DateTime now)
         {
-            Match m = _parser.Match(content);
+            var m = _parser.Match(content);
             if (!m.Success)
             {
                 return null;
             }
 
-            string value = m.Groups["name"].Value.ToLower();
+            var value = m.Groups["name"].Value.ToLower();
             if (value == "today")
             {
                 return new DateTimeRange(now.Date, now.EndOfDay());

@@ -8,20 +8,24 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System;
-using System.Security.Cryptography;
-
 namespace System.Threading
 {
+    #region References
+
+    using Security.Cryptography;
+
+    #endregion
+
     /// <summary>
-    /// Represents a thread-safe, pseudo-random number generator.
+    ///     Represents a thread-safe, pseudo-random number generator.
     /// </summary>
     public class ThreadSafeRandom : Random
     {
         /// <summary>Seed provider.</summary>
         private static readonly RNGCryptoServiceProvider _global = new RNGCryptoServiceProvider();
+
         /// <summary>The underlyin provider of randomness, one instance per thread, initialized with _global.</summary>
-        private ThreadLocal<Random> _local = new ThreadLocal<Random>(() =>
+        private readonly ThreadLocal<Random> _local = new ThreadLocal<Random>(() =>
         {
             var buffer = new byte[4];
             _global.GetBytes(buffer); // RNGCryptoServiceProvider is thread-safe for use in this manner
@@ -37,12 +41,12 @@ namespace System.Threading
 
         /// <summary>Returns a nonnegative random number less than the specified maximum.</summary>
         /// <param name="maxValue">
-        /// The exclusive upper bound of the random number to be generated. maxValue must be greater than or equal to zero. 
+        ///     The exclusive upper bound of the random number to be generated. maxValue must be greater than or equal to zero.
         /// </param>
         /// <returns>
-        /// A 32-bit signed integer greater than or equal to zero, and less than maxValue; 
-        /// that is, the range of return values ordinarily includes zero but not maxValue. However, 
-        /// if maxValue equals zero, maxValue is returned.
+        ///     A 32-bit signed integer greater than or equal to zero, and less than maxValue;
+        ///     that is, the range of return values ordinarily includes zero but not maxValue. However,
+        ///     if maxValue equals zero, maxValue is returned.
         /// </returns>
         public override int Next(int maxValue)
         {
@@ -51,11 +55,14 @@ namespace System.Threading
 
         /// <summary>Returns a random number within a specified range.</summary>
         /// <param name="minValue">The inclusive lower bound of the random number returned.</param>
-        /// <param name="maxValue">The exclusive upper bound of the random number returned. maxValue must be greater than or equal to minValue.</param>
+        /// <param name="maxValue">
+        ///     The exclusive upper bound of the random number returned. maxValue must be greater than or equal
+        ///     to minValue.
+        /// </param>
         /// <returns>
-        /// A 32-bit signed integer greater than or equal to minValue and less than maxValue; 
-        /// that is, the range of return values includes minValue but not maxValue. 
-        /// If minValue equals maxValue, minValue is returned.
+        ///     A 32-bit signed integer greater than or equal to minValue and less than maxValue;
+        ///     that is, the range of return values includes minValue but not maxValue.
+        ///     If minValue equals maxValue, minValue is returned.
         /// </returns>
         public override int Next(int minValue, int maxValue)
         {

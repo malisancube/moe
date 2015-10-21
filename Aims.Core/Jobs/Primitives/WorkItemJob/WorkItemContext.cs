@@ -1,7 +1,10 @@
-
 namespace Aims.Jobs
 {
+    #region References
+
     using System;
+
+    #endregion
 
     public class WorkItemContext
     {
@@ -9,20 +12,20 @@ namespace Aims.Jobs
 
         public WorkItemContext(object data, Action<int, string> progressCallback)
         {
-            this.Data = data;
-            this._progressCallback = progressCallback;
+            Data = data;
+            _progressCallback = progressCallback;
         }
 
         public object Data { get; private set; }
 
         public void ReportProgress(int progress, string message = null)
         {
-            this._progressCallback(progress, message);
+            _progressCallback(progress, message);
         }
 
         public T GetData<T>() where T : class
         {
-            return this.Data as T;
+            return Data as T;
         }
     }
 }

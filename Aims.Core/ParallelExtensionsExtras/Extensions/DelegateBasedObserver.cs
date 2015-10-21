@@ -8,15 +8,13 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System;
-
 namespace System
 {
     internal class DelegateBasedObserver<T> : IObserver<T>
     {
-        private Action<T> _onNext;
-        private Action<Exception> _onError;
-        private Action _onCompleted;
+        private readonly Action<T> _onNext;
+        private readonly Action<Exception> _onError;
+        private readonly Action _onCompleted;
 
         internal DelegateBasedObserver(Action<T> onNext, Action<Exception> onError, Action onCompleted)
         {
@@ -28,9 +26,20 @@ namespace System
             _onCompleted = onCompleted;
         }
 
-        public void OnCompleted() { _onCompleted(); }
-        public void OnError(Exception error) { _onError(error); }
-        public void OnNext(T value) { _onNext(value); }
+        public void OnCompleted()
+        {
+            _onCompleted();
+        }
+
+        public void OnError(Exception error)
+        {
+            _onError(error);
+        }
+
+        public void OnNext(T value)
+        {
+            _onNext(value);
+        }
     }
 }
 

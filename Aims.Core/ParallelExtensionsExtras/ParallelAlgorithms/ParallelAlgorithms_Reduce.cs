@@ -8,11 +8,15 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Generic;
-using System.Threading.Tasks;
-
 namespace System.Threading.Algorithms
 {
+    #region References
+
+    using Collections.Generic;
+    using Tasks;
+
+    #endregion
+
     public static partial class ParallelAlgorithms
     {
         /// <summary>Reduces the input data using the specified aggregation operation.</summary>
@@ -22,7 +26,7 @@ namespace System.Threading.Algorithms
         /// <param name="associativeCommutativeOperation">The reduction operation.</param>
         /// <returns>The reduced value.</returns>
         public static T Reduce<T>(
-            IList<T> input, T seed, 
+            IList<T> input, T seed,
             Func<T, T, T> associativeCommutativeOperation)
         {
             return Reduce(input, s_defaultParallelOptions, seed, associativeCommutativeOperation);
@@ -52,10 +56,11 @@ namespace System.Threading.Algorithms
         /// <param name="associativeCommutativeOperation">The reduction operation.</param>
         /// <returns>The reduced value.</returns>
         public static T Reduce<T>(
-            int fromInclusive, int toExclusive, 
+            int fromInclusive, int toExclusive,
             Func<int, T> mapOperation, T seed, Func<T, T, T> associativeCommutativeOperation)
         {
-            return Reduce(fromInclusive, toExclusive, s_defaultParallelOptions, mapOperation, seed, associativeCommutativeOperation);
+            return Reduce(fromInclusive, toExclusive, s_defaultParallelOptions, mapOperation, seed,
+                associativeCommutativeOperation);
         }
 
         /// <summary>Reduces the input range using the specified aggregation operation.</summary>
@@ -68,16 +73,17 @@ namespace System.Threading.Algorithms
         /// <param name="associativeCommutativeOperation">The reduction operation.</param>
         /// <returns>The reduced value.</returns>
         public static T Reduce<T>(
-            int fromInclusive, int toExclusive, ParallelOptions parallelOptions, 
+            int fromInclusive, int toExclusive, ParallelOptions parallelOptions,
             Func<int, T> mapOperation, T seed, Func<T, T, T> associativeCommutativeOperation)
         {
             if (parallelOptions == null) throw new ArgumentNullException("parallelOptions");
             if (mapOperation == null) throw new ArgumentNullException("mapOperation");
-            if (associativeCommutativeOperation == null) throw new ArgumentNullException("associativeCommutativeOperation");
+            if (associativeCommutativeOperation == null)
+                throw new ArgumentNullException("associativeCommutativeOperation");
             if (toExclusive < fromInclusive) throw new ArgumentOutOfRangeException("toExclusive");
 
-            object obj = new object(); // used as a monitor for the final reduction
-            T result = seed; // accumulator for final reduction
+            var obj = new object(); // used as a monitor for the final reduction
+            var result = seed; // accumulator for final reduction
 
             // Reduce in parallel
             Parallel.For(fromInclusive, toExclusive, parallelOptions,

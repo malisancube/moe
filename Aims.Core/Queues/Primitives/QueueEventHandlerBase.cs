@@ -1,4 +1,3 @@
-
 namespace Aims.Queues
 {
     public abstract class QueueEventHandlerBase<T> : IQueueEventHandler<T>

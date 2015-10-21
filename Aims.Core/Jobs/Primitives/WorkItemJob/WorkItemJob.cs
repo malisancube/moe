@@ -1,12 +1,14 @@
-﻿
-namespace Aims.Jobs
+﻿namespace Aims.Jobs
 {
+    #region References
+
     using System;
     using System.Threading.Tasks;
+    using Messaging;
+    using Queues;
+    using Serializer;
 
-    using Aims.Messaging;
-    using Aims.Queues;
-    using Aims.Serializer;
+    #endregion
 
     public class WorkItemJob : QueueProcessorJobBase<WorkItemData>
     {
@@ -17,13 +19,13 @@ namespace Aims.Jobs
         public WorkItemJob(IQueue<WorkItemData> queue, IMessageBus messageBus, WorkItemHandlers handlers)
             : base(queue)
         {
-            this._messageBus = messageBus;
-            this._handlers = handlers;
+            _messageBus = messageBus;
+            _handlers = handlers;
         }
 
         protected override async Task<JobResult> ProcessQueueItem(QueueEntry<WorkItemData> queueEntry)
         {
-            Type workItemDataType = Type.GetType(queueEntry.Value.Type);
+            var workItemDataType = Type.GetType(queueEntry.Value.Type);
             if (workItemDataType == null)
             {
                 return JobResult.FailedWithMessage("Could not resolve work item data type.");
@@ -32,14 +34,14 @@ namespace Aims.Jobs
             object workItemData;
             try
             {
-                workItemData = this._queue.Serializer.Deserialize(queueEntry.Value.Data, workItemDataType);
+                workItemData = _queue.Serializer.Deserialize(queueEntry.Value.Data, workItemDataType);
             }
             catch (Exception ex)
             {
                 return JobResult.FromException(ex, "Failed to parse work item data.");
             }
 
-            IWorkItemHandler handler = this._handlers.GetHandler(workItemDataType);
+            var handler = _handlers.GetHandler(workItemDataType);
             if (handler == null)
             {
                 return JobResult.FailedWithMessage("Handler for type {0} not registered.", workItemDataType.Name);
@@ -47,11 +49,23 @@ namespace Aims.Jobs
 
             var progressCallback =
                 new Action<int, string>(
-                    (progress, message) => this._messageBus.Publish(new WorkItemStatus { WorkItemId = queueEntry.Value.WorkItemId, Progress = progress, Message = message, Type = queueEntry.Value.Type }));
+                    (progress, message) =>
+                        _messageBus.Publish(new WorkItemStatus
+                        {
+                            WorkItemId = queueEntry.Value.WorkItemId,
+                            Progress = progress,
+                            Message = message,
+                            Type = queueEntry.Value.Type
+                        }));
 
             if (queueEntry.Value.SendProgressReports)
             {
-                this._messageBus.Publish(new WorkItemStatus { WorkItemId = queueEntry.Value.WorkItemId, Progress = 0, Type = queueEntry.Value.Type });
+                _messageBus.Publish(new WorkItemStatus
+                {
+                    WorkItemId = queueEntry.Value.WorkItemId,
+                    Progress = 0,
+                    Type = queueEntry.Value.Type
+                });
             }
 
             try
@@ -66,7 +80,12 @@ namespace Aims.Jobs
             queueEntry.Complete();
             if (queueEntry.Value.SendProgressReports)
             {
-                this._messageBus.Publish(new WorkItemStatus { WorkItemId = queueEntry.Value.WorkItemId, Progress = 100, Type = queueEntry.Value.Type });
+                _messageBus.Publish(new WorkItemStatus
+                {
+                    WorkItemId = queueEntry.Value.WorkItemId,
+                    Progress = 100,
+                    Type = queueEntry.Value.Type
+                });
             }
 
             return JobResult.Success;

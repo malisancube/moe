@@ -1,8 +1,11 @@
-﻿
-namespace Aims.Jobs
+﻿namespace Aims.Jobs
 {
+    #region References
+
     using System;
     using System.Runtime.InteropServices;
+
+    #endregion
 
     public static class ShutdownEventCatcher
     {
@@ -23,7 +26,7 @@ namespace Aims.Jobs
 
         static ShutdownEventCatcher()
         {
-            SetConsoleCtrlHandler(new Kernel32ShutdownHandler(Kernel32_ProcessShuttingDown), true);
+            SetConsoleCtrlHandler(Kernel32_ProcessShuttingDown, true);
             AppDomain.CurrentDomain.ProcessExit += CurrentDomain_ProcessExit;
             AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
         }
@@ -50,17 +53,17 @@ namespace Aims.Jobs
 
     public enum ShutdownReason
     {
-        PressCtrlC = 0, 
+        PressCtrlC = 0,
 
-        PressCtrlBreak = 1, 
+        PressCtrlBreak = 1,
 
-        ConsoleClosing = 2, 
+        ConsoleClosing = 2,
 
-        WindowsLogOff = 5, 
+        WindowsLogOff = 5,
 
-        WindowsShutdown = 6, 
+        WindowsShutdown = 6,
 
-        ReachEndOfMain = 1000, 
+        ReachEndOfMain = 1000,
 
         Exception = 1001
     }
@@ -73,14 +76,14 @@ namespace Aims.Jobs
 
         public ShutdownEventArgs(ShutdownReason reason)
         {
-            this.Reason = reason;
-            this.Exception = null;
+            Reason = reason;
+            Exception = null;
         }
 
         public ShutdownEventArgs(Exception exception)
         {
-            this.Reason = ShutdownReason.Exception;
-            this.Exception = exception;
+            Reason = ShutdownReason.Exception;
+            Exception = exception;
         }
     }
 }

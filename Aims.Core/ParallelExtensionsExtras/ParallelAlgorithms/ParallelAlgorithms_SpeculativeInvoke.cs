@@ -8,14 +8,20 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Concurrent.Partitioners;
-using System.Threading.Tasks;
-
 namespace System.Threading.Algorithms
 {
+    #region References
+
+    using Tasks;
+
+    #endregion
+
     public static partial class ParallelAlgorithms
     {
-        /// <summary>Invokes the specified functions, potentially in parallel, canceling outstanding invocations once one completes.</summary>
+        /// <summary>
+        ///     Invokes the specified functions, potentially in parallel, canceling outstanding invocations once one
+        ///     completes.
+        /// </summary>
         /// <typeparam name="T">Specifies the type of data returned by the functions.</typeparam>
         /// <param name="functions">The functions to be executed.</param>
         /// <returns>A result from executing one of the functions.</returns>
@@ -25,7 +31,10 @@ namespace System.Threading.Algorithms
             return SpeculativeInvoke(s_defaultParallelOptions, functions);
         }
 
-        /// <summary>Invokes the specified functions, potentially in parallel, canceling outstanding invocations once one completes.</summary>
+        /// <summary>
+        ///     Invokes the specified functions, potentially in parallel, canceling outstanding invocations once one
+        ///     completes.
+        /// </summary>
         /// <typeparam name="T">Specifies the type of data returned by the functions.</typeparam>
         /// <param name="options">The options to use for the execution.</param>
         /// <param name="functions">The functions to be executed.</param>
@@ -37,7 +46,7 @@ namespace System.Threading.Algorithms
             if (functions == null) throw new ArgumentNullException("functions");
 
             // Speculatively invoke each function
-            return ParallelAlgorithms.SpeculativeForEach(functions, options, function => function());
+            return SpeculativeForEach(functions, options, function => function());
         }
     }
 }

@@ -1,27 +1,26 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-
 namespace Aims.Core
 {
+    #region References
+
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Reflection;
+
+    #endregion
+
     public static class ServiceProvider
     {
         private static IServiceProvider _serviceProvider;
 
-        private static readonly Lazy<IServiceProvider> _defaultServiceProvider = new Lazy<IServiceProvider>(() => FindServiceProvider());
+        private static readonly Lazy<IServiceProvider> _defaultServiceProvider =
+            new Lazy<IServiceProvider>(() => FindServiceProvider());
 
         public static IServiceProvider Current
         {
-            get
-            {
-                return _serviceProvider ?? _defaultServiceProvider.Value;
-            }
+            get { return _serviceProvider ?? _defaultServiceProvider.Value; }
 
-            set
-            {
-                _serviceProvider = value;
-            }
+            set { _serviceProvider = value; }
         }
 
         internal static IServiceProvider FindServiceProvider(Assembly[] assembliesToSearch = null)
@@ -35,7 +34,7 @@ namespace Aims.Core
             {
                 try
                 {
-                    Assembly entryAssembly = Assembly.GetEntryAssembly();
+                    var entryAssembly = Assembly.GetEntryAssembly();
                     if (entryAssembly != null)
                     {
                         assemblies.Add(entryAssembly);
@@ -46,9 +45,11 @@ namespace Aims.Core
                 }
             }
 
-            IEnumerable<Type> serviceProviderTypes = assemblies.SelectMany(a => a.GetTypes().Where(t => typeof(IBootstrappedServiceProvider).IsAssignableFrom(t)));
+            var serviceProviderTypes =
+                assemblies.SelectMany(
+                    a => a.GetTypes().Where(t => typeof (IBootstrappedServiceProvider).IsAssignableFrom(t)));
 
-            foreach (Type serviceProviderType in serviceProviderTypes)
+            foreach (var serviceProviderType in serviceProviderTypes)
             {
                 var bootstrapper = Activator.CreateInstance(serviceProviderType) as IServiceProvider;
                 if (bootstrapper != null)
@@ -57,9 +58,10 @@ namespace Aims.Core
                 }
             }
 
-            serviceProviderTypes = assemblies.SelectMany(a => a.GetTypes().Where(t => typeof(IServiceProvider).IsAssignableFrom(t)));
+            serviceProviderTypes =
+                assemblies.SelectMany(a => a.GetTypes().Where(t => typeof (IServiceProvider).IsAssignableFrom(t)));
 
-            foreach (Type serviceProviderType in serviceProviderTypes)
+            foreach (var serviceProviderType in serviceProviderTypes)
             {
                 var bootstrapper = Activator.CreateInstance(serviceProviderType) as IServiceProvider;
                 if (bootstrapper != null)
@@ -73,9 +75,9 @@ namespace Aims.Core
 
         public static void SetServiceProvider(Type serviceProviderType = null)
         {
-            if (serviceProviderType != null && !typeof(IServiceProvider).IsAssignableFrom(serviceProviderType))
+            if (serviceProviderType != null && !typeof (IServiceProvider).IsAssignableFrom(serviceProviderType))
             {
-                Current = FindServiceProvider(new[] { serviceProviderType.Assembly });
+                Current = FindServiceProvider(new[] {serviceProviderType.Assembly});
                 return;
             }
 

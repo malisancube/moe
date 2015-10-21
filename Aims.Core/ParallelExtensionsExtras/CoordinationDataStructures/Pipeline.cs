@@ -8,17 +8,21 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using System.Threading.Tasks.Schedulers;
-
 namespace System.Threading
 {
+    #region References
+
+    using Collections.Concurrent;
+    using Collections.Generic;
+    using Tasks;
+    using Tasks.Schedulers;
+
+    #endregion
+
     /// <summary>Provides support for pipelined data processing.</summary>
     public static class Pipeline
     {
-        internal readonly static TaskScheduler Scheduler = new ThreadPerTaskScheduler();
+        internal static readonly TaskScheduler Scheduler = new ThreadPerTaskScheduler();
 
         /// <summary>Creates a new pipeline, with the specified function as the sole stage.</summary>
         /// <typeparam name="TInput">Specifies the type of the input data to the pipeline.</typeparam>
@@ -36,7 +40,8 @@ namespace System.Threading
         /// <param name="func">The function used to process input data into output data.</param>
         /// <param name="degreeOfParallelism">The concurrency level for this stage of the pipeline.</param>
         /// <returns>A pipeline for converting from input data to output data.</returns>
-        public static Pipeline<TInput, TOutput> Create<TInput, TOutput>(Func<TInput, TOutput> func, int degreeOfParallelism)
+        public static Pipeline<TInput, TOutput> Create<TInput, TOutput>(Func<TInput, TOutput> func,
+            int degreeOfParallelism)
         {
             if (func == null) throw new ArgumentNullException("func");
             if (degreeOfParallelism < 1) throw new ArgumentOutOfRangeException("degreeOfParallelism");
@@ -52,7 +57,9 @@ namespace System.Threading
         private readonly Func<TInput, TOutput> _stageFunc;
         private readonly int _degreeOfParallelism;
 
-        internal Pipeline(int degreeOfParallelism) : this(null, degreeOfParallelism) { }
+        internal Pipeline(int degreeOfParallelism) : this(null, degreeOfParallelism)
+        {
+        }
 
         internal Pipeline(Func<TInput, TOutput> func, int degreeOfParallelism)
         {
@@ -63,8 +70,8 @@ namespace System.Threading
         /// <summary>Creates a new pipeline that combines the current pipeline with a new stage.</summary>
         /// <typeparam name="TNextOutput">Specifies the new output type of the pipeline.</typeparam>
         /// <param name="func">
-        /// The function used to convert the output of the current pipeline into the new
-        /// output of the new pipeline.
+        ///     The function used to convert the output of the current pipeline into the new
+        ///     output of the new pipeline.
         /// </param>
         /// <returns>A new pipeline that combines the current pipeline with the new stage.</returns>
         /// <remarks>This overload creates a parallel pipeline stage.</remarks>
@@ -76,8 +83,8 @@ namespace System.Threading
         /// <summary>Creates a new pipeline that combines the current pipeline with a new stage.</summary>
         /// <typeparam name="TNextOutput">Specifies the new output type of the pipeline.</typeparam>
         /// <param name="func">
-        /// The function used to convert the output of the current pipeline into the new
-        /// output of the new pipeline.
+        ///     The function used to convert the output of the current pipeline into the new
+        ///     output of the new pipeline.
         /// </param>
         /// <param name="degreeOfParallelism">The concurrency level for this stage of the pipeline.</param>
         /// <returns>A new pipeline that combines the current pipeline with the new stage.</returns>
@@ -111,7 +118,8 @@ namespace System.Threading
         /// <param name="source">The source data to be processed by the pipeline.</param>
         /// <param name="cancellationToken">The cancellation token used to signal cancellation of the pipelining.</param>
         /// <returns>An enumerable of the results of the pipeline.</returns>
-        private IEnumerable<TOutput> ProcessNoArgValidation(IEnumerable<TInput> source, CancellationToken cancellationToken)
+        private IEnumerable<TOutput> ProcessNoArgValidation(IEnumerable<TInput> source,
+            CancellationToken cancellationToken)
         {
             // Create a blocking collection for communication with the query running in a background task
             using (var output = new BlockingCollection<TOutput>())
@@ -119,8 +127,14 @@ namespace System.Threading
                 // Start a task to run the core of the stage
                 var processingTask = Task.Factory.StartNew(() =>
                 {
-                    try { ProcessCore(source, cancellationToken, output); }
-                    finally { output.CompleteAdding(); }
+                    try
+                    {
+                        ProcessCore(source, cancellationToken, output);
+                    }
+                    finally
+                    {
+                        output.CompleteAdding();
+                    }
                 }, CancellationToken.None, TaskCreationOptions.None, Pipeline.Scheduler);
 
                 // Enumerate and yield the results.  This makes ProcessNoArgValidation
@@ -139,7 +153,8 @@ namespace System.Threading
         /// <param name="source">The source data to be processed by the pipeline.</param>
         /// <param name="cancellationToken">The cancellation token used to signal cancellation of the pipelining.</param>
         /// <param name="output">The collection into which to put the output.</param>
-        protected virtual void ProcessCore(IEnumerable<TInput> source, CancellationToken cancellationToken, BlockingCollection<TOutput> output)
+        protected virtual void ProcessCore(IEnumerable<TInput> source, CancellationToken cancellationToken,
+            BlockingCollection<TOutput> output)
         {
             var options = new ParallelOptions
             {
@@ -157,7 +172,8 @@ namespace System.Threading
             private readonly Pipeline<TInput, TOutput> _beginningPipeline;
             private readonly Func<TOutput, TNextOutput> _lastStageFunc;
 
-            public InternalPipeline(Pipeline<TInput, TOutput> beginningPipeline, Func<TOutput, TNextOutput> func, int degreeOfParallelism)
+            public InternalPipeline(Pipeline<TInput, TOutput> beginningPipeline, Func<TOutput, TNextOutput> func,
+                int degreeOfParallelism)
                 : base(degreeOfParallelism)
             {
                 _beginningPipeline = beginningPipeline;
@@ -177,7 +193,8 @@ namespace System.Threading
                     MaxDegreeOfParallelism = _degreeOfParallelism,
                     TaskScheduler = Pipeline.Scheduler
                 };
-                Parallel.ForEach(_beginningPipeline.Process(source, cancellationToken), options, item => output.Add(_lastStageFunc(item)));
+                Parallel.ForEach(_beginningPipeline.Process(source, cancellationToken), options,
+                    item => output.Add(_lastStageFunc(item)));
             }
         }
     }

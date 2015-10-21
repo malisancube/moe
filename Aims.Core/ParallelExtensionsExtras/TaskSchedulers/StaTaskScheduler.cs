@@ -8,17 +8,22 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Linq;
-
 namespace System.Threading.Tasks.Schedulers
 {
+    #region References
+
+    using Collections.Concurrent;
+    using Collections.Generic;
+    using Linq;
+
+    #endregion
+
     /// <summary>Provides a scheduler that uses STA threads.</summary>
     public sealed class StaTaskScheduler : TaskScheduler, IDisposable
     {
         /// <summary>Stores the queued tasks to be executed by our pool of STA threads.</summary>
         private BlockingCollection<Task> _tasks;
+
         /// <summary>The STA threads used by the scheduler.</summary>
         private readonly List<Thread> _threads;
 
@@ -34,20 +39,20 @@ namespace System.Threading.Tasks.Schedulers
 
             // Create the threads to be used by this scheduler
             _threads = Enumerable.Range(0, numberOfThreads).Select(i =>
-                       {
-                           var thread = new Thread(() =>
-                           {
-                               // Continually get the next task and try to execute it.
-                               // This will continue until the scheduler is disposed and no more tasks remain.
-                               foreach (var t in _tasks.GetConsumingEnumerable())
-                               {
-                                   TryExecuteTask(t);
-                               }
-                           });
-                           thread.IsBackground = true;
-                           thread.SetApartmentState(ApartmentState.STA);
-                           return thread;
-                       }).ToList();
+            {
+                var thread = new Thread(() =>
+                {
+                    // Continually get the next task and try to execute it.
+                    // This will continue until the scheduler is disposed and no more tasks remain.
+                    foreach (var t in _tasks.GetConsumingEnumerable())
+                    {
+                        TryExecuteTask(t);
+                    }
+                });
+                thread.IsBackground = true;
+                thread.SetApartmentState(ApartmentState.STA);
+                return thread;
+            }).ToList();
 
             // Start all of the threads
             _threads.ForEach(t => t.Start());
@@ -88,8 +93,8 @@ namespace System.Threading.Tasks.Schedulers
         }
 
         /// <summary>
-        /// Cleans up the scheduler by indicating that no more tasks will be queued.
-        /// This method blocks until all threads successfully shutdown.
+        ///     Cleans up the scheduler by indicating that no more tasks will be queued.
+        ///     This method blocks until all threads successfully shutdown.
         /// </summary>
         public void Dispose()
         {

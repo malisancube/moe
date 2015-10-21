@@ -8,19 +8,25 @@
 
 #if !SILVERLIGHT && !PFX_LEGACY_3_5
 
-using System.Diagnostics;
-using System.Threading.Tasks;
-
 namespace System.Threading.Async
 {
+    #region References
+
+    using Diagnostics;
+    using Tasks;
+
+    #endregion
+
     /// <summary>Provides an asynchronous barrier.</summary>
     [DebuggerDisplay("ParticipantCount={ParticipantCount}, RemainingCount={RemainingCount}")]
     public sealed class AsyncBarrier
     {
         /// <summary>The number of participants in the barrier.</summary>
         private readonly int _participantCount;
+
         /// <summary>The task used to signal completion of the current round.</summary>
         private TaskCompletionSource<object> _currentSignalTask;
+
         /// <summary>The number of participants remaining to arrive for this round.</summary>
         private int _remainingParticipants;
 
@@ -36,18 +42,25 @@ namespace System.Threading.Async
         }
 
         /// <summary>Gets the participant count.</summary>
-        public int ParticipantCount { get { return _participantCount; } }
+        public int ParticipantCount
+        {
+            get { return _participantCount; }
+        }
+
         /// <summary>Gets the number of participants still not yet arrived in this round.</summary>
-        public int RemainingCount { get { return _remainingParticipants; } }
+        public int RemainingCount
+        {
+            get { return _remainingParticipants; }
+        }
 
         /// <summary>Signals that a participant has arrived.</summary>
         /// <returns>A Task that will be signaled when the current round completes.</returns>
         public Task SignalAndWait()
         {
             var curCts = _currentSignalTask;
-        #pragma warning disable 420
+#pragma warning disable 420
             if (Interlocked.Decrement(ref _remainingParticipants) == 0)
-        #pragma warning restore 420
+#pragma warning restore 420
             {
                 _remainingParticipants = _participantCount;
                 _currentSignalTask = new TaskCompletionSource<object>();

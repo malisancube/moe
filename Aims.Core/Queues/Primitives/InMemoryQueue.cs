@@ -1,27 +1,27 @@
-﻿
-using Aims.Core;
-using Aims.Core.Extensions;
-
-namespace Aims.Queues
+﻿namespace Aims.Queues
 {
+    #region References
+
     using System;
     using System.Collections.Concurrent;
     using System.Collections.Generic;
     using System.Linq;
     using System.Threading;
     using System.Threading.Tasks;
-
-    using Aims.Serializer;
-    using Aims.Utility;
-
+    using Core;
+    using Core.Extensions;
     using NLog.Fluent;
+    using Serializer;
+
+    #endregion
 
     public class InMemoryQueue<T> : IQueue<T>
         where T : class
     {
         private readonly ConcurrentQueue<QueueInfo<T>> _queue = new ConcurrentQueue<QueueInfo<T>>();
 
-        private readonly ConcurrentDictionary<string, QueueInfo<T>> _dequeued = new ConcurrentDictionary<string, QueueInfo<T>>();
+        private readonly ConcurrentDictionary<string, QueueInfo<T>> _dequeued =
+            new ConcurrentDictionary<string, QueueInfo<T>>();
 
         private readonly ConcurrentQueue<QueueInfo<T>> _deadletterQueue = new ConcurrentQueue<QueueInfo<T>>();
 
@@ -35,7 +35,7 @@ namespace Aims.Queues
 
         private readonly TimeSpan _retryDelay = TimeSpan.FromMinutes(1);
 
-        private readonly int[] _retryMultipliers = { 1, 3, 5, 10 };
+        private readonly int[] _retryMultipliers = {1, 3, 5, 10};
 
         private readonly int _retries = 2;
 
@@ -60,108 +60,92 @@ namespace Aims.Queues
         private IQueueEventHandler<T> _eventHandler = NullQueueEventHandler<T>.Instance;
 
         public InMemoryQueue(
-            int retries = 2, 
-            TimeSpan? retryDelay = null, 
-            int[] retryMultipliers = null, 
-            TimeSpan? workItemTimeout = null, 
-            string statName = null, 
-            ISerializer serializer = null, 
+            int retries = 2,
+            TimeSpan? retryDelay = null,
+            int[] retryMultipliers = null,
+            TimeSpan? workItemTimeout = null,
+            string statName = null,
+            ISerializer serializer = null,
             IQueueEventHandler<T> eventHandler = null)
         {
-            this.QueueId = Guid.NewGuid().ToString("N");
-            this.QueueSizeStatName = statName;
-            this._retries = retries;
+            QueueId = Guid.NewGuid().ToString("N");
+            QueueSizeStatName = statName;
+            _retries = retries;
             if (retryDelay.HasValue)
             {
-                this._retryDelay = retryDelay.Value;
+                _retryDelay = retryDelay.Value;
             }
 
             if (retryMultipliers != null)
             {
-                this._retryMultipliers = retryMultipliers;
+                _retryMultipliers = retryMultipliers;
             }
 
             if (workItemTimeout.HasValue)
             {
-                this._workItemTimeout = workItemTimeout.Value;
+                _workItemTimeout = workItemTimeout.Value;
             }
 
-            this._serializer = serializer ?? new JsonNetSerializer();
+            _serializer = serializer ?? new JsonNetSerializer();
 
             if (eventHandler != null)
             {
-                this._eventHandler = eventHandler;
+                _eventHandler = eventHandler;
             }
 
-            this._queueDisposedCancellationTokenSource = new CancellationTokenSource();
+            _queueDisposedCancellationTokenSource = new CancellationTokenSource();
             TaskHelper.RunPeriodic(
-                this.DoMaintenance, 
-                this._workItemTimeout > TimeSpan.FromSeconds(1) ? this._workItemTimeout.Min(TimeSpan.FromMinutes(1)) : TimeSpan.FromSeconds(1), 
-                this._queueDisposedCancellationTokenSource.Token, 
+                DoMaintenance,
+                _workItemTimeout > TimeSpan.FromSeconds(1)
+                    ? _workItemTimeout.Min(TimeSpan.FromMinutes(1))
+                    : TimeSpan.FromSeconds(1),
+                _queueDisposedCancellationTokenSource.Token,
                 TimeSpan.FromMilliseconds(100));
         }
 
         public long GetQueueCount()
         {
-            return this._queue.Count;
+            return _queue.Count;
         }
 
         public long GetWorkingCount()
         {
-            return this._dequeued.Count;
+            return _dequeued.Count;
         }
 
         public long GetDeadletterCount()
         {
-            return this._deadletterQueue.Count;
+            return _deadletterQueue.Count;
         }
 
         public long EnqueuedCount
         {
-            get
-            {
-                return this._enqueuedCount;
-            }
+            get { return _enqueuedCount; }
         }
 
         public long DequeuedCount
         {
-            get
-            {
-                return this._dequeuedCount;
-            }
+            get { return _dequeuedCount; }
         }
 
         public long CompletedCount
         {
-            get
-            {
-                return this._completedCount;
-            }
+            get { return _completedCount; }
         }
 
         public long AbandonedCount
         {
-            get
-            {
-                return this._abandonedCount;
-            }
+            get { return _abandonedCount; }
         }
 
         public long WorkerErrorCount
         {
-            get
-            {
-                return this._workerErrorCount;
-            }
+            get { return _workerErrorCount; }
         }
 
         public long WorkItemTimeoutCount
         {
-            get
-            {
-                return this._workerItemTimeoutCount;
-            }
+            get { return _workerItemTimeoutCount; }
         }
 
         public string QueueId { get; private set; }
@@ -170,29 +154,26 @@ namespace Aims.Queues
 
         ISerializer IHaveSerializer.Serializer
         {
-            get
-            {
-                return this._serializer;
-            }
+            get { return _serializer; }
         }
 
         public string Enqueue(T data)
         {
-            string id = Guid.NewGuid().ToString("N");
-            Log.Trace().Message("Queue {0} enqueue item: {1}", typeof(T).Name, id).Write();
-            if (!this.EventHandler.BeforeEnqueue(this, data))
+            var id = Guid.NewGuid().ToString("N");
+            Log.Trace().Message("Queue {0} enqueue item: {1}", typeof (T).Name, id).Write();
+            if (!EventHandler.BeforeEnqueue(this, data))
             {
                 return null;
             }
 
-            var info = new QueueInfo<T> { Data = data, Id = id };
-            this._queue.Enqueue(info);
+            var info = new QueueInfo<T> {Data = data, Id = id};
+            _queue.Enqueue(info);
             Log.Trace().Message("Enqueue: Set Event").Write();
-            this._autoEvent.Set();
-            Interlocked.Increment(ref this._enqueuedCount);
-            this.UpdateStats();
+            _autoEvent.Set();
+            Interlocked.Increment(ref _enqueuedCount);
+            UpdateStats();
 
-            this.EventHandler.AfterEnqueue(this, id, data);
+            EventHandler.AfterEnqueue(this, id, data);
             Log.Trace().Message("Enqueue done").Write();
 
             return id;
@@ -205,199 +186,193 @@ namespace Aims.Queues
                 throw new ArgumentNullException("handler");
             }
 
-            Log.Trace().Message("Queue {0} start working", typeof(T).Name).Write();
-            this._workerAction = handler;
-            this._workerAutoComplete = autoComplete;
-            if (this._workerCancellationTokenSource != null)
+            Log.Trace().Message("Queue {0} start working", typeof (T).Name).Write();
+            _workerAction = handler;
+            _workerAutoComplete = autoComplete;
+            if (_workerCancellationTokenSource != null)
             {
                 return;
             }
 
-            this._workerCancellationTokenSource = new CancellationTokenSource();
-            Task.Factory.StartNew(() => this.WorkerLoop(this._workerCancellationTokenSource.Token));
+            _workerCancellationTokenSource = new CancellationTokenSource();
+            Task.Factory.StartNew(() => WorkerLoop(_workerCancellationTokenSource.Token));
         }
 
         public void StopWorking()
         {
-            Log.Trace().Message("Queue {0} stop working", typeof(T).Name).Write();
-            if (this._workerCancellationTokenSource != null)
+            Log.Trace().Message("Queue {0} stop working", typeof (T).Name).Write();
+            if (_workerCancellationTokenSource != null)
             {
-                this._workerCancellationTokenSource.Cancel();
+                _workerCancellationTokenSource.Cancel();
             }
 
-            this._workerCancellationTokenSource = null;
-            this._workerAction = null;
+            _workerCancellationTokenSource = null;
+            _workerAction = null;
         }
 
         public QueueEntry<T> Dequeue(TimeSpan? timeout = null)
         {
-            Log.Trace().Message("Queue {0} dequeued item", typeof(T).Name).Write();
+            Log.Trace().Message("Queue {0} dequeued item", typeof (T).Name).Write();
             if (!timeout.HasValue)
             {
                 timeout = TimeSpan.FromSeconds(30);
             }
 
-            Log.Trace().Message("Queue count: {0}", this._queue.Count).Write();
-            if (this._queue.Count == 0)
+            Log.Trace().Message("Queue count: {0}", _queue.Count).Write();
+            if (_queue.Count == 0)
             {
-                this._autoEvent.WaitOne(timeout.Value);
+                _autoEvent.WaitOne(timeout.Value);
             }
 
-            if (this._queue.Count == 0)
+            if (_queue.Count == 0)
             {
                 return null;
             }
 
-            this._autoEvent.Reset();
+            _autoEvent.Reset();
             Log.Trace().Message("Dequeue: Attempt").Write();
             QueueInfo<T> info;
-            if (!this._queue.TryDequeue(out info) || info == null)
+            if (!_queue.TryDequeue(out info) || info == null)
             {
                 return null;
             }
 
             Log.Trace().Message("Dequeue: Got Item").Write();
-            this.EventHandler.OnDequeue(this, info.Id, info.Data);
-            Interlocked.Increment(ref this._dequeuedCount);
+            EventHandler.OnDequeue(this, info.Id, info.Data);
+            Interlocked.Increment(ref _dequeuedCount);
 
             info.Attempts++;
             info.TimeDequeued = DateTime.Now;
 
-            if (!this._dequeued.TryAdd(info.Id, info))
+            if (!_dequeued.TryAdd(info.Id, info))
             {
                 throw new ApplicationException("Unable to add item to the dequeued list.");
             }
 
-            this.UpdateStats();
+            UpdateStats();
             return new QueueEntry<T>(info.Id, info.Data, this);
         }
 
         public void Complete(string id)
         {
-            Log.Trace().Message("Queue {0} complete item: {1}", typeof(T).Name, id).Write();
-            this.EventHandler.OnComplete(this, id);
+            Log.Trace().Message("Queue {0} complete item: {1}", typeof (T).Name, id).Write();
+            EventHandler.OnComplete(this, id);
 
             QueueInfo<T> info = null;
-            if (!this._dequeued.TryRemove(id, out info) || info == null)
+            if (!_dequeued.TryRemove(id, out info) || info == null)
             {
                 throw new ApplicationException("Unable to remove item from the dequeued list.");
             }
 
-            Interlocked.Increment(ref this._completedCount);
-            this.UpdateStats();
+            Interlocked.Increment(ref _completedCount);
+            UpdateStats();
             Log.Trace().Message("Complete done: {0}", id).Write();
         }
 
         public void Abandon(string id)
         {
-            Log.Trace().Message("Queue {0} abandon item: {1}", typeof(T).Name, id).Write();
+            Log.Trace().Message("Queue {0} abandon item: {1}", typeof (T).Name, id).Write();
 
-            this.EventHandler.OnAbandon(this, id);
+            EventHandler.OnAbandon(this, id);
             QueueInfo<T> info;
-            if (!this._dequeued.TryRemove(id, out info) || info == null)
+            if (!_dequeued.TryRemove(id, out info) || info == null)
             {
                 throw new ApplicationException("Unable to remove item from the dequeued list.");
             }
 
-            Interlocked.Increment(ref this._abandonedCount);
-            if (info.Attempts < this._retries + 1)
+            Interlocked.Increment(ref _abandonedCount);
+            if (info.Attempts < _retries + 1)
             {
-                if (this._retryDelay > TimeSpan.Zero)
+                if (_retryDelay > TimeSpan.Zero)
                 {
                     Log.Trace().Message("Adding item to wait list for future retry: {0}", id).Write();
-                    Task.Factory.StartNewDelayed(this.GetRetryDelay(info.Attempts), () => this.Retry(info));
+                    Task.Factory.StartNewDelayed(GetRetryDelay(info.Attempts), () => Retry(info));
                 }
                 else
                 {
                     Log.Trace().Message("Adding item back to queue for retry: {0}", id).Write();
-                    this.Retry(info);
+                    Retry(info);
                 }
             }
             else
             {
                 Log.Trace().Message("Exceeded retry limit moving to deadletter: {0}", id).Write();
-                this._deadletterQueue.Enqueue(info);
+                _deadletterQueue.Enqueue(info);
             }
 
-            this.UpdateStats();
+            UpdateStats();
             Log.Trace().Message("Abondon complete: {0}", id).Write();
         }
 
         private void Retry(QueueInfo<T> info)
         {
-            this._queue.Enqueue(info);
-            this._autoEvent.Set();
+            _queue.Enqueue(info);
+            _autoEvent.Set();
         }
 
         private int GetRetryDelay(int attempts)
         {
-            int maxMultiplier = this._retryMultipliers.Length > 0 ? this._retryMultipliers.Last() : 1;
-            int multiplier = attempts <= this._retryMultipliers.Length ? this._retryMultipliers[attempts - 1] : maxMultiplier;
-            return (int)(this._retryDelay.TotalMilliseconds * multiplier);
+            var maxMultiplier = _retryMultipliers.Length > 0 ? _retryMultipliers.Last() : 1;
+            var multiplier = attempts <= _retryMultipliers.Length ? _retryMultipliers[attempts - 1] : maxMultiplier;
+            return (int) (_retryDelay.TotalMilliseconds*multiplier);
         }
 
         public IEnumerable<T> GetDeadletterItems()
         {
-            return this._deadletterQueue.Select(i => i.Data);
+            return _deadletterQueue.Select(i => i.Data);
         }
 
         public IQueueEventHandler<T> EventHandler
         {
-            get
-            {
-                return this._eventHandler;
-            }
+            get { return _eventHandler; }
 
-            set
-            {
-                this._eventHandler = value ?? NullQueueEventHandler<T>.Instance;
-            }
+            set { _eventHandler = value ?? NullQueueEventHandler<T>.Instance; }
         }
 
         public void DeleteQueue()
         {
-            Log.Trace().Message("Deleting queue: {0}", typeof(T).Name).Write();
+            Log.Trace().Message("Deleting queue: {0}", typeof (T).Name).Write();
 
             // _queue.Clear();
             // _deadletterQueue.Clear();
-            this._dequeued.Clear();
-            this._enqueuedCount = 0;
-            this._dequeuedCount = 0;
-            this._completedCount = 0;
-            this._abandonedCount = 0;
-            this._workerErrorCount = 0;
-            this.UpdateStats();
+            _dequeued.Clear();
+            _enqueuedCount = 0;
+            _dequeuedCount = 0;
+            _completedCount = 0;
+            _abandonedCount = 0;
+            _workerErrorCount = 0;
+            UpdateStats();
         }
 
         private Task WorkerLoop(CancellationToken token)
         {
-            Log.Trace().Message("WorkerLoop Start {0}", typeof(T).Name).Write();
+            Log.Trace().Message("WorkerLoop Start {0}", typeof (T).Name).Write();
             while (!token.IsCancellationRequested)
             {
-                if (this._queue.Count == 0 || this._workerAction == null)
+                if (_queue.Count == 0 || _workerAction == null)
                 {
-                    this._autoEvent.WaitOne(TimeSpan.FromMilliseconds(250));
+                    _autoEvent.WaitOne(TimeSpan.FromMilliseconds(250));
                 }
 
-                Log.Trace().Message("WorkerLoop Signaled {0}", typeof(T).Name).Write();
+                Log.Trace().Message("WorkerLoop Signaled {0}", typeof (T).Name).Write();
                 QueueEntry<T> queueEntry = null;
                 try
                 {
-                    queueEntry = this.Dequeue(TimeSpan.Zero);
+                    queueEntry = Dequeue(TimeSpan.Zero);
                 }
                 catch (TimeoutException)
                 {
                 }
 
-                if (queueEntry == null || this._workerAction == null)
+                if (queueEntry == null || _workerAction == null)
                 {
                     return TaskHelper.Completed();
                 }
 
                 try
                 {
-                    this._workerAction(queueEntry);
-                    if (this._workerAutoComplete)
+                    _workerAction(queueEntry);
+                    if (_workerAutoComplete)
                     {
                         queueEntry.Complete();
                     }
@@ -406,7 +381,7 @@ namespace Aims.Queues
                 {
                     Log.Error().Exception(ex).Message("Worker error: {0}", ex.Message).Write();
                     queueEntry.Abandon();
-                    Interlocked.Increment(ref this._workerErrorCount);
+                    Interlocked.Increment(ref _workerErrorCount);
                 }
             }
 
@@ -421,13 +396,18 @@ namespace Aims.Queues
 
         private Task DoMaintenance()
         {
-            Log.Trace().Message("DoMaintenance {0}", typeof(T).Name).Write();
+            Log.Trace().Message("DoMaintenance {0}", typeof (T).Name).Write();
 
-            foreach (var item in this._dequeued.Where(kvp => DateTime.Now.Subtract(kvp.Value.TimeDequeued).Milliseconds > this._workItemTimeout.TotalMilliseconds))
+            foreach (
+                var item in
+                    _dequeued.Where(
+                        kvp =>
+                            DateTime.Now.Subtract(kvp.Value.TimeDequeued).Milliseconds >
+                            _workItemTimeout.TotalMilliseconds))
             {
                 Log.Trace().Message("DoMaintenance Abandon: {0}", item.Key).Write();
-                this.Abandon(item.Key);
-                Interlocked.Increment(ref this._workerItemTimeoutCount);
+                Abandon(item.Key);
+                Interlocked.Increment(ref _workerItemTimeoutCount);
             }
 
             return TaskHelper.Completed();
@@ -435,11 +415,11 @@ namespace Aims.Queues
 
         public void Dispose()
         {
-            Log.Trace().Message("Queue {0} dispose", typeof(T).Name).Write();
-            this.StopWorking();
-            if (this._queueDisposedCancellationTokenSource != null)
+            Log.Trace().Message("Queue {0} dispose", typeof (T).Name).Write();
+            StopWorking();
+            if (_queueDisposedCancellationTokenSource != null)
             {
-                this._queueDisposedCancellationTokenSource.Cancel();
+                _queueDisposedCancellationTokenSource.Cancel();
             }
         }
 

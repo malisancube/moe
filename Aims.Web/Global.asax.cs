@@ -1,14 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using System.Web.Optimization;
-using System.Web.Routing;
-
-namespace Aims.Web
+﻿namespace Aims.Web
 {
-    public class MvcApplication : System.Web.HttpApplication
+    #region References
+
+    using System.Web;
+    using System.Web.Mvc;
+    using System.Web.Optimization;
+    using System.Web.Routing;
+
+    #endregion
+
+    public class MvcApplication : HttpApplication
     {
         protected void Application_Start()
         {
@@ -16,10 +17,6 @@ namespace Aims.Web
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
-
-
-
-
         }
     }
 }

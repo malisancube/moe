@@ -8,16 +8,19 @@
 
 #if !SILVERLIGHT
 
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.ComponentModel;
-using System.Threading;
-using System.Diagnostics;
-
 namespace System.Collections.Concurrent
 {
+    #region References
+
+    using ComponentModel;
+    using Generic;
+    using Specialized;
+    using Threading;
+
+    #endregion
+
     /// <summary>
-    /// Provides a thread-safe dictionary for use with data binding.
+    ///     Provides a thread-safe dictionary for use with data binding.
     /// </summary>
     /// <typeparam name="TKey">Specifies the type of the keys in this collection.</typeparam>
     /// <typeparam name="TValue">Specifies the type of the values in this collection.</typeparam>
@@ -29,7 +32,7 @@ namespace System.Collections.Concurrent
         private readonly ConcurrentDictionary<TKey, TValue> _dictionary;
 
         /// <summary>
-        /// Initializes an instance of the ObservableConcurrentDictionary class.
+        ///     Initializes an instance of the ObservableConcurrentDictionary class.
         /// </summary>
         public ObservableConcurrentDictionary()
         {
@@ -38,7 +41,7 @@ namespace System.Collections.Concurrent
         }
 
         /// <summary>
-        /// Initializes an instance of the ObservableConcurrentDictionary class.
+        ///     Initializes an instance of the ObservableConcurrentDictionary class.
         /// </summary>
         public ObservableConcurrentDictionary(IEqualityComparer<TKey> comparer)
         {
@@ -48,11 +51,12 @@ namespace System.Collections.Concurrent
 
         /// <summary>Event raised when the collection changes.</summary>
         public event NotifyCollectionChangedEventHandler CollectionChanged;
+
         /// <summary>Event raised when a property on the collection changes.</summary>
         public event PropertyChangedEventHandler PropertyChanged;
 
         /// <summary>
-        /// Notifies observers of CollectionChanged or PropertyChanged of an update to the dictionary.
+        ///     Notifies observers of CollectionChanged or PropertyChanged of an update to the dictionary.
         /// </summary>
         protected virtual void NotifyObserversOfChange()
         {
@@ -64,7 +68,8 @@ namespace System.Collections.Concurrent
                 {
                     if (collectionHandler != null)
                     {
-                        collectionHandler(this, new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Reset));
+                        collectionHandler(this,
+                            new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Reset));
                     }
                     if (propertyHandler != null)
                     {
@@ -99,7 +104,7 @@ namespace System.Collections.Concurrent
         /// <returns>Whether the add was successful.</returns>
         private bool TryAddWithNotification(TKey key, TValue value)
         {
-            bool result = _dictionary.TryAdd(key, value);
+            var result = _dictionary.TryAdd(key, value);
             if (result) NotifyObserversOfChange();
             return result;
         }
@@ -110,7 +115,7 @@ namespace System.Collections.Concurrent
         /// <returns>Whether the removal was successful.</returns>
         private bool TryRemoveWithNotification(TKey key, out TValue value)
         {
-            bool result = _dictionary.TryRemove(key, out value);
+            var result = _dictionary.TryRemove(key, out value);
             if (result) NotifyObserversOfChange();
             return result;
         }
@@ -126,6 +131,7 @@ namespace System.Collections.Concurrent
         }
 
         #region ICollection<KeyValuePair<TKey,TValue>> Members
+
         void ICollection<KeyValuePair<TKey, TValue>>.Add(KeyValuePair<TKey, TValue> item)
         {
             TryAddWithNotification(item);
@@ -133,28 +139,28 @@ namespace System.Collections.Concurrent
 
         void ICollection<KeyValuePair<TKey, TValue>>.Clear()
         {
-            ((ICollection<KeyValuePair<TKey, TValue>>)_dictionary).Clear();
+            ((ICollection<KeyValuePair<TKey, TValue>>) _dictionary).Clear();
             NotifyObserversOfChange();
         }
 
         bool ICollection<KeyValuePair<TKey, TValue>>.Contains(KeyValuePair<TKey, TValue> item)
         {
-            return ((ICollection<KeyValuePair<TKey, TValue>>)_dictionary).Contains(item);
+            return ((ICollection<KeyValuePair<TKey, TValue>>) _dictionary).Contains(item);
         }
 
         void ICollection<KeyValuePair<TKey, TValue>>.CopyTo(KeyValuePair<TKey, TValue>[] array, int arrayIndex)
         {
-            ((ICollection<KeyValuePair<TKey, TValue>>)_dictionary).CopyTo(array, arrayIndex);
+            ((ICollection<KeyValuePair<TKey, TValue>>) _dictionary).CopyTo(array, arrayIndex);
         }
 
         int ICollection<KeyValuePair<TKey, TValue>>.Count
         {
-            get { return ((ICollection<KeyValuePair<TKey, TValue>>)_dictionary).Count; }
+            get { return ((ICollection<KeyValuePair<TKey, TValue>>) _dictionary).Count; }
         }
 
         bool ICollection<KeyValuePair<TKey, TValue>>.IsReadOnly
         {
-            get { return ((ICollection<KeyValuePair<TKey, TValue>>)_dictionary).IsReadOnly; }
+            get { return ((ICollection<KeyValuePair<TKey, TValue>>) _dictionary).IsReadOnly; }
         }
 
         bool ICollection<KeyValuePair<TKey, TValue>>.Remove(KeyValuePair<TKey, TValue> item)
@@ -162,21 +168,25 @@ namespace System.Collections.Concurrent
             TValue temp;
             return TryRemoveWithNotification(item.Key, out temp);
         }
+
         #endregion
 
         #region IEnumerable<KeyValuePair<TKey,TValue>> Members
+
         IEnumerator<KeyValuePair<TKey, TValue>> IEnumerable<KeyValuePair<TKey, TValue>>.GetEnumerator()
         {
-            return ((ICollection<KeyValuePair<TKey, TValue>>)_dictionary).GetEnumerator();
+            return ((ICollection<KeyValuePair<TKey, TValue>>) _dictionary).GetEnumerator();
         }
 
         IEnumerator IEnumerable.GetEnumerator()
         {
-            return ((ICollection<KeyValuePair<TKey, TValue>>)_dictionary).GetEnumerator();
+            return ((ICollection<KeyValuePair<TKey, TValue>>) _dictionary).GetEnumerator();
         }
+
         #endregion
 
         #region IDictionary<TKey,TValue> Members
+
         public void Add(TKey key, TValue value)
         {
             TryAddWithNotification(key, value);
@@ -213,6 +223,7 @@ namespace System.Collections.Concurrent
             get { return _dictionary[key]; }
             set { UpdateWithNotification(key, value); }
         }
+
         #endregion
     }
 }

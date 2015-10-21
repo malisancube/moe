@@ -1,8 +1,11 @@
-﻿
-namespace Aims.Core.DateTimeExtensions
+﻿namespace Aims.Core.DateTimeExtensions
 {
+    #region References
+
     using System;
     using System.Diagnostics;
+
+    #endregion
 
     /// <summary>
     ///     A class defining a business day.
@@ -16,9 +19,9 @@ namespace Aims.Core.DateTimeExtensions
         /// <param name="dayOfWeek">The day of week this business day represents.</param>
         public BusinessDay(DayOfWeek dayOfWeek)
         {
-            this.StartTime = TimeSpan.FromHours(9); // 9am
-            this.EndTime = TimeSpan.FromHours(17); // 5pm
-            this.DayOfWeek = dayOfWeek;
+            StartTime = TimeSpan.FromHours(9); // 9am
+            EndTime = TimeSpan.FromHours(17); // 5pm
+            DayOfWeek = dayOfWeek;
         }
 
         /// <summary>
@@ -31,22 +34,25 @@ namespace Aims.Core.DateTimeExtensions
         {
             if (startTime.TotalDays >= 1)
             {
-                throw new ArgumentOutOfRangeException("startTime", startTime, "The startTime argument must be less then one day.");
+                throw new ArgumentOutOfRangeException("startTime", startTime,
+                    "The startTime argument must be less then one day.");
             }
 
             if (endTime.TotalDays > 1)
             {
-                throw new ArgumentOutOfRangeException("endTime", endTime, "The endTime argument must be less then one day.");
+                throw new ArgumentOutOfRangeException("endTime", endTime,
+                    "The endTime argument must be less then one day.");
             }
 
             if (endTime <= startTime)
             {
-                throw new ArgumentOutOfRangeException("endTime", endTime, "The endTime argument must be greater then startTime.");
+                throw new ArgumentOutOfRangeException("endTime", endTime,
+                    "The endTime argument must be greater then startTime.");
             }
 
-            this.DayOfWeek = dayOfWeek;
-            this.StartTime = startTime;
-            this.EndTime = endTime;
+            DayOfWeek = dayOfWeek;
+            StartTime = startTime;
+            EndTime = endTime;
         }
 
         /// <summary>
@@ -76,17 +82,17 @@ namespace Aims.Core.DateTimeExtensions
         /// </returns>
         public bool IsBusinessDay(DateTime date)
         {
-            if (date.DayOfWeek != this.DayOfWeek)
+            if (date.DayOfWeek != DayOfWeek)
             {
                 return false;
             }
 
-            if (date.TimeOfDay < this.StartTime)
+            if (date.TimeOfDay < StartTime)
             {
                 return false;
             }
 
-            if (date.TimeOfDay > this.EndTime)
+            if (date.TimeOfDay > EndTime)
             {
                 return false;
             }

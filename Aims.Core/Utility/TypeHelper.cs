@@ -1,13 +1,16 @@
-﻿
-namespace Aims.Utility
+﻿namespace Aims.Utility
 {
+    #region References
+
     using System;
+
+    #endregion
 
     public static class TypeHelper
     {
         public static Type ResolveType(string fullTypeName, Type expectedBase = null)
         {
-            Type type = Type.GetType(fullTypeName);
+            var type = Type.GetType(fullTypeName);
             if (type == null)
             {
                 // Message("Unable to resolve type: \"{0}\".", fullTypeName);

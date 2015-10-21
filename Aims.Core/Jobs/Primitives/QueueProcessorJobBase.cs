@@ -1,14 +1,15 @@
-﻿
-namespace Aims.Jobs
+﻿namespace Aims.Jobs
 {
+    #region References
+
     using System;
     using System.Threading;
     using System.Threading.Tasks;
-
-    using Aims.Queues;
-    using Aims.Utility;
-
     using NLog.Fluent;
+    using Queues;
+    using Utility;
+
+    #endregion
 
     public abstract class QueueProcessorJobBase<T> : JobBase, IQueueProcessorJob
         where T : class
@@ -17,7 +18,7 @@ namespace Aims.Jobs
 
         public QueueProcessorJobBase(IQueue<T> queue)
         {
-            this._queue = queue;
+            _queue = queue;
         }
 
         protected override Task<JobResult> RunInternalAsync(CancellationToken token)
@@ -25,7 +26,7 @@ namespace Aims.Jobs
             QueueEntry<T> queueEntry = null;
             try
             {
-                queueEntry = this._queue.Dequeue();
+                queueEntry = _queue.Dequeue();
             }
             catch (Exception ex)
             {
@@ -41,7 +42,7 @@ namespace Aims.Jobs
                 return Task.FromResult(JobResult.Success);
             }
 
-            IDisposable lockValue = this.GetQueueItemLock(queueEntry);
+            var lockValue = GetQueueItemLock(queueEntry);
             if (lockValue == null)
             {
                 Log.Info().Message("Unable to acquire lock for queue entry '{0}'.", queueEntry.Id).Write();
@@ -49,7 +50,7 @@ namespace Aims.Jobs
             }
 
             Log.Info().Message("Processing queue entry '{0}'.", queueEntry.Id).Write();
-            using (lockValue) return this.ProcessQueueItem(queueEntry);
+            using (lockValue) return ProcessQueueItem(queueEntry);
         }
 
         protected virtual IDisposable GetQueueItemLock(QueueEntry<T> queueEntry)
@@ -61,14 +62,13 @@ namespace Aims.Jobs
         {
             do
             {
-                while (this._queue.GetQueueCount() > 0)
+                while (_queue.GetQueueCount() > 0)
                 {
-                    this.Run();
+                    Run();
                 }
 
                 Thread.Sleep(100);
-            }
-            while (this._queue.GetQueueCount() != 0);
+            } while (_queue.GetQueueCount() != 0);
         }
 
         protected abstract Task<JobResult> ProcessQueueItem(QueueEntry<T> queueEntry);
