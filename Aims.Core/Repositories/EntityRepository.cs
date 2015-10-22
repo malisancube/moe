@@ -413,7 +413,7 @@
                 if (item != null)
                 {
                     Debug.WriteLine($"Cache Hit: {key}");
-                    CacheClient.Set(GetScopedCacheKey(id), item);
+                    CacheClient.Set(GetScopedCacheKey(id), item, this.CacheExpiresIn);
                 }
             }
             else
@@ -440,7 +440,7 @@
             {
                 item = await GetSingleAsync(id);
                 Debug.WriteLine($"Cache Miss: {key}");
-                CacheClient.Set(GetScopedCacheKey(id), item);
+                CacheClient.Set(GetScopedCacheKey(id), item, this.CacheExpiresIn);
             }
             else
             {
