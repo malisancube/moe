@@ -35,4 +35,11 @@ Changes Log
 - Added new Aims.Web project with clean base
 - Created proper http executing pipeline and dependency injection
 - Added twitter bootstrap assembly
-- 
+
+
+22.10.2015 - Malisa
+- Reworked the caching functionality
+- Added unit tests for caching 
+- Reformatted Aims.Web, Aims.Core code
+
+Ready for UX

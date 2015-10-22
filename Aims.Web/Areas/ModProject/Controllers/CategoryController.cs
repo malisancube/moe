@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Models;
-using Aims.Areas.ModProject.Models;
-using System.Data;
-using Aims.ViewModel;
-using System.Data.Entity;
+using Syusing System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
+    using ViewModel;
 
 namespace Aims.Areas.ModProject.Controllers
 {

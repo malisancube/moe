@@ -12,47 +12,48 @@
     <legend>Project Document</legend>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.Projects.projectLongTitle)
+        @Html.DisplayNameFor(model => model.Projects.projectLongTitle)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Projects.projectLongTitle)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.projectDocumentName)
+        @Html.DisplayNameFor(model => model.projectDocumentName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.projectDocumentName)
     </div>
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.fileName)
+        @Html.DisplayNameFor(model => model.fileName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.fileName)
     </div>
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.Categories.categoryName)
+        @Html.DisplayNameFor(model => model.Categories.categoryName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Categories.categoryName)
     </div>
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.author)
+        @Html.DisplayNameFor(model => model.author)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.author)
     </div>
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.year)
+        @Html.DisplayNameFor(model => model.year)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.year)
     </div>
 </fieldset>
-@using (Html.BeginForm()) {
+@using (Html.BeginForm())
+{
     @Html.AntiForgeryToken()
     <p>
-        <input type="submit" value="Delete" /> |
+        <input type="submit" value="Delete"/> |
         @Html.ActionLink("Back to List", "Index")
     </p>
 }

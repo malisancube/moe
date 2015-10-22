@@ -11,20 +11,20 @@
     <legend>Agency</legend>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.agencyName)
+        @Html.DisplayNameFor(model => model.agencyName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.agencyName)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.AgencyStatuses.agencyStatusName)
+        @Html.DisplayNameFor(model => model.AgencyStatuses.agencyStatusName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.AgencyStatuses.agencyStatusName)
     </div>
 </fieldset>
 <p>
-    @Html.ActionLink("Edit", "Edit", new { id=Model.agencyId }) |
+    @Html.ActionLink("Edit", "Edit", new {id = Model.agencyId}) |
     @Html.ActionLink("Back to List", "Index")
 </p>

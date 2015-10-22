@@ -15,15 +15,16 @@
     <div class="display-field">
         @Html.DisplayFor(model => model.submissionTypeName)
     </div>
-     <div class="display-label">Submission Type Active</div>
+    <div class="display-label">Submission Type Active</div>
     <div class="display-field">
         @Html.DisplayFor(model => model.submissionTypeStatus)
     </div>
-   
+
 </fieldset>
-@using (Html.BeginForm()) {
+@using (Html.BeginForm())
+{
     <p>
-        <input type="submit" value="Delete" /> |
+        <input type="submit" value="Delete"/> |
         @Html.ActionLink("Back to List", "Index")
     </p>
 }

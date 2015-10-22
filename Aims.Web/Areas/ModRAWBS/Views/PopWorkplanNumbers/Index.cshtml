@@ -5,51 +5,63 @@
 @{
 
     ViewBag.ItemsPerPage = ViewBag.ItemsPerPage ?? 20;
-    ViewBag.ItemsPerPageOptions = ViewBag.ItemsPerPageOptions ?? new List<int>{ 10, 20, 50, 100 };
+    ViewBag.ItemsPerPageOptions = ViewBag.ItemsPerPageOptions ?? new List<int> {10, 20, 50, 100};
 
-    int currentPage = ViewBag.Start / ViewBag.ItemsPerPage + 1;
-    int pageCount = (ViewBag.Count - 1) / ViewBag.ItemsPerPage + 1;
-    ViewBag.Start = (currentPage - 1) * ViewBag.ItemsPerPage;
+    int currentPage = ViewBag.Start/ViewBag.ItemsPerPage + 1;
+    int pageCount = (ViewBag.Count - 1)/ViewBag.ItemsPerPage + 1;
+    ViewBag.Start = (currentPage - 1)*ViewBag.ItemsPerPage;
 
-    RouteValueDictionary currentRouteValues = new RouteValueDictionary(new {
+    var currentRouteValues = new RouteValueDictionary(new
+    {
         start = ViewBag.Start,
         itemsPerPage = ViewBag.ItemsPerPage,
         orderBy = ViewBag.OrderBy,
         desc = ViewBag.Desc
     });
 }
-@helper AjaxGridNavigation(int currentPage, int pageCount, RouteValueDictionary currentRouteValues) {
+@helper AjaxGridNavigation(int currentPage, int pageCount, RouteValueDictionary currentRouteValues)
+{
     <div class="AjaxGridNavigation">
         @{
-            int currentStart = (int)currentRouteValues["start"];
-            int itemsPerPage = (int)currentRouteValues["itemsPerPage"];
+            var currentStart = (int) currentRouteValues["start"];
+            var itemsPerPage = (int) currentRouteValues["itemsPerPage"];
         }
-        @if (currentPage != 1) {
+        @if (currentPage != 1)
+        {
             currentRouteValues["start"] = 0;
             <a href="@Url.RouteUrl(currentRouteValues)" class="begin">|&lt;</a>
             currentRouteValues["start"] = currentStart - itemsPerPage;
             <a href="@Url.RouteUrl(currentRouteValues)" class="prev">&lt;&lt;</a>
-        } else {
-            <span class="begin">|&lt;</span> <span class="prev">&lt;&lt;</span>
         }
-        <span>Page</span> <input type="text" value="@currentPage" class="pageNum hidden" />
+        else
+        {
+            <span class="begin">|&lt;</span>
+            <span class="prev">&lt;&lt;</span>
+        }
+        <span>Page</span> <input type="text" value="@currentPage" class="pageNum hidden"/>
         <span class="pageNum">@currentPage</span> <span>of</span> <span class="pageCount">@pageCount</span>
-        @if (currentPage != pageCount) {
+        @if (currentPage != pageCount)
+        {
             currentRouteValues["start"] = currentStart + itemsPerPage;
             <a href="@Url.RouteUrl(currentRouteValues)" class="next">&gt;&gt;</a>
-            currentRouteValues["start"] = (pageCount - 1) * itemsPerPage;
+            currentRouteValues["start"] = (pageCount - 1)*itemsPerPage;
             <a href="@Url.RouteUrl(currentRouteValues)" class="end">&gt;|</a>
-        } else {
-            <span class="next">&gt;&gt;</span> <span class="end">&gt;|</span>
         }
-        @{currentRouteValues["start"] = currentStart;}
+        else
+        {
+            <span class="next">&gt;&gt;</span>
+            <span class="end">&gt;|</span>
+        }
+        @{ currentRouteValues["start"] = currentStart; }
         <a href="@Url.RouteUrl(currentRouteValues)" class="refresh">[Refresh Grid]</a>
         <span class="itemsPerPage hidden">Items Per Page:
             <select>
-                @foreach (var option in ViewBag.ItemsPerPageOptions) {
-                    <option value="@option" @if (option == ViewBag.ItemsPerPage) {
-                            @: selected="selected"
-                    }>@option</option>
+                @foreach (var option in ViewBag.ItemsPerPageOptions)
+                {
+                    <option value="@option" @if (option == ViewBag.ItemsPerPage)
+                                            {
+                                                @: selected="selected"
+                                            }>@option</option>
                 }
             </select>
         </span>
@@ -65,89 +77,101 @@
     @AjaxGridNavigation(currentPage, pageCount, currentRouteValues)
     <table id="AjaxGrid">
         <thead>
-            <tr>
-                <th data-column-name="Workplans.activityOutput">
-                    <span class="reorder">Workplans</span>
-                    <a href="@Url.RouteUrl(new { orderBy = "Workplans.activityOutput", desc = true })" class="uparrow">&uarr;</a>
-                    <a href="@Url.RouteUrl(new { orderBy = "Workplans.activityOutput" })" class="downarrow">&darr;</a>
-                </th>
-                <th data-column-name="octNum">
-                    <span class="reorder">octNum</span>
-                    <a href="@Url.RouteUrl(new { orderBy = "octNum", desc = true })" class="uparrow">&uarr;</a>
-                    <a href="@Url.RouteUrl(new { orderBy = "octNum" })" class="downarrow">&darr;</a>
-                </th>
-                <th data-column-name="novNum">
-                    <span class="reorder">novNum</span>
-                    <a href="@Url.RouteUrl(new { orderBy = "novNum", desc = true })" class="uparrow">&uarr;</a>
-                    <a href="@Url.RouteUrl(new { orderBy = "novNum" })" class="downarrow">&darr;</a>
-                </th>
-                <th data-column-name="decNum">
-                    <span class="reorder">decNum</span>
-                    <a href="@Url.RouteUrl(new { orderBy = "decNum", desc = true })" class="uparrow">&uarr;</a>
-                    <a href="@Url.RouteUrl(new { orderBy = "decNum" })" class="downarrow">&darr;</a>
-                </th>
-                <th data-column-name="janNum">
-                    <span class="reorder">janNum</span>
-                    <a href="@Url.RouteUrl(new { orderBy = "janNum", desc = true })" class="uparrow">&uarr;</a>
-                    <a href="@Url.RouteUrl(new { orderBy = "janNum" })" class="downarrow">&darr;</a>
-                </th>
-                <th data-column-name="febNum">
-                    <span class="reorder">febNum</span>
-                    <a href="@Url.RouteUrl(new { orderBy = "febNum", desc = true })" class="uparrow">&uarr;</a>
-                    <a href="@Url.RouteUrl(new { orderBy = "febNum" })" class="downarrow">&darr;</a>
-                </th>
-                <th data-column-name="marNum">
-                    <span class="reorder">marNum</span>
-                    <a href="@Url.RouteUrl(new { orderBy = "marNum", desc = true })" class="uparrow">&uarr;</a>
-                    <a href="@Url.RouteUrl(new { orderBy = "marNum" })" class="downarrow">&darr;</a>
-                </th>
-                <th data-column-name="aprNum">
-                    <span class="reorder">aprNum</span>
-                    <a href="@Url.RouteUrl(new { orderBy = "aprNum", desc = true })" class="uparrow">&uarr;</a>
-                    <a href="@Url.RouteUrl(new { orderBy = "aprNum" })" class="downarrow">&darr;</a>
-                </th>
-                <th data-column-name="mayNum">
-                    <span class="reorder">mayNum</span>
-                    <a href="@Url.RouteUrl(new { orderBy = "mayNum", desc = true })" class="uparrow">&uarr;</a>
-                    <a href="@Url.RouteUrl(new { orderBy = "mayNum" })" class="downarrow">&darr;</a>
-                </th>
-                <th data-column-name="junNum">
-                    <span class="reorder">junNum</span>
-                    <a href="@Url.RouteUrl(new { orderBy = "junNum", desc = true })" class="uparrow">&uarr;</a>
-                    <a href="@Url.RouteUrl(new { orderBy = "junNum" })" class="downarrow">&darr;</a>
-                </th>
-                <th data-column-name="julNum">
-                    <span class="reorder">julNum</span>
-                    <a href="@Url.RouteUrl(new { orderBy = "julNum", desc = true })" class="uparrow">&uarr;</a>
-                    <a href="@Url.RouteUrl(new { orderBy = "julNum" })" class="downarrow">&darr;</a>
-                </th>
-                <th data-column-name="augNum">
-                    <span class="reorder">augNum</span>
-                    <a href="@Url.RouteUrl(new { orderBy = "augNum", desc = true })" class="uparrow">&uarr;</a>
-                    <a href="@Url.RouteUrl(new { orderBy = "augNum" })" class="downarrow">&darr;</a>
-                </th>
-                <th data-column-name="sepNum">
-                    <span class="reorder">sepNum</span>
-                    <a href="@Url.RouteUrl(new { orderBy = "sepNum", desc = true })" class="uparrow">&uarr;</a>
-                    <a href="@Url.RouteUrl(new { orderBy = "sepNum" })" class="downarrow">&darr;</a>
-                </th>
-                <th class="hidden"></th>
-            </tr>
+        <tr>
+            <th data-column-name="Workplans.activityOutput">
+                <span class="reorder">Workplans</span>
+                <a href="@Url.RouteUrl(new {orderBy = "Workplans.activityOutput", desc = true})" class="uparrow">&uarr;</a>
+                <a href="@Url.RouteUrl(new {orderBy = "Workplans.activityOutput"})" class="downarrow">&darr;</a>
+            </th>
+            <th data-column-name="octNum">
+                <span class="reorder">octNum</span>
+                <a href="@Url.RouteUrl(new {orderBy = "octNum", desc = true})" class="uparrow">&uarr;</a>
+                <a href="@Url.RouteUrl(new {orderBy = "octNum"})" class="downarrow">&darr;</a>
+            </th>
+            <th data-column-name="novNum">
+                <span class="reorder">novNum</span>
+                <a href="@Url.RouteUrl(new {orderBy = "novNum", desc = true})" class="uparrow">&uarr;</a>
+                <a href="@Url.RouteUrl(new {orderBy = "novNum"})" class="downarrow">&darr;</a>
+            </th>
+            <th data-column-name="decNum">
+                <span class="reorder">decNum</span>
+                <a href="@Url.RouteUrl(new {orderBy = "decNum", desc = true})" class="uparrow">&uarr;</a>
+                <a href="@Url.RouteUrl(new {orderBy = "decNum"})" class="downarrow">&darr;</a>
+            </th>
+            <th data-column-name="janNum">
+                <span class="reorder">janNum</span>
+                <a href="@Url.RouteUrl(new {orderBy = "janNum", desc = true})" class="uparrow">&uarr;</a>
+                <a href="@Url.RouteUrl(new {orderBy = "janNum"})" class="downarrow">&darr;</a>
+            </th>
+            <th data-column-name="febNum">
+                <span class="reorder">febNum</span>
+                <a href="@Url.RouteUrl(new {orderBy = "febNum", desc = true})" class="uparrow">&uarr;</a>
+                <a href="@Url.RouteUrl(new {orderBy = "febNum"})" class="downarrow">&darr;</a>
+            </th>
+            <th data-column-name="marNum">
+                <span class="reorder">marNum</span>
+                <a href="@Url.RouteUrl(new {orderBy = "marNum", desc = true})" class="uparrow">&uarr;</a>
+                <a href="@Url.RouteUrl(new {orderBy = "marNum"})" class="downarrow">&darr;</a>
+            </th>
+            <th data-column-name="aprNum">
+                <span class="reorder">aprNum</span>
+                <a href="@Url.RouteUrl(new {orderBy = "aprNum", desc = true})" class="uparrow">&uarr;</a>
+                <a href="@Url.RouteUrl(new {orderBy = "aprNum"})" class="downarrow">&darr;</a>
+            </th>
+            <th data-column-name="mayNum">
+                <span class="reorder">mayNum</span>
+                <a href="@Url.RouteUrl(new {orderBy = "mayNum", desc = true})" class="uparrow">&uarr;</a>
+                <a href="@Url.RouteUrl(new {orderBy = "mayNum"})" class="downarrow">&darr;</a>
+            </th>
+            <th data-column-name="junNum">
+                <span class="reorder">junNum</span>
+                <a href="@Url.RouteUrl(new {orderBy = "junNum", desc = true})" class="uparrow">&uarr;</a>
+                <a href="@Url.RouteUrl(new {orderBy = "junNum"})" class="downarrow">&darr;</a>
+            </th>
+            <th data-column-name="julNum">
+                <span class="reorder">julNum</span>
+                <a href="@Url.RouteUrl(new {orderBy = "julNum", desc = true})" class="uparrow">&uarr;</a>
+                <a href="@Url.RouteUrl(new {orderBy = "julNum"})" class="downarrow">&darr;</a>
+            </th>
+            <th data-column-name="augNum">
+                <span class="reorder">augNum</span>
+                <a href="@Url.RouteUrl(new {orderBy = "augNum", desc = true})" class="uparrow">&uarr;</a>
+                <a href="@Url.RouteUrl(new {orderBy = "augNum"})" class="downarrow">&darr;</a>
+            </th>
+            <th data-column-name="sepNum">
+                <span class="reorder">sepNum</span>
+                <a href="@Url.RouteUrl(new {orderBy = "sepNum", desc = true})" class="uparrow">&uarr;</a>
+                <a href="@Url.RouteUrl(new {orderBy = "sepNum"})" class="downarrow">&darr;</a>
+            </th>
+            <th class="hidden"></th>
+        </tr>
         </thead>
         <tbody>
-@{Html.RenderAction("GridData", new { start = ViewBag.Start });}
+        @{ Html.RenderAction("GridData", new {start = ViewBag.Start}); }
         </tbody>
     </table>
     @AjaxGridNavigation(currentPage, pageCount, currentRouteValues)
 </div>
 
 <style>
-    #AjaxGrid, #AjaxGrid input, #AjaxGrid button { clear: both; width: 100%; }
+    #AjaxGrid, #AjaxGrid input, #AjaxGrid button {
+        clear: both;
+        width: 100%;
+    }
+
     #AjaxGrid thead { white-space: nowrap; }
+
     #AjaxGrid thead a, #AjaxGridContainer .AjaxGridNavigation a { text-decoration: none; }
-    #AjaxGrid .error { background-color: #f66; color: #000; }
+
+    #AjaxGrid .error {
+        background-color: #f66;
+        color: #000;
+    }
+
     #AjaxGridContainer .hidden { display: none; }
+
     #AjaxGridContainer .AjaxGridNavigation input.pageNum { width: 2em; }
+
     #AjaxGridContainer .AjaxGridNavigation .itemsPerPage { float: right; }
 </style>
 
@@ -161,9 +185,11 @@
                 itemsPerPage: @ViewBag.ItemsPerPage
             },
             unloadWarningSet = false,
-            containerContext, gridContext, navigationContext;
+            containerContext,
+            gridContext,
+            navigationContext;
 
-        $.ajaxSetup ({cache: false});
+        $.ajaxSetup({ cache: false });
 
         function reloadGrid(params) {
             if (params.start === undefined || (params.start >= 0 && params.start < totalRowCount)) {
@@ -227,7 +253,7 @@
         }
 
         function makeRowEditable(row) {
-            $.get('@Html.Raw(Url.Action("Edit", new { id = "__ID__" }))'.replace(/__ID__/, row.data('pkey')), function(editableRow) {
+            $.get('@Html.Raw(Url.Action("Edit", new {id = "__ID__"}))'.replace(/__ID__/, row.data('pkey')), function(editableRow) {
                 row.replaceWith(editableRow);
             });
             setUnloadWarning();
@@ -235,8 +261,8 @@
 
         function editRow(row) {
             var postParams = getPostParams(row);
-            postParams.push({name: 'workplanNmbersId', value: row.data('pkey')});
-            $.post('@Html.Raw(Url.Action("Edit", new { id = "__ID__" }))'.replace(/__ID__/, row.data('pkey')), postParams)
+            postParams.push({ name: 'workplanNmbersId', value: row.data('pkey') });
+            $.post('@Html.Raw(Url.Action("Edit", new {id = "__ID__"}))'.replace(/__ID__/, row.data('pkey')), postParams)
                 .done(function(newRow) {
                     row.replaceWith(newRow);
                     clearUnloadWarning();
@@ -248,7 +274,7 @@
 
         function deleteRow(row) {
             if (confirm('Are you sure you want to delete this row?')) {
-                $.post('@Html.Raw(Url.Action("Delete", new { id = "__ID__" }))'.replace(/__ID__/, row.data('pkey')))
+                $.post('@Html.Raw(Url.Action("Delete", new {id = "__ID__"}))'.replace(/__ID__/, row.data('pkey')))
                     .done(function() {
                         row.remove();
                         totalRowCount--;
@@ -276,7 +302,7 @@
         }
 
         function getPostParams(row) {
-            return row.find(':input[name]:not(:disabled)').filter(':not(:checkbox), :checked').map(function () {
+            return row.find(':input[name]:not(:disabled)').filter(':not(:checkbox), :checked').map(function() {
                 var input = $(this);
                 return { name: input.attr('name'), value: input.val() };
             }).get();
@@ -299,7 +325,7 @@
             }
         }
 
-        $(function () {
+        $(function() {
             containerContext = $('#AjaxGridContainer');
             gridContext = containerContext.find('#AjaxGrid');
             navigationContext = containerContext.find('.AjaxGridNavigation');
@@ -312,19 +338,19 @@
             gridContext.find('tr > *').filter(':last-child').removeClass('hidden');
 
             navigationContext.delegate('a.prev', 'click', function(e) {
-                reloadGrid({start: savedParams.start - savedParams.itemsPerPage});
+                reloadGrid({ start: savedParams.start - savedParams.itemsPerPage });
                 e.preventDefault();
             });
             navigationContext.delegate('a.next', 'click', function(e) {
-                reloadGrid({start: savedParams.start + savedParams.itemsPerPage});
+                reloadGrid({ start: savedParams.start + savedParams.itemsPerPage });
                 e.preventDefault();
             });
             navigationContext.delegate('a.begin', 'click', function(e) {
-                reloadGrid({start: 0});
+                reloadGrid({ start: 0 });
                 e.preventDefault();
             });
             navigationContext.delegate('a.end', 'click', function(e) {
-                reloadGrid({start: (pageCount - 1) * savedParams.itemsPerPage});
+                reloadGrid({ start: (pageCount - 1) * savedParams.itemsPerPage });
                 e.preventDefault();
             });
             navigationContext.find('a.refresh').click(function(e) {
@@ -341,14 +367,14 @@
                 .blur(function() {
                     var newPageNum = Number($(this).val());
                     if (newPageNum >= 1 && newPageNum <= pageCount) {
-                        reloadGrid({start: (newPageNum - 1) * savedParams.itemsPerPage});
+                        reloadGrid({ start: (newPageNum - 1) * savedParams.itemsPerPage });
                     } else {
                         $(this).val(currentPage);
                     }
                 });
 
             navigationContext.find('.itemsPerPage select').change(function() {
-                reloadGrid({itemsPerPage: Number($(this).val())});
+                reloadGrid({ itemsPerPage: Number($(this).val()) });
             });
 
             gridContext.delegate('thead a.uparrow, thead a.downarrow', 'click', function(e) {
@@ -389,10 +415,10 @@
             });
             gridContext.delegate('.cancelEditRow', 'click', function() {
                 var row = $(this).parents('tr');
-                $.get('@Html.Raw(Url.Action("RowData", new { id = "__ID__" }))'.replace(/__ID__/, row.data('pkey')), function(newRow) {
+                $.get('@Html.Raw(Url.Action("RowData", new {id = "__ID__"}))'.replace(/__ID__/, row.data('pkey')), function(newRow) {
                     row.replaceWith(newRow);
                     clearUnloadWarning();
-                }); 
+                });
             });
 
             gridContext.delegate('.deleteRow', 'click', function(e) {

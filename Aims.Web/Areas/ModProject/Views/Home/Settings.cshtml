@@ -3,16 +3,16 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 @section moduleItem {
-<div>
-    @Html.ActionLink("Projects List", "../Project/Index") | @Html.ActionLink("Main Project Page", "../Home/Index")
-</div>
-    }
+    <div>
+        @Html.ActionLink("Projects List", "../Project/Index") | @Html.ActionLink("Main Project Page", "../Home/Index")
+    </div>
+}
 <h2>Project Profile Settings</h2>
 <table>
     <thead>
-        <tr>
-            <td colspan="4">Project Profile Settings</td>
-        </tr>
+    <tr>
+        <td colspan="4">Project Profile Settings</td>
+    </tr>
     </thead>
     <tr>
         <td>@Html.ActionLink("Project Status Type", "../ProjectStatus/Index")</td>

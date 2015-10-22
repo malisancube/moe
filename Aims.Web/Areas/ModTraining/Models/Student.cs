@@ -1,15 +1,10 @@
-﻿using Aims.Models;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Web;
-using System.Web.Mvc;
-
-namespace Aims.Areas.ModTraining.Models
+﻿namespace Aims.Areas.ModTraining.Models
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+
     public class Student
     {
-       
         [Key]
         public Guid studentId { get; set; }
 
@@ -30,10 +25,11 @@ namespace Aims.Areas.ModTraining.Models
         [Display(Name = "Date of Birth")]
         public DateTime dateOfBirth { get; set; }
 
-        [Display(Name="Gender")]
+        [Display(Name = "Gender")]
         public String gender { get; set; }
+
         //[Range(0, int.MaxValue)]
-       /* public int X { get; set; }
+        /* public int X { get; set; }
 
         [Range(0, int.MaxValue)]
         public int Y { get; set; }
@@ -43,17 +39,10 @@ namespace Aims.Areas.ModTraining.Models
 
         [Range(1, int.MaxValue)]
         public int Height { get; set; } */
-      
+
         public string FullName
         {
-            get
-            {
-                return lastName + ", " + otherNames;
-            }
+            get { return lastName + ", " + otherNames; }
         }
-       
-
     }
-   
-  
 }

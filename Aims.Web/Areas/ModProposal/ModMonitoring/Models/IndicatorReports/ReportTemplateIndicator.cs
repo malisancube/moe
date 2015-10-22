@@ -1,14 +1,11 @@
 ﻿using Aims.Areas.ModMonitoring.Models.IndicatorReports;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-using Aims.Models;
-using Aims.Areas.ModIndicator.Models;
-
-
-namespace Aims.Areas.ModMonitoring.Models.IndicatorReports
+using System.Collectiusing System;
+    using System.Collections.Generic;
+    using System.ComponentModel.DataAnnotations;
+    using System.Linq;
+    using Aims.Models;
+    using ModIndicator.Models;.ModMonitoring.Models.IndicatorReports
 {
     public class ReportTemplateIndicator
     {

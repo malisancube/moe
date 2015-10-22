@@ -4,15 +4,15 @@
 <head>
     <title>@ViewBag.Title</title>
     @{
-    
-    Layout = "~/Views/Shared/_Layout.cshtml";
+
+        Layout = "~/Views/Shared/_Layout.cshtml";
     }
-   <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table.css" type="text/css" rel="Stylesheet" />
-<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table_jui.css" type="text/css" rel="Stylesheet" />
-<script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.js"></script>
-<script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.dataTables.js"></script>
+    <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table.css" type="text/css" rel="Stylesheet"/>
+    <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table_jui.css" type="text/css" rel="Stylesheet"/>
+    <script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.js"></script>
+    <script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.dataTables.js"></script>
     <script type="text/javascript">
-        $(document).ready(function () {
+        $(document).ready(function() {
             $('#dataTable').dataTable({
                 "bJQueryUI": true,
                 "sPaginationType": "full_numbers"
@@ -21,11 +21,11 @@
         });
     </script>
     <script type="text/javascript">
-        $(document).ready(function () {
+        $(document).ready(function() {
 
             var i0 = 0;
             $('#table0 thead tr').prepend('<th>#</th>');
-            $('#table0 tbody tr').each(function () {
+            $('#table0 tbody tr').each(function() {
                 i0 += 1;
                 $(this).prepend('<td style="width:2%">' + i0 + '</td>');
             });
@@ -34,25 +34,24 @@
                 "sPaginationType": "full_numbers"
 
             });
-            
+
 
         })
     </script>
 
-    
 
 </head>
 <body>
-    <div>
-       
-      
-@section moduleItem{
-  @Html.ActionLink("Administration", "../../ModAdmin/Home/Index") |@Html.ActionLink("Location", "../Location/Index") |@Html.ActionLink("Countries", "../Country/Index") |@Html.ActionLink("Location Levels", "../LocationLevel/Index") | @Html.ActionLink("Location Type", "../LocationType/Index") |@Html.ActionLink("Country Status", "../CountryStatus/Index")
+<div>
+
+
+    @section moduleItem{
+        @Html.ActionLink("Administration", "../../ModAdmin/Home/Index") |@Html.ActionLink("Location", "../Location/Index") |@Html.ActionLink("Countries", "../Country/Index") |@Html.ActionLink("Location Levels", "../LocationLevel/Index") | @Html.ActionLink("Location Type", "../LocationType/Index") |@Html.ActionLink("Country Status", "../CountryStatus/Index")
     }
 
-        
 
-        @RenderBody()
-    </div>
+
+    @RenderBody()
+</div>
 </body>
 </html>

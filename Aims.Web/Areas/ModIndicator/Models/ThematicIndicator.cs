@@ -1,11 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-
-namespace Aims.Areas.ModIndicator.Models
+﻿namespace Aims.Areas.ModIndicator.Models
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+
     public class ThematicIndicator
     {
         public Guid thematicIndicatorId { get; set; }
@@ -16,13 +13,10 @@ namespace Aims.Areas.ModIndicator.Models
 
         [Display(Name = "Indicator")]
         [Required(ErrorMessage = "Indicator is a required field")]
-        public Guid indicatorId { get; set; } 
+        public Guid indicatorId { get; set; }
 
 
         public virtual Theme Themes { get; set; }
         public virtual Indicator Indicators { get; set; }
-
-
-
     }
 }

@@ -1,14 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-using Aims.Models;
-namespace Aims.Areas.ModIndicator.Models
-{
-    public class Aggregator
-    {
+usingusing System;
+    using System.Collections.Generic;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using System.Linq;
+    using Aims.Models;    {
       private  AimsDataContext db = new AimsDataContext();
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]

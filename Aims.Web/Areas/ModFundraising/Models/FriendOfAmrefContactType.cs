@@ -1,11 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Areas.ModFundraising.Models
+﻿namespace Aims.Areas.ModFundraising.Models
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+
     public class FriendOfAmrefContactType
     {
         [Key]

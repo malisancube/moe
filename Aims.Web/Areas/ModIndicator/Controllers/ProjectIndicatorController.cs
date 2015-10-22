@@ -1,15 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModIndicator.Models;
-using Aims.Models;
-using Aims.Areas.ModMonitoring.ViewModel;
-
-namespace Aims.Areas.ModIndicator.Controllers
+using Systusing System;
+    using System.Collections.Generic;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
+    using ModMonitoring.ViewModel;tor.Controllers
 {
     public class ProjectIndicatorController : Controller
     {
@@ -47,7 +46,7 @@ namespace Aims.Areas.ModIndicator.Controllers
         {
             ViewBag.indicatorId = new SelectList(db.Indicators, "indicatorId", "indicatorName");
             ViewBag.indicatorTypeId = new SelectList(db.IndicatorTypes, "indicatorTypeId", "indicatorTypeName");
-            ViewBag.projectId = projectId;//new SelectList(db.Projects.Where(p=>p.Id.Equals(Id)), "Id", "projectShortTitle");
+            ViewBag.projectId =             SelectList(db.Projects.Where(p=>p.Id.Equals(Id)), "Id", "projectShortTitle");
             ViewBag.projectTitle = db.Projects.Find(projectId).projectShortTitle;
             ViewBag.aggregatorId = new SelectList(db.Aggregators, "aggregatorId", "aggregatorDescription");
             return View();

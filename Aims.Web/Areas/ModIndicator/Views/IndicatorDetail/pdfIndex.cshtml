@@ -1,237 +1,247 @@
 ﻿@model Aims.Areas.ModIndicator.ViewModel.IndicatorDetail
 
 @{
-    
+
     Layout = null;
     int i = 0, j = 0, k = 0;
     string classval = "", classvalrow = "", classvalrow2 = "";
 }
 <html>
 <STYLE TYPE="text/css">
- .breakhere { page-break-after: always }
- table {
-	color:#666;
-	font-size:small;
-	border:#ccc 1px solid;
-    width:100%;
-}
-table th {
-	border-top:1px solid #fafafa;
-	border-bottom:1px solid #e0e0e0;
+    .breakhere { page-break-after: always }
 
-	background: #000000;
-    color:#ffffff;
-}
-table tr {
-	text-align:left;
-}
-table td {
-	border-top: 1px solid #ffffff;
-	border-bottom:1px solid #e0e0e0;
-	border-left: 1px solid #e0e0e0;
-}
+    table {
+        border: #ccc 1px solid;
+        color: #666;
+        font-size: small;
+        width: 100%;
+    }
+
+    table th {
+        background: #000000;
+        border-bottom: 1px solid #e0e0e0;
+
+        border-top: 1px solid #fafafa;
+        color: #ffffff;
+    }
+
+    table tr { text-align: left; }
+
+    table td {
+        border-bottom: 1px solid #e0e0e0;
+        border-left: 1px solid #e0e0e0;
+        border-top: 1px solid #ffffff;
+    }
 </STYLE>
 <body>
-    <h2>INDICATOR PROFILE</h2>
-    <p></p>
+<h2>INDICATOR PROFILE</h2>
+<p></p>
 
 <div class="panel panel-default">
-  <div class="panel-heading"></div>
-  <div class="panel-body" style="font-size:small">
-    <div class="panel panel-default">
-  <div class="panel-heading"><strong>INDICATOR BASIC INFO</strong></div>
-  <div class="panel-body" style="font-size:small">
-<table style="width:100%" class="table table-striped table-hover table-condensed">
-   <tr>
-       <td style="width:11%">
-           <b> Indicator Name</b>
-       </td>
-       <td style="width:89%">
-           @Html.DisplayFor(modelItem=>Model.indicator.indicatorName)
-       </td>
-       
-   </tr>
-     <tr>
-        <td style="width:11%">
-            <b>Indicator Description</b>
-        </td>
-        <td style="width:89%">
-            @Html.DisplayFor(modelItem=>Model.indicator.indicatorDescription)
-        </td>
-    </tr>
-</table>
+<div class="panel-heading"></div>
+<div class="panel-body" style="font-size: small">
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <strong>INDICATOR BASIC INFO</strong>
+    </div>
+    <div class="panel-body" style="font-size: small">
+        <table style="width: 100%" class="table table-striped table-hover table-condensed">
+            <tr>
+                <td style="width: 11%">
+                    <b> Indicator Name</b>
+                </td>
+                <td style="width: 89%">
+                    @Html.DisplayFor(modelItem => Model.indicator.indicatorName)
+                </td>
 
-      <table style="width:100%">
-          <tr>
-              <td style="width:11%">
-           <b>Indicator Status</b>
-       </td>
-       <td style="width:39%">
-           @Html.DisplayFor(modelItem=>Model.indicator.IndicatorStatuses.indicatorStatusName)
-       </td>
-              <td style="width:11%;text-align:right">
-           <b>Global Use</b>
-       </td>
-       <td style="width:39%">
-           @Html.DisplayFor(modelItem=>Model.indicator.globalUse)
-       </td>
-          </tr>
-      </table>
-      </div>
-          </div>
-<table style="width:100%">
-    <tr style="vertical-align:top">
-        <td style="width:11%">
+            </tr>
+            <tr>
+                <td style="width: 11%">
+                    <b>Indicator Description</b>
+                </td>
+                <td style="width: 89%">
+                    @Html.DisplayFor(modelItem => Model.indicator.indicatorDescription)
+                </td>
+            </tr>
+        </table>
+
+        <table style="width: 100%">
+            <tr>
+                <td style="width: 11%">
+                    <b>Indicator Status</b>
+                </td>
+                <td style="width: 39%">
+                    @Html.DisplayFor(modelItem => Model.indicator.IndicatorStatuses.indicatorStatusName)
+                </td>
+                <td style="text-align: right; width: 11%;">
+                    <b>Global Use</b>
+                </td>
+                <td style="width: 39%">
+                    @Html.DisplayFor(modelItem => Model.indicator.globalUse)
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+<table style="width: 100%">
+    <tr style="vertical-align: top">
+        <td style="width: 11%">
             <b>Indicator Aliases</b>
         </td>
-        <td style="width:89%">
-            <table style="width:100%">
+        <td style="width: 89%">
+            <table style="width: 100%">
                 <thead>
-                    <tr>
-                        <th>Alias Name</th>
-                        <th>Alias Description</th>
-                    </tr>
+                <tr>
+                    <th>Alias Name</th>
+                    <th>Alias Description</th>
+                </tr>
                 </thead>
                 <tbody>
-                    @foreach (var item in Model.IndicatorAliases)
-                    {
-                        i++;
-        
-                    if(i % 2 == 0)
+                @foreach (var item in Model.IndicatorAliases)
+                {
+                    i++;
+
+                    if (i%2 == 0)
                     {
                         classval = "background: #ededed;";
                     }
-                    else{
+                    else
+                    {
                         classval = "";
                     }
-                <tr style="vertical-align:top;@classval">
-                            <td>
-                                @item.indicatorName
-                            </td>
-                            <td>
-                                @item.indicatorDescription
-                            </td>
-                        </tr>
-                    }
+                    <tr style="vertical-align: top; @classval">
+                        <td>
+                            @item.indicatorName
+                        </td>
+                        <td>
+                            @item.indicatorDescription
+                        </td>
+                    </tr>
+                }
                 </tbody>
             </table>
         </td>
-       
+
     </tr>
 </table>
-<table style="width:100%">
+<table style="width: 100%">
     <tr></tr>
 </table>
-<table style="width:100%">
+<table style="width: 100%">
     <tr valign="top">
-        <td style="width:11%">
+        <td style="width: 11%">
             <b>Indicator Aggregators</b>
         </td>
-        <td style="width:89%">
-            <table style="width:100%">
+        <td style="width: 89%">
+            <table style="width: 100%">
                 <thead>
-                    <tr>
-                        <th>
-                            Aggregator Description
-                        </th>
-                        <th>
-                            Disaggregators
-                        </th>
-                    </tr>
+                <tr>
+                    <th>
+                        Aggregator Description
+                    </th>
+                    <th>
+                        Disaggregators
+                    </th>
+                </tr>
                 </thead>
                 <tbody>
-                    @foreach (var item in Model.IndicatorAggregators)
-                    {
-                        j++;
-        
-                    if(j % 2 == 0)
+                @foreach (var item in Model.IndicatorAggregators)
+                {
+                    j++;
+
+                    if (j%2 == 0)
                     {
                         classvalrow = "background: #ededed;";
                     }
-                    else{
+                    else
+                    {
                         classvalrow = "";
                     }
-                <tr style="vertical-align:top;@classvalrow">
-                             <td style="width:75%">
-                              @item.Aggregators.aggregatorDescription
-                                
-                               
-                            </td>
-                                <td style="width:25%"><ol>
-                                    @foreach(var disagg in Model.getAggregatorDisaggregatorByAggregatorId(item.aggregatorId))
-                                    {
+                    <tr style="vertical-align: top; @classvalrow">
+                        <td style="width: 75%">
+                            @item.Aggregators.aggregatorDescription
+
+
+                        </td>
+                        <td style="width: 25%">
+                            <ol>
+                                @foreach (var disagg in Model.getAggregatorDisaggregatorByAggregatorId(item.aggregatorId))
+                                {
                                     <li>@disagg.Disaggregators.disaggregatorDescription</li>
-                                    }</ol>
-                                </td>
-                        </tr>
-                    }
+                                }</ol>
+                        </td>
+                    </tr>
+                }
                 </tbody>
             </table>
         </td>
     </tr>
 </table>
- <table style="width:100%">
+<table style="width: 100%">
     <tr></tr>
 </table>
-<table style="width:100%">
+<table style="width: 100%">
     <tr valign="top">
-        <td style="width:11%">
+        <td style="width: 11%">
             <b>Indicator Reference</b>
         </td>
-        <td style="width:89%">
-            <table style="width:100%" id="table2">
+        <td style="width: 89%">
+            <table style="width: 100%" id="table2">
                 <thead>
-                    <tr>
-                        <th>
-                            Agency
-                        </th>
-                        <th>
-                            Document
-                        </th>
-                        <th>
-                            Reference URL
-                        </th>
-                        <th>
-                            Page Number
-                        </th>
-                        <th>
-                            Date Last Accessed
-                        </th>
-                        
-                    </tr>
+                <tr>
+                    <th>
+                        Agency
+                    </th>
+                    <th>
+                        Document
+                    </th>
+                    <th>
+                        Reference URL
+                    </th>
+                    <th>
+                        Page Number
+                    </th>
+                    <th>
+                        Date Last Accessed
+                    </th>
+
+                </tr>
                 </thead>
                 <tbody>
-                    @foreach (var item in Model.IndicatorReferences)
-                    {
-                     k++;
-        
-                    if(k % 2 == 0)
+                @foreach (var item in Model.IndicatorReferences)
+                {
+                    k++;
+
+                    if (k%2 == 0)
                     {
                         classvalrow2 = "background: #ededed;";
                     }
-                    else{
+                    else
+                    {
                         classvalrow2 = "";
                     }
-                <tr style="vertical-align:top;@classvalrow2">
-                    <td>@item.Agencies.agencyName</td>
-                    <td>@item.AgencyDocument</td>
-                   
-                    <td><a href="@item.agencyDocumentUrl" style="color:blue">@item.agencyDocumentUrl</a></td>
-                         <td>@item.pageNumber</td>
-                    <td>@item.DateLastAccessed.ToShortDateString()
-                         </td>
-                             
+                    <tr style="vertical-align: top; @classvalrow2">
+                        <td>@item.Agencies.agencyName</td>
+                        <td>@item.AgencyDocument</td>
 
-                </tr>
-                    }
+                        <td>
+                            <a href="@item.agencyDocumentUrl" style="color: blue">@item.agencyDocumentUrl</a>
+                        </td>
+                        <td>@item.pageNumber</td>
+                        <td>
+                            @item.DateLastAccessed.ToShortDateString()
+                        </td>
+
+
+                    </tr>
+                }
                 </tbody>
             </table>
         </td>
     </tr>
-</table>  
- 
+</table>
 
-     
-      </div>
-     </div>
+
+</div>
+</div>
 </body>

@@ -1,11 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-
-namespace Aims.Areas.ModTraining.Models
+﻿namespace Aims.Areas.ModTraining.Models
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+
     public class PartnerContact
     {
         [Key]
@@ -13,10 +10,10 @@ namespace Aims.Areas.ModTraining.Models
 
         [Display(Name = "Partner Name")]
         [Required(ErrorMessage = "Partner Name is a mandatory field")]
-        public Guid partnerId { get; set; } 
+        public Guid partnerId { get; set; }
 
-        [Display(Name="Partner Contact Type")]
-        [Required(ErrorMessage="Partner Contact Type is a mandatory field")]
+        [Display(Name = "Partner Contact Type")]
+        [Required(ErrorMessage = "Partner Contact Type is a mandatory field")]
         public Guid contactTypeId { get; set; }
 
         [Display(Name = "Partner Contact Value")]

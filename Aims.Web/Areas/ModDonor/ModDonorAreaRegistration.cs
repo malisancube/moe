@@ -1,15 +1,12 @@
-﻿using System.Web.Mvc;
-
-namespace Aims.Web.Areas.ModDonor
+﻿namespace Aims.Web.Areas.ModDonor
 {
+    using System.Web.Mvc;
+
     public class ModDonorAreaRegistration : AreaRegistration
     {
         public override string AreaName
         {
-            get
-            {
-                return "ModDonor";
-            }
+            get { return "ModDonor"; }
         }
 
         public override void RegisterArea(AreaRegistrationContext context)
@@ -17,9 +14,9 @@ namespace Aims.Web.Areas.ModDonor
             context.MapRoute(
                 "ModDonor_default",
                 "ModDonor/{controller}/{action}/{id}",
-               new { controller = "Donor", action = "Index", id = UrlParameter.Optional },
-                new[] { "Aims.Areas.ModDonor.Controllers" }
-            );
+                new {controller = "Donor", action = "Index", id = UrlParameter.Optional},
+                new[] {"Aims.Areas.ModDonor.Controllers"}
+                );
         }
     }
 }

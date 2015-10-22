@@ -1,13 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-using Aims.Models;
-using System.ComponentModel.DataAnnotations.Schema;
-using Aims.Areas.ModBusinessPlan.Models;
-
-
+usinusing System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using Aims.Models;
+    using ModBusinessPlan.Models;
 namespace Aims.Areas.ModProposal.Models
 {
     public class Proposal

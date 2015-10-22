@@ -1,15 +1,12 @@
-﻿using System.Web.Mvc;
-
-namespace Aims.Web.Areas.ModFundraising
+﻿namespace Aims.Web.Areas.ModFundraising
 {
+    using System.Web.Mvc;
+
     public class ModFundraisingAreaRegistration : AreaRegistration
     {
         public override string AreaName
         {
-            get
-            {
-                return "ModFundraising";
-            }
+            get { return "ModFundraising"; }
         }
 
         public override void RegisterArea(AreaRegistrationContext context)
@@ -17,8 +14,8 @@ namespace Aims.Web.Areas.ModFundraising
             context.MapRoute(
                 "ModFundraising_default",
                 "ModFundraising/{controller}/{action}/{id}",
-                new { action = "Index", id = UrlParameter.Optional }
-            );
+                new {action = "Index", id = UrlParameter.Optional}
+                );
         }
     }
 }

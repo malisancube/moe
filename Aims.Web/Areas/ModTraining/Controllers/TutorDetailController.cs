@@ -1,24 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Models;
-using Aims.Areas.ModTraining.Models;
-using Aims.Areas.ModTraining.ViewModels;
-
-namespace Aims.Areas.ModTraining.Controllers
+﻿namespace Aims.Areas.ModTraining.Controllers
 {
+    using System;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using ViewModels;
+
     public class TutorDetailController : Controller
     {
         //
         // GET: /Training/TutorDetail/
 
         private AimsDataContext db = new AimsDataContext();
+
         public ActionResult Index(Guid tutorId)
         {
-
-            TutorDetail td = new TutorDetail();
+            var td = new TutorDetail();
             td.tutor = td.getTutorById(tutorId);
             td.tutorAttributes = td.getTutorAttributeById(tutorId);
             td.subjectTutors = td.getSubjectTutorById(tutorId);
@@ -39,7 +35,7 @@ namespace Aims.Areas.ModTraining.Controllers
         public ActionResult Create()
         {
             return View();
-        } 
+        }
 
         //
         // POST: /Training/TutorDetail/Create
@@ -58,13 +54,13 @@ namespace Aims.Areas.ModTraining.Controllers
                 return View();
             }
         }
-        
+
         //
         // GET: /Training/TutorDetail/Edit/5
- 
+
         public ActionResult Edit(Guid tutorId)
         {
-            TutorDetail td = new TutorDetail();
+            var td = new TutorDetail();
             td.tutor = td.getTutorById(tutorId);
             td.tutorAttributes = td.getTutorAttributeById(tutorId);
             td.subjectTutors = td.getSubjectTutorById(tutorId);
@@ -80,7 +76,7 @@ namespace Aims.Areas.ModTraining.Controllers
             try
             {
                 // TODO: Add update logic here
- 
+
                 return RedirectToAction("Index");
             }
             catch
@@ -91,7 +87,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         //
         // GET: /Training/TutorDetail/Delete/5
- 
+
         public ActionResult Delete(int id)
         {
             return View();
@@ -106,7 +102,7 @@ namespace Aims.Areas.ModTraining.Controllers
             try
             {
                 // TODO: Add delete logic here
- 
+
                 return RedirectToAction("Index");
             }
             catch

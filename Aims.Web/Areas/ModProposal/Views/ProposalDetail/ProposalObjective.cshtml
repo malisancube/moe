@@ -1,46 +1,48 @@
 ﻿@model Aims.Areas.ModProposal.ViewModel.ProposalDetail
 
-<table style="width:100%">
+<table style="width: 100%">
     <tr valign="top">
-     <td style="width:11%">
-                <label for="name" style="width:auto"><b>PROPOSAL OBJECTIVES: </b></label>
-            </td>
-    <td style="width:89%">
-        <table class="display" id="">
-            <thead>
+        <td style="width: 11%">
+            <label for="name" style="width: auto">
+                <b>PROPOSAL OBJECTIVES: </b>
+            </label>
+        </td>
+        <td style="width: 89%">
+            <table class="display" id="">
+                <thead>
                 <tr>
                     <th>
                         PROPOSAL OBJECTIVE
                     </th>
                     <th>
-                        
+
                     </th><th></th>
                 </tr>
-            </thead>
-            <tbody>
+                </thead>
+                <tbody>
                 @foreach (var item in Model.objectiveList)
                 {
                     <tr>
                         @using (Html.BeginForm("Edit", "ProposalObjective", FormMethod.Post))
                         {
-                            <td style="width:88%">
-                            <input type="hidden" name="proposalObjectiveId" value="@item.proposalObjectiveId" />
-                            <input type="hidden" name="proposalId" value="@Html.DisplayFor(modelItem=>Model.proposal.proposalId)" />
-                            <textarea name="objective" class="form-control" rows="1" style="width:100%"> @item.objective</textarea>
-                           
-                        </td>
-                        <td style="width:6%">
-                            <button type="submit" class="btnEdit"></button>
-                        </td>
+                            <td style="width: 88%">
+                                <input type="hidden" name="proposalObjectiveId" value="@item.proposalObjectiveId"/>
+                                <input type="hidden" name="proposalId" value="@Html.DisplayFor(modelItem => Model.proposal.proposalId)"/>
+                                <textarea name="objective" class="form-control" rows="1" style="width: 100%"> @item.objective</textarea>
+
+                            </td>
+                            <td style="width: 6%">
+                                <button type="submit" class="btnEdit"></button>
+                            </td>
                         }
-                        
-                        <td style="width:6%">
-                            @Html.ActionLink("Delete", "../ProposalObjective/Delete", new {id=item.proposalObjectiveId },new { @class = "openDialog",data_dialog_id="delObjective",data_dialog_title="Delete Proposal Objective"})
+
+                        <td style="width: 6%">
+                            @Html.ActionLink("Delete", "../ProposalObjective/Delete", new {id = item.proposalObjectiveId}, new {@class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Proposal Objective"})
                         </td>
                     </tr>
                 }
-            </tbody>
-        </table>
-    </td>
-        </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
 </table>

@@ -1,25 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.Models;
-using Aims.Models;
-
-namespace Aims.Areas.ModTraining.Controllers
+﻿namespace Aims.Areas.ModTraining.Controllers
 {
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
+
     public class CourseIntakePartnerApportionmentController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
 
         //
         // GET: /ModTraining/CourseIntakePartnerApportionment/
 
         public ActionResult Index()
         {
-            var courseintakepartnerapportionments = db.CourseIntakePartnerApportionments.Include(c => c.Partners).Include(c=>c.CourseIntakes);
+            var courseintakepartnerapportionments =
+                db.CourseIntakePartnerApportionments.Include(c => c.Partners).Include(c => c.CourseIntakes);
             return View(courseintakepartnerapportionments.ToList());
         }
 
@@ -28,7 +26,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ActionResult Details(Guid id)
         {
-            CourseIntakePartnerApportionment courseintakepartnerapportionment = db.CourseIntakePartnerApportionments.Find(id);
+            var courseintakepartnerapportionment = db.CourseIntakePartnerApportionments.Find(id);
             if (courseintakepartnerapportionment == null)
             {
                 return HttpNotFound();
@@ -53,7 +51,11 @@ namespace Aims.Areas.ModTraining.Controllers
         {
             if (ModelState.IsValid)
             {
-                var app = db.CourseIntakePartnerApportionments.Where(c => c.partnerId == courseintakepartnerapportionment.partnerId && c.courseIntakeId == courseintakepartnerapportionment.courseIntakeId).ToList();
+                var app =
+                    db.CourseIntakePartnerApportionments.Where(
+                        c =>
+                            c.partnerId == courseintakepartnerapportionment.partnerId &&
+                            c.courseIntakeId == courseintakepartnerapportionment.courseIntakeId).ToList();
                 //if (app != null)
                 //{
                 //    TempData["FailMessage"] = "You have already specified apportionment for this intake";
@@ -61,30 +63,31 @@ namespace Aims.Areas.ModTraining.Controllers
                 //}
                 //else
                 //{
-                    courseintakepartnerapportionment.courseIntakePartnerApportionmentId = Guid.NewGuid();
-                    db.CourseIntakePartnerApportionments.Add(courseintakepartnerapportionment);
-                    db.SaveChanges();
-                    TempData["SuccessMessage"] = "Course Partner Apportionment Added";
-                    return RedirectToAction("Edit", "PartnerDetail", new { partnerId = courseintakepartnerapportionment.partnerId });
-               // }
-                
+                courseintakepartnerapportionment.courseIntakePartnerApportionmentId = Guid.NewGuid();
+                db.CourseIntakePartnerApportionments.Add(courseintakepartnerapportionment);
+                db.SaveChanges();
+                TempData["SuccessMessage"] = "Course Partner Apportionment Added";
+                return RedirectToAction("Edit", "PartnerDetail", new {courseintakepartnerapportionment.partnerId});
+                // }
             }
 
-            ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName", courseintakepartnerapportionment.partnerId);
+            ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName",
+                courseintakepartnerapportionment.partnerId);
             return View(courseintakepartnerapportionment);
         }
 
         //
         // GET: /ModTraining/CourseIntakePartnerApportionment/Edit/5
 
-        public ActionResult Edit(Guid id )
+        public ActionResult Edit(Guid id)
         {
-            CourseIntakePartnerApportionment courseintakepartnerapportionment = db.CourseIntakePartnerApportionments.Find(id);
+            var courseintakepartnerapportionment = db.CourseIntakePartnerApportionments.Find(id);
             if (courseintakepartnerapportionment == null)
             {
                 return HttpNotFound();
             }
-            ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName", courseintakepartnerapportionment.partnerId);
+            ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName",
+                courseintakepartnerapportionment.partnerId);
             return View(courseintakepartnerapportionment);
         }
 
@@ -98,9 +101,10 @@ namespace Aims.Areas.ModTraining.Controllers
             {
                 db.Entry(courseintakepartnerapportionment).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Edit", "PartnerDetail", new { partnerId = courseintakepartnerapportionment.partnerId });
+                return RedirectToAction("Edit", "PartnerDetail", new {courseintakepartnerapportionment.partnerId});
             }
-            ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName", courseintakepartnerapportionment.partnerId);
+            ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName",
+                courseintakepartnerapportionment.partnerId);
             return View(courseintakepartnerapportionment);
         }
 
@@ -109,7 +113,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ActionResult Delete(Guid id)
         {
-            CourseIntakePartnerApportionment courseintakepartnerapportionment = db.CourseIntakePartnerApportionments.Find(id);
+            var courseintakepartnerapportionment = db.CourseIntakePartnerApportionments.Find(id);
             if (courseintakepartnerapportionment == null)
             {
                 return HttpNotFound();
@@ -123,10 +127,10 @@ namespace Aims.Areas.ModTraining.Controllers
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
         {
-            CourseIntakePartnerApportionment courseintakepartnerapportionment = db.CourseIntakePartnerApportionments.Find(id);
+            var courseintakepartnerapportionment = db.CourseIntakePartnerApportionments.Find(id);
             db.CourseIntakePartnerApportionments.Remove(courseintakepartnerapportionment);
             db.SaveChanges();
-            return RedirectToAction("Edit", "PartnerDetail", new { partnerId = courseintakepartnerapportionment.partnerId });
+            return RedirectToAction("Edit", "PartnerDetail", new {courseintakepartnerapportionment.partnerId});
         }
 
         protected override void Dispose(bool disposing)

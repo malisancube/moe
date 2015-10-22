@@ -1,15 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using Aims.Models;
-using Aims.Areas.ModBusinessPlan.Models;
-
-namespace Aims.Areas.ModBusinessPlan.ViewModels
+﻿namespace Aims.Areas.ModBusinessPlan.ViewModels
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using Aims.Models;
+    using Models;
+
     public class BusinessPlanDetail
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
 
         public BusinessPlan businessPlan { get; set; }
         public IEnumerable<BusinessPlanObjective> objectiveList { get; set; }
@@ -23,25 +22,39 @@ namespace Aims.Areas.ModBusinessPlan.ViewModels
             businessPlan = db.BusinessPlans.Find(businessPlanId);
             return businessPlan;
         }
+
         public IEnumerable<BusinessPlanObjective> getBusinessPlanObjectiveById(Guid businessPlanId)
         {
             // active=
-            objectiveList = (from bpo in db.BusinessPlanObjectives where bpo.businessPlanId.Equals(businessPlanId) select bpo).ToList();
+            objectiveList =
+                (from bpo in db.BusinessPlanObjectives where bpo.businessPlanId.Equals(businessPlanId) select bpo)
+                    .ToList();
             return objectiveList;
         }
+
         public IEnumerable<BusinessPlanStrategicDirection> getBusinessStrategicDirectionById(Guid businessPlanId)
         {
-            strategicDirectionList = (from bsd in db.BusinessPlanStrategicDirections where bsd.businessPlanId.Equals(businessPlanId) select bsd).ToList();
+            strategicDirectionList =
+                (from bsd in db.BusinessPlanStrategicDirections
+                    where bsd.businessPlanId.Equals(businessPlanId)
+                    select bsd).ToList();
             return strategicDirectionList;
         }
+
         public IEnumerable<BusinessPlanFocusArea> getBusinessFocusAreaById(Guid businessPlanId)
         {
-            focusAreaList = (from bfa in db.BusinessPlanFocusAreas where bfa.businessPlanId.Equals(businessPlanId) select bfa).ToList();
+            focusAreaList =
+                (from bfa in db.BusinessPlanFocusAreas where bfa.businessPlanId.Equals(businessPlanId) select bfa)
+                    .ToList();
             return focusAreaList;
         }
+
         public IEnumerable<BusinessPlanHealthSystemBlock> getBusinessPlanHealthSystemBlockById(Guid businessPlanId)
         {
-            healthSystemBlockList = (from bhs in db.BusinessPlanHealthSystemBlocks where bhs.businessPlanId.Equals(businessPlanId) select bhs).ToList();
+            healthSystemBlockList =
+                (from bhs in db.BusinessPlanHealthSystemBlocks
+                    where bhs.businessPlanId.Equals(businessPlanId)
+                    select bhs).ToList();
             return healthSystemBlockList;
         }
 
@@ -49,22 +62,17 @@ namespace Aims.Areas.ModBusinessPlan.ViewModels
         {
             var sdList = db.BusinessPlanStrategicDirections.Where(bs => bs.businessPlanId == businessPlanId).ToList();
             var faList = db.BusinessPlanFocusAreas.Where(fa => fa.businessPlanId == businessPlanId).ToList();
-           // IEnumerable<BusinessPlanHealthSystemBlock>
+            // IEnumerable<BusinessPlanHealthSystemBlock>
 
-           // List<BusinessPlanFocusArea> bhs = new List<BusinessPlanFocusArea>();
-            
+            // List<BusinessPlanFocusArea> bhs = new List<BusinessPlanFocusArea>();
+
 
             foreach (var item in sdList)
             {
                 //focusAreaSD = faList.Where(s => s.FocusAreas.StrategicDirectionObjetives.BusinessPlanStrategicDirections.strategicDirectionId == item.strategicDirectionId).ToList();
-               // focusAreaSD = bhs;
+                // focusAreaSD = bhs;
             }
             return focusAreaSD;
-
         }
-      
-       
-           
-
     }
 }

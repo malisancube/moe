@@ -1,15 +1,11 @@
-﻿using Aims.Areas.ModIndicator.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Areas.ModReport.ViewModels.Indicators
+﻿namespace Aims.Areas.ModReport.ViewModels.Indicators
 {
-    public class IndicatorPerformanceComparatorByMonth:IndicatorPerformanceComparator
+    using System;
+
+    public class IndicatorPerformanceComparatorByMonth : IndicatorPerformanceComparator
     {
-       public String month;
-            
+        public String month;
+
 
         //Indicator indicator = new Indicator();
 
@@ -51,6 +47,5 @@ namespace Aims.Areas.ModReport.ViewModels.Indicators
         //public String JulyPercentage { get; set; }
         //public String AugustPercentage { get; set; }
         //public String SeptemberPercentage { get; set; }
-    
     }
 }

@@ -5,21 +5,27 @@
     Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
 }
 
-  
-<div class="panel panel-default">
-  <div class="panel-heading"><strong>View Project Data for @Html.ActionLink((ViewBag.projectName as String), "../ProjectDetail/Index", new { area = "ModProject", projectId = ViewBag.projectId }, new { style="color:white"})</strong></div>
-    <div class="panel-body" style="font-size:small">
-<table style="border:hidden">
-    @using (Html.BeginForm("viewData","MonthlyActual",FormMethod.Post))
-    {
-    <tr style="border:hidden">
 
-        <td style="border:hidden"><input type="hidden" name="Id" value="@ViewBag.projectId" /></td><td>@Html.DropDownList("fincancialYearId", (SelectList)ViewBag.fincancialYearId, "Select Financial Year", new { @class="form-control",required="required"})</td>
-        
-       
-        <td style="border:hidden"><input type="submit" value="Go" /></td>
-    </tr>
-    }
-</table>
-</div>
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <strong>View Project Data for @Html.ActionLink((ViewBag.projectName as String), "../ProjectDetail/Index", new {area = "ModProject", ViewBag.projectId}, new {style = "color:white"})</strong>
     </div>
+    <div class="panel-body" style="font-size: small">
+        <table style="border: hidden">
+            @using (Html.BeginForm("viewData", "MonthlyActual", FormMethod.Post))
+            {
+                <tr style="border: hidden">
+
+                    <td style="border: hidden">
+                        <input type="hidden" name="Id" value="@ViewBag.projectId"/>
+                    </td><td>@Html.DropDownList("fincancialYearId", (SelectList) ViewBag.fincancialYearId, "Select Financial Year", new {@class = "form-control", required = "required"})</td>
+
+
+                    <td style="border: hidden">
+                        <input type="submit" value="Go"/>
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+</div>

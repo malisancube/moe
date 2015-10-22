@@ -3,33 +3,33 @@
 <html>
 <head>
     <title>@ViewBag.Title</title>
-     @{
-    
-    Layout = "~/Views/Shared/_Layout.cshtml";
-    }
-    <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_page.css" type="text/css" rel="Stylesheet" />
-<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table.css" type="text/css" rel="Stylesheet" />
-<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table_jui.css" type="text/css" rel="Stylesheet" />
-<script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.js"></script>
-<script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.dataTables.js"></script>
-    
-<script type="text/javascript">
-    $(document).ready(function () {
-        $('#dataTable').dataTable({
-            "bJQueryUI": true,
-            "sPaginationType": "full_numbers"
+    @{
 
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+    <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_page.css" type="text/css" rel="Stylesheet"/>
+    <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table.css" type="text/css" rel="Stylesheet"/>
+    <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table_jui.css" type="text/css" rel="Stylesheet"/>
+    <script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.js"></script>
+    <script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.dataTables.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#dataTable').dataTable({
+                "bJQueryUI": true,
+                "sPaginationType": "full_numbers"
+
+            });
         });
-    });
     </script>
 </head>
 <body>
-    <div>
-        @section moduleItem{
-    
-    @Html.ActionLink("Business Plan", "../BusinessPlan/Index")|@Html.ActionLink("Health System Blocks", "../HealthSystemBlock/Index") |@Html.ActionLink("Strategic Directions", "../StrategicDirection/Index")|@Html.ActionLink("Focus Areas", "../FocusArea/Index") |@Html.ActionLink("Objectives", "../Objective/Index") |@Html.ActionLink("Financial Year", "../FinancialYear/Index") 
+<div>
+    @section moduleItem{
+
+        @Html.ActionLink("Business Plan", "../BusinessPlan/Index")|@Html.ActionLink("Health System Blocks", "../HealthSystemBlock/Index") |@Html.ActionLink("Strategic Directions", "../StrategicDirection/Index")|@Html.ActionLink("Focus Areas", "../FocusArea/Index") |@Html.ActionLink("Objectives", "../Objective/Index") |@Html.ActionLink("Financial Year", "../FinancialYear/Index")
     }
-        @RenderBody()
-    </div>
+    @RenderBody()
+</div>
 </body>
 </html>

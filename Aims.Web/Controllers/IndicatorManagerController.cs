@@ -1,40 +1,32 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Data.Entity;
-using System.Data.Entity.Validation;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Models;
-using Aims.ViewModel;
-using System.Reflection;
-using System.Data;
-
-
-namespace Aims.Controllers
+﻿namespace Aims.Controllers
 {
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Reflection;
+    using System.Web.Mvc;
+    using Models;
+    using ViewModel;
+
     public class IndicatorManagerController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
-        private UserManager usermanager = new UserManager();
-        private ActivityLog al = new ActivityLog();
+        private readonly AimsDataContext db = new AimsDataContext();
+        private readonly UserManager usermanager = new UserManager();
+        private readonly ActivityLog al = new ActivityLog();
         //
         //
         // GET: /IndicatorManager/
 
         public ActionResult Index()
         {
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name);
+            if (authorised)
             {
-                var indicatormanagers=db.IndicatorManagers.Include(i=>i.Persons).OrderBy(i=>i.Persons.FullName);
+                var indicatormanagers = db.IndicatorManagers.Include(i => i.Persons).OrderBy(i => i.Persons.FullName);
                 return View(indicatormanagers.ToList());
             }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
+            TempData["UnAuthorised"] = "You are not Authorised to access this module";
+            return View();
         }
 
         //
@@ -50,17 +42,14 @@ namespace Aims.Controllers
 
         public ActionResult Create()
         {
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name);
+            if (authorised)
             {
                 ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName");
                 return View();
             }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
+            TempData["UnAuthorised"] = "You are not Authorised to access this module";
+            return View();
         }
 
         //
@@ -77,120 +66,124 @@ namespace Aims.Controllers
                 bool hqAdmin = usermanager.checkHQAdmin(indicatormanager.personId);
                 bool managingUnitAdmin = usermanager.checkManagementUnitAdmin(indicatormanager.personId);
                 bool trainingAdmin = usermanager.checkTrainingAdmin(indicatormanager.personId);
-               // bool projectUser = usermanager.checkProjectUser(indicatormanager.personId);
-                string p = db.People.Find(indicatormanager.personId).FullName;
-                if (userSuperAdmin == true)
+                // bool projectUser = usermanager.checkProjectUser(indicatormanager.personId);
+                var p = db.People.Find(indicatormanager.personId).FullName;
+                if (userSuperAdmin)
                 {
                     usermanager.deleteFromSuperAdmin(indicatormanager.personId);
                     indicatormanager.indicatorManagerId = Guid.NewGuid();
                     db.IndicatorManagers.Add(indicatormanager);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicatormanager.indicatorManagerId);
+                    al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name,
+                        MethodBase.GetCurrentMethod().Name, indicatormanager.indicatorManagerId);
                     if (usermanager.checkGuest(indicatormanager.personId) == true)
                     {
                         usermanager.deleteFromGuest(indicatormanager.personId);
                     }
-                    TempData["SuccessMessage"] = "Success!! Indicator Manager Added. [" + p + "] Priviledges Revoked from Super Administrator";
+                    TempData["SuccessMessage"] = "Success!! Indicator Manager Added. [" + p +
+                                                 "] Priviledges Revoked from Super Administrator";
                     return RedirectToAction("Index");
                 }
-                else if (countrAdmin == true)
+                if (countrAdmin)
                 {
                     usermanager.deleteFromCountryAdmin(indicatormanager.personId);
                     indicatormanager.indicatorManagerId = Guid.NewGuid();
                     db.IndicatorManagers.Add(indicatormanager);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicatormanager.indicatorManagerId);
+                    al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name,
+                        MethodBase.GetCurrentMethod().Name, indicatormanager.indicatorManagerId);
                     if (usermanager.checkGuest(indicatormanager.personId) == true)
                     {
                         usermanager.deleteFromGuest(indicatormanager.personId);
                     }
-                    TempData["SuccessMessage"] = "Success!! Indicator Manager Added. [" + p + "] Priviledges Revoked from Country Manager";
+                    TempData["SuccessMessage"] = "Success!! Indicator Manager Added. [" + p +
+                                                 "] Priviledges Revoked from Country Manager";
                     return RedirectToAction("Index");
                 }
-                //else if (proposalManager == true)
-                //{
-                //    usermanager.deleteFromSuperAdmin(indicatormanager.personId);
-                //    indicatormanager.indicatorManagerId = Guid.NewGuid();
-                //    db.IndicatorManagers.Add(indicatormanager);
-                //    db.SaveChanges();
-                //    al.saveActivityLog(this.GetType().Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicatormanager.indicatorManagerId);
-                //    if (usermanager.checkGuest(indicatormanager.personId) == true)
-                //    {
-                //        usermanager.deleteFromGuest(indicatormanager.personId);
-                //    }
-                //    TempData["SuccessMessage"] = "Success!! Indicator Manager Added. [" + p + "] Priviledges Revoked from Proposal Manager";
-                //    return RedirectToAction("Index");
-                //}
-                else if (hqAdmin == true)
+                    //else if (proposalManager == true)
+                    //{
+                    //    usermanager.deleteFromSuperAdmin(indicatormanager.personId);
+                    //    indicatormanager.indicatorManagerId = Guid.NewGuid();
+                    //    db.IndicatorManagers.Add(indicatormanager);
+                    //    db.SaveChanges();
+                    //    al.saveActivityLog(this.GetType().Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicatormanager.indicatorManagerId);
+                    //    if (usermanager.checkGuest(indicatormanager.personId) == true)
+                    //    {
+                    //        usermanager.deleteFromGuest(indicatormanager.personId);
+                    //    }
+                    //    TempData["SuccessMessage"] = "Success!! Indicator Manager Added. [" + p + "] Priviledges Revoked from Proposal Manager";
+                    //    return RedirectToAction("Index");
+                    //}
+                if (hqAdmin)
                 {
                     usermanager.deleteFromHQAdmin(indicatormanager.personId);
                     indicatormanager.indicatorManagerId = Guid.NewGuid();
                     db.IndicatorManagers.Add(indicatormanager);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicatormanager.indicatorManagerId);
+                    al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name,
+                        MethodBase.GetCurrentMethod().Name, indicatormanager.indicatorManagerId);
                     if (usermanager.checkGuest(indicatormanager.personId) == true)
                     {
                         usermanager.deleteFromGuest(indicatormanager.personId);
                     }
-                    TempData["SuccessMessage"] = "Success!! Indicator Manager Added. [" + p + "] Priviledges Revoked from HQ Admin";
+                    TempData["SuccessMessage"] = "Success!! Indicator Manager Added. [" + p +
+                                                 "] Priviledges Revoked from HQ Admin";
                     return RedirectToAction("Index");
                 }
-                else if (managingUnitAdmin == true)
+                if (managingUnitAdmin)
                 {
                     usermanager.deleteFromCourseManagement(indicatormanager.personId);
                     indicatormanager.indicatorManagerId = Guid.NewGuid();
                     db.IndicatorManagers.Add(indicatormanager);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicatormanager.indicatorManagerId);
+                    al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name,
+                        MethodBase.GetCurrentMethod().Name, indicatormanager.indicatorManagerId);
                     if (usermanager.checkGuest(indicatormanager.personId) == true)
                     {
                         usermanager.deleteFromGuest(indicatormanager.personId);
                     }
-                    TempData["SuccessMessage"] = "Success!! Indicator Manager Added. [" + p + "] Priviledges Revoked from Management Unit Admin";
+                    TempData["SuccessMessage"] = "Success!! Indicator Manager Added. [" + p +
+                                                 "] Priviledges Revoked from Management Unit Admin";
                     return RedirectToAction("Index");
                 }
-                else if (trainingAdmin == true)
+                if (trainingAdmin)
                 {
                     usermanager.deleteFromTrainingAdmin(indicatormanager.personId);
                     indicatormanager.indicatorManagerId = Guid.NewGuid();
                     db.IndicatorManagers.Add(indicatormanager);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicatormanager.indicatorManagerId);
+                    al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name,
+                        MethodBase.GetCurrentMethod().Name, indicatormanager.indicatorManagerId);
                     if (usermanager.checkGuest(indicatormanager.personId) == true)
                     {
                         usermanager.deleteFromGuest(indicatormanager.personId);
                     }
-                    TempData["SuccessMessage"] = "Success!! Indicator Manager Added. [" + p + "] Priviledges Revoked from Training Admin";
+                    TempData["SuccessMessage"] = "Success!! Indicator Manager Added. [" + p +
+                                                 "] Priviledges Revoked from Training Admin";
                     return RedirectToAction("Index");
                 }
-               
-                else
+
+                var name =
+                    db.IndicatorManagers.Where(im => im.personId == indicatormanager.personId)
+                        .Select(im => im.Persons.FullName)
+                        .FirstOrDefault();
+                if (!String.IsNullOrEmpty(name))
                 {
-                    string name = db.IndicatorManagers.Where(im => im.personId == indicatormanager.personId).Select(im => im.Persons.FullName).FirstOrDefault();
-                    if (!String.IsNullOrEmpty(name))
-                    {
-                        TempData["FailMessage"] = "Failed!! This person is already an Indicator Manager";
-                        ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
-                        return View("Create");
-                    }
-                    else
-                    {
-                        indicatormanager.indicatorManagerId = Guid.NewGuid();
-                        db.IndicatorManagers.Add(indicatormanager);
-                        db.SaveChanges();
-                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicatormanager.indicatorManagerId);
-                        if (usermanager.checkGuest(indicatormanager.personId) == true)
-                        {
-                            usermanager.deleteFromGuest(indicatormanager.personId);
-                        }
-                        TempData["SuccessMessage"] = "Success!! Indicator Manager Added";
-                        return RedirectToAction("Index");
-
-                    }
+                    TempData["FailMessage"] = "Failed!! This person is already an Indicator Manager";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
+                    return View("Create");
                 }
-                
-
-
+                indicatormanager.indicatorManagerId = Guid.NewGuid();
+                db.IndicatorManagers.Add(indicatormanager);
+                db.SaveChanges();
+                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                    indicatormanager.indicatorManagerId);
+                if (usermanager.checkGuest(indicatormanager.personId) == true)
+                {
+                    usermanager.deleteFromGuest(indicatormanager.personId);
+                }
+                TempData["SuccessMessage"] = "Success!! Indicator Manager Added";
+                return RedirectToAction("Index");
             }
             ViewBag.personId = new SelectList(db.People, "personId", "FullName", indicatormanager.personId);
             return View(indicatormanager);
@@ -201,23 +194,19 @@ namespace Aims.Controllers
 
         public ActionResult Edit(Guid id)
         {
-            IndicatorManager indicatormanager = db.IndicatorManagers.Find(id);
+            var indicatormanager = db.IndicatorManagers.Find(id);
             if (indicatormanager == null)
             {
                 return HttpNotFound();
             }
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name);
+            if (authorised)
             {
                 ViewBag.personId = new SelectList(db.People, "personId", "FullName", indicatormanager.personId);
                 return View(indicatormanager);
             }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
-
+            TempData["UnAuthorised"] = "You are not Authorised to access this module";
+            return View();
         }
 
         //
@@ -234,71 +223,84 @@ namespace Aims.Controllers
                 bool hqAdmin = usermanager.checkHQAdmin(indicatormanager.personId);
                 bool managingUnitAdmin = usermanager.checkManagementUnitAdmin(indicatormanager.personId);
                 bool trainingAdmin = usermanager.checkTrainingAdmin(indicatormanager.personId);
-               // bool projectUser = usermanager.checkProjectUser(indicatormanager.personId);
-                string p = db.People.Find(indicatormanager.personId).FullName;
-                if (userSuperAdmin == true)
+                // bool projectUser = usermanager.checkProjectUser(indicatormanager.personId);
+                var p = db.People.Find(indicatormanager.personId).FullName;
+                if (userSuperAdmin)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Super Administrator Admin. Kindly revoke the administrative priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", indicatormanager.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a Super Administrator Admin. Kindly revoke the administrative priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",
+                        indicatormanager.personId);
                     return View("Edit");
                 }
-                else if (countrAdmin == true)
+                if (countrAdmin)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Country Manager. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", indicatormanager.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a Country Manager. Please revoke the priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",
+                        indicatormanager.personId);
                     return View("Edit");
                 }
-                else if (proposalManager == true)
+                if (proposalManager)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Proposal Manager. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", indicatormanager.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a Proposal Manager. Please revoke the priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",
+                        indicatormanager.personId);
                     return View("Edit");
                 }
-                else if (hqAdmin == true)
+                if (hqAdmin)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a HQ Admin. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", indicatormanager.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a HQ Admin. Please revoke the priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",
+                        indicatormanager.personId);
                     return View("Edit");
                 }
-                else if (managingUnitAdmin == true)
+                if (managingUnitAdmin)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Course Admin. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", indicatormanager.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a Course Admin. Please revoke the priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",
+                        indicatormanager.personId);
                     return View("Edit");
                 }
-                else if (trainingAdmin == true)
+                if (trainingAdmin)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Training Admin. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", indicatormanager.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a Training Admin. Please revoke the priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",
+                        indicatormanager.personId);
                     return View("Edit");
                 }
-               
-                else
-                {
-                    string name = db.IndicatorManagers.Where(im => im.personId == indicatormanager.personId && im.indicatorManagerId != indicatormanager.indicatorManagerId).Select(im => im.Persons.FullName).FirstOrDefault();
-                    if (!String.IsNullOrEmpty(name))
-                    {
-                        TempData["FailMessage"] = "Failed!! This person is already an Indicator Manager";
-                        ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", indicatormanager.personId);
-                        return View("Edit");
-                    }
-                    else
-                    {
-                        db.Entry(indicatormanager).State = EntityState.Modified;
-                        db.SaveChanges();
-                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicatormanager.indicatorManagerId);
-                        if (usermanager.checkGuest(indicatormanager.personId) == true)
-                        {
-                            usermanager.deleteFromGuest(indicatormanager.personId);
-                        }
-                        TempData["SuccessMessage"] = "Success!! Indicator Manager Edited";
-                        return RedirectToAction("Index");
-                    }
-                }
-                
 
+                var name =
+                    db.IndicatorManagers.Where(
+                        im =>
+                            im.personId == indicatormanager.personId &&
+                            im.indicatorManagerId != indicatormanager.indicatorManagerId)
+                        .Select(im => im.Persons.FullName)
+                        .FirstOrDefault();
+                if (!String.IsNullOrEmpty(name))
+                {
+                    TempData["FailMessage"] = "Failed!! This person is already an Indicator Manager";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",
+                        indicatormanager.personId);
+                    return View("Edit");
+                }
+                db.Entry(indicatormanager).State = EntityState.Modified;
+                db.SaveChanges();
+                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                    indicatormanager.indicatorManagerId);
+                if (usermanager.checkGuest(indicatormanager.personId) == true)
+                {
+                    usermanager.deleteFromGuest(indicatormanager.personId);
+                }
+                TempData["SuccessMessage"] = "Success!! Indicator Manager Edited";
+                return RedirectToAction("Index");
             }
-            ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", indicatormanager.personId);
+            ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",
+                indicatormanager.personId);
             return View(indicatormanager);
         }
 
@@ -307,23 +309,19 @@ namespace Aims.Controllers
 
         public ActionResult Delete(Guid id)
         {
-
-            IndicatorManager indicatormanager = db.IndicatorManagers.Find(id);
+            var indicatormanager = db.IndicatorManagers.Find(id);
             if (indicatormanager == null)
             {
                 return HttpNotFound();
             }
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name);
+            if (authorised)
             {
-              //  ViewBag.personId = new SelectList(db.People, "personId", "FullName", indicatormanager.personId);
+                //  ViewBag.personId = new SelectList(db.People, "personId", "FullName", indicatormanager.personId);
                 return View(indicatormanager);
             }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
+            TempData["UnAuthorised"] = "You are not Authorised to access this module";
+            return View();
         }
 
         //
@@ -332,7 +330,7 @@ namespace Aims.Controllers
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
         {
-            IndicatorManager indicatormanager = db.IndicatorManagers.Find(id);
+            var indicatormanager = db.IndicatorManagers.Find(id);
             db.IndicatorManagers.Remove(indicatormanager);
             db.SaveChanges();
             return RedirectToAction("Index");

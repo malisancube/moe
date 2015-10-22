@@ -12,79 +12,80 @@
     <legend>IndicatorTarget</legend>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.Projects.projectShortTitle)
+        @Html.DisplayNameFor(model => model.Projects.projectShortTitle)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Projects.projectShortTitle)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.indicator)
+        @Html.DisplayNameFor(model => model.indicator)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.indicator)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.financialYearId)
+        @Html.DisplayNameFor(model => model.financialYearId)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.financialYearId)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.quarter)
+        @Html.DisplayNameFor(model => model.quarter)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.quarter)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.men)
+        @Html.DisplayNameFor(model => model.men)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.men)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.women)
+        @Html.DisplayNameFor(model => model.women)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.women)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.boys)
+        @Html.DisplayNameFor(model => model.boys)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.boys)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.girls)
+        @Html.DisplayNameFor(model => model.girls)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.girls)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.other)
+        @Html.DisplayNameFor(model => model.other)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.other)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.typeOfMeasure)
+        @Html.DisplayNameFor(model => model.typeOfMeasure)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.typeOfMeasure)
     </div>
 </fieldset>
-@using (Html.BeginForm()) {
+@using (Html.BeginForm())
+{
     @Html.AntiForgeryToken()
     <p>
-        <input type="submit" value="Delete" /> |
+        <input type="submit" value="Delete"/> |
         @Html.ActionLink("Back to List", "Index")
     </p>
 }

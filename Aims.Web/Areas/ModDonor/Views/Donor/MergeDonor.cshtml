@@ -7,66 +7,71 @@
 @if (TempData["UnAuthorised"] != null)
 {
     <div class="alert alert-danger alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>@TempData["UnAuthorised"]</strong>
-</div>
-}else
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+        <strong>@TempData["UnAuthorised"]</strong>
+    </div>
+}
+else
 {
     <div class="panel panel-default">
-  <div class="panel-heading"><strong>MERGE DONORS</strong></div>
-  <div class="panel-body" style="font-size:small">
-       @if (TempData["SuccessMessage"] != null)
-       {
-          <div class="alert alert-success alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>@TempData["SuccessMessage"]</strong>
-</div>
-       }
-      @using (Html.BeginForm("MergeDonor", "Donor", FormMethod.Post))
-      {
-           <table style="width:100%" class="table table-striped table-hover table-condensed">
-          <thead>
-              <tr><th>Parent Donor</th><th>Child Donors</th></tr>
-          </thead>
-               <tbody>
-                   <tr style="vertical-align:top">
-                       <td>
-                            @Html.DropDownList("parentDonor", (SelectList)ViewBag.parentDonor, "Select Parent Donor", new { @class="form-control",required="required"})
-                       </td>
-                       <td>
-                           <table class="display" id="table0">
-                                   <thead>
-                                       <tr><th></th><th></th></tr>
-                                   </thead>
-                                   <tbody>
-                           @foreach(var item in Model)
-                           {
-                               
-                                   <tr>
-                                       <td>
-                                           <input type="checkbox" name="childDonors" value="@item.donorId" />
-                                          
-                                       </td>
-                                       <td>
-                                             @item.donorName
-                                       </td>
-                                   </tr>
-                                      
-                               
-                           }
-                                        </tbody>
-                               </table>
-                       </td>
-                   </tr>
-                   <tr>
-                       <td></td>
-                       <td><input type="submit" value="Merge Donors" /></td>
-                   </tr>
-               </tbody>
-          </table>
-      }
-     
-      </div>
-    </div>
+        <div class="panel-heading">
+            <strong>MERGE DONORS</strong>
+        </div>
+        <div class="panel-body" style="font-size: small">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissable">
+                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                    <strong>@TempData["SuccessMessage"]</strong>
+                </div>
+            }
+            @using (Html.BeginForm("MergeDonor", "Donor", FormMethod.Post))
+            {
+                <table style="width: 100%" class="table table-striped table-hover table-condensed">
+                    <thead>
+                    <tr>
+                        <th>Parent Donor</th><th>Child Donors</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr style="vertical-align: top">
+                        <td>
+                            @Html.DropDownList("parentDonor", (SelectList) ViewBag.parentDonor, "Select Parent Donor", new {@class = "form-control", required = "required"})
+                        </td>
+                        <td>
+                            <table class="display" id="table0">
+                                <thead>
+                                <tr>
+                                    <th></th><th></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" name="childDonors" value="@item.donorId"/>
 
+                                        </td>
+                                        <td>
+                                            @item.donorName
+                                        </td>
+                                    </tr>
+                                }
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td>
+                            <input type="submit" value="Merge Donors"/>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            }
+
+        </div>
+    </div>
 }

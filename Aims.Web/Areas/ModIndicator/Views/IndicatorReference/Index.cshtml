@@ -36,37 +36,38 @@
         </th>
         <th></th>
     </tr>
-        </thead>
+    </thead>
     <tbody>
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Agencies.agencyName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.AgencyDocument)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.agencyDocumentUrl)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.pageNumber)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.DateLastAccessed)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.documentStatus)
-        </td>
-        <td>
-            @Html.ActionLink("Edit", "Edit", new { id=item.indicatorReferenceId }) |
-            @Html.ActionLink("Details", "Details", new { id=item.indicatorReferenceId }) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.indicatorReferenceId })
-        </td>
-    </tr>
-}
-</tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Agencies.agencyName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AgencyDocument)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.agencyDocumentUrl)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.pageNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateLastAccessed)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.documentStatus)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new {id = item.indicatorReferenceId}) |
+                @Html.ActionLink("Details", "Details", new {id = item.indicatorReferenceId}) |
+                @Html.ActionLink("Delete", "Delete", new {id = item.indicatorReferenceId})
+            </td>
+        </tr>
+    }
+    </tbody>
 </table>

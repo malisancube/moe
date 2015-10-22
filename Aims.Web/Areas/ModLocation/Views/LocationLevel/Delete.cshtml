@@ -7,37 +7,37 @@
 @if (TempData["UnAuthorised"] != null)
 {
     <div class="alert alert-danger alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>@TempData["UnAuthorised"]</strong>
-</div>
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+        <strong>@TempData["UnAuthorised"]</strong>
+    </div>
 }
 else
 {
     <h2>Delete Location Level</h2>
 
-<h3>Are you sure you want to delete this location level?</h3>
-<fieldset>
-    <legend>Location Level</legend>
+    <h3>Are you sure you want to delete this location level?</h3>
+    <fieldset>
+        <legend>Location Level</legend>
 
-    <div class="display-label">Location Types</div>
-    <div class="display-field">
-        @Html.DisplayFor(model => model.LocationTypes.locationTypeName)
-    </div>
+        <div class="display-label">Location Types</div>
+        <div class="display-field">
+            @Html.DisplayFor(model => model.LocationTypes.locationTypeName)
+        </div>
 
-    <div class="display-label">Location Level Name</div>
-    <div class="display-field">
-        @Html.DisplayFor(model => model.locationLevelName)
-    </div>
-    <div class="display-label">Location Active</div>
-    <div class="display-field">
-        @Html.DisplayFor(model => model.locationLevelActive)
-    </div>
-</fieldset>
-using (Html.BeginForm()) {
-    <p>
-        <input type="submit" value="Delete" /> |
-        @Html.ActionLink("Back to List", "Index")
-    </p>
-}
-
+        <div class="display-label">Location Level Name</div>
+        <div class="display-field">
+            @Html.DisplayFor(model => model.locationLevelName)
+        </div>
+        <div class="display-label">Location Active</div>
+        <div class="display-field">
+            @Html.DisplayFor(model => model.locationLevelActive)
+        </div>
+    </fieldset>
+    using (Html.BeginForm())
+    {
+        <p>
+            <input type="submit" value="Delete"/> |
+            @Html.ActionLink("Back to List", "Index")
+        </p>
+    }
 }

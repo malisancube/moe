@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "Delete";
-   // Layout = "~/Areas/ModProposal/Views/Shared/_ModProposalLayout.cshtml";
+    // Layout = "~/Areas/ModProposal/Views/Shared/_ModProposalLayout.cshtml";
 }
 
 <h2>Delete</h2>
@@ -36,8 +36,9 @@
         @Html.DisplayFor(model => model.ProposalSubmissionTypes.submissionTypeName)
     </div>
 </fieldset>
-@using (Html.BeginForm()) {
+@using (Html.BeginForm())
+{
     <p>
-        <input type="submit" value="Delete" /> 
+        <input type="submit" value="Delete"/>
     </p>
 }

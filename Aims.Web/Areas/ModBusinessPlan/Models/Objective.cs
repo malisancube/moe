@@ -1,11 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-using Aims.Models;
-
-namespace Aims.Areas.ModBusinessPlan.Models
+using System.ComponentModel.using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.Linq;
+    using Aims.Models;Plan.Models
 {
     public class Objective
     {

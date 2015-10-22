@@ -1,22 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.Models;
-using Aims.Models;
-using Aims.ViewModel;
-using System.Reflection;
+﻿namespace Aims.Areas.ModTraining.Controllers
+{
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Reflection;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
+    using ViewModel;
 
-namespace Aims.Areas.ModTraining.Controllers
-{ 
     public class CourseTypeController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
-        private ActivityLog al = new ActivityLog();
-        private UserManager usermanager = new UserManager();
+        private readonly AimsDataContext db = new AimsDataContext();
+        private readonly ActivityLog al = new ActivityLog();
+        private readonly UserManager usermanager = new UserManager();
         //
         // GET: /Training/CourseType/
 
@@ -30,7 +27,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ViewResult Details(Guid id)
         {
-            CourseType coursetype = db.CourseTypes.Find(id);
+            var coursetype = db.CourseTypes.Find(id);
             return View(coursetype);
         }
 
@@ -40,17 +37,13 @@ namespace Aims.Areas.ModTraining.Controllers
         public ActionResult Create()
         {
             bool authorised = usermanager.authorizeTrainingAdmin(HttpContext.User.Identity.ToString());
-            if (authorised == true)
+            if (authorised)
             {
                 return View();
             }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this item";
-                return View();
-            }
-            
-        } 
+            TempData["UnAuthorised"] = "You are not Authorised to access this item";
+            return View();
+        }
 
         //
         // POST: /Training/CourseType/Create
@@ -60,43 +53,39 @@ namespace Aims.Areas.ModTraining.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.CourseTypes.Where(c => c.courseTypeName == coursetype.courseTypeName).Select(c => c.courseTypeName).FirstOrDefault();
+                var name =
+                    db.CourseTypes.Where(c => c.courseTypeName == coursetype.courseTypeName)
+                        .Select(c => c.courseTypeName)
+                        .FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Course Type [" + name + "] Exists";
                     return View("Create");
                 }
-                else
-                {
-                    coursetype.courseTypeId = Guid.NewGuid();
-                    db.CourseTypes.Add(coursetype);
-                    db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), coursetype.courseTypeId);
-                    return RedirectToAction("Index");  
-                }
-                
+                coursetype.courseTypeId = Guid.NewGuid();
+                db.CourseTypes.Add(coursetype);
+                db.SaveChanges();
+                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                    coursetype.courseTypeId);
+                return RedirectToAction("Index");
             }
 
             return View(coursetype);
         }
-        
+
         //
         // GET: /Training/CourseType/Edit/5
- 
+
         public ActionResult Edit(Guid id)
         {
             bool authorised = usermanager.authorizeTrainingAdmin(HttpContext.User.Identity.ToString());
-            if (authorised == true)
+            if (authorised)
             {
-                CourseType coursetype = db.CourseTypes.Find(id);
+                var coursetype = db.CourseTypes.Find(id);
                 return View(coursetype);
             }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this item";
-                return View();
-            }
-            
+            TempData["UnAuthorised"] = "You are not Authorised to access this item";
+            return View();
         }
 
         //
@@ -107,40 +96,38 @@ namespace Aims.Areas.ModTraining.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.CourseTypes.Where(c => c.courseTypeName == coursetype.courseTypeName && c.courseTypeId!=coursetype.courseTypeId).Select(c => c.courseTypeName).FirstOrDefault();
+                var name =
+                    db.CourseTypes.Where(
+                        c => c.courseTypeName == coursetype.courseTypeName && c.courseTypeId != coursetype.courseTypeId)
+                        .Select(c => c.courseTypeName)
+                        .FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Course Type [" + name + "] Exists";
                     return View("Create");
                 }
-                else
-                {
-                    db.Entry(coursetype).State = EntityState.Modified;
-                    db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), coursetype.courseTypeId);
-                    return RedirectToAction("Index");
-                }
-                
+                db.Entry(coursetype).State = EntityState.Modified;
+                db.SaveChanges();
+                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                    coursetype.courseTypeId);
+                return RedirectToAction("Index");
             }
             return View(coursetype);
         }
 
         //
         // GET: /Training/CourseType/Delete/5
- 
+
         public ActionResult Delete(Guid id)
         {
             bool authorised = usermanager.authorizeTrainingAdmin(HttpContext.User.Identity.ToString());
-            if (authorised == true)
+            if (authorised)
             {
-                CourseType coursetype = db.CourseTypes.Find(id);
+                var coursetype = db.CourseTypes.Find(id);
                 return View(coursetype);
             }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this item";
-                return View();
-            }
+            TempData["UnAuthorised"] = "You are not Authorised to access this item";
+            return View();
         }
 
         //
@@ -148,11 +135,12 @@ namespace Aims.Areas.ModTraining.Controllers
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {            
-            CourseType coursetype = db.CourseTypes.Find(id);
+        {
+            var coursetype = db.CourseTypes.Find(id);
             db.CourseTypes.Remove(coursetype);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), coursetype.courseTypeId);
+            al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                coursetype.courseTypeId);
             return RedirectToAction("Index");
         }
 

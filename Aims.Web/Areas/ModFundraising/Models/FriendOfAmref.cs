@@ -1,17 +1,15 @@
-﻿using Aims.Models;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-using Aims.Areas.ModLocation.Models;
-
-
-namespace Aims.Areas.ModFundraising.Models
+﻿namespace Aims.Areas.ModFundraising.Models
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.Linq;
+    using Aims.Models;
+    using ModLocation.Models;
+
     public class FriendOfAmref
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
+
         [Key]
         public Guid friendOfAmrefId { get; set; }
 
@@ -23,10 +21,11 @@ namespace Aims.Areas.ModFundraising.Models
         [Required(ErrorMessage = "This field is a mandatory field")]
         public Guid friendOfAmrefTypeId { get; set; }
 
-        
-        [Display(Name="Country")]
-        [Required(ErrorMessage="Country is a mandatory field")]
+
+        [Display(Name = "Country")]
+        [Required(ErrorMessage = "Country is a mandatory field")]
         public String CountryName { get; set; }
+
         public Guid countryId { get; set; }
 
         public Guid setCountryId()
@@ -35,11 +34,12 @@ namespace Aims.Areas.ModFundraising.Models
             return countryId;
         }
 
-        [Display(Name="Amref Focal Person")]
-        [Required(ErrorMessage="Amref Focal Person is a mandatory field")]
+        [Display(Name = "Amref Focal Person")]
+        [Required(ErrorMessage = "Amref Focal Person is a mandatory field")]
         public String PersonName { get; set; }
 
         public Guid personId { get; set; }
+
         public Guid setPersonId()
         {
             personId = db.People.Where(p => p.FullName == PersonName).First().personId;

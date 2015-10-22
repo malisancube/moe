@@ -1,24 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.ViewModels;
-using Aims.Models;
-using Aims.Areas.ModTraining.Models;
-
-
-namespace Aims.Areas.ModTraining.Controllers
+﻿namespace Aims.Areas.ModTraining.Controllers
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
+    using ViewModels;
+
     public class PartnerDetailController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
         //
         // GET: /Training/PartnerDetail/
 
         public ActionResult Index(Guid partnerId)
         {
-            PartnerDetail pd = new PartnerDetail();
+            var pd = new PartnerDetail();
             pd.partner = pd.getPartnerById(partnerId);
             pd.partnerAttributes = pd.getPartnerAttributeById(partnerId);
             pd.partnerContacts = pd.getPartnerContactById(partnerId);
@@ -41,7 +39,7 @@ namespace Aims.Areas.ModTraining.Controllers
         public ActionResult Create()
         {
             return View();
-        } 
+        }
 
         //
         // POST: /Training/PartnerDetail/Create
@@ -60,28 +58,30 @@ namespace Aims.Areas.ModTraining.Controllers
                 return View();
             }
         }
-        
+
         //
         // GET: /Training/PartnerDetail/Edit/5
- 
+
         public ActionResult Edit(Guid partnerId)
         {
-            PartnerDetail pd = new PartnerDetail();
+            var pd = new PartnerDetail();
             pd.partner = pd.getPartnerById(partnerId);
             pd.partnerAttributes = pd.getPartnerAttributeById(partnerId);
             pd.partnerContacts = pd.getPartnerContactById(partnerId);
             pd.partnerAttributeType = pd.getPartnerAttributeType();
             pd.partnerApportionments = pd.getPartnerApportionmentById(partnerId);
             pd.coursePartnerApportionment = pd.getCourseIntakePartnerApportionmentById(partnerId);
-            ViewBag.contactTypeId = new SelectList(db.ContactTypes.OrderBy(c=>c.contactTypeName), "contactTypeId", "contactTypeName");
-            ViewBag.partnerAttributeTypeId = new SelectList(db.PartnerAttributeTypes.OrderBy(p => p.attributeName), "partnerAttributeTypeId", "attributeName");
-            List<Course> partnerCourseList = db.CoursePartners.Where(c => c.partnerId == partnerId).Select(c=>c.Courses).ToList();
-            List<CourseIntake> courseIntakeList = new List<CourseIntake>();
+            ViewBag.contactTypeId = new SelectList(db.ContactTypes.OrderBy(c => c.contactTypeName), "contactTypeId",
+                "contactTypeName");
+            ViewBag.partnerAttributeTypeId = new SelectList(db.PartnerAttributeTypes.OrderBy(p => p.attributeName),
+                "partnerAttributeTypeId", "attributeName");
+            var partnerCourseList =
+                db.CoursePartners.Where(c => c.partnerId == partnerId).Select(c => c.Courses).ToList();
+            var courseIntakeList = new List<CourseIntake>();
             foreach (var intake in partnerCourseList)
             {
-                List<CourseIntake> ci = db.CourseIntakes.Where(c => c.courseId == intake.courseId && c.closed==false).ToList();
+                var ci = db.CourseIntakes.Where(c => c.courseId == intake.courseId && c.closed == false).ToList();
                 courseIntakeList.AddRange(ci);
-                
             }
             ViewBag.courseIntakeId = new SelectList(courseIntakeList, "courseIntakeId", "courseIntakeName");
             return View(pd);
@@ -96,7 +96,7 @@ namespace Aims.Areas.ModTraining.Controllers
             try
             {
                 // TODO: Add update logic here
- 
+
                 return RedirectToAction("Index");
             }
             catch
@@ -107,7 +107,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         //
         // GET: /Training/PartnerDetail/Delete/5
- 
+
         public ActionResult Delete(int id)
         {
             return View();
@@ -122,7 +122,7 @@ namespace Aims.Areas.ModTraining.Controllers
             try
             {
                 // TODO: Add delete logic here
- 
+
                 return RedirectToAction("Index");
             }
             catch

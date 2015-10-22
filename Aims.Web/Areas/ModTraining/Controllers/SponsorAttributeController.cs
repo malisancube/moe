@@ -1,18 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.Models;
-using Aims.Models;
-
-namespace Aims.Areas.ModTraining.Controllers
+﻿namespace Aims.Areas.ModTraining.Controllers
 {
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
+
     public class SponsorAttributeController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
 
         //
         // GET: /ModTraining/SponsorAttribute/
@@ -28,7 +25,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ActionResult Details(Guid id)
         {
-            SponsorAttribute sponsorattribute = db.SponsorAttributes.Find(id);
+            var sponsorattribute = db.SponsorAttributes.Find(id);
             if (sponsorattribute == null)
             {
                 return HttpNotFound();
@@ -41,7 +38,8 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ActionResult Create()
         {
-            ViewBag.sponsorAttributeTypeId = new SelectList(db.SponsorAttributeTypes, "sponsorAttributeTypeId", "attributeTyepeName");
+            ViewBag.sponsorAttributeTypeId = new SelectList(db.SponsorAttributeTypes, "sponsorAttributeTypeId",
+                "attributeTyepeName");
             ViewBag.sponsorId = new SelectList(db.Sponsors, "sponsorId", "sponsorName");
             return View();
         }
@@ -57,10 +55,11 @@ namespace Aims.Areas.ModTraining.Controllers
                 sponsorattribute.sponsorAttributeId = Guid.NewGuid();
                 db.SponsorAttributes.Add(sponsorattribute);
                 db.SaveChanges();
-                return RedirectToAction("Edit", "SponsorDetail", new { sponsorId=sponsorattribute.sponsorId});
+                return RedirectToAction("Edit", "SponsorDetail", new {sponsorattribute.sponsorId});
             }
 
-            ViewBag.sponsorAttributeTypeId = new SelectList(db.SponsorAttributeTypes, "sponsorAttributeTypeId", "attributeTyepeName", sponsorattribute.sponsorAttributeTypeId);
+            ViewBag.sponsorAttributeTypeId = new SelectList(db.SponsorAttributeTypes, "sponsorAttributeTypeId",
+                "attributeTyepeName", sponsorattribute.sponsorAttributeTypeId);
             ViewBag.sponsorId = new SelectList(db.Sponsors, "sponsorId", "sponsorName", sponsorattribute.sponsorId);
             return View(sponsorattribute);
         }
@@ -70,12 +69,13 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ActionResult Edit(Guid id)
         {
-            SponsorAttribute sponsorattribute = db.SponsorAttributes.Find(id);
+            var sponsorattribute = db.SponsorAttributes.Find(id);
             if (sponsorattribute == null)
             {
                 return HttpNotFound();
             }
-            ViewBag.sponsorAttributeTypeId = new SelectList(db.SponsorAttributeTypes, "sponsorAttributeTypeId", "attributeTyepeName", sponsorattribute.sponsorAttributeTypeId);
+            ViewBag.sponsorAttributeTypeId = new SelectList(db.SponsorAttributeTypes, "sponsorAttributeTypeId",
+                "attributeTyepeName", sponsorattribute.sponsorAttributeTypeId);
             ViewBag.sponsorId = new SelectList(db.Sponsors, "sponsorId", "sponsorName", sponsorattribute.sponsorId);
             return View(sponsorattribute);
         }
@@ -90,9 +90,10 @@ namespace Aims.Areas.ModTraining.Controllers
             {
                 db.Entry(sponsorattribute).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Edit", "SponsorDetail", new { sponsorId = sponsorattribute.sponsorId });
+                return RedirectToAction("Edit", "SponsorDetail", new {sponsorattribute.sponsorId});
             }
-            ViewBag.sponsorAttributeTypeId = new SelectList(db.SponsorAttributeTypes, "sponsorAttributeTypeId", "attributeTyepeName", sponsorattribute.sponsorAttributeTypeId);
+            ViewBag.sponsorAttributeTypeId = new SelectList(db.SponsorAttributeTypes, "sponsorAttributeTypeId",
+                "attributeTyepeName", sponsorattribute.sponsorAttributeTypeId);
             ViewBag.sponsorId = new SelectList(db.Sponsors, "sponsorId", "sponsorName", sponsorattribute.sponsorId);
             return View(sponsorattribute);
         }
@@ -102,7 +103,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ActionResult Delete(Guid id)
         {
-            SponsorAttribute sponsorattribute = db.SponsorAttributes.Find(id);
+            var sponsorattribute = db.SponsorAttributes.Find(id);
             if (sponsorattribute == null)
             {
                 return HttpNotFound();
@@ -116,10 +117,10 @@ namespace Aims.Areas.ModTraining.Controllers
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
         {
-            SponsorAttribute sponsorattribute = db.SponsorAttributes.Find(id);
+            var sponsorattribute = db.SponsorAttributes.Find(id);
             db.SponsorAttributes.Remove(sponsorattribute);
             db.SaveChanges();
-            return RedirectToAction("Edit", "SponsorDetail", new { sponsorId = sponsorattribute.sponsorId });
+            return RedirectToAction("Edit", "SponsorDetail", new {sponsorattribute.sponsorId});
         }
 
         protected override void Dispose(bool disposing)

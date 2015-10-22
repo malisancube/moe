@@ -1,18 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.Models;
-using Aims.Models;
+﻿namespace Aims.Areas.ModTraining.Controllers
+{
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
 
-namespace Aims.Areas.ModTraining.Controllers
-{ 
     public class StudentAttributeController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/StudentAttribute/
@@ -28,7 +25,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ViewResult Details(Guid id)
         {
-            StudentAttribute studentattribute = db.StudentAttributes.Find(id);
+            var studentattribute = db.StudentAttributes.Find(id);
             return View(studentattribute);
         }
 
@@ -38,9 +35,10 @@ namespace Aims.Areas.ModTraining.Controllers
         public ActionResult Create()
         {
             ViewBag.studentId = new SelectList(db.Students, "studentId", "FullName");
-            ViewBag.studentAttributeTypeId = new SelectList(db.StudentAttributeTypes, "studentAttributeTypeId", "attributeName");
+            ViewBag.studentAttributeTypeId = new SelectList(db.StudentAttributeTypes, "studentAttributeTypeId",
+                "attributeName");
             return View();
-        } 
+        }
 
         //
         // POST: /Training/StudentAttribute/Create
@@ -53,24 +51,34 @@ namespace Aims.Areas.ModTraining.Controllers
                 studentattribute.studentAttributeId = Guid.NewGuid();
                 db.StudentAttributes.Add(studentattribute);
                 db.SaveChanges();
-                return RedirectToAction("Index");  
+                return RedirectToAction("Index");
             }
 
             ViewBag.studentId = new SelectList(db.Students, "studentId", "lastName", studentattribute.studentId);
-            ViewBag.studentAttributeTypeId = new SelectList(db.StudentAttributeTypes, "studentAttributeTypeId", "attributeName", studentattribute.studentAttributeTypeId);
+            ViewBag.studentAttributeTypeId = new SelectList(db.StudentAttributeTypes, "studentAttributeTypeId",
+                "attributeName", studentattribute.studentAttributeTypeId);
             return View(studentattribute);
         }
+
         public JsonResult GetAttributeList()
         {
             var attributeTypeList = db.StudentAttributeTypes.ToList();
-            var attributeData = attributeTypeList.Select(s => new SelectListItem { Text = s.attributeName.ToString(), Value = s.studentAttributeTypeId.ToString() });
+            var attributeData =
+                attributeTypeList.Select(
+                    s =>
+                        new SelectListItem
+                        {
+                            Text = s.attributeName.ToString(),
+                            Value = s.studentAttributeTypeId.ToString()
+                        });
             return Json(attributeData, JsonRequestBehavior.AllowGet);
         }
+
         public string DeleteData(Guid id)
         {
             try
             {
-                StudentAttribute sa = db.StudentAttributes.Find(id);
+                var sa = db.StudentAttributes.Find(id);
                 if (sa == null)
                     return "Student Attribute cannot be found";
                 db.StudentAttributes.Remove(sa);
@@ -82,15 +90,16 @@ namespace Aims.Areas.ModTraining.Controllers
                 return ex.Message;
             }
         }
-        
+
         //
         // GET: /Training/StudentAttribute/Edit/5
- 
+
         public ActionResult Edit(Guid id)
         {
-            StudentAttribute studentattribute = db.StudentAttributes.Find(id);
+            var studentattribute = db.StudentAttributes.Find(id);
             ViewBag.studentId = new SelectList(db.Students, "studentId", "lastName", studentattribute.studentId);
-            ViewBag.studentAttributeTypeId = new SelectList(db.StudentAttributeTypes, "studentAttributeTypeId", "attributeName", studentattribute.studentAttributeTypeId);
+            ViewBag.studentAttributeTypeId = new SelectList(db.StudentAttributeTypes, "studentAttributeTypeId",
+                "attributeName", studentattribute.studentAttributeTypeId);
             return View(studentattribute);
         }
 
@@ -107,16 +116,17 @@ namespace Aims.Areas.ModTraining.Controllers
                 return RedirectToAction("Index");
             }
             ViewBag.studentId = new SelectList(db.Students, "studentId", "lastName", studentattribute.studentId);
-            ViewBag.studentAttributeTypeId = new SelectList(db.StudentAttributeTypes, "studentAttributeTypeId", "attributeName", studentattribute.studentAttributeTypeId);
+            ViewBag.studentAttributeTypeId = new SelectList(db.StudentAttributeTypes, "studentAttributeTypeId",
+                "attributeName", studentattribute.studentAttributeTypeId);
             return View(studentattribute);
         }
 
         //
         // GET: /Training/StudentAttribute/Delete/5
- 
+
         public ActionResult Delete(Guid id)
         {
-            StudentAttribute studentattribute = db.StudentAttributes.Find(id);
+            var studentattribute = db.StudentAttributes.Find(id);
             return View(studentattribute);
         }
 
@@ -125,8 +135,8 @@ namespace Aims.Areas.ModTraining.Controllers
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {            
-            StudentAttribute studentattribute = db.StudentAttributes.Find(id);
+        {
+            var studentattribute = db.StudentAttributes.Find(id);
             db.StudentAttributes.Remove(studentattribute);
             db.SaveChanges();
             return RedirectToAction("Index");

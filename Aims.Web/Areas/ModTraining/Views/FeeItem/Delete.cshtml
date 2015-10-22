@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "Delete";
-   // Layout = "~/Areas/ModTraining/Views/Shared/_FeesLayout.cshtml";
+    // Layout = "~/Areas/ModTraining/Views/Shared/_FeesLayout.cshtml";
 }
 
 <h2>Delete</h2>
@@ -26,9 +26,10 @@
         @Html.DisplayFor(model => model.amount)
     </div>
 </fieldset>
-@using (Html.BeginForm()) {
+@using (Html.BeginForm())
+{
     <p>
-        <input type="submit" value="Delete" /> 
-        
+        <input type="submit" value="Delete"/>
+
     </p>
 }

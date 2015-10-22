@@ -5,76 +5,81 @@
     Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
 }
 <p>
-    @Html.ActionLink("Project Profile", "../ProjectDetail/Index", new { projectId = ViewBag.projectId }, new { hideFocus = "hideFocus", style = "color:blue" }) |@Html.ActionLink("Document Categories", "../Category/Index",null,new { style = "color:blue",hideFocus="hideFocus" }) |@Html.ActionLink("Add New Project Document", "Create",new { projectId = ViewBag.projectId },new { hideFocus="hideFocus", style = "color:blue" })
+    @Html.ActionLink("Project Profile", "../ProjectDetail/Index", new {ViewBag.projectId}, new {hideFocus = "hideFocus", style = "color:blue"}) |@Html.ActionLink("Document Categories", "../Category/Index", null, new {style = "color:blue", hideFocus = "hideFocus"}) |@Html.ActionLink("Add New Project Document", "Create", new {ViewBag.projectId}, new {hideFocus = "hideFocus", style = "color:blue"})
 </p>
 <div class="panel panel-default">
-  <div class="panel-heading"><strong>PROJECT DOCUMENTS</strong></div>
-  <div class="panel-body" style="font-size:small">
-       @if (TempData["SuccessMessage"]!=null)
-      {
-          <div class="alert alert-success alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>@TempData["SuccessMessage"]</strong>
-</div>
-      }
-<table id="table16" class="table table-striped table-hover table-condensed">
-    <thead>
-    <tr>
-        <th>
-          Project Title
-        </th>
-         <th>
-          Document Name
-        </th>
-        <th>Document Id</th>
-        <th>
-            File Name
-        </th>
-        <th>
-           Category Name
-        </th>
-        <th>
-           Author
-        </th>
-        <th>
-           Year
-        </th>
-        <th></th>
-    </tr>
-</thead>
-    <tbody>
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @ViewBag.projectName
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.projectDocumentName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.projectDocumentId)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.fileName)
-        </td>
-         <td>
-            @Html.DisplayFor(modelItem => item.Categories.categoryName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.author)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.year)
-        </td>
-        <td>
-            @Html.ActionLink("Download", "Download", new { id = item.projectDocumentId }, new { style="color:blue"}) 
-            @if(ViewBag.authorised==true){
-            <label>|</label> @Html.ActionLink("Delete", "Delete", new { id = item.projectDocumentId }, new { style="color:blue"})
-            }
-        </td>
-    </tr>
-}
-</tbody>
-</table>
-      </div>
+    <div class="panel-heading">
+        <strong>PROJECT DOCUMENTS</strong>
     </div>
+    <div class="panel-body" style="font-size: small">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <strong>@TempData["SuccessMessage"]</strong>
+            </div>
+        }
+        <table id="table16" class="table table-striped table-hover table-condensed">
+            <thead>
+            <tr>
+                <th>
+                    Project Title
+                </th>
+                <th>
+                    Document Name
+                </th>
+                <th>Document Id</th>
+                <th>
+                    File Name
+                </th>
+                <th>
+                    Category Name
+                </th>
+                <th>
+                    Author
+                </th>
+                <th>
+                    Year
+                </th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @ViewBag.projectName
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.projectDocumentName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.projectDocumentId)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.fileName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Categories.categoryName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.author)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.year)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Download", "Download", new {id = item.projectDocumentId}, new {style = "color:blue"})
+                        @if (ViewBag.authorised == true)
+                        {
+                            <label>|</label>
+                            @Html.ActionLink("Delete", "Delete", new {id = item.projectDocumentId}, new {style = "color:blue"})
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

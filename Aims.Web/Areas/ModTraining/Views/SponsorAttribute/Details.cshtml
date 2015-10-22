@@ -10,27 +10,27 @@
     <legend>SponsorAttribute</legend>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.Sponsors.sponsorName)
+        @Html.DisplayNameFor(model => model.Sponsors.sponsorName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Sponsors.sponsorName)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.SponsorAttributeTypes.attributeTyepeName)
+        @Html.DisplayNameFor(model => model.SponsorAttributeTypes.attributeTyepeName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.SponsorAttributeTypes.attributeTyepeName)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.attributeValue)
+        @Html.DisplayNameFor(model => model.attributeValue)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.attributeValue)
     </div>
 </fieldset>
 <p>
-    @Html.ActionLink("Edit", "Edit", new { id=Model.sponsorAttributeId }) |
+    @Html.ActionLink("Edit", "Edit", new {id = Model.sponsorAttributeId}) |
     @Html.ActionLink("Back to List", "Index")
 </p>

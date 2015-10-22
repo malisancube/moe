@@ -1,15 +1,12 @@
-﻿using System.Web.Mvc;
-
-namespace Aims.Web.Areas.ModBusinessPlan
+﻿namespace Aims.Web.Areas.ModBusinessPlan
 {
+    using System.Web.Mvc;
+
     public class ModBusinessPlanAreaRegistration : AreaRegistration
     {
         public override string AreaName
         {
-            get
-            {
-                return "ModBusinessPlan";
-            }
+            get { return "ModBusinessPlan"; }
         }
 
         public override void RegisterArea(AreaRegistrationContext context)
@@ -17,9 +14,9 @@ namespace Aims.Web.Areas.ModBusinessPlan
             context.MapRoute(
                 "ModBusinessPlan_default",
                 "ModBusinessPlan/{controller}/{action}/{id}",
-                new { controller = "BusinessPlan", action = "Index", id = UrlParameter.Optional },
-                new[] { "Aims.Areas.ModBusinessPlan.Controllers" }
-            );
+                new {controller = "BusinessPlan", action = "Index", id = UrlParameter.Optional},
+                new[] {"Aims.Areas.ModBusinessPlan.Controllers"}
+                );
         }
     }
 }

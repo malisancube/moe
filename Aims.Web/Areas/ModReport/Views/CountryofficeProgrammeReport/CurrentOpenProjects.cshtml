@@ -5,46 +5,60 @@
     Layout = "~/Areas/ModReport/Views/Shared/_ModReportLayout.cshtml";
 }
 
-<h2>Open Projects in @Model.amrefOffice.amrefOfficeName in the @Model.financialYear.financialYearName Financial Year (@Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).Count()) |
-    <a href="CurrentOpenProjectsPDF?financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.amrefOfficeId" target="_blank"><img class="responsive-image" src="~/Content/images/pdf.png" width="32" height="32" /></a> |
-    <a href="CurrentOpenProjectsDownload?financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.amrefOfficeId&exportTo=CSV"><img class="responsive-image" src="~/Content/images/excel.png" width="32" height="32" /></a> |
-    <a href="CurrentOpenProjectsDownload?financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.amrefOfficeId&exportTo=DOC"><img class="responsive-image" src="~/Content/images/word.png" width="32" height="32" /></a>
+<h2>
+    Open Projects in @Model.amrefOffice.amrefOfficeName in the @Model.financialYear.financialYearName Financial Year (@Model.openProjects(Model.financialYear.fincancialYearId, Model.amrefOffice.amrefOfficeId).Count()) |
+    <a href="CurrentOpenProjectsPDF?financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.amrefOfficeId" target="_blank">
+        <img class="responsive-image" src="~/Content/images/pdf.png" width="32" height="32"/>
+    </a> |
+    <a href="CurrentOpenProjectsDownload?financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.amrefOfficeId&exportTo=CSV">
+        <img class="responsive-image" src="~/Content/images/excel.png" width="32" height="32"/>
+    </a> |
+    <a href="CurrentOpenProjectsDownload?financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.amrefOfficeId&exportTo=DOC">
+        <img class="responsive-image" src="~/Content/images/word.png" width="32" height="32"/>
+    </a>
 </h2>
 <div>
 
     <table>
         <thead>
-            <tr>
-                <th>Count</th>
-                <th>
-                    Project Title
-                </th>
-                <th>Project Manager</th>
-                <th> Strategic Direction</th>
-                <th>Health System Block</th>
-                <th>Implementing Country</th>
-                <th>Start Date</th>
-                <th>End Date</th>
-            </tr>
+        <tr>
+            <th>Count</th>
+            <th>
+                Project Title
+            </th>
+            <th>Project Manager</th>
+            <th> Strategic Direction</th>
+            <th>Health System Block</th>
+            <th>Implementing Country</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+        </tr>
         </thead>
-        @{int counter=0;}
-        @foreach (var item in Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).OrderBy(f=>f.projectShortTitle) )
-        { 
+        @{ var counter = 0; }
+        @foreach (var item in Model.openProjects(Model.financialYear.fincancialYearId, Model.amrefOffice.amrefOfficeId).OrderBy(f => f.projectShortTitle))
+        {
             <tr>
-                <td>@{counter += 1;}@counter</td>
+                <td>@{ counter += 1; }@counter</td>
                 <td>@item.projectShortTitle</td>
-                <td><a href="mailto:@item.managerEmail" style="color:blue"> @item.Persons.FullName</a></td>
-                <td><table>
-                    @foreach (var sd in Model.projectStrategicDirections(item.Id).OrderBy(s => s.strategicDirectionName))
-                    { 
-                    <tr><td>@sd.strategicDirectionName</td></tr>
-                    }</table>
+                <td>
+                    <a href="mailto:@item.managerEmail" style="color: blue"> @item.Persons.FullName</a>
+                </td>
+                <td>
+                    <table>
+                        @foreach (var sd in Model.projectStrategicDirections(item.Id).OrderBy(s => s.strategicDirectionName))
+                        {
+                            <tr>
+                                <td>@sd.strategicDirectionName</td>
+                            </tr>
+                        }</table>
                 </td>
                 <td>
                     <table>
                         @foreach (var hsb in Model.projectHealthsystemBlocks(item.Id).OrderBy(h => h.healthSystemBlockName))
-                        { 
-                        <tr><td>@hsb.healthSystemBlockName</td></tr>
+                        {
+                            <tr>
+                                <td>@hsb.healthSystemBlockName</td>
+                            </tr>
                         }
                     </table>
                 </td>
@@ -52,12 +66,12 @@
                     <table>
 
                         @foreach (var office in Model.projectImplementingOffices(item.Id).OrderBy(f => f.amrefOfficeName))
-                        { 
-                        <tr>
-                            <td>@office.amrefOfficeName</td>
-                        </tr>
-                        } 
-                   </table>
+                        {
+                            <tr>
+                                <td>@office.amrefOfficeName</td>
+                            </tr>
+                        }
+                    </table>
                 </td>
                 <td>@item.startDate.ToShortDateString()</td>
                 <td>@item.endDate.ToShortDateString()</td>

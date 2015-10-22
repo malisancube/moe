@@ -99,14 +99,12 @@ namespace Aims.Areas.ModProject.Controllers
                 //if (!String.IsNullOrEmpty(activeHSB))
                 //{
                 //    TempData["WarningMessage"] = "Health System Block [" + activeHSB + "] is unavailable.";
-                //    return RedirectToAction("Edit", "ProjectDetail", new { Id = projectheathsystemblock.Id });
+                //    return RedirectToAction("Edit", "ProjectDetail", new {                 temblock.Id });
                 //}
-                else
-                {
-                    projectheathsystemblock.projectHealthSystemBlockId = Guid.NewGuid();
-                    db.ProjectHeathSystemBlocks.Add(projectheathsystemblock);
+                                                     projectheathsystemblock.projectHealthSystemBlockId = Guid.NewGuid();
+                            athSystemBlocks.Add(projectheathsystemblock);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectheathsystemblock.projectHealthSystemBlockId);
+                            ityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectheathsystemblock.projectHealthSystemBlockId);
                     TempData["SuccessMessage"] = "Success!!  Project Health System Block Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectheathsystemblock.projectId }); 
                 }

@@ -1,18 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.Models;
-using Aims.Models;
+﻿namespace Aims.Areas.ModTraining.Controllers
+{
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
 
-namespace Aims.Areas.ModTraining.Controllers
-{ 
     public class StudentContactController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/StudentContact/
@@ -28,7 +25,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ViewResult Details(Guid id)
         {
-            StudentContact studentcontact = db.StudentContacts.Find(id);
+            var studentcontact = db.StudentContacts.Find(id);
             return View(studentcontact);
         }
 
@@ -37,8 +34,6 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ActionResult Create()
         {
-
-
             ViewBag.studentId = new SelectList(db.Students, "studentId", "lastName");
             ViewBag.contactTypeId = new SelectList(db.ContactTypes, "contactTypeId", "contactTypeName");
 
@@ -56,22 +51,24 @@ namespace Aims.Areas.ModTraining.Controllers
                 studentcontact.studentContactId = Guid.NewGuid();
                 db.StudentContacts.Add(studentcontact);
                 db.SaveChanges();
-                return RedirectToAction("Edit", "StudentDetail", new { studentId=studentcontact.studentId});  
+                return RedirectToAction("Edit", "StudentDetail", new {studentcontact.studentId});
             }
 
             ViewBag.studentId = new SelectList(db.Students, "studentId", "lastName", studentcontact.studentId);
-            ViewBag.contactTypeId = new SelectList(db.ContactTypes, "contactTypeId", "contactTypeName", studentcontact.contactTypeId);
+            ViewBag.contactTypeId = new SelectList(db.ContactTypes, "contactTypeId", "contactTypeName",
+                studentcontact.contactTypeId);
             return View(studentcontact);
         }
-        
+
         //
         // GET: /Training/StudentContact/Edit/5
- 
+
         public ActionResult Edit(Guid id)
         {
-            StudentContact studentcontact = db.StudentContacts.Find(id);
+            var studentcontact = db.StudentContacts.Find(id);
             ViewBag.studentId = new SelectList(db.Students, "studentId", "lastName", studentcontact.studentId);
-            ViewBag.contactTypeId = new SelectList(db.ContactTypes, "contactTypeId", "contactTypeName", studentcontact.contactTypeId);
+            ViewBag.contactTypeId = new SelectList(db.ContactTypes, "contactTypeId", "contactTypeName",
+                studentcontact.contactTypeId);
             return View(studentcontact);
         }
 
@@ -88,16 +85,17 @@ namespace Aims.Areas.ModTraining.Controllers
                 return RedirectToAction("Index");
             }
             ViewBag.studentId = new SelectList(db.Students, "studentId", "lastName", studentcontact.studentId);
-            ViewBag.contactTypeId = new SelectList(db.ContactTypes, "contactTypeId", "contactTypeName", studentcontact.contactTypeId);
+            ViewBag.contactTypeId = new SelectList(db.ContactTypes, "contactTypeId", "contactTypeName",
+                studentcontact.contactTypeId);
             return View(studentcontact);
         }
 
         //
         // GET: /Training/StudentContact/Delete/5
- 
+
         public ActionResult Delete(Guid id)
         {
-            StudentContact studentcontact = db.StudentContacts.Find(id);
+            var studentcontact = db.StudentContacts.Find(id);
             return View(studentcontact);
         }
 
@@ -106,11 +104,11 @@ namespace Aims.Areas.ModTraining.Controllers
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {            
-            StudentContact studentcontact = db.StudentContacts.Find(id);
+        {
+            var studentcontact = db.StudentContacts.Find(id);
             db.StudentContacts.Remove(studentcontact);
             db.SaveChanges();
-            return RedirectToAction("Edit", "StudentDetail", new { studentId = studentcontact.studentId });  
+            return RedirectToAction("Edit", "StudentDetail", new {studentcontact.studentId});
         }
 
         protected override void Dispose(bool disposing)

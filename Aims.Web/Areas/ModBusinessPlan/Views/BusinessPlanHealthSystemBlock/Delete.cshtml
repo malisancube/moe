@@ -10,24 +10,25 @@
     <legend>Business Plan Health System Block</legend>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.businessPlanId)
+        @Html.DisplayNameFor(model => model.businessPlanId)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.BusinessPlans.businessPlanName)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.HealthSystemBlockName)
+        @Html.DisplayNameFor(model => model.HealthSystemBlockName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.HealthSystemBlockName)
     </div>
 
 </fieldset>
-@using (Html.BeginForm()) {
+@using (Html.BeginForm())
+{
     @Html.AntiForgeryToken()
     <p>
-        <input type="submit" value="Delete" /> |
+        <input type="submit" value="Delete"/> |
         @Html.ActionLink("Back to List", "Index")
     </p>
 }

@@ -1,20 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.Models;
-using Aims.Models;
-using System.Reflection;
+﻿namespace Aims.Areas.ModTraining.Controllers
+{
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Reflection;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
 
-namespace Aims.Areas.ModTraining.Controllers
-{ 
     public class CourseUnitController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
-        private ActivityLog al = new ActivityLog();
+        private readonly AimsDataContext db = new AimsDataContext();
+        private readonly ActivityLog al = new ActivityLog();
         //
         // GET: /Training/CourseUnit/
 
@@ -29,7 +26,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ViewResult Details(Guid id)
         {
-            CourseUnit courseunit = db.CourseUnits.Find(id);
+            var courseunit = db.CourseUnits.Find(id);
             return View(courseunit);
         }
 
@@ -41,7 +38,7 @@ namespace Aims.Areas.ModTraining.Controllers
             ViewBag.courseId = new SelectList(db.Courses, "courseId", "courseName");
             ViewBag.courseUnitTypeId = new SelectList(db.CourseUnitTypes, "courseUnitTypeId", "courseUnitTypeName");
             return View();
-        } 
+        }
 
         //
         // POST: /Training/CourseUnit/Create
@@ -51,37 +48,38 @@ namespace Aims.Areas.ModTraining.Controllers
         {
             if (ModelState.IsValid)
             {
-                string unitName = db.CourseUnits.Where(cu => cu.unitId == courseunit.unitId && cu.courseId==courseunit.courseId).Select(cu => cu.Units.unitName).FirstOrDefault();
+                var unitName =
+                    db.CourseUnits.Where(cu => cu.unitId == courseunit.unitId && cu.courseId == courseunit.courseId)
+                        .Select(cu => cu.Units.unitName)
+                        .FirstOrDefault();
                 if (!String.IsNullOrEmpty(unitName))
                 {
-                    TempData["FailMessage"] = "Failed!! The course unit [" + unitName + "] has already been added to this course";
-                    return RedirectToAction("Edit", "CourseDetail", new { courseId = courseunit.courseId }); 
+                    TempData["FailMessage"] = "Failed!! The course unit [" + unitName +
+                                              "] has already been added to this course";
+                    return RedirectToAction("Edit", "CourseDetail", new {courseunit.courseId});
                 }
-                else
-                {
-                    courseunit.courseUnitId = Guid.NewGuid();
-                    db.CourseUnits.Add(courseunit);
-                    db.SaveChanges();
-                    TempData["SuccessMessage"] = "Success!! Course Unit Added Successfully";
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), courseunit.courseUnitId);
-                    return RedirectToAction("Edit", "CourseDetail", new { courseId = courseunit.courseId }); 
-                }
-                
+                courseunit.courseUnitId = Guid.NewGuid();
+                db.CourseUnits.Add(courseunit);
+                db.SaveChanges();
+                TempData["SuccessMessage"] = "Success!! Course Unit Added Successfully";
+                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                    courseunit.courseUnitId);
+                return RedirectToAction("Edit", "CourseDetail", new {courseunit.courseId});
             }
 
             ViewBag.courseId = new SelectList(db.Courses, "courseId", "courseName", courseunit.courseId);
-           // ViewBag.courseUnitTypeId = new SelectList(db.CourseUnitTypes, "courseUnitTypeId", "courseUnitTypeName", courseunit.courseUnitTypeId);
+            // ViewBag.courseUnitTypeId = new SelectList(db.CourseUnitTypes, "courseUnitTypeId", "courseUnitTypeName", courseunit.courseUnitTypeId);
             return View(courseunit);
         }
-        
+
         //
         // GET: /Training/CourseUnit/Edit/5
- 
+
         public ActionResult Edit(Guid id)
         {
-            CourseUnit courseunit = db.CourseUnits.Find(id);
+            var courseunit = db.CourseUnits.Find(id);
             ViewBag.courseId = new SelectList(db.Courses, "courseId", "courseName", courseunit.courseId);
-          //  ViewBag.courseUnitTypeId = new SelectList(db.CourseUnitTypes, "courseUnitTypeId", "courseUnitTypeName", courseunit.courseUnitTypeId);
+            //  ViewBag.courseUnitTypeId = new SelectList(db.CourseUnitTypes, "courseUnitTypeId", "courseUnitTypeName", courseunit.courseUnitTypeId);
             return View(courseunit);
         }
 
@@ -95,23 +93,32 @@ namespace Aims.Areas.ModTraining.Controllers
             {
                 db.Entry(courseunit).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Edit", "CourseDetail", new { courseId = courseunit.courseId }); 
+                return RedirectToAction("Edit", "CourseDetail", new {courseunit.courseId});
             }
             ViewBag.courseId = new SelectList(db.Courses, "courseId", "courseName", courseunit.courseId);
-           // ViewBag.courseUnitTypeId = new SelectList(db.CourseUnitTypes, "courseUnitTypeId", "courseUnitTypeName", courseunit.courseUnitTypeId);
+            // ViewBag.courseUnitTypeId = new SelectList(db.CourseUnitTypes, "courseUnitTypeId", "courseUnitTypeName", courseunit.courseUnitTypeId);
             return View(courseunit);
         }
+
         public JsonResult GetCourseUnitTypes()
         {
             var courseUnitTypeList = db.CourseUnitTypes.ToList();
-            var courseUnitTypeData = courseUnitTypeList.Select(cut => new SelectListItem { Text = cut.courseUnitTypeName.ToString(), Value = cut.courseUnitTypeId.ToString() });
+            var courseUnitTypeData =
+                courseUnitTypeList.Select(
+                    cut =>
+                        new SelectListItem
+                        {
+                            Text = cut.courseUnitTypeName.ToString(),
+                            Value = cut.courseUnitTypeId.ToString()
+                        });
             return Json(courseUnitTypeData, JsonRequestBehavior.AllowGet);
         }
+
         public string DeleteData(Guid id)
         {
             try
             {
-                CourseUnit cu = db.CourseUnits.Find(id);
+                var cu = db.CourseUnits.Find(id);
                 if (cu == null)
                     return "Course Unit cannot be found";
                 db.CourseUnits.Remove(cu);
@@ -123,14 +130,14 @@ namespace Aims.Areas.ModTraining.Controllers
                 return ex.Message;
             }
         }
-        
+
 
         //
         // GET: /Training/CourseUnit/Delete/5
- 
+
         public ActionResult Delete(Guid id)
         {
-            CourseUnit courseunit = db.CourseUnits.Find(id);
+            var courseunit = db.CourseUnits.Find(id);
             return View(courseunit);
         }
 
@@ -139,13 +146,14 @@ namespace Aims.Areas.ModTraining.Controllers
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {            
-            CourseUnit courseunit = db.CourseUnits.Find(id);
+        {
+            var courseunit = db.CourseUnits.Find(id);
             db.CourseUnits.Remove(courseunit);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), courseunit.courseUnitId);
+            al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                courseunit.courseUnitId);
             TempData["SuccessMessage"] = "Success!! Course Unit Deleted Successfully";
-            return RedirectToAction("Edit", "CourseDetail", new { courseId = courseunit.courseId }); 
+            return RedirectToAction("Edit", "CourseDetail", new {courseunit.courseId});
         }
 
         protected override void Dispose(bool disposing)

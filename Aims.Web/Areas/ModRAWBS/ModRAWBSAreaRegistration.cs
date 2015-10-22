@@ -1,15 +1,12 @@
-﻿using System.Web.Mvc;
-
-namespace Aims.Web.Areas.ModRAWBS
+﻿namespace Aims.Web.Areas.ModRAWBS
 {
+    using System.Web.Mvc;
+
     public class ModRAWBSAreaRegistration : AreaRegistration
     {
         public override string AreaName
         {
-            get
-            {
-                return "ModRAWBS";
-            }
+            get { return "ModRAWBS"; }
         }
 
         public override void RegisterArea(AreaRegistrationContext context)
@@ -17,8 +14,8 @@ namespace Aims.Web.Areas.ModRAWBS
             context.MapRoute(
                 "ModRAWBS_default",
                 "ModRAWBS/{controller}/{action}/{id}",
-                new { action = "Index", id = UrlParameter.Optional }
-            );
+                new {action = "Index", id = UrlParameter.Optional}
+                );
         }
     }
 }

@@ -7,30 +7,29 @@
 @if (TempData["UnAuthorised"] != null)
 {
     <div class="alert alert-warning alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>@TempData["UnAuthorised"]</strong>
-</div>
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+        <strong>@TempData["UnAuthorised"]</strong>
+    </div>
 }
 else
 {
+    <h2>Delete</h2>
 
-<h2>Delete</h2>
-
-<h3>Are you sure you want to delete this?</h3>
-<fieldset>
-    <legend>Disaggregator</legend>
-
+    <h3>Are you sure you want to delete this?</h3>
+    <fieldset>
+        <legend>Disaggregator</legend>
 
 
-    <div class="display-label">disaggregatorDescription</div>
-    <div class="display-field">
-        @Html.DisplayFor(model => model.disaggregatorDescription)
-    </div>
-</fieldset>
-using (Html.BeginForm()) {
-    <p>
-        <input type="submit" value="Delete" /> |
-        @Html.ActionLink("Back to List", "Index")
-    </p>
-}
+        <div class="display-label">disaggregatorDescription</div>
+        <div class="display-field">
+            @Html.DisplayFor(model => model.disaggregatorDescription)
+        </div>
+    </fieldset>
+    using (Html.BeginForm())
+    {
+        <p>
+            <input type="submit" value="Delete"/> |
+            @Html.ActionLink("Back to List", "Index")
+        </p>
+    }
 }

@@ -1,14 +1,9 @@
-﻿using Aims.Areas.ModAmrefOffice.Models;
-using Aims.Areas.ModBusinessPlan.Models;
-using Aims.Areas.ModProject.Models;
-using Aims.Areas.ModProposal.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Areas.ModReport.Models
+﻿namespace Aims.Areas.ModReport.Models
 {
+    using System;
+    using System.Collections.Generic;
+    using ModBusinessPlan.Models;
+
     public class ItemCount
     {
         public String itemName;
@@ -22,6 +17,5 @@ namespace Aims.Areas.ModReport.Models
         public int statusNumber { get; set; }
 
         public List<CurrencyAmount> budget = new List<CurrencyAmount>();
-        
-         }
+    }
 }

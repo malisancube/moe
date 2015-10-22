@@ -1,11 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-
-namespace Aims.Areas.ModProject.Models
+﻿namespace Aims.Areas.ModProject.Models
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+
     public class ProjectMilestone
     {
         public Guid projectMilestoneId { get; set; }

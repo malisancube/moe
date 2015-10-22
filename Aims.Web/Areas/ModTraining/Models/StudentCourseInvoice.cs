@@ -1,11 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Areas.ModTraining.Models
+﻿namespace Aims.Areas.ModTraining.Models
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+
     public class StudentCourseInvoice
     {
         [Key]
@@ -13,7 +10,6 @@ namespace Aims.Areas.ModTraining.Models
 
         [Display(Name = "Invoice Number")]
         [Required(ErrorMessage = "Invoice Number is a mandatory field")]
-
         public String invoiceNo { get; set; }
 
         [Display(Name = "Admission No")]

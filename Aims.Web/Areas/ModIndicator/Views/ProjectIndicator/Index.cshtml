@@ -5,73 +5,71 @@
     Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
 }
 
-<h4>Project indicators for: @Model.Select(m=>m.Projects.projectShortTitle).FirstOrDefault()</h4>
-<br />
+<h4>Project indicators for: @Model.Select(m => m.Projects.projectShortTitle).FirstOrDefault()</h4>
+<br/>
 <p>
-    @Html.ActionLink("Add an Indicator", "Create", new { projectId=@ViewBag.projectId }, new { style = "color:blue" }) |  @Html.ActionLink("Enter Data", "../../ModMonitoring/MonthlyActual/setTargets", new { projectId=@ViewBag.projectId },new { style = "color:blue" })
+    @Html.ActionLink("Add an Indicator", "Create", new {@ViewBag.projectId}, new {style = "color:blue"}) | @Html.ActionLink("Enter Data", "../../ModMonitoring/MonthlyActual/setTargets", new {@ViewBag.projectId}, new {style = "color:blue"})
 </p>
 
-@if (Model.Count()==0)
-      {
-          <div class="alert alert-warning alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>This project does not have any indicators assigned to it or has never reported on any indicator</strong>
-</div>
-   
-      }
-      else
-      //if (TempData["UnAuthorised"] == null)
-      {
-
-<table class="table table-striped table-hover table-condensed">
-    <tr>
-        <th>
-            Name of Indicator
-        </th>
-        <th>
-           Indicator Type
-
-        </th>
-        <th>
-           Primary Aggregator
-       </th>
-        <th></th>
-    </tr>
-     
-@foreach (var item in Model) {
-    if (item.Indicators==null)
-    {
-       <tr style="color:red;font-weight:bold;"> 
-           <td>
-               There is a problem with this Indicator(Broken referential integrity)
-           </td>
-           <td>
-               @item.indicatorId
-           </td>
-           <td> Please send a screenshot of this page to oliver.mwalo@amref.org</td>
-       </tr> 
-    }
-    else
-    {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.IndicatorTypes.indicatorTypeName)
-        </td>
-        
-        <td>
-            @Html.DisplayFor(modelItem => item.Aggregators.aggregatorDescription)
-        </td>
-        <td>
-            @Html.ActionLink("Edit", "Edit", new { id=item.projectIndicatorId },new { style = "color:blue" }) |
-           @Html.ActionLink("Delete", "Delete", new { id=item.projectIndicatorId },new { style = "color:blue" })
-        </td>
-    </tr>
+@if (Model.Count() == 0)
+{
+    <div class="alert alert-warning alert-dismissable">
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+        <strong>This project does not have any indicators assigned to it or has never reported on any indicator</strong>
+    </div>
 }
-}
+else
+//if (TempData["UnAuthorised"] == null)
+{
+    <table class="table table-striped table-hover table-condensed">
+        <tr>
+            <th>
+                Name of Indicator
+            </th>
+            <th>
+                Indicator Type
 
-</table>
-    
+            </th>
+            <th>
+                Primary Aggregator
+            </th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            if (item.Indicators == null)
+            {
+                <tr style="color: red; font-weight: bold;">
+                    <td>
+                        There is a problem with this Indicator(Broken referential integrity)
+                    </td>
+                    <td>
+                        @item.indicatorId
+                    </td>
+                    <td> Please send a screenshot of this page to oliver.mwalo@amref.org</td>
+                </tr>
+            }
+            else
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IndicatorTypes.indicatorTypeName)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Aggregators.aggregatorDescription)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new {id = item.projectIndicatorId}, new {style = "color:blue"}) |
+                        @Html.ActionLink("Delete", "Delete", new {id = item.projectIndicatorId}, new {style = "color:blue"})
+                    </td>
+                </tr>
+            }
+        }
+
+    </table>
 }

@@ -1,18 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.Models;
-using Aims.Models;
+﻿namespace Aims.Areas.ModTraining.Controllers
+{
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
 
-namespace Aims.Areas.ModTraining.Controllers
-{ 
     public class PartnerController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/Partner/
@@ -27,7 +24,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ViewResult Details(Guid id)
         {
-            Partner partner = db.Partners.Find(id);
+            var partner = db.Partners.Find(id);
             return View(partner);
         }
 
@@ -37,7 +34,7 @@ namespace Aims.Areas.ModTraining.Controllers
         public ActionResult Create()
         {
             return View();
-        } 
+        }
 
         //
         // POST: /Training/Partner/Create
@@ -50,18 +47,18 @@ namespace Aims.Areas.ModTraining.Controllers
                 partner.partnerId = Guid.NewGuid();
                 db.Partners.Add(partner);
                 db.SaveChanges();
-                return RedirectToAction("Edit", "PartnerDetail", new { partnerId=partner.partnerId});  
+                return RedirectToAction("Edit", "PartnerDetail", new {partner.partnerId});
             }
 
             return View(partner);
         }
-        
+
         //
         // GET: /Training/Partner/Edit/5
- 
+
         public ActionResult Edit(Guid id)
         {
-            Partner partner = db.Partners.Find(id);
+            var partner = db.Partners.Find(id);
             return View(partner);
         }
 
@@ -75,17 +72,17 @@ namespace Aims.Areas.ModTraining.Controllers
             {
                 db.Entry(partner).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Edit", "PartnerDetail", new { partnerId = partner.partnerId });
+                return RedirectToAction("Edit", "PartnerDetail", new {partner.partnerId});
             }
             return View(partner);
         }
 
         //
         // GET: /Training/Partner/Delete/5
- 
+
         public ActionResult Delete(Guid id)
         {
-            Partner partner = db.Partners.Find(id);
+            var partner = db.Partners.Find(id);
             return View(partner);
         }
 
@@ -94,8 +91,8 @@ namespace Aims.Areas.ModTraining.Controllers
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {            
-            Partner partner = db.Partners.Find(id);
+        {
+            var partner = db.Partners.Find(id);
             db.Partners.Remove(partner);
             db.SaveChanges();
             return RedirectToAction("Index");

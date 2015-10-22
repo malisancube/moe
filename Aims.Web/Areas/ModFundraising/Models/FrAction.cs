@@ -1,15 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-using Aims.Models;
-
-namespace Aims.Areas.ModFundraising.Models
+﻿namespace Aims.Areas.ModFundraising.Models
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using Aims.Models;
+
     public class FrAction
     {
         private AimsDataContext db = new AimsDataContext();
+
         [Key]
         public Guid actionId { get; set; }
 

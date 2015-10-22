@@ -1,38 +1,39 @@
 ﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.Indicator>
 
 @{
-    Response.AddHeader("content-disposition", "attachment;filename=IndicatorList_"+DateTime.Now.ToString(@"dd\/MM\/yyyy")+"." + ViewBag.fileExtension);
+    Response.AddHeader("content-disposition", "attachment;filename=IndicatorList_" + DateTime.Now.ToString(@"dd\/MM\/yyyy") + "." + ViewBag.fileExtension);
     Response.Cache.SetCacheability(HttpCacheability.NoCache);
     Response.ContentType = "application/" + ViewBag.contentType;
     ViewBag.Title = "ExportData";
 
-    int i = 0;
-    string classval = "";
+    var i = 0;
+    var classval = "";
 }
 <style>
-table {
-	color:#666;
-	font-size:small;
-	border:#ccc 1px solid;
-    width:100%;
-}
-table th {
-	border-top:1px solid #fafafa;
-	border-bottom:1px solid #e0e0e0;
+    table {
+        border: #ccc 1px solid;
+        color: #666;
+        font-size: small;
+        width: 100%;
+    }
 
-	background: #000000;
-    color:#ffffff;
-	background: -webkit-gradient(linear, left top, left bottom, from(#ededed), to(#ebebeb));
-	background: -moz-linear-gradient(top,  #ededed,  #ebebeb);
-}
-table tr {
-	text-align:left;
-}
-table td {
-	border-top: 1px solid #ffffff;
-	border-bottom:1px solid #e0e0e0;
-	border-left: 1px solid #e0e0e0;
-}
+    table th {
+        background: #000000;
+        background: -webkit-gradient(linear, left top, left bottom, from(#ededed), to(#ebebeb));
+
+        background: -moz-linear-gradient(top, #ededed, #ebebeb);
+        border-bottom: 1px solid #e0e0e0;
+        border-top: 1px solid #fafafa;
+        color: #ffffff;
+    }
+
+    table tr { text-align: left; }
+
+    table td {
+        border-bottom: 1px solid #e0e0e0;
+        border-left: 1px solid #e0e0e0;
+        border-top: 1px solid #ffffff;
+    }
 </style>
 <h2>All Indicators List</h2>
 <table>
@@ -51,32 +52,33 @@ table td {
             Global Use
         </th>
     </tr>
-        </thead>
+    </thead>
     <tbody>
-@foreach (var item in Model) {
-    i++;
-    if (i % 2 == 0)
+    @foreach (var item in Model)
     {
-        classval = "background: #f6f6f6;";
+        i++;
+        if (i%2 == 0)
+        {
+            classval = "background: #f6f6f6;";
+        }
+        else
+        {
+            classval = "";
+        }
+        <tr style="vertical-align: top; @classval">
+            <td>
+                @Html.DisplayFor(modelItem => item.indicatorName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.indicatorDescription)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IndicatorStatuses.indicatorStatusName)
+            </td>
+            <td>
+                @(item.globalUse)
+            </td>
+        </tr>
     }
-    else
-    {
-        classval = "";
-    }
-    <tr style="vertical-align:top;@classval">
-        <td>
-            @Html.DisplayFor(modelItem => item.indicatorName) 
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.indicatorDescription)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.IndicatorStatuses.indicatorStatusName)
-        </td>
-        <td>
-            @(item.globalUse)
-        </td>
-    </tr>
-}
-        </tbody>
+    </tbody>
 </table>

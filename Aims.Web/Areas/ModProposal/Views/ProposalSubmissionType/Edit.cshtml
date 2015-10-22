@@ -6,51 +6,53 @@
 }
 
 <div class="panel panel-default">
-  <div class="panel-heading"><strong> EDIT PROPOSAL SUBMISSION TYPE</strong></div>
-  <div class="panel-body" style="font-size:small">
-
-       @if (TempData["FailMessage"]!=null)
-      {
-          <div class="alert alert-danger alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>@TempData["FailMessage"]</strong>
-</div>
-      }
-@using (Html.BeginForm()) {
-    @Html.ValidationSummary(true)
-    @Html.HiddenFor(model=>model.proposalSubmissionTypeId)
-    <table style="width:100%">
-        <tr>
-            <td style="width:15%">
-                <strong>Submission Type Name:</strong>
-            </td>
-            <td style="width:85%">
-                @Html.TextBoxFor(model => model.submissionTypeName,new { @class="form-control",placeholder="Submission Type Name",required="required"})
-            @Html.ValidationMessageFor(model => model.submissionTypeName)
-            </td>
-        </tr>
-        <tr>
-            <td style="width:15%">
-                <strong>Submission Type Active</strong>
-            </td>
-            <td style="width:85%">
-                @Html.EditorFor(model => model.submissionTypeStatus)
-            @Html.ValidationMessageFor(model => model.submissionTypeStatus)
-                
-            </td>
-        </tr>
-        <tr>
-            <td style="width:15%">
-                
-            <td style="width:85%">
-                <button type="submit" class="btn btn-default">Save Details</button>
-            </td>
-        </tr>
-    </table>
-  
-}
-     </div>
+    <div class="panel-heading">
+        <strong> EDIT PROPOSAL SUBMISSION TYPE</strong>
     </div>
+    <div class="panel-body" style="font-size: small">
+
+        @if (TempData["FailMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <strong>@TempData["FailMessage"]</strong>
+            </div>
+        }
+        @using (Html.BeginForm())
+        {
+            @Html.ValidationSummary(true)
+            @Html.HiddenFor(model => model.proposalSubmissionTypeId)
+            <table style="width: 100%">
+                <tr>
+                    <td style="width: 15%">
+                        <strong>Submission Type Name:</strong>
+                    </td>
+                    <td style="width: 85%">
+                        @Html.TextBoxFor(model => model.submissionTypeName, new {@class = "form-control", placeholder = "Submission Type Name", required = "required"})
+                        @Html.ValidationMessageFor(model => model.submissionTypeName)
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 15%">
+                        <strong>Submission Type Active</strong>
+                    </td>
+                    <td style="width: 85%">
+                        @Html.EditorFor(model => model.submissionTypeStatus)
+                        @Html.ValidationMessageFor(model => model.submissionTypeStatus)
+
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 15%">
+
+                    <td style="width: 85%">
+                        <button type="submit" class="btn btn-default">Save Details</button>
+                    </td>
+                </tr>
+            </table>
+        }
+    </div>
+</div>
 <div>
-    @Html.ActionLink("Back to List", "Index", null, new { style="color:blue",hideFocus="hideFocus"})
+    @Html.ActionLink("Back to List", "Index", null, new {style = "color:blue", hideFocus = "hideFocus"})
 </div>

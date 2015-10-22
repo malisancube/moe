@@ -8,139 +8,162 @@
 <h2>Create New Project</h2>
 
 
-@using (Html.BeginForm()) {
+@using (Html.BeginForm())
+{
     @Html.ValidationSummary(true)
     <fieldset>
-        
+
         <legend>Project</legend>
         <table width="100%">
             <tr>
-        <td><div class="editor-label">
-            @Html.LabelFor(model => model.projectTitle)
-        </div></td>
-        <td><div class="editor-label">
-            @Html.LabelFor(model => model.costCentre)
-        </div></td>
-        <td><div class="editor-label">
-            @Html.LabelFor(model => model.personId, "Persons")
-        </div></td>
-        <td><div class="editor-label">
-            @Html.LabelFor(model => model.managerEmail)
-        </div></td>
-        </tr>
+                <td>
+                    <div class="editor-label">
+                        @Html.LabelFor(model => model.projectTitle)
+                    </div>
+                </td>
+                <td>
+                    <div class="editor-label">
+                        @Html.LabelFor(model => model.costCentre)
+                    </div>
+                </td>
+                <td>
+                    <div class="editor-label">
+                        @Html.LabelFor(model => model.personId, "Persons")
+                    </div>
+                </td>
+                <td>
+                    <div class="editor-label">
+                        @Html.LabelFor(model => model.managerEmail)
+                    </div>
+                </td>
+            </tr>
 
-        <tr>
-        <td> 
-        <div class="editor-field">
-            @Html.TextAreaFor(model => model.projectTitle, new {style = "width: 100%; height:70px"})
-            @Html.ValidationMessageFor(model => model.projectTitle)
-        </div></td>
-        <td>
-        <div class="editor-field">
-            @Html.EditorFor(model => model.costCentre)
-            @Html.ValidationMessageFor(model => model.costCentre)
-        </div></td>
-        <td>
-        <div class="editor-field">
-            @Html.DropDownList("personId", String.Empty)
-            @Html.ValidationMessageFor(model => model.personId)
-        </div></td>
-        <td> 
-        <div class="editor-field">
-            @Html.EditorFor(model => model.managerEmail)
-            @Html.ValidationMessageFor(model => model.managerEmail)
-        </div>
-</td>
-        </tr>
-        
-           <tr>
-        <td><div class="editor-label">
-            @Html.LabelFor(model => model.projectGoal)
-        </div></td>
-        <td><div class="editor-label">
-            @Html.LabelFor(model => model.startDate)
-        </div></td>
-        <td><div class="editor-label">
-            @Html.LabelFor(model => model.endDate)
-        </div></td>
-        <td><div class="editor-label">
-            @Html.LabelFor(model => model.totalBudget)
-        </div></td>
-        </tr>
+            <tr>
+                <td>
+                    <div class="editor-field">
+                        @Html.TextAreaFor(model => model.projectTitle, new {style = "width: 100%; height:70px"})
+                        @Html.ValidationMessageFor(model => model.projectTitle)
+                    </div>
+                </td>
+                <td>
+                    <div class="editor-field">
+                        @Html.EditorFor(model => model.costCentre)
+                        @Html.ValidationMessageFor(model => model.costCentre)
+                    </div>
+                </td>
+                <td>
+                    <div class="editor-field">
+                        @Html.DropDownList("personId", String.Empty)
+                        @Html.ValidationMessageFor(model => model.personId)
+                    </div>
+                </td>
+                <td>
+                    <div class="editor-field">
+                        @Html.EditorFor(model => model.managerEmail)
+                        @Html.ValidationMessageFor(model => model.managerEmail)
+                    </div>
+                </td>
+            </tr>
 
-        <tr>
-        <td>
-        <div class="editor-field">
-            @Html.EditorFor(model => model.projectGoal)
-            @Html.ValidationMessageFor(model => model.projectGoal)
-        </div></td>
-        <td>
-        <div class="editor-field">
-            @Html.EditorFor(model => model.startDate)
-            @Html.ValidationMessageFor(model => model.startDate)
-        </div></td>
-        <td>
-        <div class="editor-field">
-            @Html.EditorFor(model => model.endDate)
-            @Html.ValidationMessageFor(model => model.endDate)
-        </div>
-</td>
-        <td> 
-        <div class="editor-field">
-            @Html.EditorFor(model => model.totalBudget)
-            @Html.ValidationMessageFor(model => model.totalBudget)
-        </div></td>
-        </tr>
+            <tr>
+                <td>
+                    <div class="editor-label">
+                        @Html.LabelFor(model => model.projectGoal)
+                    </div>
+                </td>
+                <td>
+                    <div class="editor-label">
+                        @Html.LabelFor(model => model.startDate)
+                    </div>
+                </td>
+                <td>
+                    <div class="editor-label">
+                        @Html.LabelFor(model => model.endDate)
+                    </div>
+                </td>
+                <td>
+                    <div class="editor-label">
+                        @Html.LabelFor(model => model.totalBudget)
+                    </div>
+                </td>
+            </tr>
 
-        <tr>
-        <td><div class="editor-label">
-            @Html.LabelFor(model => model.projectRecepientTypeId, "Project Recepient Types")
-        </div></td>
-        <td><div class="editor-label">
-            @Html.LabelFor(model => model.statusId, "Project Statuses")
-        </div></td>
-        <td></td>
-        <td></td>
-        </tr>
+            <tr>
+                <td>
+                    <div class="editor-field">
+                        @Html.EditorFor(model => model.projectGoal)
+                        @Html.ValidationMessageFor(model => model.projectGoal)
+                    </div>
+                </td>
+                <td>
+                    <div class="editor-field">
+                        @Html.EditorFor(model => model.startDate)
+                        @Html.ValidationMessageFor(model => model.startDate)
+                    </div>
+                </td>
+                <td>
+                    <div class="editor-field">
+                        @Html.EditorFor(model => model.endDate)
+                        @Html.ValidationMessageFor(model => model.endDate)
+                    </div>
+                </td>
+                <td>
+                    <div class="editor-field">
+                        @Html.EditorFor(model => model.totalBudget)
+                        @Html.ValidationMessageFor(model => model.totalBudget)
+                    </div>
+                </td>
+            </tr>
 
-       <tr>
-        <td>  
-        <div class="editor-field">
-            @Html.DropDownList("projectRecepientTypeId", String.Empty)@Html.ActionLink("Add Project Recepient Type", "Create", "PopProjectRecepientType", null, new { @class = "openPopup", data_dialog_id = "popuplDialog", data_dialog_title = "Project Recepient Type"})
-            @Html.ValidationMessageFor(model => model.projectRecepientTypeId)
-        </div>
-</td>
-        <td> 
-        <div class="editor-field">
-            @Html.DropDownList("statusId", String.Empty)@Html.ActionLink("Add Project Status", "Create", "PopProjectStatus", null, new { @class = "openPopup", data_dialog_id = "popuplDialog", data_dialog_title = "Project Status"})
-            @Html.ValidationMessageFor(model => model.statusId)
-        </div></td>
-        <td></td>
-        <td></td>
-        </tr>
-        
+            <tr>
+                <td>
+                    <div class="editor-label">
+                        @Html.LabelFor(model => model.projectRecepientTypeId, "Project Recepient Types")
+                    </div>
+                </td>
+                <td>
+                    <div class="editor-label">
+                        @Html.LabelFor(model => model.statusId, "Project Statuses")
+                    </div>
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
 
-        <tr>
-        <td><p>
-            <input type="submit" value="Create" />
-        </p></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        </tr>
+            <tr>
+                <td>
+                    <div class="editor-field">
+                        @Html.DropDownList("projectRecepientTypeId", String.Empty)@Html.ActionLink("Add Project Recepient Type", "Create", "PopProjectRecepientType", null, new {@class = "openPopup", data_dialog_id = "popuplDialog", data_dialog_title = "Project Recepient Type"})
+                        @Html.ValidationMessageFor(model => model.projectRecepientTypeId)
+                    </div>
+                </td>
+                <td>
+                    <div class="editor-field">
+                        @Html.DropDownList("statusId", String.Empty)@Html.ActionLink("Add Project Status", "Create", "PopProjectStatus", null, new {@class = "openPopup", data_dialog_id = "popuplDialog", data_dialog_title = "Project Status"})
+                        @Html.ValidationMessageFor(model => model.statusId)
+                    </div>
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
 
-        
-       
 
-      
-       
+            <tr>
+                <td>
+                    <p>
+                        <input type="submit" value="Create"/>
+                    </p>
+                </td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
 
-        
-    </table>
+
+        </table>
     </fieldset>
 }
 
 <div>
     @Html.ActionLink("Back to List", "Index")
 </div>
-        

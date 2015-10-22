@@ -24,23 +24,24 @@
         <th></th>
     </tr>
 
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.Partners.partnerName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.PartnerAttributeTypes.attributeName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.attributeValue)
-        </td>
-        <td>
-            @Html.ActionLink("Edit", "Edit", new { id=item.partnerAttributeId }) |
-            @Html.ActionLink("Details", "Details", new { id=item.partnerAttributeId }) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.partnerAttributeId })
-        </td>
-    </tr>
-}
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Partners.partnerName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PartnerAttributeTypes.attributeName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.attributeValue)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new {id = item.partnerAttributeId}) |
+                @Html.ActionLink("Details", "Details", new {id = item.partnerAttributeId}) |
+                @Html.ActionLink("Delete", "Delete", new {id = item.partnerAttributeId})
+            </td>
+        </tr>
+    }
 
 </table>

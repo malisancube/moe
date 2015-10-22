@@ -1,10 +1,10 @@
 ﻿@model Aims.Areas.ModMonitoring.Models.Targets.Target
-<link href="~/Content/ui-lightness/jquery-ui-1.10.4.custom.min.css" rel="stylesheet" />
+<link href="~/Content/ui-lightness/jquery-ui-1.10.4.custom.min.css" rel="stylesheet"/>
 <script src="~/Scripts/jquery-1.10.2.js"></script>
 <script src="~/Scripts/jquery-ui-1.10.4.custom.min.js"></script>
 
 <script type="text/javascript">
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#startDate').datepicker({
             dateFormat: "dd-mm-yy",
             changeMonth: true,
@@ -14,7 +14,7 @@
             dayNamesMin: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
             numberOfMonths: 1,
             autoSize: true,
-            onSelect: function (selected) {
+            onSelect: function(selected) {
                 $('#endDate').datepicker("option", "minDate", selected);
             }
         }).draggable();
@@ -28,7 +28,7 @@
             changeYear: true,
             showOtherMonths: true,
             dayNamesMin: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-            onSelect: function (selected) {
+            onSelect: function(selected) {
                 $('#startDate').datepicker("option", "maxDate", selected);
             }
 
@@ -42,60 +42,60 @@
 
 <h2>Edit</h2>
 <table>
-@using (Html.BeginForm("Index","Target",FormMethod.Post)) {
-    @Html.AntiForgeryToken()
-    @Html.ValidationSummary(true)
-    
-    
-<tr>
-        @Html.HiddenFor(model => model.targetId)
-    <td>        @Html.LabelFor(model => model.targetDescription)
-        </td>
-        <td>
-            @Html.EditorFor(model => model.targetDescription )
-            @Html.ValidationMessageFor(model => model.targetDescription)
-        </td>
-    </tr>
+    @using (Html.BeginForm("Index", "Target", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true)
+
+
+        <tr>
+            @Html.HiddenFor(model => model.targetId)
+            <td>
+                @Html.LabelFor(model => model.targetDescription)
+            </td>
+            <td>
+                @Html.EditorFor(model => model.targetDescription)
+                @Html.ValidationMessageFor(model => model.targetDescription)
+            </td>
+        </tr>
         <tr>
             <td>
-             @Html.Hidden("projectIndicatorReportTemplateId")
+            @Html.Hidden("projectIndicatorReportTemplateId")
             @Html.ValidationMessageFor(model => model.projectIndicatorReportTemplateId)
-            
 
-        
+
+
             @Html.LabelFor(model => model.startDate)
-        
-        <td>
-            @Html.EditorFor(model => model.startDate)
-            @Html.ValidationMessageFor(model => model.startDate)
-        </td>
-            </tr>
-        <tr>
-        <td>
-            @Html.LabelFor(model => model.endDate)
-        </td>
-        <td>
-            @Html.EditorFor(model => model.endDate)
-            @Html.ValidationMessageFor(model => model.endDate)
-        </td>
-            </tr>
-        <tr>
-        <td>
-            @Html.LabelFor(model => model.targetClosed)
-        </td>
-        <td>
-            @Html.EditorFor(model => model.targetClosed)
-            @Html.ValidationMessageFor(model => model.targetClosed)
-        </td>
+
+            <td>
+                @Html.EditorFor(model => model.startDate)
+                @Html.ValidationMessageFor(model => model.startDate)
+            </td>
         </tr>
-    <tr><td></td>
-        <td>
-            <input type="submit" value="Save Changes" />
-        </td>
-  </tr>
-}
+        <tr>
+            <td>
+                @Html.LabelFor(model => model.endDate)
+            </td>
+            <td>
+                @Html.EditorFor(model => model.endDate)
+                @Html.ValidationMessageFor(model => model.endDate)
+            </td>
+        </tr>
+        <tr>
+            <td>
+                @Html.LabelFor(model => model.targetClosed)
+            </td>
+            <td>
+                @Html.EditorFor(model => model.targetClosed)
+                @Html.ValidationMessageFor(model => model.targetClosed)
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>
+                <input type="submit" value="Save Changes"/>
+            </td>
+        </tr>
+    }
 
 </table>
-
-
-

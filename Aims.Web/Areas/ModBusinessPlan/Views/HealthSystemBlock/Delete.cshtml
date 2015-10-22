@@ -3,37 +3,37 @@
 @{
     ViewBag.Title = "Delete Health System Block";
     Layout = "~/Areas/ModBusinessPlan/Views/Shared/_ModBusinessPlanMainLayout.cshtml";
-    }
+}
 @if (TempData["UnAuthorised"] != null)
 {
     <div class="alert alert-danger alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>@TempData["UnAuthorised"]</strong>
-</div>
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+        <strong>@TempData["UnAuthorised"]</strong>
+    </div>
 }
 else
 {
     <h2>Delete Health System Block</h2>
 
-<h3>Are you sure you want to delete this health system block?</h3>
-<fieldset>
-    <legend>Health System Block</legend>
+    <h3>Are you sure you want to delete this health system block?</h3>
+    <fieldset>
+        <legend>Health System Block</legend>
 
-    <div class="display-label">Health System Block Name</div>
-    <div class="display-field">
-        @Html.DisplayFor(model => model.healthSystemBlockName)
-    </div>
+        <div class="display-label">Health System Block Name</div>
+        <div class="display-field">
+            @Html.DisplayFor(model => model.healthSystemBlockName)
+        </div>
 
-    <div class="display-label">Health System Block Status</div>
-    <div class="display-field">
-        @Html.DisplayFor(model => model.healthSystemBlockStatus)
-    </div>
-</fieldset>
-using (Html.BeginForm()) {
-    <p>
-        <input type="submit" value="Delete" /> |
-        @Html.ActionLink("Back to List", "Index")
-    </p>
-}
-
+        <div class="display-label">Health System Block Status</div>
+        <div class="display-field">
+            @Html.DisplayFor(model => model.healthSystemBlockStatus)
+        </div>
+    </fieldset>
+    using (Html.BeginForm())
+    {
+        <p>
+            <input type="submit" value="Delete"/> |
+            @Html.ActionLink("Back to List", "Index")
+        </p>
+    }
 }

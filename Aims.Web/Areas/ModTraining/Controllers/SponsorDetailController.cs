@@ -1,22 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.ViewModels;
-using Aims.Models;
-
-namespace Aims.Areas.ModTraining.Controllers
+﻿namespace Aims.Areas.ModTraining.Controllers
 {
+    using System;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using ViewModels;
+
     public class SponsorDetailController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
         //
         // GET: /Training/SponsorDetail/
 
         public ActionResult Index(Guid sponsorId)
         {
-            SponsorDetail sd = new SponsorDetail();
+            var sd = new SponsorDetail();
             sd.sponsor = sd.getSponsorById(sponsorId);
             sd.sponsorAttributes = sd.getAttributeById(sponsorId);
             sd.sponsorAddress = sd.getAddressById(sponsorId);
@@ -38,7 +36,7 @@ namespace Aims.Areas.ModTraining.Controllers
         public ActionResult Create()
         {
             return View();
-        } 
+        }
 
         //
         // POST: /Training/SponsorDetail/Create
@@ -57,19 +55,22 @@ namespace Aims.Areas.ModTraining.Controllers
                 return View();
             }
         }
-        
+
         //
         // GET: /Training/SponsorDetail/Edit/5
- 
+
         public ActionResult Edit(Guid sponsorId)
         {
-            SponsorDetail sd = new SponsorDetail();
+            var sd = new SponsorDetail();
             sd.sponsor = sd.getSponsorById(sponsorId);
             sd.sponsorAttributes = sd.getAttributeById(sponsorId);
             sd.sponsorAddress = sd.getAddressById(sponsorId);
             sd.sponsoredStudents = sd.getSponsoredStudents(sponsorId);
-            ViewBag.contactTypeId = new SelectList(db.ContactTypes.OrderBy(c => c.contactTypeName), "contactTypeId", "contactTypeName");
-            ViewBag.sponsorAttributeTypeId = new SelectList(db.SponsorAttributeTypes.OrderBy(s => s.attributeTyepeName), "sponsorAttributeTypeId", "attributeTyepeName");
+            ViewBag.contactTypeId = new SelectList(db.ContactTypes.OrderBy(c => c.contactTypeName), "contactTypeId",
+                "contactTypeName");
+            ViewBag.sponsorAttributeTypeId = new SelectList(
+                db.SponsorAttributeTypes.OrderBy(s => s.attributeTyepeName), "sponsorAttributeTypeId",
+                "attributeTyepeName");
             return View(sd);
         }
 
@@ -82,7 +83,7 @@ namespace Aims.Areas.ModTraining.Controllers
             try
             {
                 // TODO: Add update logic here
- 
+
                 return RedirectToAction("Index");
             }
             catch
@@ -93,7 +94,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         //
         // GET: /Training/SponsorDetail/Delete/5
- 
+
         public ActionResult Delete(int id)
         {
             return View();
@@ -108,7 +109,7 @@ namespace Aims.Areas.ModTraining.Controllers
             try
             {
                 // TODO: Add delete logic here
- 
+
                 return RedirectToAction("Index");
             }
             catch

@@ -1,8 +1,4 @@
 ﻿@model Aims.Areas.ModMonitoring.ViewModel.IndicatorMonthlyActual
-@using Aims.Models;
-@using Aims.Areas.ModMonitoring.Models.Targets;
-@using Aims.Areas.ModMonitoring.Models.Actuals;
-@using Aims.Areas.ModMonitoring.ViewModel;
 @{
     ViewBag.Title = "Project Data Summary";
     Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
@@ -10,19 +6,24 @@
 
 <h2>Project Data Summary</h2>
 <div class="panel panel-default">
-  <div class="panel-heading"><strong>Indicator entry for @Html.ActionLink(Model.project.projectShortTitle, "../ProjectDetail/Index", new { area = "ModProject", projectId = Model.projectId }, new { style="color:white"}) for @Model.financialYear.financialYearName</strong></div>
+<div class="panel-heading">
+    <strong>Indicator entry for @Html.ActionLink(Model.project.projectShortTitle, "../ProjectDetail/Index", new {area = "ModProject", Model.projectId}, new {style = "color:white"}) for @Model.financialYear.financialYearName</strong>
+</div>
 <div>
     <table>
         @foreach (var item in Model.MonthlyActuals)
-        { 
-        <tr><td>@foreach (var item2 in item.IndicatorDisaggregators) { 
-                <table>
-                    <tr>
-                        <td>@item.Indicatorvalue</td>
-                    </tr>
-                </table>
-                
-                }</td></tr>
+        {
+            <tr>
+                <td>
+                    @foreach (var item2 in item.IndicatorDisaggregators)
+                    {
+                        <table>
+                            <tr>
+                                <td>@item.Indicatorvalue</td>
+                            </tr>
+                        </table>
+                    }</td>
+            </tr>
         }
 
 

@@ -1,19 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-using Aims.Areas.ModIndicator.Models;
-
-namespace Aims.Areas.ModMonitoring.Models.Targets
+﻿namespace Aims.Areas.ModMonitoring.Models.Targets
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using ModIndicator.Models;
+
     public class MonthlyData
     {
         public Guid monthlyDataId { get; set; }
         public Guid monthlyTargetId { get; set; }
 
-        [Display(Name="Indicator")]
-        [Required(ErrorMessage="Indicator Is mandatory field")]
+        [Display(Name = "Indicator")]
+        [Required(ErrorMessage = "Indicator Is mandatory field")]
         public Guid indicatorId { get; set; }
 
         [Display(Name = "Disaggregator")]

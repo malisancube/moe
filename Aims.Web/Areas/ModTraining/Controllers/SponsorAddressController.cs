@@ -1,25 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.Models;
-using Aims.Models;
+﻿namespace Aims.Areas.ModTraining.Controllers
+{
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
 
-namespace Aims.Areas.ModTraining.Controllers
-{ 
     public class SponsorAddressController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/SponsorAddress/
 
         public ViewResult Index()
         {
-            var sponsoraddresses = db.SponsorAddresses.Include(s => s.ContactTypes).Include(s=>s.Sponsors);
+            var sponsoraddresses = db.SponsorAddresses.Include(s => s.ContactTypes).Include(s => s.Sponsors);
             return View(sponsoraddresses.ToList());
         }
 
@@ -28,7 +25,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ViewResult Details(Guid id)
         {
-            SponsorAddress sponsoraddress = db.SponsorAddresses.Find(id);
+            var sponsoraddress = db.SponsorAddresses.Find(id);
             return View(sponsoraddress);
         }
 
@@ -37,9 +34,10 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ActionResult Create()
         {
-            ViewBag.sponsorAddressTypeId = new SelectList(db.SponsorAddressTypes, "sponsorAddressTypeId", "addressTypeName");
+            ViewBag.sponsorAddressTypeId = new SelectList(db.SponsorAddressTypes, "sponsorAddressTypeId",
+                "addressTypeName");
             return View();
-        } 
+        }
 
         //
         // POST: /Training/SponsorAddress/Create
@@ -52,20 +50,20 @@ namespace Aims.Areas.ModTraining.Controllers
                 sponsoraddress.sponsorAddressId = Guid.NewGuid();
                 db.SponsorAddresses.Add(sponsoraddress);
                 db.SaveChanges();
-                return RedirectToAction("Edit", "SponsorDetail", new { sponsorId = sponsoraddress.sponsorId });
+                return RedirectToAction("Edit", "SponsorDetail", new {sponsoraddress.sponsorId});
             }
 
-           
+
             return View(sponsoraddress);
         }
-        
+
         //
         // GET: /Training/SponsorAddress/Edit/5
- 
+
         public ActionResult Edit(Guid id)
         {
-            SponsorAddress sponsoraddress = db.SponsorAddresses.Find(id);
-           
+            var sponsoraddress = db.SponsorAddresses.Find(id);
+
             return View(sponsoraddress);
         }
 
@@ -79,18 +77,18 @@ namespace Aims.Areas.ModTraining.Controllers
             {
                 db.Entry(sponsoraddress).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Edit", "SponsorDetail", new { sponsorId=sponsoraddress.sponsorId});
+                return RedirectToAction("Edit", "SponsorDetail", new {sponsoraddress.sponsorId});
             }
-           
+
             return View(sponsoraddress);
         }
 
         //
         // GET: /Training/SponsorAddress/Delete/5
- 
+
         public ActionResult Delete(Guid id)
         {
-            SponsorAddress sponsoraddress = db.SponsorAddresses.Find(id);
+            var sponsoraddress = db.SponsorAddresses.Find(id);
             return View(sponsoraddress);
         }
 
@@ -99,8 +97,8 @@ namespace Aims.Areas.ModTraining.Controllers
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {            
-            SponsorAddress sponsoraddress = db.SponsorAddresses.Find(id);
+        {
+            var sponsoraddress = db.SponsorAddresses.Find(id);
             db.SponsorAddresses.Remove(sponsoraddress);
             db.SaveChanges();
             return RedirectToAction("Index");

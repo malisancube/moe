@@ -1,39 +1,32 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Models;
-using Aims.ViewModel;
-using System.Reflection;
-
-namespace Aims.Controllers
+﻿namespace Aims.Controllers
 {
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Reflection;
+    using System.Web.Mvc;
+    using Models;
+    using ViewModel;
+
     public class ProposalManagerController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
-        private UserManager usermanager = new UserManager();
-        private ActivityLog al = new ActivityLog();
+        private readonly AimsDataContext db = new AimsDataContext();
+        private readonly UserManager usermanager = new UserManager();
+        private readonly ActivityLog al = new ActivityLog();
 
         //
         // GET: /ProposalManager/
 
         public ActionResult Index()
         {
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name);
+            if (authorised)
             {
-                var proposalmanagers = db.ProposalManagers.Include(p => p.Persons).OrderBy(p=>p.Persons.FullName);
+                var proposalmanagers = db.ProposalManagers.Include(p => p.Persons).OrderBy(p => p.Persons.FullName);
                 return View(proposalmanagers.ToList());
             }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
-           
+            TempData["UnAuthorised"] = "You are not Authorised to access this module";
+            return View();
         }
 
         //
@@ -41,7 +34,7 @@ namespace Aims.Controllers
 
         public ActionResult Details(Guid id)
         {
-            ProposalManager proposalmanager = db.ProposalManagers.Find(id);
+            var proposalmanager = db.ProposalManagers.Find(id);
             if (proposalmanager == null)
             {
                 return HttpNotFound();
@@ -54,18 +47,14 @@ namespace Aims.Controllers
 
         public ActionResult Create()
         {
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name);
+            if (authorised)
             {
                 ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
                 return View();
             }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
-           
+            TempData["UnAuthorised"] = "You are not Authorised to access this module";
+            return View();
         }
 
         //
@@ -82,73 +71,76 @@ namespace Aims.Controllers
                 bool hqAdmin = usermanager.checkHQAdmin(proposalmanager.personId);
                 bool managingUnitAdmin = usermanager.checkManagementUnitAdmin(proposalmanager.personId);
                 bool trainingAdmin = usermanager.checkTrainingAdmin(proposalmanager.personId);
-               // bool projectUser = usermanager.checkProjectUser(proposalmanager.personId);
-                string p = db.People.Find(proposalmanager.personId).FullName;
-                if (userSuperAdmin == true)
+                // bool projectUser = usermanager.checkProjectUser(proposalmanager.personId);
+                var p = db.People.Find(proposalmanager.personId).FullName;
+                if (userSuperAdmin)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Super Administrator Admin. Kindly revoke the administrative priviledges first";
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a Super Administrator Admin. Kindly revoke the administrative priviledges first";
                     ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
                     return View("Create");
                 }
-                else if (countrAdmin == true)
+                if (countrAdmin)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Country Manager. Please revoke the priviledges first";
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a Country Manager. Please revoke the priviledges first";
                     ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
                     return View("Create");
                 }
-                else if (indicatorManager == true)
+                if (indicatorManager)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is an Indicator Manager. Please revoke the priviledges first";
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is an Indicator Manager. Please revoke the priviledges first";
                     ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
                     return View("Create");
                 }
-                else if (hqAdmin == true)
+                if (hqAdmin)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a HQ Admin. Please revoke the priviledges first";
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a HQ Admin. Please revoke the priviledges first";
                     ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
                     return View("Create");
                 }
-                else if (managingUnitAdmin == true)
+                if (managingUnitAdmin)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Course Admin. Please revoke the priviledges first";
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a Course Admin. Please revoke the priviledges first";
                     ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
                     return View("Create");
                 }
-                else if (trainingAdmin == true)
+                if (trainingAdmin)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Training Admin. Please revoke the priviledges first";
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a Training Admin. Please revoke the priviledges first";
                     ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
                     return View("Create");
                 }
-                //else if (projectUser == true)
-                //{
-                //    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Project Manager. Please revoke the priviledges first";
-                //    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
-                //    return View("Create");
-                //}
-                else
+                    //else if (projectUser == true)
+                    //{
+                    //    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Project Manager. Please revoke the priviledges first";
+                    //    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
+                    //    return View("Create");
+                    //}
+                var name =
+                    db.ProposalManagers.Where(pr => pr.personId == proposalmanager.personId)
+                        .Select(pr => pr.Persons.FullName)
+                        .FirstOrDefault();
+                if (!String.IsNullOrEmpty(name))
                 {
-                    string name = db.ProposalManagers.Where(pr => pr.personId == proposalmanager.personId).Select(pr => pr.Persons.FullName).FirstOrDefault();
-                    if (!String.IsNullOrEmpty(name))
-                    {
-                        TempData["FailMessage"] = "Failed!! This person [" + name + "] is already a proposal manager";
-                        ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
-                        return View("Create");
-                    }
-                    else
-                    {
-                        proposalmanager.proposalManagerId = Guid.NewGuid();
-                        db.ProposalManagers.Add(proposalmanager);
-                        db.SaveChanges();
-                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalmanager.proposalManagerId);
-                        if (usermanager.checkGuest(proposalmanager.personId) == true)
-                        {
-                            usermanager.deleteFromGuest(proposalmanager.personId);
-                        }
-                        return RedirectToAction("Index");
-                    }
+                    TempData["FailMessage"] = "Failed!! This person [" + name + "] is already a proposal manager";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
+                    return View("Create");
                 }
-                
+                proposalmanager.proposalManagerId = Guid.NewGuid();
+                db.ProposalManagers.Add(proposalmanager);
+                db.SaveChanges();
+                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                    proposalmanager.proposalManagerId);
+                if (usermanager.checkGuest(proposalmanager.personId) == true)
+                {
+                    usermanager.deleteFromGuest(proposalmanager.personId);
+                }
+                return RedirectToAction("Index");
             }
 
             ViewBag.personId = new SelectList(db.People, "personId", "LastName", proposalmanager.personId);
@@ -160,24 +152,20 @@ namespace Aims.Controllers
 
         public ActionResult Edit(Guid id)
         {
-            ProposalManager proposalmanager = db.ProposalManagers.Find(id);
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
+            var proposalmanager = db.ProposalManagers.Find(id);
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name);
             if (proposalmanager == null)
             {
                 return HttpNotFound();
             }
-            if (authorised == true)
+            if (authorised)
             {
-                ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName", proposalmanager.personId);
+                ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName",
+                    proposalmanager.personId);
                 return View(proposalmanager);
             }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
-            
-            
+            TempData["UnAuthorised"] = "You are not Authorised to access this module";
+            return View();
         }
 
         //
@@ -194,67 +182,80 @@ namespace Aims.Controllers
                 bool hqAdmin = usermanager.checkHQAdmin(proposalmanager.personId);
                 bool managingUnitAdmin = usermanager.checkManagementUnitAdmin(proposalmanager.personId);
                 bool trainingAdmin = usermanager.checkTrainingAdmin(proposalmanager.personId);
-              //  bool projectUser = usermanager.checkProjectUser(proposalmanager.personId);
-                string p = db.People.Find(proposalmanager.personId).FullName;
-                if (userSuperAdmin == true)
+                //  bool projectUser = usermanager.checkProjectUser(proposalmanager.personId);
+                var p = db.People.Find(proposalmanager.personId).FullName;
+                if (userSuperAdmin)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Super Administrator Admin. Kindly revoke the administrative priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName", proposalmanager.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a Super Administrator Admin. Kindly revoke the administrative priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName",
+                        proposalmanager.personId);
                     return View("Edit");
                 }
-                else if (countrAdmin == true)
+                if (countrAdmin)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Country Manager. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName", proposalmanager.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a Country Manager. Please revoke the priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName",
+                        proposalmanager.personId);
                     return View("Edit");
                 }
-                else if (indicatorManager == true)
+                if (indicatorManager)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is an Indicator Manager. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName", proposalmanager.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is an Indicator Manager. Please revoke the priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName",
+                        proposalmanager.personId);
                     return View("Edit");
                 }
-                else if (hqAdmin == true)
+                if (hqAdmin)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a HQ Admin. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName", proposalmanager.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a HQ Admin. Please revoke the priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName",
+                        proposalmanager.personId);
                     return View("Edit");
                 }
-                else if (managingUnitAdmin == true)
+                if (managingUnitAdmin)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Course Admin. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName", proposalmanager.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a Course Admin. Please revoke the priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName",
+                        proposalmanager.personId);
                     return View("Edit");
                 }
-                else if (trainingAdmin == true)
+                if (trainingAdmin)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Training Admin. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName", proposalmanager.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p +
+                                              "] is a Training Admin. Please revoke the priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName",
+                        proposalmanager.personId);
                     return View("Edit");
                 }
-                
-                else
+
+                var name =
+                    db.ProposalManagers.Where(
+                        pr =>
+                            pr.personId == proposalmanager.personId &&
+                            pr.proposalManagerId != proposalmanager.proposalManagerId)
+                        .Select(pr => pr.Persons.FullName)
+                        .FirstOrDefault();
+                if (!String.IsNullOrEmpty(name))
                 {
-                    string name = db.ProposalManagers.Where(pr => pr.personId == proposalmanager.personId && pr.proposalManagerId!=proposalmanager.proposalManagerId).Select(pr => pr.Persons.FullName).FirstOrDefault();
-                    if (!String.IsNullOrEmpty(name))
-                    {
-                        TempData["FailMessage"] = "Failed!! This person [" + name + "] is already a proposal manager";
-                        ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName", proposalmanager.personId);
-                        return View("Edit");
-                    }
-                    else
-                    {
-                        db.Entry(proposalmanager).State = EntityState.Modified;
-                        db.SaveChanges();
-                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalmanager.proposalManagerId);
-                        if (usermanager.checkGuest(proposalmanager.personId) == true)
-                        {
-                            usermanager.deleteFromGuest(proposalmanager.personId);
-                        }
-                        return RedirectToAction("Index");
-                    }
+                    TempData["FailMessage"] = "Failed!! This person [" + name + "] is already a proposal manager";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName",
+                        proposalmanager.personId);
+                    return View("Edit");
                 }
-                
+                db.Entry(proposalmanager).State = EntityState.Modified;
+                db.SaveChanges();
+                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                    proposalmanager.proposalManagerId);
+                if (usermanager.checkGuest(proposalmanager.personId) == true)
+                {
+                    usermanager.deleteFromGuest(proposalmanager.personId);
+                }
+                return RedirectToAction("Index");
             }
             ViewBag.personId = new SelectList(db.People, "personId", "LastName", proposalmanager.personId);
             return View(proposalmanager);
@@ -265,22 +266,19 @@ namespace Aims.Controllers
 
         public ActionResult Delete(Guid id)
         {
-            ProposalManager proposalmanager = db.ProposalManagers.Find(id);
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
+            var proposalmanager = db.ProposalManagers.Find(id);
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name);
             if (proposalmanager == null)
             {
                 return HttpNotFound();
             }
-            if (authorised == true)
+            if (authorised)
             {
                 ViewBag.personId = new SelectList(db.People, "personId", "LastName", proposalmanager.personId);
                 return View(proposalmanager);
             }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
+            TempData["UnAuthorised"] = "You are not Authorised to access this module";
+            return View();
         }
 
         //
@@ -289,7 +287,7 @@ namespace Aims.Controllers
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
         {
-            ProposalManager proposalmanager = db.ProposalManagers.Find(id);
+            var proposalmanager = db.ProposalManagers.Find(id);
             db.ProposalManagers.Remove(proposalmanager);
             db.SaveChanges();
             return RedirectToAction("Index");

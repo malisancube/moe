@@ -12,37 +12,38 @@
     <legend>ProjectIndicator</legend>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.Indicators.indicatorName)
+        @Html.DisplayNameFor(model => model.Indicators.indicatorName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Indicators.indicatorName)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.IndicatorTypes.indicatorTypeName)
+        @Html.DisplayNameFor(model => model.IndicatorTypes.indicatorTypeName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.IndicatorTypes.indicatorTypeName)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.Projects.projectShortTitle)
+        @Html.DisplayNameFor(model => model.Projects.projectShortTitle)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Projects.projectShortTitle)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.Aggregators.aggregatorDescription)
+        @Html.DisplayNameFor(model => model.Aggregators.aggregatorDescription)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Aggregators.aggregatorDescription)
     </div>
 </fieldset>
-@using (Html.BeginForm()) {
+@using (Html.BeginForm())
+{
     @Html.AntiForgeryToken()
     <p>
-        <input type="submit" value="Delete" /> |
+        <input type="submit" value="Delete"/> |
         @Html.ActionLink("Back to List", "Index")
     </p>
 }

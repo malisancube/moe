@@ -22,18 +22,19 @@
         <th></th>
     </tr>
 
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelitem=>item.itemName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem=>item.itemNumber)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.statusNumber)
-        </td>
-    </tr>
-}
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelitem => item.itemName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.itemNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.statusNumber)
+            </td>
+        </tr>
+    }
 
 </table>

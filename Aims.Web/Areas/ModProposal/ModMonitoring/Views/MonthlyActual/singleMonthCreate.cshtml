@@ -8,16 +8,15 @@
 <h2>single Month Entry</h2>
 
 <table>
-@foreach (var item in Model.Indicators)
-{ 
-    <tr>
-        <td>@item.indicatorName</td>
-        @foreach (var aggregator in Model.reportTemplateIndicatorAggregator)
-        { 
-            <td>@aggregator.Aggregators.aggregatorDescription</td>
-        }
-    </tr>
-    
-}
-    
-</table>        
+    @foreach (var item in Model.Indicators)
+    {
+        <tr>
+            <td>@item.indicatorName</td>
+            @foreach (var aggregator in Model.reportTemplateIndicatorAggregator)
+            {
+                <td>@aggregator.Aggregators.aggregatorDescription</td>
+            }
+        </tr>
+    }
+
+</table>

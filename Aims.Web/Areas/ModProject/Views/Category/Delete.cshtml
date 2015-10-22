@@ -12,15 +12,16 @@
     <legend>Category</legend>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.categoryName)
+        @Html.DisplayNameFor(model => model.categoryName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.categoryName)
     </div>
 </fieldset>
-@using (Html.BeginForm()) {
+@using (Html.BeginForm())
+{
     <p>
-        <input type="submit" value="Delete" /> |
+        <input type="submit" value="Delete"/> |
         @Html.ActionLink("Back to List", "Index")
     </p>
 }

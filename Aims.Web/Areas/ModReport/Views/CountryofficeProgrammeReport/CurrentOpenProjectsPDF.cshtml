@@ -4,62 +4,70 @@
     ViewBag.Title = "CurrentOpenProjects";
 }
 <style>
-table {
-	color:#666;
-	font-size:small;
-	border:#ccc 1px solid;
-    width:100%;
-}
-.head {
-	border-top:1px solid #fafafa;
-	border-bottom:1px solid #e0e0e0;
+    table {
+        border: #ccc 1px solid;
+        color: #666;
+        font-size: small;
+        width: 100%;
+    }
 
-	background: #000000;
-    color:#ffffff;
-}
-table tr {
-	text-align:left;
-}
-table td {
-	border-top: 1px solid #ffffff;
-	border-bottom:1px solid #e0e0e0;
-	border-left: 1px solid #e0e0e0;
-}
+    .head {
+        background: #000000;
+        border-bottom: 1px solid #e0e0e0;
+
+        border-top: 1px solid #fafafa;
+        color: #ffffff;
+    }
+
+    table tr { text-align: left; }
+
+    table td {
+        border-bottom: 1px solid #e0e0e0;
+        border-left: 1px solid #e0e0e0;
+        border-top: 1px solid #ffffff;
+    }
 </style>
 
 <h2>Current OpenProjects PDF List</h2>
-<div class="panel-body" style="font-size:small">
+<div class="panel-body" style="font-size: small">
     <table>
-            <tr class="head">
-                <td>Count</td>
-                <td>
-                    Project Title
-                </td>
-                <td>Project Manager</td>
-                <td> Strategic Direction</td>
-                <td>Health System Block</td>
-                <td>Implementing Country</td>
-                <td>Start Date</td>
-                <td>End Date</td>
-            </tr>
-        @{int counter=0;}
-        @foreach (var item in Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).OrderBy(f=>f.projectShortTitle) )
-        { 
+        <tr class="head">
+            <td>Count</td>
+            <td>
+                Project Title
+            </td>
+            <td>Project Manager</td>
+            <td> Strategic Direction</td>
+            <td>Health System Block</td>
+            <td>Implementing Country</td>
+            <td>Start Date</td>
+            <td>End Date</td>
+        </tr>
+        @{ var counter = 0; }
+        @foreach (var item in Model.openProjects(Model.financialYear.fincancialYearId, Model.amrefOffice.amrefOfficeId).OrderBy(f => f.projectShortTitle))
+        {
             <tr>
-                <td>@{counter += 1;}@counter</td>
+                <td>@{ counter += 1; }@counter</td>
                 <td>@item.projectShortTitle</td>
-                <td><a href="mailto:@item.managerEmail" style="color:blue"> @item.Persons.FullName</a></td>
-                <td><table>
-                    @foreach (var sd in Model.projectStrategicDirections(item.Id).OrderBy(s => s.strategicDirectionName))
-                    { 
-                    <tr><td>@sd.strategicDirectionName</td></tr>
-                    }</table>
+                <td>
+                    <a href="mailto:@item.managerEmail" style="color: blue"> @item.Persons.FullName</a>
+                </td>
+                <td>
+                    <table>
+                        @foreach (var sd in Model.projectStrategicDirections(item.Id).OrderBy(s => s.strategicDirectionName))
+                        {
+                            <tr>
+                                <td>@sd.strategicDirectionName</td>
+                            </tr>
+                        }</table>
                 </td>
                 <td>
                     <table>
                         @foreach (var hsb in Model.projectHealthsystemBlocks(item.Id).OrderBy(h => h.healthSystemBlockName))
-                        { 
-                        <tr><td>@hsb.healthSystemBlockName</td></tr>
+                        {
+                            <tr>
+                                <td>@hsb.healthSystemBlockName</td>
+                            </tr>
                         }
                     </table>
                 </td>
@@ -67,12 +75,12 @@ table td {
                     <table>
 
                         @foreach (var office in Model.projectImplementingOffices(item.Id).OrderBy(f => f.amrefOfficeName))
-                        { 
-                        <tr>
-                            <td>@office.amrefOfficeName</td>
-                        </tr>
-                        } 
-                   </table>
+                        {
+                            <tr>
+                                <td>@office.amrefOfficeName</td>
+                            </tr>
+                        }
+                    </table>
                 </td>
                 <td>@item.startDate.ToShortDateString()</td>
                 <td>@item.endDate.ToShortDateString()</td>

@@ -23,22 +23,23 @@
         <th></th>
     </tr>
 
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelitem=>item.itemName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem=>item.itemNumber)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.statusNumber)
-        </td>
-    </tr>
-}
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelitem => item.itemName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.itemNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.statusNumber)
+            </td>
+        </tr>
+    }
 </table>
 
-    @*<input type="button" id="btnExport" value="Export" class="btn btn-primary" />
+@*<input type="button" id="btnExport" value="Export" class="btn btn-primary" />
 
 <script>
   $(document).ready(function () {
@@ -51,13 +52,17 @@
 });
 </script>*@
 
-    @using (Html.BeginForm("exportImplementingOffices", "ProjectReport", FormMethod.Post, new { enctype = "multipart/form-data" }))
-         {
-        <table>
-         <tr><td></td><td><input  type="submit" name="Export" id="Export" value="Export"/></td></tr>
-        
-        </table>
-         }
+@using (Html.BeginForm("exportImplementingOffices", "ProjectReport", FormMethod.Post, new {enctype = "multipart/form-data"}))
+{
+    <table>
+        <tr>
+            <td></td><td>
+                <input type="submit" name="Export" id="Export" value="Export"/>
+            </td>
+        </tr>
+
+    </table>
+}
 
 
 @*<script src="http://code.jquery.com/jquery-1.9.1.js"></script>

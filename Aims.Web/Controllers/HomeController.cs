@@ -1,36 +1,32 @@
-﻿using System;
-using System.Collections.Generic;
-//using System.IdentityModel.Services;
+﻿//using System.IdentityModel.Services;
 //using System.IdentityModel.Services.Configuration;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using System.Configuration;
-using System.Security.Claims;
-using Aims.ViewModel;
-using Aims.Models;
-using Aims.Areas.ModProject.Models;
-using Aims.Areas.ModAmrefOffice.Models;
-using Aims.Areas.ModReport.ViewModels;
-using DotNet.Highcharts;
-using DotNet.Highcharts.Enums;
-using DotNet.Highcharts.Options;
-using DotNet.Highcharts.Helpers;
-using Rotativa;
+
 //using System.Data.Services.Client;
 //using Microsoft.WindowsAzure.ActiveDirectory;
 //using Microsoft.WindowsAzure.ActiveDirectory.GraphHelper;
 
 namespace Aims.Web.Controllers
 {
-    using Aims.Core;
+    using System;
+    using System.Drawing;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Areas.ModProject.Models;
+    using Aims.Areas.ModReport.ViewModels;
+    using Core;
+    using DotNet.Highcharts;
+    using DotNet.Highcharts.Enums;
+    using DotNet.Highcharts.Helpers;
+    using DotNet.Highcharts.Options;
+    using Models;
+    using ViewModel;
 
     public class HomeController : Controller
     {
         private readonly IEntityRepository<Project> _projectRepository;
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
 
-        public HomeController(IEntityRepository<Project> projectRepository )
+        public HomeController(IEntityRepository<Project> projectRepository)
         {
             _projectRepository = projectRepository;
         }
@@ -39,227 +35,234 @@ namespace Aims.Web.Controllers
         {
             //Utility t = new Utility();
             //t.createFolder("Projects","Test Folder");
-            UserManager usermanager = new UserManager();
-            String logInName = HttpContext.User.Identity.Name.ToString();
+            var usermanager = new UserManager();
+            var logInName = HttpContext.User.Identity.Name;
             Guid personId = usermanager.getPersonIdFromUserName(logInName);
-        
 
-                // ViewBag.Message = "It seems that this is the first time you are visiting AIMS";
-                if (usermanager.checkUserGuest(logInName))
-                {
-                    Person person = usermanager.createPersonFromLogin(logInName);
-                    ViewBag.fullNames = person.FullName;
-                    ViewBag.emailAddress = person.emailAddress;
-                    ViewBag.userGroupId = new SelectList(db.UserGroup, "userGroupId", "groupName");
-                    ViewBag.amrefOfficeId = new SelectList(db.ProjectImplementingOffices.Select(p => p.AmrefOffices).Where(a => a.amrefOfficeStatus == true).OrderBy(a => a.amrefOfficeName).Distinct(), "amrefOfficeId", "amrefOfficeName");
-            
-                    ViewBag.projects = db.Projects.ToList();
-                    ViewBag.Message = "You are a guest";
-                    ViewBag.User = "Guest";
-                }
-                ProgrammeReport pr = new ProgrammeReport();
-                pr.projectBySDCount = pr.getProjectSDCount().OrderBy(s=>s.itemName).ToList();
-                pr.projectByHSBCount = pr.getProjectHSBCount().OrderBy(b => b.itemName).ToList();
-                pr.CountryOfficeProjectCount = pr.getCountryOfficeProjectCount().OrderBy(c => c.itemName).ToList();
-                pr.SupportOfficeProjectCount = pr.getSupportOfficeProjectCount().OrderBy(s => s.itemName).ToList();
-               
+
+            // ViewBag.Message = "It seems that this is the first time you are visiting AIMS";
+            if (usermanager.checkUserGuest(logInName))
+            {
+                Person person = usermanager.createPersonFromLogin(logInName);
+                ViewBag.fullNames = person.FullName;
+                ViewBag.emailAddress = person.emailAddress;
+                ViewBag.userGroupId = new SelectList(db.UserGroup, "userGroupId", "groupName");
+                ViewBag.amrefOfficeId =
+                    new SelectList(
+                        db.ProjectImplementingOffices.Select(p => p.AmrefOffices)
+                            .Where(a => a.amrefOfficeStatus)
+                            .OrderBy(a => a.amrefOfficeName)
+                            .Distinct(), "amrefOfficeId", "amrefOfficeName");
+
+                ViewBag.projects = db.Projects.ToList();
+                ViewBag.Message = "You are a guest";
+                ViewBag.User = "Guest";
+            }
+            var pr = new ProgrammeReport();
+            pr.projectBySDCount = pr.getProjectSDCount().OrderBy(s => s.itemName).ToList();
+            pr.projectByHSBCount = pr.getProjectHSBCount().OrderBy(b => b.itemName).ToList();
+            pr.CountryOfficeProjectCount = pr.getCountryOfficeProjectCount().OrderBy(c => c.itemName).ToList();
+            pr.SupportOfficeProjectCount = pr.getSupportOfficeProjectCount().OrderBy(s => s.itemName).ToList();
+
             //modify data type to make it of array type
-                var xDataMonths = pr.projectBySDCount.Select(i => i.itemName).ToArray();
-                var yDataCounts = pr.projectBySDCount.Select(i => new object[] { i.itemNumber }).ToArray();
+            var xDataMonths = pr.projectBySDCount.Select(i => i.itemName).ToArray();
+            var yDataCounts = pr.projectBySDCount.Select(i => new object[] {i.itemNumber}).ToArray();
 
-                //instanciate an object of the Highcharts type
-                pr.projectBySdCharts = new Highcharts("sdchart")
-                    //define the type of chart 
-                            .SetLegend(new Legend { Enabled = false })
+            //instanciate an object of the Highcharts type
+            pr.projectBySdCharts = new Highcharts("sdchart")
+                //define the type of chart 
+                .SetLegend(new Legend {Enabled = false})
+                .InitChart(new Chart {DefaultSeriesType = ChartTypes.Bar})
 
-                            .InitChart(new Chart { DefaultSeriesType = ChartTypes.Bar })
+                //overall Title of the chart 
+                .SetTitle(new Title {Text = "Project Distribution by Strategic Direction"})
+                //small label below the main Title
+                .SetSubtitle(new Subtitle {Text = "Strategic Direction"})
+                //load the X values
+                .SetXAxis(new XAxis {Categories = xDataMonths})
 
-                    //overall Title of the chart 
-                            .SetTitle(new Title { Text = "Project Distribution by Strategic Direction" })
-                    //small label below the main Title
-                            .SetSubtitle(new Subtitle { Text = "Strategic Direction" })
-                    //load the X values
-                            .SetXAxis(new XAxis { Categories = xDataMonths })
-
-                    //set the Y title
-                            .SetYAxis(new YAxis { Title = new YAxisTitle { Text = "Number of Projects" } })
-                            .SetTooltip(new Tooltip
-                            {
-                                Enabled = true,
-                                Formatter = @"function() { return '<b>'+ this.series.name +'</b><br/>'+ this.x +': '+ this.y; }"
-                            })
-                            .SetPlotOptions(new PlotOptions
-                            {
-                                Line = new PlotOptionsLine
-                                {
-                                    DataLabels = new PlotOptionsLineDataLabels
-                                    {
-                                        Enabled = true,
-                                        Rotation = -90,
-                                    },
-                                    EnableMouseTracking = false
-                                    
-                                }
-                            })
-                    //load the Y values 
-                            .SetSeries(new[]
+                //set the Y title
+                .SetYAxis(new YAxis {Title = new YAxisTitle {Text = "Number of Projects"}})
+                .SetTooltip(new Tooltip
+                {
+                    Enabled = true,
+                    Formatter = @"function() { return '<b>'+ this.series.name +'</b><br/>'+ this.x +': '+ this.y; }"
+                })
+                .SetPlotOptions(new PlotOptions
+                {
+                    Line = new PlotOptionsLine
                     {
-                        new Series {Name = "Projects", Data = new Data(yDataCounts),Color = System.Drawing.Color.Red},
-                            //you can add more y data to create a second line
-                            // new Series { Name = "Other Name", Data = new Data(OtherData) }
-                    });
+                        DataLabels = new PlotOptionsLineDataLabels
+                        {
+                            Enabled = true,
+                            Rotation = -90
+                        },
+                        EnableMouseTracking = false
+                    }
+                })
+                //load the Y values 
+                .SetSeries(new[]
+                {
+                    new Series {Name = "Projects", Data = new Data(yDataCounts), Color = Color.Red}
+                    //you can add more y data to create a second line
+                    // new Series { Name = "Other Name", Data = new Data(OtherData) }
+                });
 
 
+            var xHsb = pr.projectByHSBCount.Select(i => i.itemName).ToArray();
+            var yhsbCounts = pr.projectByHSBCount.Select(i => new object[] {i.itemNumber}).ToArray();
 
-
-                var xHsb = pr.projectByHSBCount.Select(i => i.itemName).ToArray();
-                var yhsbCounts = pr.projectByHSBCount.Select(i => new object[] { i.itemNumber }).ToArray();
-
-                //instanciate an object of the Highcharts type
-                pr.projectByHSBCharts = new Highcharts("hsbchart")
-                    //define the type of chart 
-                            .InitChart(new Chart { DefaultSeriesType = ChartTypes.Bar })
-                    //overall Title of the chart 
-                            .SetTitle(new Title { Text = "Project Distribution by Health System Blocks" })
-                    //small label below the main Title
-                            .SetSubtitle(new Subtitle { Text = "Health System Block" })
-                    //load the X values
-                            .SetXAxis(new XAxis { Categories = xHsb })
-                    //set the Y title
-                            .SetYAxis(new YAxis { Title = new YAxisTitle { Text = "Number of Projects" } })
-                            .SetTooltip(new Tooltip
-                            {
-                                Enabled = true,
-                                Formatter = @"function() { return '<b>'+ this.series.name +'</b><br/>'+ this.x +': '+ this.y; }"
-                            })
-                            .SetPlotOptions(new PlotOptions
-                            {
-                                Line = new PlotOptionsLine
-                                {
-                                    DataLabels = new PlotOptionsLineDataLabels
-                                    {
-                                        Enabled = true
-                                    },
-                                    EnableMouseTracking = false
-                                }
-                            })
-                    //load the Y values 
-                            .SetSeries(new[]
+            //instanciate an object of the Highcharts type
+            pr.projectByHSBCharts = new Highcharts("hsbchart")
+                //define the type of chart 
+                .InitChart(new Chart {DefaultSeriesType = ChartTypes.Bar})
+                //overall Title of the chart 
+                .SetTitle(new Title {Text = "Project Distribution by Health System Blocks"})
+                //small label below the main Title
+                .SetSubtitle(new Subtitle {Text = "Health System Block"})
+                //load the X values
+                .SetXAxis(new XAxis {Categories = xHsb})
+                //set the Y title
+                .SetYAxis(new YAxis {Title = new YAxisTitle {Text = "Number of Projects"}})
+                .SetTooltip(new Tooltip
+                {
+                    Enabled = true,
+                    Formatter = @"function() { return '<b>'+ this.series.name +'</b><br/>'+ this.x +': '+ this.y; }"
+                })
+                .SetPlotOptions(new PlotOptions
+                {
+                    Line = new PlotOptionsLine
                     {
-                        new Series {Name = "Projects", Data = new Data(yhsbCounts),Color = System.Drawing.Color.Red},
-                            //you can add more y data to create a second line
-                            // new Series { Name = "Other Name", Data = new Data(OtherData) }
-                    });
-
-
+                        DataLabels = new PlotOptionsLineDataLabels
+                        {
+                            Enabled = true
+                        },
+                        EnableMouseTracking = false
+                    }
+                })
+                //load the Y values 
+                .SetSeries(new[]
+                {
+                    new Series {Name = "Projects", Data = new Data(yhsbCounts), Color = Color.Red}
+                    //you can add more y data to create a second line
+                    // new Series { Name = "Other Name", Data = new Data(OtherData) }
+                });
 
 
             //Country office project count
-                var xCO= pr.CountryOfficeProjectCount.Select(i => i.itemName).ToArray();
-                var yCOCounts = pr.CountryOfficeProjectCount.Select(i => new object[] { i.itemNumber }).ToArray();
+            var xCO = pr.CountryOfficeProjectCount.Select(i => i.itemName).ToArray();
+            var yCOCounts = pr.CountryOfficeProjectCount.Select(i => new object[] {i.itemNumber}).ToArray();
 
-                //instanciate an object of the Highcharts type
-                pr.CountryOfficeProjectCountChart = new Highcharts("COchart")
-                    //define the type of chart 
-                            .InitChart(new Chart { DefaultSeriesType = ChartTypes.Column})
-                    //overall Title of the chart 
-                            .SetTitle(new Title { Text = "Project Distribution by Country Office" })
-                    //small label below the main Title
-                            .SetSubtitle(new Subtitle { Text = "Country Office" })
-                    //load the X values
-                            .SetXAxis(new XAxis { Categories = xCO })
-                    //set the Y title
-                            .SetYAxis(new YAxis { Title = new YAxisTitle { Text = "Number of Projects" } })
-                            .SetTooltip(new Tooltip
-                            {
-                                Enabled = true,
-                                Formatter = @"function() { return '<b>'+ this.series.name +'</b><br/>'+ this.x +': '+ this.y; }"
-                            })
-                            .SetPlotOptions(new PlotOptions
-                            {
-                                Line = new PlotOptionsLine
-                                {
-                                    DataLabels = new PlotOptionsLineDataLabels
-                                    {
-                                        Enabled = true
-                                    },
-                                    EnableMouseTracking = true
-                                }
-                            })
-                    //load the Y values 
-                            .SetSeries(new[]
+            //instanciate an object of the Highcharts type
+            pr.CountryOfficeProjectCountChart = new Highcharts("COchart")
+                //define the type of chart 
+                .InitChart(new Chart {DefaultSeriesType = ChartTypes.Column})
+                //overall Title of the chart 
+                .SetTitle(new Title {Text = "Project Distribution by Country Office"})
+                //small label below the main Title
+                .SetSubtitle(new Subtitle {Text = "Country Office"})
+                //load the X values
+                .SetXAxis(new XAxis {Categories = xCO})
+                //set the Y title
+                .SetYAxis(new YAxis {Title = new YAxisTitle {Text = "Number of Projects"}})
+                .SetTooltip(new Tooltip
+                {
+                    Enabled = true,
+                    Formatter = @"function() { return '<b>'+ this.series.name +'</b><br/>'+ this.x +': '+ this.y; }"
+                })
+                .SetPlotOptions(new PlotOptions
+                {
+                    Line = new PlotOptionsLine
                     {
-                        new Series {Name = "Projects", Data = new Data(yCOCounts),Color = System.Drawing.Color.Red},
-                            //you can add more y data to create a second line
-                            // new Series { Name = "Other Name", Data = new Data(OtherData) }
-                    });
+                        DataLabels = new PlotOptionsLineDataLabels
+                        {
+                            Enabled = true
+                        },
+                        EnableMouseTracking = true
+                    }
+                })
+                //load the Y values 
+                .SetSeries(new[]
+                {
+                    new Series {Name = "Projects", Data = new Data(yCOCounts), Color = Color.Red}
+                    //you can add more y data to create a second line
+                    // new Series { Name = "Other Name", Data = new Data(OtherData) }
+                });
 
 
-                //Supporting office project count
-                var xSO = pr.SupportOfficeProjectCount.Select(i => i.itemName).ToArray();
-                var ySOCounts = pr.SupportOfficeProjectCount.Select(i => new object[] { i.itemNumber }).ToArray();
+            //Supporting office project count
+            var xSO = pr.SupportOfficeProjectCount.Select(i => i.itemName).ToArray();
+            var ySOCounts = pr.SupportOfficeProjectCount.Select(i => new object[] {i.itemNumber}).ToArray();
 
-                //instanciate an object of the Highcharts type
-                pr.SupportOfficeProjectCountChart = new Highcharts("SOchart")
-                    //define the type of chart 
-                            .InitChart(new Chart { DefaultSeriesType = ChartTypes.Column })
-                    //overall Title of the chart 
-                            .SetTitle(new Title { Text = "Project Distribution by Supporting Office" })
-                    //small label below the main Title
-                            .SetSubtitle(new Subtitle { Text = "Supporting Office" })
-                    //load the X values
-                            .SetXAxis(new XAxis { Categories = xSO })
-                    //set the Y title
-                            .SetYAxis(new YAxis { Title = new YAxisTitle { Text = "Number of Projects" } })
-                            .SetTooltip(new Tooltip
-                            {
-                                Enabled = true,
-                                Formatter = @"function() { return '<b>'+ this.series.name +'</b><br/>'+ this.x +': '+ this.y; }"
-                            })
-                            .SetPlotOptions(new PlotOptions
-                            {
-                                Line = new PlotOptionsLine
-                                {
-                                    DataLabels = new PlotOptionsLineDataLabels
-                                    {
-                                        Enabled = true
-                                    },
-                                    EnableMouseTracking = true
-                                }
-                            })
-                    //load the Y values 
-                            .SetSeries(new[]
+            //instanciate an object of the Highcharts type
+            pr.SupportOfficeProjectCountChart = new Highcharts("SOchart")
+                //define the type of chart 
+                .InitChart(new Chart {DefaultSeriesType = ChartTypes.Column})
+                //overall Title of the chart 
+                .SetTitle(new Title {Text = "Project Distribution by Supporting Office"})
+                //small label below the main Title
+                .SetSubtitle(new Subtitle {Text = "Supporting Office"})
+                //load the X values
+                .SetXAxis(new XAxis {Categories = xSO})
+                //set the Y title
+                .SetYAxis(new YAxis {Title = new YAxisTitle {Text = "Number of Projects"}})
+                .SetTooltip(new Tooltip
+                {
+                    Enabled = true,
+                    Formatter = @"function() { return '<b>'+ this.series.name +'</b><br/>'+ this.x +': '+ this.y; }"
+                })
+                .SetPlotOptions(new PlotOptions
+                {
+                    Line = new PlotOptionsLine
                     {
-                        new Series {Name = "Projects", Data = new Data(ySOCounts),Color = System.Drawing.Color.Red},
-                            //you can add more y data to create a second line
-                            // new Series { Name = "Other Name", Data = new Data(OtherData) }
-                    });
+                        DataLabels = new PlotOptionsLineDataLabels
+                        {
+                            Enabled = true
+                        },
+                        EnableMouseTracking = true
+                    }
+                })
+                //load the Y values 
+                .SetSeries(new[]
+                {
+                    new Series {Name = "Projects", Data = new Data(ySOCounts), Color = Color.Red}
+                    //you can add more y data to create a second line
+                    // new Series { Name = "Other Name", Data = new Data(OtherData) }
+                });
 
-
-               
 
             return View(pr);
         }
 
         public JsonResult GetProjectsByCountry(Guid amrefOfficeId)
         {
-            List<Project> projects = (from pi in db.ProjectImplementingOffices where pi.amrefOfficeId == amrefOfficeId select pi.Projects).ToList();
-            var projectData = projects.Select(p => new SelectListItem { Text = p.projectLongTitle.ToString(), Value = p.Id.ToString() });
+            var projects =
+                (from pi in db.ProjectImplementingOffices where pi.amrefOfficeId == amrefOfficeId select pi.Projects)
+                    .ToList();
+            var projectData =
+                projects.Select(p => new SelectListItem {Text = p.projectLongTitle.ToString(), Value = p.Id.ToString()});
             return Json(projectData, JsonRequestBehavior.AllowGet);
         }
 
         public ActionResult ProjectAdmin()
         {
-
             return View();
         }
 
         public JsonResult GetAmrefOffices()
         {
             var offices = db.AmrefOffices.ToList();
-            var officeData = offices.Select(office => new SelectListItem { Text = office.amrefOfficeName.ToString(), Value = office.amrefOfficeId.ToString() });
+            var officeData =
+                offices.Select(
+                    office =>
+                        new SelectListItem
+                        {
+                            Text = office.amrefOfficeName.ToString(),
+                            Value = office.amrefOfficeId.ToString()
+                        });
             return Json(officeData, JsonRequestBehavior.AllowGet);
         }
+
         public ActionResult About()
         {
             ViewBag.Message = "Your app description page.";
@@ -273,6 +276,7 @@ namespace Aims.Web.Controllers
 
             return View();
         }
+
         public void SignOut()
         {
             //WsFederationConfiguration fc =
@@ -288,6 +292,5 @@ namespace Aims.Web.Controllers
             //FederatedAuthentication.SessionAuthenticationModule.SignOut();
             //Response.Redirect(soMessage.WriteQueryString());
         }
-
     }
 }

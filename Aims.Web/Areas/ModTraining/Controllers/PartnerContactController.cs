@@ -1,18 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.Models;
-using Aims.Models;
-
-namespace Aims.Areas.ModTraining.Controllers
+﻿namespace Aims.Areas.ModTraining.Controllers
 {
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
+
     public class PartnerContactController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
 
         //
         // GET: /ModTraining/PartnerContact/
@@ -28,7 +25,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ActionResult Details(Guid id)
         {
-            PartnerContact partnercontact = db.PartnerContacts.Find(id);
+            var partnercontact = db.PartnerContacts.Find(id);
             if (partnercontact == null)
             {
                 return HttpNotFound();
@@ -57,11 +54,12 @@ namespace Aims.Areas.ModTraining.Controllers
                 partnercontact.partnerContactId = Guid.NewGuid();
                 db.PartnerContacts.Add(partnercontact);
                 db.SaveChanges();
-                return RedirectToAction("Edit", "PartnerDetail", new { partnerId=partnercontact.partnerId});
+                return RedirectToAction("Edit", "PartnerDetail", new {partnercontact.partnerId});
             }
 
             ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName", partnercontact.partnerId);
-            ViewBag.contactTypeId = new SelectList(db.ContactTypes, "contactTypeId", "contactTypeName", partnercontact.contactTypeId);
+            ViewBag.contactTypeId = new SelectList(db.ContactTypes, "contactTypeId", "contactTypeName",
+                partnercontact.contactTypeId);
             return View(partnercontact);
         }
 
@@ -70,13 +68,14 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ActionResult Edit(Guid id)
         {
-            PartnerContact partnercontact = db.PartnerContacts.Find(id);
+            var partnercontact = db.PartnerContacts.Find(id);
             if (partnercontact == null)
             {
                 return HttpNotFound();
             }
             ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName", partnercontact.partnerId);
-            ViewBag.contactTypeId = new SelectList(db.ContactTypes, "contactTypeId", "contactTypeName", partnercontact.contactTypeId);
+            ViewBag.contactTypeId = new SelectList(db.ContactTypes, "contactTypeId", "contactTypeName",
+                partnercontact.contactTypeId);
             return View(partnercontact);
         }
 
@@ -90,10 +89,11 @@ namespace Aims.Areas.ModTraining.Controllers
             {
                 db.Entry(partnercontact).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Edit", "PartnerDetail", new { partnerId = partnercontact.partnerId });
+                return RedirectToAction("Edit", "PartnerDetail", new {partnercontact.partnerId});
             }
             ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName", partnercontact.partnerId);
-            ViewBag.contactTypeId = new SelectList(db.ContactTypes, "contactTypeId", "contactTypeName", partnercontact.contactTypeId);
+            ViewBag.contactTypeId = new SelectList(db.ContactTypes, "contactTypeId", "contactTypeName",
+                partnercontact.contactTypeId);
             return View(partnercontact);
         }
 
@@ -102,7 +102,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ActionResult Delete(Guid id)
         {
-            PartnerContact partnercontact = db.PartnerContacts.Find(id);
+            var partnercontact = db.PartnerContacts.Find(id);
             if (partnercontact == null)
             {
                 return HttpNotFound();
@@ -116,10 +116,10 @@ namespace Aims.Areas.ModTraining.Controllers
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
         {
-            PartnerContact partnercontact = db.PartnerContacts.Find(id);
+            var partnercontact = db.PartnerContacts.Find(id);
             db.PartnerContacts.Remove(partnercontact);
             db.SaveChanges();
-            return RedirectToAction("Edit", "PartnerDetail", new { partnerId = partnercontact.partnerId });
+            return RedirectToAction("Edit", "PartnerDetail", new {partnercontact.partnerId});
         }
 
         protected override void Dispose(bool disposing)

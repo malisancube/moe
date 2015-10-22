@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-using Aims.Areas.ModLocation.Models;
-using Aims.Models;
-using System.ComponentModel.DataAnnotations.Schema;
-namespace Aims.Areas.ModProject.Models
+usiusing System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using Aims.Models;
+    using ModLocation.Models;mespace Aims.Areas.ModProject.Models
 {
     public class ProjectCountry
     {

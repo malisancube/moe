@@ -4,19 +4,19 @@
 <head>
     <title>@ViewBag.Title</title>
     @{
-    
-    Layout = "~/Views/Shared/_Layout.cshtml";
+
+        Layout = "~/Views/Shared/_Layout.cshtml";
     }
 </head>
 <body>
-    <div>
+<div>
 
-      
-@section  moduleItem{@Html.ActionLink("Training Main Page", "../Home/Index") |@Html.ActionLink("Student", "../Student/Index") |@Html.ActionLink("Course", "../Course/Index") |@Html.ActionLink("Fees", "../FeeItem/Index") |@Html.ActionLink("Exams", "../Exam/Index")|@Html.ActionLink("Tutor", "../Tutor/Index")|@Html.ActionLink("Partners", "../Partner/Index")|@Html.ActionLink("Sponsors", "../Sponsor/Index") 
+
+    @section moduleItem{@Html.ActionLink("Training Main Page", "../Home/Index") |@Html.ActionLink("Student", "../Student/Index") |@Html.ActionLink("Course", "../Course/Index") |@Html.ActionLink("Fees", "../FeeItem/Index") |@Html.ActionLink("Exams", "../Exam/Index")|@Html.ActionLink("Tutor", "../Tutor/Index")|@Html.ActionLink("Partners", "../Partner/Index")|@Html.ActionLink("Sponsors", "../Sponsor/Index")
     }
 
-        
-        @RenderBody()
-    </div>
+
+    @RenderBody()
+</div>
 </body>
 </html>

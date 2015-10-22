@@ -21,20 +21,21 @@
         <th></th>
     </tr>
 
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Disaggregators.disaggregatorDescription)
-        </td>
-        <td>
-            @Html.ActionLink("Edit", "Edit", new { id=item.indicatorDisaggregatorId }) |
-            @Html.ActionLink("Details", "Details", new { id=item.indicatorDisaggregatorId }) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.indicatorDisaggregatorId })
-        </td>
-    </tr>
-}
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Disaggregators.disaggregatorDescription)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new {id = item.indicatorDisaggregatorId}) |
+                @Html.ActionLink("Details", "Details", new {id = item.indicatorDisaggregatorId}) |
+                @Html.ActionLink("Delete", "Delete", new {id = item.indicatorDisaggregatorId})
+            </td>
+        </tr>
+    }
 
 </table>

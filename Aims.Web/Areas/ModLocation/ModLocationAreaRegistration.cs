@@ -1,15 +1,12 @@
-﻿using System.Web.Mvc;
-
-namespace Aims.Web.Areas.ModLocation
+﻿namespace Aims.Web.Areas.ModLocation
 {
+    using System.Web.Mvc;
+
     public class ModLocationAreaRegistration : AreaRegistration
     {
         public override string AreaName
         {
-            get
-            {
-                return "ModLocation";
-            }
+            get { return "ModLocation"; }
         }
 
         public override void RegisterArea(AreaRegistrationContext context)
@@ -17,9 +14,9 @@ namespace Aims.Web.Areas.ModLocation
             context.MapRoute(
                 "ModLocation_default",
                 "ModLocation/{controller}/{action}/{id}",
-                new { controller = "Home", action = "Index", id = UrlParameter.Optional },
-                new[] { "Aims.Areas.ModLocation.Controllers" }
-            );
+                new {controller = "Home", action = "Index", id = UrlParameter.Optional},
+                new[] {"Aims.Areas.ModLocation.Controllers"}
+                );
         }
     }
 }

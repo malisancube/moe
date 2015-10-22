@@ -1,10 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Areas.ModMonitoring.Models
+﻿namespace Aims.Areas.ModMonitoring.Models
 {
+    using System;
+
     public class ResultFrameworkActivity
     {
         public Guid resultFrameworkActivityId { get; set; }

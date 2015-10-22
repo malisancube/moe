@@ -11,27 +11,27 @@
     <legend>PartnerAttribute</legend>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.Partners.partnerName)
+        @Html.DisplayNameFor(model => model.Partners.partnerName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Partners.partnerName)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.PartnerAttributeTypes.attributeName)
+        @Html.DisplayNameFor(model => model.PartnerAttributeTypes.attributeName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.PartnerAttributeTypes.attributeName)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.attributeValue)
+        @Html.DisplayNameFor(model => model.attributeValue)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.attributeValue)
     </div>
 </fieldset>
 <p>
-    @Html.ActionLink("Edit", "Edit", new { id=Model.partnerAttributeId }) |
+    @Html.ActionLink("Edit", "Edit", new {id = Model.partnerAttributeId}) |
     @Html.ActionLink("Back to List", "Index")
 </p>

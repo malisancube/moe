@@ -1,25 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.ViewModels;
-using Aims.Models;
-using Aims.Areas.ModTraining.Models;
-using System.Data;
-using System.Data.Entity;
-
-namespace Aims.Areas.ModTraining.Controllers
+﻿namespace Aims.Areas.ModTraining.Controllers
 {
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using ViewModels;
+
     public class StudentDetailController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
         //
         // GET: /Training/StudentDetail/
 
         public ActionResult Index(Guid studentId)
         {
-            StudentDetail sd = new StudentDetail();
+            var sd = new StudentDetail();
             sd.student = sd.getStudentById(studentId);
             sd.studentAttributes = sd.getStudentAttributeById(studentId);
             sd.studentCourseAdmissions = sd.getStudentCourseAdmissionById(studentId);
@@ -27,7 +23,7 @@ namespace Aims.Areas.ModTraining.Controllers
             sd.studentContacts = sd.getStudentContactsById(studentId);
             //sd.courseUnitRegistations = sd.getUnitRegistrationById(studentId);
 
-           
+
             return View(sd);
         }
 
@@ -45,7 +41,7 @@ namespace Aims.Areas.ModTraining.Controllers
         public ActionResult Create()
         {
             return View();
-        } 
+        }
 
         //
         // POST: /Training/StudentDetail/Create
@@ -64,24 +60,31 @@ namespace Aims.Areas.ModTraining.Controllers
                 return View();
             }
         }
-        
+
         //
         // GET: /Training/StudentDetail/Edit/5
- 
+
         public ActionResult Edit(Guid studentId)
         {
-            StudentDetail sd = new StudentDetail();
+            var sd = new StudentDetail();
             sd.student = sd.getStudentById(studentId);
             sd.studentAttributes = sd.getStudentAttributeById(studentId);
             sd.studentCourseAdmissions = sd.getStudentCourseAdmissionById(studentId);
             sd.studentCertificates = sd.getCertificateById(studentId);
-           // sd.courseUnitRegistations = sd.getUnitRegistrationById(studentId);
+            // sd.courseUnitRegistations = sd.getUnitRegistrationById(studentId);
             sd.studentAttributeTypes = sd.getStudentAttributeType();
             sd.studentContacts = sd.getStudentContactsById(studentId);
-            ViewBag.studentAttributeTypeId = new SelectList(db.StudentAttributeTypes, "studentAttributeTypeId", "attributeName");
-            ViewBag.studentContactTypeId = new SelectList(db.StudentContactTypes, "studentContactTypeId", "studentContactTypeName");
-            ViewBag.courseIntakeId = new SelectList(db.CourseIntakes.Where(ci => ci.closed != true || ci.endDate < DateTime.Now), "courseIntakeId", "courseIntakeName");
-            ViewBag.courseAdmissions = new SelectList(db.StudentCourseAdmissions.Where(sc => sc.studentId == studentId && sc.courseComplete == true).Select(sc => sc.CourseIntakes.Courses), "courseId", "courseName");
+            ViewBag.studentAttributeTypeId = new SelectList(db.StudentAttributeTypes, "studentAttributeTypeId",
+                "attributeName");
+            ViewBag.studentContactTypeId = new SelectList(db.StudentContactTypes, "studentContactTypeId",
+                "studentContactTypeName");
+            ViewBag.courseIntakeId =
+                new SelectList(db.CourseIntakes.Where(ci => ci.closed != true || ci.endDate < DateTime.Now),
+                    "courseIntakeId", "courseIntakeName");
+            ViewBag.courseAdmissions =
+                new SelectList(
+                    db.StudentCourseAdmissions.Where(sc => sc.studentId == studentId && sc.courseComplete)
+                        .Select(sc => sc.CourseIntakes.Courses), "courseId", "courseName");
             ViewBag.contactTypeId = new SelectList(db.ContactTypes, "contactTypeId", "contactTypeName");
             foreach (var item in sd.studentCourseAdmissions)
             {
@@ -89,24 +92,23 @@ namespace Aims.Areas.ModTraining.Controllers
                 {
                     CourseCompleted(item.studentCourseAdmissionId);
                 }
-                
             }
             return View(sd);
         }
 
         public void CourseCompleted(Guid studentCourseAdmissionId)
         {
-            StudentCourseAdmission sca = db.StudentCourseAdmissions.Find(studentCourseAdmissionId);
-            int a = db.CourseUnits.Where(cu => cu.courseId == sca.CourseIntakes.courseId).Count();
-            int b = db.CourseUnitRegistrations.Where(cu => cu.admissionNo == sca.admissionNo && cu.unitComplete==true).Count();
+            var sca = db.StudentCourseAdmissions.Find(studentCourseAdmissionId);
+            var a = db.CourseUnits.Where(cu => cu.courseId == sca.CourseIntakes.courseId).Count();
+            var b = db.CourseUnitRegistrations.Where(cu => cu.admissionNo == sca.admissionNo && cu.unitComplete).Count();
             if (a == b)
             {
                 sca.courseComplete = true;
                 db.Entry(sca).State = EntityState.Modified;
                 db.SaveChanges();
             }
-
         }
+
         //
         // POST: /Training/StudentDetail/Edit/5
 
@@ -116,9 +118,9 @@ namespace Aims.Areas.ModTraining.Controllers
             try
             {
                 // TODO: Add update logic here
- 
+
                 return RedirectToAction("Index");
-             }
+            }
             catch
             {
                 return View();
@@ -127,7 +129,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         //
         // GET: /Training/StudentDetail/Delete/5
- 
+
         public ActionResult Delete(int id)
         {
             return View();
@@ -142,7 +144,7 @@ namespace Aims.Areas.ModTraining.Controllers
             try
             {
                 // TODO: Add delete logic here
- 
+
                 return RedirectToAction("Index");
             }
             catch

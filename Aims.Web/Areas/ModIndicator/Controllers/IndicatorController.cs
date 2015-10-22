@@ -1,22 +1,20 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModIndicator.Models;
-using Aims.Models;
-using Aims.ViewModel;
-using Aims.Areas.ModMonitoring.Models.Targets;
-using Aims.Areas.ModMonitoring.Models.IndicatorReports;
-using System.Reflection;
-using System.Text;
-using Rotativa;
-using Aims.Areas.ModMonitoring.Models.Actuals;
-
-
-namespace Aims.Areas.ModIndicator.Controllers
+using Systusing System;
+    using System.Collections.Generic;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Reflection;
+    using System.Text;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Aims.ViewModel;
+    using Models;
+    using ModMonitoring.Models.Actuals;
+    using ModMonitoring.Models.IndicatorReports;
+    using ModMonitoring.Models.Targets;
+    using Rotativa;tor.Controllers
 { 
     public class IndicatorController : Controller
     {

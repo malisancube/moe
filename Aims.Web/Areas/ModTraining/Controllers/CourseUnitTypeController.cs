@@ -1,18 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.Models;
-using Aims.Models;
+﻿namespace Aims.Areas.ModTraining.Controllers
+{
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
 
-namespace Aims.Areas.ModTraining.Controllers
-{ 
     public class CourseUnitTypeController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/CourseUnitType/
@@ -27,7 +24,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ViewResult Details(Guid id)
         {
-            CourseUnitType courseunittype = db.CourseUnitTypes.Find(id);
+            var courseunittype = db.CourseUnitTypes.Find(id);
             return View(courseunittype);
         }
 
@@ -37,7 +34,7 @@ namespace Aims.Areas.ModTraining.Controllers
         public ActionResult Create()
         {
             return View();
-        } 
+        }
 
         //
         // POST: /Training/CourseUnitType/Create
@@ -50,18 +47,18 @@ namespace Aims.Areas.ModTraining.Controllers
                 courseunittype.courseUnitTypeId = Guid.NewGuid();
                 db.CourseUnitTypes.Add(courseunittype);
                 db.SaveChanges();
-                return RedirectToAction("Index");  
+                return RedirectToAction("Index");
             }
 
             return View(courseunittype);
         }
-        
+
         //
         // GET: /Training/CourseUnitType/Edit/5
- 
+
         public ActionResult Edit(Guid id)
         {
-            CourseUnitType courseunittype = db.CourseUnitTypes.Find(id);
+            var courseunittype = db.CourseUnitTypes.Find(id);
             return View(courseunittype);
         }
 
@@ -82,10 +79,10 @@ namespace Aims.Areas.ModTraining.Controllers
 
         //
         // GET: /Training/CourseUnitType/Delete/5
- 
+
         public ActionResult Delete(Guid id)
         {
-            CourseUnitType courseunittype = db.CourseUnitTypes.Find(id);
+            var courseunittype = db.CourseUnitTypes.Find(id);
             return View(courseunittype);
         }
 
@@ -94,8 +91,8 @@ namespace Aims.Areas.ModTraining.Controllers
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {            
-            CourseUnitType courseunittype = db.CourseUnitTypes.Find(id);
+        {
+            var courseunittype = db.CourseUnitTypes.Find(id);
             db.CourseUnitTypes.Remove(courseunittype);
             db.SaveChanges();
             return RedirectToAction("Index");

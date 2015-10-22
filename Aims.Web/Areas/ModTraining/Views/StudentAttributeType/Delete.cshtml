@@ -12,16 +12,17 @@
     <legend>StudentAttributeType</legend>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.attributeName)
+        @Html.DisplayNameFor(model => model.attributeName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.attributeName)
     </div>
 </fieldset>
-@using (Html.BeginForm()) {
+@using (Html.BeginForm())
+{
     @Html.AntiForgeryToken()
     <p>
-        <input type="submit" value="Delete" /> |
+        <input type="submit" value="Delete"/> |
         @Html.ActionLink("Back to List", "Index")
     </p>
 }

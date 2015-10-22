@@ -1,30 +1,33 @@
-﻿@model Aims.Areas.ModLocation.Models.Country
+﻿@using Aims.Areas.ModLocation.Models
+@model Country
 
 @{
     ViewBag.Title = "Details";
     Layout = "~/Areas/ModLocation/Views/Shared/_ModLocationLayout.cshtml";
 }
 
-<h2>@Html.DisplayFor(model => model.countryName) Details</h2>
+<h2>
+    @Html.DisplayFor<Country, string>(model => model.countryName) Details
+</h2>
 
 <fieldset>
     <legend>Country</legend>
 
     <div class="display-label">Country Name</div>
     <div class="display-field">
-        @Html.DisplayFor(model => model.countryName)
+        @Html.DisplayFor<Country, string>(model => model.countryName)
     </div>
 
     <div class="display-label">Country Statuses</div>
     <div class="display-field">
-        @Html.DisplayFor(model => model.CountryStatuses.countryStatusName)
+        @Html.DisplayFor<Country, string>(model => model.CountryStatuses.countryStatusName)
     </div>
     <div class="display-label">Country Active</div>
     <div class="display-field">
-        @Html.DisplayFor(model => model.countryActive)
+        @Html.DisplayFor<Country, bool>(model => model.countryActive)
     </div>
 </fieldset>
 <p>
-    @Html.ActionLink("Edit", "Edit", new { id=Model.countryId }) |
+    @Html.ActionLink("Edit", "Edit", new {id = Model.countryId}) |
     @Html.ActionLink("Back to List", "Index")
 </p>

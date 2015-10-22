@@ -1,17 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using Aims.Areas.ModFundraise.Models;
-using Aims.Models;
-using Aims.Areas.ModFundraising.Models;
-
-namespace Aims.Areas.ModFundraise.ViewModels
+﻿namespace Aims.Areas.ModFundraise.ViewModels
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using Aims.Models;
+    using Models;
+    using ModFundraising.Models;
+
     public class OrganisationDetail
     {
-        
-        public AimsDataContext db=new AimsDataContext();
+        public AimsDataContext db = new AimsDataContext();
         public Organisation Organisations;
         public List<OrganisationContact> OrganisationContacts;
         public List<OrganisationActivity> OrganisationActivities;
@@ -20,29 +18,33 @@ namespace Aims.Areas.ModFundraise.ViewModels
 
         public List<OrganisationContact> getAllOrganisationContactsbyOrgId(Guid OrganisationId)
         {
-            OrganisationContacts = (from oc in db.OrganisationContacts where oc.organisationId.Equals(OrganisationId) select oc).ToList();
+            OrganisationContacts =
+                (from oc in db.OrganisationContacts where oc.organisationId.Equals(OrganisationId) select oc).ToList();
 
             return OrganisationContacts;
         }
 
-        public List<OrganisationActivity> getAllOrganisationActivityByOrgId(Guid organisationId) 
+        public List<OrganisationActivity> getAllOrganisationActivityByOrgId(Guid organisationId)
         {
-            OrganisationActivities = (from oa in db.OrganisationActivities where oa.organisationId.Equals(organisationId) select oa).ToList();
+            OrganisationActivities =
+                (from oa in db.OrganisationActivities where oa.organisationId.Equals(organisationId) select oa).ToList();
 
             return OrganisationActivities;
         }
 
-        public List<FriendOfAmrefOrganisationContactPerson> getFoaContactPersonByOrgId(Guid organisationId) 
+        public List<FriendOfAmrefOrganisationContactPerson> getFoaContactPersonByOrgId(Guid organisationId)
         {
-            ContactPerson = (from cp in db.FriendOfAmrefOrganisationContactPersons where cp.organisationId.Equals(organisationId) select cp).ToList();
+            ContactPerson =
+                (from cp in db.FriendOfAmrefOrganisationContactPersons
+                    where cp.organisationId.Equals(organisationId)
+                    select cp).ToList();
 
             return ContactPerson;
-        
         }
 
-        public OrganisationDetail getAllOrganisationDetailByOrgId(Guid organisationId) 
+        public OrganisationDetail getAllOrganisationDetailByOrgId(Guid organisationId)
         {
-            OrganisationDetail od = new OrganisationDetail();
+            var od = new OrganisationDetail();
             od.Organisations = db.Organisations.Find(organisationId);
             od.OrganisationContacts = od.getAllOrganisationContactsbyOrgId(organisationId);
             od.ContactPerson = od.getFoaContactPersonByOrgId(organisationId);

@@ -1,30 +1,27 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModDonor.Models;
-using Aims.Models;
-using System.Reflection;
-using Aims.ViewModel;
+﻿namespace Aims.Areas.ModDonor.Controllers
+{
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Reflection;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
+    using ViewModel;
 
-namespace Aims.Areas.ModDonor.Controllers
-{ 
     public class DonorCategoryTypeController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
-        private ActivityLog al = new ActivityLog();
-        private UserManager usermanager = new UserManager();
+        private readonly AimsDataContext db = new AimsDataContext();
+        private readonly ActivityLog al = new ActivityLog();
+        private readonly UserManager usermanager = new UserManager();
         //
         // GET: /ModDonor/DonorCategoryType/
 
         public ViewResult Index()
         {
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name);
             ViewBag.authorised = authorised;
-            return View(db.DonorCategoryTypes.ToList().OrderBy(d=>d.categoryName));
+            return View(db.DonorCategoryTypes.ToList().OrderBy(d => d.categoryName));
         }
 
         //
@@ -32,7 +29,7 @@ namespace Aims.Areas.ModDonor.Controllers
 
         public ViewResult Details(Guid id)
         {
-            DonorCategoryType donorcategorytype = db.DonorCategoryTypes.Find(id);
+            var donorcategorytype = db.DonorCategoryTypes.Find(id);
             return View(donorcategorytype);
         }
 
@@ -41,17 +38,14 @@ namespace Aims.Areas.ModDonor.Controllers
 
         public ActionResult Create()
         {
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name);
+            if (authorised)
             {
                 return View();
             }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
-        } 
+            TempData["UnAuthorised"] = "You are not Authorised to access this module";
+            return View();
+        }
 
         //
         // POST: /ModDonor/DonorCategoryType/Create
@@ -61,79 +55,70 @@ namespace Aims.Areas.ModDonor.Controllers
         {
             if (ModelState.IsValid)
             {
-                string type = db.DonorCategoryTypes.Where(d => d.categoryName == donorcategorytype.categoryName).Select(d => d.categoryName).FirstOrDefault();
+                var type =
+                    db.DonorCategoryTypes.Where(d => d.categoryName == donorcategorytype.categoryName)
+                        .Select(d => d.categoryName)
+                        .FirstOrDefault();
                 if (!String.IsNullOrEmpty(type))
                 {
                     TempData["FailMessage"] = "Failed!! Donor Type with name [" + type + "] Exists";
                     return View("Create");
                 }
-                else
-                {
-                    donorcategorytype.donorCategoryTypeId = Guid.NewGuid();
-                    db.DonorCategoryTypes.Add(donorcategorytype);
-                    db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), donorcategorytype.donorCategoryTypeId);
-                    TempData["SuccessMessage"] = "Success!! Donor Type Added Successfully";
-                    return RedirectToAction("Index");  
-                }
-               
+                donorcategorytype.donorCategoryTypeId = Guid.NewGuid();
+                db.DonorCategoryTypes.Add(donorcategorytype);
+                db.SaveChanges();
+                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                    donorcategorytype.donorCategoryTypeId);
+                TempData["SuccessMessage"] = "Success!! Donor Type Added Successfully";
+                return RedirectToAction("Index");
             }
 
             return View(donorcategorytype);
         }
+
         public ActionResult Deactivate(Guid donorCategoryTypeId)
         {
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name);
+            if (authorised)
             {
-                DonorCategoryType donorcategorytype = db.DonorCategoryTypes.Find(donorCategoryTypeId);
+                var donorcategorytype = db.DonorCategoryTypes.Find(donorCategoryTypeId);
                 donorcategorytype.categoryStatus = false;
                 db.Entry(donorcategorytype).State = EntityState.Modified;
                 db.SaveChanges();
                 return RedirectToAction("Index");
             }
-            else
-            {
-                TempData["FailMessage"] = "You are not Deactivate";
-                return View("Index");
-            }
-            
+            TempData["FailMessage"] = "You are not Deactivate";
+            return View("Index");
         }
+
         public ActionResult Activate(Guid donorCategoryTypeId)
         {
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name);
+            if (authorised)
             {
-                DonorCategoryType donorcategorytype = db.DonorCategoryTypes.Find(donorCategoryTypeId);
+                var donorcategorytype = db.DonorCategoryTypes.Find(donorCategoryTypeId);
                 donorcategorytype.categoryStatus = true;
                 db.Entry(donorcategorytype).State = EntityState.Modified;
                 db.SaveChanges();
                 return RedirectToAction("Index");
             }
-            else
-            {
-                TempData["FailMessage"] = "You are not Activate";
-                return View("Index");
-            }
-            
+            TempData["FailMessage"] = "You are not Activate";
+            return View("Index");
         }
+
         //
         // GET: /ModDonor/DonorCategoryType/Edit/5
- 
+
         public ActionResult Edit(Guid id)
         {
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name);
+            if (authorised)
             {
-                DonorCategoryType donorcategorytype = db.DonorCategoryTypes.Find(id);
+                var donorcategorytype = db.DonorCategoryTypes.Find(id);
                 return View(donorcategorytype);
             }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
-            
+            TempData["UnAuthorised"] = "You are not Authorised to access this module";
+            return View();
         }
 
         //
@@ -144,41 +129,41 @@ namespace Aims.Areas.ModDonor.Controllers
         {
             if (ModelState.IsValid)
             {
-                string type = db.DonorCategoryTypes.Where(d => d.categoryName == donorcategorytype.categoryName && d.donorCategoryTypeId!=donorcategorytype.donorCategoryTypeId).Select(d => d.categoryName).FirstOrDefault();
+                var type =
+                    db.DonorCategoryTypes.Where(
+                        d =>
+                            d.categoryName == donorcategorytype.categoryName &&
+                            d.donorCategoryTypeId != donorcategorytype.donorCategoryTypeId)
+                        .Select(d => d.categoryName)
+                        .FirstOrDefault();
                 if (!String.IsNullOrEmpty(type))
                 {
                     TempData["FailMessage"] = "Failed!! Donor Type with name [" + type + "] Exists";
                     return View("Edit");
                 }
-                else
-                {
-                    db.Entry(donorcategorytype).State = EntityState.Modified;
-                    db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), donorcategorytype.donorCategoryTypeId);
-                    TempData["SuccessMessage"] = "Success!! Donor Type Updated Successfully";
-                    return RedirectToAction("Index");
-                }
-               
+                db.Entry(donorcategorytype).State = EntityState.Modified;
+                db.SaveChanges();
+                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                    donorcategorytype.donorCategoryTypeId);
+                TempData["SuccessMessage"] = "Success!! Donor Type Updated Successfully";
+                return RedirectToAction("Index");
             }
             return View(donorcategorytype);
         }
 
         //
         // GET: /ModDonor/DonorCategoryType/Delete/5
- 
+
         public ActionResult Delete(Guid id)
         {
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name);
+            if (authorised)
             {
-                DonorCategoryType donorcategorytype = db.DonorCategoryTypes.Find(id);
+                var donorcategorytype = db.DonorCategoryTypes.Find(id);
                 return View(donorcategorytype);
             }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
+            TempData["UnAuthorised"] = "You are not Authorised to access this module";
+            return View();
         }
 
         //
@@ -186,11 +171,12 @@ namespace Aims.Areas.ModDonor.Controllers
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {            
-            DonorCategoryType donorcategorytype = db.DonorCategoryTypes.Find(id);
+        {
+            var donorcategorytype = db.DonorCategoryTypes.Find(id);
             db.DonorCategoryTypes.Remove(donorcategorytype);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), donorcategorytype.donorCategoryTypeId);
+            al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                donorcategorytype.donorCategoryTypeId);
             TempData["SuccessMessage"] = "Success!! Donor Type Deleted Successfully";
             return RedirectToAction("Index");
         }

@@ -8,70 +8,101 @@
 <h2>Edit Monthly Actual</h2>
 
 <div class="panel panel-default">
-  <div class="panel-heading"><strong>Indicator entry for @Html.ActionLink(Model.project.projectShortTitle, "../ProjectDetail/Index", new { area = "ModProject", projectId = Model.projectId }, new { style="color:white"}) for @Model.financialYear.financialYearName</strong></div>
-  <div class="panel-body" style="font-size:small">
-       @if (TempData["SuccessMessage"] != null)
-      {
-          <div class="alert alert-success alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>@TempData["SuccessMessage"]</strong>
+<div class="panel-heading">
+    <strong>Indicator entry for @Html.ActionLink(Model.project.projectShortTitle, "../ProjectDetail/Index", new {area = "ModProject", Model.projectId}, new {style = "color:white"}) for @Model.financialYear.financialYearName</strong>
 </div>
-      }
+<div class="panel-body" style="font-size: small">
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissable">
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+        <strong>@TempData["SuccessMessage"]</strong>
+    </div>
+}
 
-<table style="width:100%">
-   <tr><th>#</th><th>Indicator</th> <th >Oct</th><th>Nov</th><th>Dec</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th></tr>
-    <tr></tr>
- @using (Html.BeginForm("Edit","IndicatorMonthlyActual",FormMethod.Post))
- {
-        int i = 0;
-        int count = 0;
-        @Html.Hidden("Id",Model.projectId)
-        @Html.Hidden("financialYearId",Model.financialYearId)
-   foreach(var item in Model.Indicators)
-   {
-        count += 1;    
-        <tr style="background-color:brown"><td style="width:3%"><label style="color:white">@count</label></td><td align="left" style="width:30%;border-right:solid;background-color:brown"><label style="color:white">@item.indicatorName</label></td>
-            
-            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().October)</label></td>
- <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().November)</label></td>
-<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().December)</label></td>
-<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().January)</label></td>
-<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().February)</label></td>
-   <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().March)</label></td>
-<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().April)</label></td>
-            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().May)</label></td>
-             <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().June)</label></td>
-            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().July)</label></td>
-            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().August)</label></td>
-            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().September)</label></td>
-            </tr>
-
-    
-   }
-   
+<table style="width: 100%">
 <tr>
-             <td></td>
-            <td style="border-right:solid">
-                    <table style="float:right">
-                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
-                    {
-                        
-                        
-                        <tr><td style="backface-visibility:visible">@aggregator.Aggregators.aggregatorDescription</td>
-                            <td><table>
-                                @foreach (var disaggregator in Model.getAggregatorDisaggregator(aggregator.aggregatorId))
-                                { 
-                                    <tr><td>@disaggregator.Disaggregators.disaggregatorDescription</td></tr>
-                                
-                                }
-                     
-                                    </table>
-     </td>
-                    </tr> 
-                        i++;
-                        
-                        }
-                </table>
+    <th>#</th><th>Indicator</th> <th >Oct</th><th>Nov</th><th>Dec</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th>
+</tr>
+<tr></tr>
+@using (Html.BeginForm("Edit", "IndicatorMonthlyActual", FormMethod.Post))
+{
+    var i = 0;
+    var count = 0;
+    @Html.Hidden("Id", Model.projectId)
+    @Html.Hidden("financialYearId", Model.financialYearId)
+    foreach (var item in Model.Indicators)
+    {
+        count += 1;
+        <tr style="background-color: brown">
+            <td style="width: 3%">
+                <label style="color: white">@count</label>
+            </td><td align="left" style="background-color: brown; border-right: solid; width: 30%;">
+                <label style="color: white">@item.indicatorName</label>
+            </td>
 
-                 </td>
+            <td style="background-color: brown">
+                <label style="color: white">@Html.DisplayFor(m => Model.MonthlyTargets.Where(n => n.indicatorId == item.indicatorId).FirstOrDefault().October)</label>
+            </td>
+            <td style="background-color: brown">
+                <label style="color: white">@Html.DisplayFor(m => Model.MonthlyTargets.Where(n => n.indicatorId == item.indicatorId).FirstOrDefault().November)</label>
+            </td>
+            <td style="background-color: brown">
+                <label style="color: white">@Html.DisplayFor(m => Model.MonthlyTargets.Where(n => n.indicatorId == item.indicatorId).FirstOrDefault().December)</label>
+            </td>
+            <td style="background-color: brown">
+                <label style="color: white">@Html.DisplayFor(m => Model.MonthlyTargets.Where(n => n.indicatorId == item.indicatorId).FirstOrDefault().January)</label>
+            </td>
+            <td style="background-color: brown">
+                <label style="color: white">@Html.DisplayFor(m => Model.MonthlyTargets.Where(n => n.indicatorId == item.indicatorId).FirstOrDefault().February)</label>
+            </td>
+            <td style="background-color: brown">
+                <label style="color: white">@Html.DisplayFor(m => Model.MonthlyTargets.Where(n => n.indicatorId == item.indicatorId).FirstOrDefault().March)</label>
+            </td>
+            <td style="background-color: brown">
+                <label style="color: white">@Html.DisplayFor(m => Model.MonthlyTargets.Where(n => n.indicatorId == item.indicatorId).FirstOrDefault().April)</label>
+            </td>
+            <td style="background-color: brown">
+                <label style="color: white">@Html.DisplayFor(m => Model.MonthlyTargets.Where(n => n.indicatorId == item.indicatorId).FirstOrDefault().May)</label>
+            </td>
+            <td style="background-color: brown">
+                <label style="color: white">@Html.DisplayFor(m => Model.MonthlyTargets.Where(n => n.indicatorId == item.indicatorId).FirstOrDefault().June)</label>
+            </td>
+            <td style="background-color: brown">
+                <label style="color: white">@Html.DisplayFor(m => Model.MonthlyTargets.Where(n => n.indicatorId == item.indicatorId).FirstOrDefault().July)</label>
+            </td>
+            <td style="background-color: brown">
+                <label style="color: white">@Html.DisplayFor(m => Model.MonthlyTargets.Where(n => n.indicatorId == item.indicatorId).FirstOrDefault().August)</label>
+            </td>
+            <td style="background-color: brown">
+                <label style="color: white">@Html.DisplayFor(m => Model.MonthlyTargets.Where(n => n.indicatorId == item.indicatorId).FirstOrDefault().September)</label>
+            </td>
+        </tr>
+    }
+
+    <tr>
+    <td></td>
+    <td style="border-right: solid">
+        <table style="float: right">
+            @foreach (var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+            {
+                <tr>
+                    <td style="backface-visibility: visible">@aggregator.Aggregators.aggregatorDescription</td>
+                    <td>
+                        <table>
+                            @foreach (var disaggregator in Model.getAggregatorDisaggregator(aggregator.aggregatorId))
+                            {
+                                <tr>
+                                    <td>@disaggregator.Disaggregators.disaggregatorDescription</td>
+                                </tr>
+                            }
+
+                        </table>
+                    </td>
+                </tr>
+                i++;
+            }
+        </table>
+
+    </td>
 

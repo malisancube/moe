@@ -1,9 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-
-namespace Aims.Areas.ModTraining.Models
+﻿namespace Aims.Areas.ModTraining.Models
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+
     public class Course
     {
         [Key]
@@ -14,7 +13,7 @@ namespace Aims.Areas.ModTraining.Models
         [MaxLength(50)]
         public String courseName { get; set; }
 
-        [Display(Name="Course Code")]
+        [Display(Name = "Course Code")]
         [Required(ErrorMessage = "Course Code is a mandatory field.")]
         [MaxLength(50)]
         public String courseCode { get; set; }
@@ -37,7 +36,5 @@ namespace Aims.Areas.ModTraining.Models
 
         public virtual ManagingUnit ManagingUnits { get; set; }
         public virtual CourseType CourseTypes { get; set; }
-
-
     }
 }

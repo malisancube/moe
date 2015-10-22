@@ -17,14 +17,15 @@
     <div class="display-field">
         @Html.DisplayFor(model => model.achievementTitle)
     </div>
-     <div class="display-label">Achievement Description</div>
+    <div class="display-label">Achievement Description</div>
     <div class="display-field">
         @Html.DisplayFor(model => model.achievementDescription)
     </div>
 </fieldset>
-@using (Html.BeginForm()) {
+@using (Html.BeginForm())
+{
     <p>
-        <input type="submit" value="Delete" /> |
+        <input type="submit" value="Delete"/> |
         @Html.ActionLink("Back to List", "Index")
     </p>
 }

@@ -1,26 +1,25 @@
-﻿using Aims.Areas.ModAmrefOffice.Models;
-using Aims.Areas.ModBusinessPlan.Models;
-using Aims.Areas.ModProject.Models;
-using Aims.Areas.ModReport.Models;
-using Aims.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Areas.ModReport.ViewModels
+﻿namespace Aims.Areas.ModReport.ViewModels
 {
-    public class ProgrammeUtils:ReportUtils
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using Aims.Models;
+    using ModAmrefOffice.Models;
+    using ModBusinessPlan.Models;
+    using Models;
+    using ModProject.Models;
+
+    public class ProgrammeUtils : ReportUtils
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
         public List<Project> projects { get; set; }
-        
+
         public bool projectStartsWithinFinancialYear(Guid projectId, Guid financialYearId)
         {
-            bool response = false;
+            var response = false;
 
-            FinancialYear fy = new FinancialYear();
-            Project project = new Project();
+            var fy = new FinancialYear();
+            var project = new Project();
             fy = db.FinancialYears.Find(financialYearId);
             project = db.Projects.Find(projectId);
             if (project.startDate.Month > 9)
@@ -40,15 +39,14 @@ namespace Aims.Areas.ModReport.ViewModels
 
 
             return response;
-
         }
 
         public bool projectEndsWithinFinancialYear(Guid projectId, Guid financialYearId)
         {
-            bool response = false;
+            var response = false;
 
-            FinancialYear fy = new FinancialYear();
-            Project project = new Project();
+            var fy = new FinancialYear();
+            var project = new Project();
             fy = db.FinancialYears.Find(financialYearId);
             project = db.Projects.Find(projectId);
             if (project.endDate.Month > 9)
@@ -68,44 +66,49 @@ namespace Aims.Areas.ModReport.ViewModels
 
 
             return response;
-
         }
 
         public List<StrategicDirection> projectStrategicDirections(Guid projectId)
         {
-            return (from s in db.projectStrategicDirections where s.projectId.Equals(projectId) select s.StrategicDirections).ToList();
+            return
+                (from s in db.projectStrategicDirections
+                    where s.projectId.Equals(projectId)
+                    select s.StrategicDirections).ToList();
         }
 
         public List<HealthSystemBlock> projectHealthsystemBlocks(Guid projectId)
         {
-            return (from h in db.ProjectHeathSystemBlocks where h.projectId.Equals(projectId) select h.HealthSystemBlock).ToList();
+            return
+                (from h in db.ProjectHeathSystemBlocks where h.projectId.Equals(projectId) select h.HealthSystemBlock)
+                    .ToList();
         }
 
         public List<AmrefOffice> projectImplementingOffices(Guid projectId)
         {
-
-            return (from f in db.ProjectImplementingOffices where f.projectId.Equals(projectId) select f.AmrefOffices).ToList();
+            return
+                (from f in db.ProjectImplementingOffices where f.projectId.Equals(projectId) select f.AmrefOffices)
+                    .ToList();
         }
 
         public List<Project> openProjects(Guid financialYearId)
         {
-            ItemCount projectCount = new ItemCount();
-            FinancialYear fy = db.FinancialYears.Find(financialYearId);
-            List<Project> openProjects = new List<Project>();
+            var projectCount = new ItemCount();
+            var fy = db.FinancialYears.Find(financialYearId);
+            var openProjects = new List<Project>();
             openProjects = (from p in db.Projects where (p.endDate.Year - fy.endDate.Year) >= 0 select p).ToList();
             return openProjects;
         }
 
         public List<Project> projectStartedInFinancialYear(Guid financialYearId)
         {
-            ItemCount projectCount = new ItemCount();
-            FinancialYear fy = db.FinancialYears.Find(financialYearId);
-            List<Project> openProjects = new List<Project>();
-            List<Project> allProjects = new List<Project>();
+            var projectCount = new ItemCount();
+            var fy = db.FinancialYears.Find(financialYearId);
+            var openProjects = new List<Project>();
+            var allProjects = new List<Project>();
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId))
                 {
                     openProjects.Add(item);
                 }
@@ -116,14 +119,14 @@ namespace Aims.Areas.ModReport.ViewModels
 
         public List<Project> projectsEndedInFinancialYear(Guid financialYearId)
         {
-            ItemCount projectCount = new ItemCount();
-            FinancialYear fy = db.FinancialYears.Find(financialYearId);
-            List<Project> openProjects = new List<Project>();
-            List<Project> allProjects = new List<Project>();
+            var projectCount = new ItemCount();
+            var fy = db.FinancialYears.Find(financialYearId);
+            var openProjects = new List<Project>();
+            var allProjects = new List<Project>();
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId))
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -133,13 +136,13 @@ namespace Aims.Areas.ModReport.ViewModels
             }
             return openProjects;
         }
-        
+
         public ItemCount projectBudgetPerFinancialYear(Guid financialYearId)
         {
-            FinancialYear fy = new FinancialYear();
-            ItemCount ic = new ItemCount();
-            List<Project> openProjectPerFinancialYear = new List<Project>();
-            List<string> currency = new List<string>();
+            var fy = new FinancialYear();
+            var ic = new ItemCount();
+            var openProjectPerFinancialYear = new List<Project>();
+            var currency = new List<string>();
             openProjectPerFinancialYear = openProjects(financialYearId);
 
             foreach (var item in openProjectPerFinancialYear)
@@ -152,7 +155,7 @@ namespace Aims.Areas.ModReport.ViewModels
 
             foreach (var item in currency)
             {
-                CurrencyAmount ca = new CurrencyAmount();
+                var ca = new CurrencyAmount();
                 ca.currencyType = item;
                 ca.amount = openProjectPerFinancialYear.Where(p => p.currencyType.Equals(item)).Sum(p => p.totalBudget);
                 ic.budget.Add(ca);
@@ -160,6 +163,5 @@ namespace Aims.Areas.ModReport.ViewModels
 
             return ic;
         }
-
     }
 }

@@ -1,23 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using Aims.Areas.ModTraining.Models;
-using Aims.Models;
-
-namespace Aims.Areas.ModTraining.ViewModels
+﻿namespace Aims.Areas.ModTraining.ViewModels
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using Aims.Models;
+    using Models;
+
     public class SponsorDetail
     {
-        AimsDataContext db=new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
 
-        public Sponsor sponsor {get;set;}
+        public Sponsor sponsor { get; set; }
         public IEnumerable<SponsorAttribute> sponsorAttributes { get; set; }
-        public IEnumerable<SponsorAddress> sponsorAddress { get; set;}
+        public IEnumerable<SponsorAddress> sponsorAddress { get; set; }
         public IEnumerable<StudentCourseSponsor> sponsoredStudents { get; set; }
 
 
-        public Sponsor getSponsorById(Guid sponsorId) 
+        public Sponsor getSponsorById(Guid sponsorId)
         {
             sponsor = db.Sponsors.Find(sponsorId);
 
@@ -26,20 +25,22 @@ namespace Aims.Areas.ModTraining.ViewModels
 
         public IEnumerable<SponsorAttribute> getAttributeById(Guid sponsorId)
         {
-            sponsorAttributes = (from sa in db.SponsorAttributes where sa.sponsorId.Equals(sponsorId) select sa).ToList();
+            sponsorAttributes =
+                (from sa in db.SponsorAttributes where sa.sponsorId.Equals(sponsorId) select sa).ToList();
             return sponsorAttributes;
         }
+
         public IEnumerable<SponsorAddress> getAddressById(Guid sponsorId)
         {
             sponsorAddress = (from sa in db.SponsorAddresses where sa.sponsorId.Equals(sponsorId) select sa).ToList();
             return sponsorAddress;
         }
+
         public IEnumerable<StudentCourseSponsor> getSponsoredStudents(Guid sponsorId)
         {
-            sponsoredStudents = (from ss in db.StudentCourseSponsors where ss.sponsorId.Equals(sponsorId) select ss).ToList();
+            sponsoredStudents =
+                (from ss in db.StudentCourseSponsors where ss.sponsorId.Equals(sponsorId) select ss).ToList();
             return sponsoredStudents;
         }
-
-
     }
 }

@@ -1,31 +1,27 @@
-﻿using Aims.Areas.ModBusinessPlan.Models;
-using Aims.Areas.ModReport.ViewModels;
-using Aims.Models;
-using DotNet.Highcharts;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-
-namespace Aims.Areas.ModReport.Controllers
+﻿namespace Aims.Areas.ModReport.Controllers
 {
+    using System;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using ViewModels;
+
     public class ProjectReportViewModelController : Controller
     {
         //
         // GET: /ModReport/ProjectReportViewModel/
         private AimsDataContext db = new AimsDataContext();
+
         public ActionResult projectReportCharts(Guid financialYearId)
         {
-            ProjectReportViewModel prv = new ProjectReportViewModel();
+            var prv = new ProjectReportViewModel();
 
-            prv.projectImplementingOfficesChart =prv.getProjectSupportingOfficesChart(financialYearId);
+            prv.projectImplementingOfficesChart = prv.getProjectSupportingOfficesChart(financialYearId);
 
-            prv.projectSupportingOfficesChart =prv.getProjectSupportingOfficesChart(financialYearId);
+            prv.projectSupportingOfficesChart = prv.getProjectSupportingOfficesChart(financialYearId);
 
-            prv.projectStrategicDirectionsChart =prv.getProjectStrategicDirectionsChart(financialYearId);
+            prv.projectStrategicDirectionsChart = prv.getProjectStrategicDirectionsChart(financialYearId);
 
-            prv.projectHealthSystemBlocksChart =prv.getProjectHealthSystemBlocksChart(financialYearId);
+            prv.projectHealthSystemBlocksChart = prv.getProjectHealthSystemBlocksChart(financialYearId);
 
             //prv.projectCountriesChart =prv.getProjectCountriesChart(financialYearId);
 
@@ -39,7 +35,7 @@ namespace Aims.Areas.ModReport.Controllers
 
         public ActionResult projectReportTables(Guid financialYearId)
         {
-            ProjectReportViewModel prv = new ProjectReportViewModel();
+            var prv = new ProjectReportViewModel();
 
             prv.projectByDonors = prv.getProjectByDonors(financialYearId);
 

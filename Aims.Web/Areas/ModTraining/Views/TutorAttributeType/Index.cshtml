@@ -5,41 +5,44 @@
     Layout = "~/Areas/ModTraining/Views/Shared/_TutorLayout.cshtml";
 }
 <p>
-    @Html.ActionLink("Add Tutor Attribute Type", "Create",null,new{style="color:blue",hideFocus="hideFocus"})
+    @Html.ActionLink("Add Tutor Attribute Type", "Create", null, new {style = "color:blue", hideFocus = "hideFocus"})
 </p>
 <div class="panel panel-default">
-  <div class="panel-heading"><strong>TUTOR ATTRIBUTE TYPES</strong></div>
-  <div class="panel-body" style="font-size:small">
-        @if (TempData["SuccessMessage"]!=null)
-      {
-          <div class="alert alert-success alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>@TempData["SuccessMessage"]</strong>
-</div>
-      }
-<table id="dataTable" class="display">
-    <thead>
-    <tr>
-        <th>
-            Attribute Name
-        </th>
-        <th></th>
-    </tr>
-        </thead>
-    <tbody>
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.attributeName)
-        </td>
-        <td>
-            @Html.ActionLink("Edit", "Edit", new { id = item.tutorAttributeTypeId }, new { style="color:blue"}) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.tutorAttributeTypeId }, new { style="color:blue"})
-        </td>
-    </tr>
-}
-        </tbody>
-
-</table>
-      </div>
+    <div class="panel-heading">
+        <strong>TUTOR ATTRIBUTE TYPES</strong>
     </div>
+    <div class="panel-body" style="font-size: small">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <strong>@TempData["SuccessMessage"]</strong>
+            </div>
+        }
+        <table id="dataTable" class="display">
+            <thead>
+            <tr>
+                <th>
+                    Attribute Name
+                </th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.attributeName)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new {id = item.tutorAttributeTypeId}, new {style = "color:blue"}) |
+                        @Html.ActionLink("Delete", "Delete", new {id = item.tutorAttributeTypeId}, new {style = "color:blue"})
+                    </td>
+                </tr>
+            }
+            </tbody>
+
+        </table>
+    </div>
+</div>

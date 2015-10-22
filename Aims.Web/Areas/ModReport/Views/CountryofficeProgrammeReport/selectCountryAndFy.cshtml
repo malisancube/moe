@@ -7,33 +7,35 @@
 
 
 <div>
-    <table style="border:groove;width:100%"><thead>
-        <tr style="border-bottom:groove">
-            <th style="text-align:center;border-right:groove">General HPC Report - Click on Financial Year</th>
-            <th style="text-align:center"> Select Country office and financial Year to get Office-Specific HPC Report</th>
+    <table style="border: groove; width: 100%">
+        <thead>
+        <tr style="border-bottom: groove">
+            <th style="border-right: groove; text-align: center;">General HPC Report - Click on Financial Year</th>
+            <th style="text-align: center"> Select Country office and financial Year to get Office-Specific HPC Report</th>
         </tr>
-           </thead>
-        <tr><td style="border-right:groove">@Html.ActionLink("General HPC Reports", "../ProgrammeReport/GeneralHpcReport", null, new { style = "color:blue;" })
-        </td>
+        </thead>
+        <tr>
+            <td style="border-right: groove">
+                @Html.ActionLink("General HPC Reports", "../ProgrammeReport/GeneralHpcReport", null, new {style = "color:blue;"})
+            </td>
             <td>
-                <table><tr>
-    @using (Html.BeginForm("ChangeCountryData", "CountryofficeProgrammeReport"))
-    {
-     @Html.ValidationSummary(true)
-     <td style="width:40%;border:hidden">
-                 @Html.DropDownList("amrefOfficeId",null, new { @class="form-control",required="required"})
-    </td>
-        <td>@Html.DropDownList("fincancialYearId",null, new {@class="form-control",required="required"})</td>
-        <td style="border:hidden"> <button type="submit" class="btn btn-default">Go</button></td>
-         
-    }
-         </tr></table>
+                <table>
+                    <tr>
+                        @using (Html.BeginForm("ChangeCountryData", "CountryofficeProgrammeReport"))
+                        {
+                            @Html.ValidationSummary(true)
+                            <td style="border: hidden; width: 40%;">
+                                @Html.DropDownList("amrefOfficeId", null, new {@class = "form-control", required = "required"})
+                            </td>
+                            <td>@Html.DropDownList("fincancialYearId", null, new {@class = "form-control", required = "required"})</td>
+                            <td style="border: hidden">
+                                <button type="submit" class="btn btn-default">Go</button>
+                            </td>
+                        }
+                    </tr>
+                </table>
             </td>
 
-        </tr></table>
+        </tr>
+    </table>
 </div>
-
-
-
-
-

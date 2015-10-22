@@ -2,7 +2,6 @@
 
 @{
     ViewBag.Title = "Delete";
-   
 }
 
 <h2>Delete</h2>
@@ -12,36 +11,37 @@
     <legend>ProjectAnnualBudget</legend>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.Projects.projectShortTitle)
+        @Html.DisplayNameFor(model => model.Projects.projectShortTitle)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Projects.projectShortTitle)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.FinancialYears.financialYearName)
+        @Html.DisplayNameFor(model => model.FinancialYears.financialYearName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.FinancialYears.financialYearName)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.currencyType)
+        @Html.DisplayNameFor(model => model.currencyType)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.currencyType)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.amount)
+        @Html.DisplayNameFor(model => model.amount)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.amount)
     </div>
 </fieldset>
-@using (Html.BeginForm()) {
+@using (Html.BeginForm())
+{
     <p>
-        <input type="submit" value="Delete" /> |
+        <input type="submit" value="Delete"/> |
         @Html.ActionLink("Back to List", "Index")
     </p>
 }

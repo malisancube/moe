@@ -1,18 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Areas.ModTraining.Models
+﻿namespace Aims.Areas.ModTraining.Models
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+
     public class CourseIntakePartnerApportionment
     {
         [Key]
         public Guid courseIntakePartnerApportionmentId { get; set; }
 
-        [Display(Name="Course Intake")]
-        [Required(ErrorMessage="Course Intake is a mandatory field")]
+        [Display(Name = "Course Intake")]
+        [Required(ErrorMessage = "Course Intake is a mandatory field")]
         public Guid courseIntakeId { get; set; }
 
         [Display(Name = "Partner Name")]
@@ -27,7 +24,7 @@ namespace Aims.Areas.ModTraining.Models
         [Required(ErrorMessage = "AMREF Apportionment is a mandatory field")]
         public float amountAmref { get; set; }
 
-      
+
         public virtual Partner Partners { get; set; }
         public virtual CourseIntake CourseIntakes { get; set; }
     }

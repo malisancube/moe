@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-using Aims.Areas.ModIndicator.Models;
-
-namespace Aims.Areas.ModMonitoring.Models.IndicatorReports
+﻿namespace Aims.Areas.ModMonitoring.Models.IndicatorReports
 {
+    using System;
+    using ModIndicator.Models;
+
     public class ReportTemplateIndicatorAggregator
     {
         public Guid reportTemplateIndicatorAggregatorId { get; set; }
@@ -14,6 +10,5 @@ namespace Aims.Areas.ModMonitoring.Models.IndicatorReports
         public Guid aggregatorId { get; set; }
 
         public virtual Aggregator Aggregators { get; set; }
-       
     }
 }

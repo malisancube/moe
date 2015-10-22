@@ -8,10 +8,10 @@
 <script src="~/Scripts/jquery-1.8.3.js"></script>
 <script src="~/Scripts/jquery-ui-1.9.2.custom.min.js"></script>
 
-<link href="~/Content/ui-lightness/jquery-ui-1.9.2.custom.min.css" rel="stylesheet" />
+<link href="~/Content/ui-lightness/jquery-ui-1.9.2.custom.min.css" rel="stylesheet"/>
 
 <script type="text/javascript">
-    $(document).ready(function () {
+    $(document).ready(function() {
 
         $(".btnAdd").button({
             icons: {
@@ -28,15 +28,15 @@
             label: "Save"
         });
     });
-        
+
 </script>
 
 <script type="text/javascript">
 
     //  $.ajaxSetup({ cache: false });
 
-    $(document).ready(function () {
-        $(".openDialog").live("click", function (e) {
+    $(document).ready(function() {
+        $(".openDialog").live("click", function(e) {
             e.preventDefault();
 
             $("<div></div>")
@@ -45,7 +45,7 @@
                 .appendTo("body")
                 .dialog({
                     title: $(this).attr("data-dialog-title"),
-                    close: function () { $(this).remove() },
+                    close: function() { $(this).remove() },
                     modal: true,
                     height: 500,
                     width: 600,
@@ -54,7 +54,7 @@
                 .load(this.href);
         });
 
-        $(".close").live("click", function (e) {
+        $(".close").live("click", function(e) {
             e.preventDefault();
             $(this).closest(".dialog").dialog("close");
         });
@@ -62,267 +62,277 @@
 </script>
 
 
-      <p>
-@Html.ActionLink("Partner View Page", "../PartnerDetail/Index", new { partnerId = Model.partner.partnerId }, new { style = "color:blue" })
+<p>
+    @Html.ActionLink("Partner View Page", "../PartnerDetail/Index", new {Model.partner.partnerId}, new {style = "color:blue"})
 
 </p>
-     <div class="panel panel-default">
-  <div class="panel-heading"><strong> EDIT PARTNER PROFILE: @Html.DisplayFor(model => model.partner.partnerName)</strong></div>
-  <div class="panel-body" style="font-size:small">
-        @if (TempData["SuccessMessage"] != null)
-        {
-          <div class="alert alert-success alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>@TempData["SuccessMessage"]</strong>
+<div class="panel panel-default">
+<div class="panel-heading">
+    <strong> EDIT PARTNER PROFILE: @Html.DisplayFor(model => model.partner.partnerName)</strong>
 </div>
-        }
-       @if (TempData["FailMessage"] != null)
-       {
-          <div class="alert alert-danger alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>@TempData["FailMessage"]</strong>
+<div class="panel-body" style="font-size: small">
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissable">
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+        <strong>@TempData["SuccessMessage"]</strong>
+    </div>
+}
+@if (TempData["FailMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissable">
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+        <strong>@TempData["FailMessage"]</strong>
+    </div>
+}
+<div>
+    <div class="panel panel-default" style="float: left; overflow: hidden; width: 49%;">
+        <div class="panel-heading">
+            <strong>PARTNER ATTRIBUTES</strong>
+        </div>
+        <div class="panel-body" style="font-size: small">
+            <table style="width: 100%">
+                <tr>
+                    <td style="width: 11%">
+                        Add Attribute
+                    </td>
+                    <td style="width: 89%">
+                        @using (Html.BeginForm("Create", "PartnerAttribute", FormMethod.Post))
+                        {
+                            @Html.Hidden("partnerId", Model.partner.partnerId)
+                            ;
+                            <table style="width: 100%">
+                                <tr>
+                                    <td style="width: 47%">
+                                        @Html.DropDownList("partnerAttributeTypeId", (SelectList) ViewBag.partnerAttributeTypeId, "Partner Attribute Type", new {@class = "form-control", required = "required"})
+
+                                    </td>
+                                    <td style="width: 47%">
+                                        <input type="text" name="attributeValue" class="form-control" required="required" placeholder="Attribute Value"/>
+                                    </td>
+                                    <td style="width: 5%">
+                                        <button type="submit" class="btnAdd"></button>
+                                    </td>
+                                </tr>
+                            </table>
+                        }
+
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 11%">
+                        Partner Attributes
+                    </td>
+                    <td style="width: 89%">
+                        <table style="width: 100%">
+                            <thead>
+                            <tr>
+                                <th>Attribute Type</th><th>Attribute Value</th><th></th><th></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var item in Model.partnerAttributes)
+                            {
+                                using (Html.BeginForm("Edit", "PartnerAttribute", FormMethod.Post))
+                                {
+                                    @Html.Hidden("partnerId", Model.partner.partnerId)
+                                    ;
+                                    <tr>
+                                        <td>
+                                            @Html.Hidden("partnerAttributeId", item.partnerAttributeId);
+                                            @Html.Hidden("partnerAttributeTypeId", item.partnerAttributeTypeId)
+                                            @item.PartnerAttributeTypes.attributeName
+                                        </td>
+                                        <td>
+                                            @Html.TextBox("attributeValue", item.attributeValue, new {@class = "form-control", required = "required"})
+                                        </td>
+                                        <td>
+                                            <button type="submit" class="btnEdit"></button>
+                                        </td>
+                                        <td>
+                                            @Html.ActionLink("Delete", "../PartnerAttribute/Delete", new {id = item.partnerAttributeId}, new {@class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Partner Attribute", style = "color:blue"})
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div class="panel panel-default" style="float: right; overflow: hidden; width: 49%;">
+        <div class="panel-heading">
+            <strong>PARTNER CONTACTS</strong>
+        </div>
+        <div class="panel-body" style="font-size: small">
+            <table style="width: 100%">
+                <tr>
+                    <td style="width: 11%">
+                        Add Contact
+                    </td>
+                    <td style="width: 89%">
+                        @using (Html.BeginForm("Create", "PartnerContact", FormMethod.Post))
+                        {
+                            @Html.Hidden("partnerId", Model.partner.partnerId)
+                            ;
+                            <table style="width: 100%">
+                                <tr>
+                                    <td style="width: 47%">
+                                        @Html.DropDownList("contactTypeId", (SelectList) ViewBag.contactTypeId, "Contact Type", new {@class = "form-control", required = "required"})
+
+                                    </td>
+                                    <td style="width: 47%">
+                                        <input type="text" name="partnerContactValue" class="form-control" required="required" placeholder="Contact Value"/>
+                                    </td>
+                                    <td style="width: 5%">
+                                        <button type="submit" class="btnAdd"></button>
+                                    </td>
+                                </tr>
+                            </table>
+                        }
+
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 11%">
+                        Partner Contacts
+                    </td>
+                    <td style="width: 89%">
+                        <table style="width: 100%">
+                            <thead>
+                            <tr>
+                                <th>Contact Type</th><th>Contact Value</th><th></th><th></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var item in Model.partnerContacts)
+                            {
+                                using (Html.BeginForm("Edit", "PartnerContact", FormMethod.Post))
+                                {
+                                    @Html.Hidden("partnerId", Model.partner.partnerId)
+                                    <tr>
+                                        <td>
+                                            @Html.Hidden("partnerContactId", item.partnerContactId)
+                                            @Html.Hidden("contactTypeId", item.contactTypeId)
+                                            @item.ContactTypes.contactTypeName
+                                        </td>
+                                        <td>
+                                            @Html.TextBox("partnerContactValue", item.partnerContactValue, new {@class = "form-control", required = "required"})
+                                        </td>
+                                        <td>
+                                            <button type="submit" class="btnEdit"></button>
+                                        </td>
+                                        <td>
+                                            @Html.ActionLink("Delete", "../PartnerContact/Delete", new {id = item.partnerContactId}, new {@class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Partner Contact", style = "color:blue"})
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
 </div>
-       }
-         <div>
-           <div class="panel panel-default" style="width:49%;float:left;overflow:hidden">
-  <div class="panel-heading"><strong>PARTNER ATTRIBUTES</strong></div>
-  <div class="panel-body" style="font-size:small">
-      <table style="width:100%">
-          <tr>
-              <td style="width:11%">
-                  Add Attribute
-              </td>
-              <td style="width:89%">
-                  @using (Html.BeginForm("Create", "PartnerAttribute", FormMethod.Post))
-                  {
-                       @Html.Hidden("partnerId", Model.partner.partnerId);
-                  <table style="width:100%">
-                      <tr>
-                          <td style="width:47%">
-                                @Html.DropDownList("partnerAttributeTypeId", (SelectList)ViewBag.partnerAttributeTypeId, "Partner Attribute Type", new { @class = "form-control", required = "required" })
-                 
-                          </td>
-                          <td style="width:47%">
-                              <input type="text" name="attributeValue" class="form-control" required="required" placeholder="Attribute Value" />
-                          </td>
-                          <td style="width:5%">
-                              <button type="submit" class="btnAdd"></button>
-                          </td>
-                      </tr>
-                  </table>
-                  }
-                 
-              </td>
-          </tr>
-          <tr>
-              <td style="width:11%">
-                  Partner Attributes
-              </td>
-              <td style="width:89%">
-                  <table style="width:100%">
-                      <thead>
-                          <tr>
-                              <th>Attribute Type</th><th>Attribute Value</th><th></th><th></th>
-                          </tr>
-                      </thead>
-                      <tbody>
-                          @foreach (var item in Model.partnerAttributes)
-                          {
-                              using (Html.BeginForm("Edit", "PartnerAttribute", FormMethod.Post))
-                              {
-                                  @Html.Hidden("partnerId", Model.partner.partnerId);
-                                  <tr>
-                                      <td>
-                                          @Html.Hidden("partnerAttributeId", item.partnerAttributeId);
-                                          @Html.Hidden("partnerAttributeTypeId", item.partnerAttributeTypeId)
-                                          @item.PartnerAttributeTypes.attributeName
-                                      </td>
-                                      <td>
-                                          @Html.TextBox("attributeValue", item.attributeValue, new { @class = "form-control", required = "required" })
-                                      </td>
-                                      <td>
-                                          <button type="submit" class="btnEdit"></button>
-                                      </td>
-                                      <td>
-                                          @Html.ActionLink("Delete", "../PartnerAttribute/Delete", new { id = item.partnerAttributeId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Partner Attribute", style = "color:blue" })
-                                      </td>
-                                  </tr>
-                              }
-                          }
-                      </tbody>
-                  </table>
-              </td>
-          </tr>
-      </table>
-      </div>
-               </div>
-              <div class="panel panel-default" style="width:49%;float:right;overflow:hidden">
-  <div class="panel-heading"><strong>PARTNER CONTACTS</strong></div>
-  <div class="panel-body" style="font-size:small">
-            <table style="width:100%">
-          <tr>
-              <td style="width:11%">
-                  Add Contact
-              </td>
-              <td style="width:89%">
-                  @using (Html.BeginForm("Create", "PartnerContact", FormMethod.Post))
-                  {
-                      @Html.Hidden("partnerId", Model.partner.partnerId);
-                  <table style="width:100%">
-                      <tr>
-                          <td style="width:47%">
-                                @Html.DropDownList("contactTypeId", (SelectList)ViewBag.contactTypeId, "Contact Type", new { @class = "form-control", required = "required" })
-                 
-                          </td>
-                          <td style="width:47%">
-                              <input type="text" name="partnerContactValue" class="form-control" required="required" placeholder="Contact Value" />
-                          </td>
-                          <td style="width:5%">
-                              <button type="submit" class="btnAdd"></button>
-                          </td>
-                      </tr>
-                  </table>
-                  }
-                 
-              </td>
-          </tr>
-          <tr>
-              <td style="width:11%">
-                  Partner Contacts
-              </td>
-              <td style="width:89%">
-                  <table style="width:100%">
-                      <thead>
-                          <tr>
-                              <th>Contact Type</th><th>Contact Value</th><th></th><th></th>
-                          </tr>
-                      </thead>
-                      <tbody>
-                          @foreach (var item in Model.partnerContacts)
-                          {
-                              using (Html.BeginForm("Edit", "PartnerContact", FormMethod.Post))
-                              {
-                                  @Html.Hidden("partnerId", Model.partner.partnerId)
-                                  <tr>
-                                      <td>
-                                          @Html.Hidden("partnerContactId", item.partnerContactId)
-                                          @Html.Hidden("contactTypeId", item.contactTypeId)
-                                          @item.ContactTypes.contactTypeName
-                                      </td>
-                                      <td>
-                                          @Html.TextBox("partnerContactValue", item.partnerContactValue, new { @class = "form-control", required = "required" })
-                                      </td>
-                                      <td>
-                                          <button type="submit" class="btnEdit"></button>
-                                      </td>
-                                      <td>
-                                          @Html.ActionLink("Delete", "../PartnerContact/Delete", new { id = item.partnerContactId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Partner Contact", style = "color:blue" })
-                                      </td>
-                                  </tr>
-                              }
-                          }
-                      </tbody>
-                  </table>
-              </td>
-          </tr>
-      </table>
-      </div>
-               </div>
-            </div>
-<table style="width:100%">
+<table style="width: 100%">
     <tr></tr>
 </table>
-      <div class="panel panel-default">
-  <div class="panel-heading"><strong> PARTNER INTAKE APPORTIONMENTS</strong></div>
-  <div class="panel-body" style="font-size:small">
-      </div>
-          <table style="width:100%">
-              <tr>
-                  <td style="width:11%">
-                      Add Apportionment
-                  </td>
-                  <td style="width:89%">
-                      @using (Html.BeginForm("Create", "CourseIntakePartnerApportionment", FormMethod.Post))
-                      {
-                           @Html.Hidden("partnerId", Model.partner.partnerId);
-                      <table style="width:100%">
-                          <tr>
-                              <td style="width:30%"> 
-                                   @Html.DropDownList("courseIntakeId", (SelectList)ViewBag.courseIntakeId, "Course Intake", new { @class = "form-control", required = "required" })
-                 
-                              </td>
-                              <td style="width:30%"> 
-                                    <input type="text" name="amountPartner" class="form-control" required="required" placeholder="Partner Apportionment" />
-                 
-                              </td>
-                               <td style="width:30%"> 
-                                    <input type="text" name="amountAmref" class="form-control" required="required" placeholder="Amref Amount" />
-                 
-                              </td>
-                              <td style="width:5%">
-                              <button type="submit" class="btnAdd"></button>
-                          </td>
-                              
-                          </tr>
-                      </table>
-                      }
-                  </td>
-              </tr>
-              <tr>
-                  <td style="width:11%">
-                      <strong>Partner Apportionments</strong>
-                  </td>
-                  <td style="width:89%">
-                      <table style="width:100%">
-                          <thead>
-                              <tr>
-                                  <th>Course</th>
-                                  <th>Course Intake</th>
-                                  <th>Partner Apportionment</th>
-                                  <th>Amref Amount</th>
-                                  <th></th>
-                                  <th></th>
-                              </tr>
-                          </thead>
-                          <tbody>
-                              @foreach (var item in Model.coursePartnerApportionment)
-                              {
-                                  using (Html.BeginForm("Edit", "CourseIntakePartnerApportionment", FormMethod.Post))
-                                  {
-                                       @Html.Hidden("partnerId", Model.partner.partnerId)
-                                      <tr>
-                                      <td>
-                                          @item.CourseIntakes.Courses.courseName
-                                      </td>
-                                      <td>
-                                          @item.CourseIntakes.courseIntakeName
-                                           @Html.Hidden("courseIntakePartnerApportionmentId", item.courseIntakePartnerApportionmentId)
-                                          @Html.Hidden("courseIntakeId", item.courseIntakeId)
-                                      </td>
-                                      <td>
-                                          @Html.TextBox("amountPartner", item.amountPartner, new { @class = "form-control", required = "required" })
-                                   
-                                      </td>
-                                      <td>
-                                            @Html.TextBox("amountAmref", item.amountAmref, new { @class = "form-control", required = "required" })
-                                   
-                                      </td>
-                                      <td>
-                                          <button type="submit" class="btnEdit"></button>
-                                      </td>
-                                      <td>
-                                          @Html.ActionLink("Delete", "../CourseIntakePartnerApportionment/Delete", new { id = item.courseIntakePartnerApportionmentId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Partner Apportionment", style = "color:blue" })
-                                      </td>
-                                  </tr>
-                                  }
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <strong> PARTNER INTAKE APPORTIONMENTS</strong>
+    </div>
+    <div class="panel-body" style="font-size: small">
+    </div>
+    <table style="width: 100%">
+        <tr>
+            <td style="width: 11%">
+                Add Apportionment
+            </td>
+            <td style="width: 89%">
+                @using (Html.BeginForm("Create", "CourseIntakePartnerApportionment", FormMethod.Post))
+                {
+                    @Html.Hidden("partnerId", Model.partner.partnerId)
+                    ;
+                    <table style="width: 100%">
+                        <tr>
+                            <td style="width: 30%">
+                                @Html.DropDownList("courseIntakeId", (SelectList) ViewBag.courseIntakeId, "Course Intake", new {@class = "form-control", required = "required"})
 
-                              }
-                          </tbody>
-                      </table>
-                  </td>
-              </tr>
-          </table>
-          </div>
-      </div>
-         </div>
-      
+                            </td>
+                            <td style="width: 30%">
+                                <input type="text" name="amountPartner" class="form-control" required="required" placeholder="Partner Apportionment"/>
+
+                            </td>
+                            <td style="width: 30%">
+                                <input type="text" name="amountAmref" class="form-control" required="required" placeholder="Amref Amount"/>
+
+                            </td>
+                            <td style="width: 5%">
+                                <button type="submit" class="btnAdd"></button>
+                            </td>
+
+                        </tr>
+                    </table>
+                }
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 11%">
+                <strong>Partner Apportionments</strong>
+            </td>
+            <td style="width: 89%">
+                <table style="width: 100%">
+                    <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Course Intake</th>
+                        <th>Partner Apportionment</th>
+                        <th>Amref Amount</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.coursePartnerApportionment)
+                    {
+                        using (Html.BeginForm("Edit", "CourseIntakePartnerApportionment", FormMethod.Post))
+                        {
+                            @Html.Hidden("partnerId", Model.partner.partnerId)
+                            <tr>
+                                <td>
+                                    @item.CourseIntakes.Courses.courseName
+                                </td>
+                                <td>
+                                    @item.CourseIntakes.courseIntakeName
+                                    @Html.Hidden("courseIntakePartnerApportionmentId", item.courseIntakePartnerApportionmentId)
+                                    @Html.Hidden("courseIntakeId", item.courseIntakeId)
+                                </td>
+                                <td>
+                                    @Html.TextBox("amountPartner", item.amountPartner, new {@class = "form-control", required = "required"})
+
+                                </td>
+                                <td>
+                                    @Html.TextBox("amountAmref", item.amountAmref, new {@class = "form-control", required = "required"})
+
+                                </td>
+                                <td>
+                                    <button type="submit" class="btnEdit"></button>
+                                </td>
+                                <td>
+                                    @Html.ActionLink("Delete", "../CourseIntakePartnerApportionment/Delete", new {id = item.courseIntakePartnerApportionmentId}, new {@class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Partner Apportionment", style = "color:blue"})
+                                </td>
+                            </tr>
+                        }
+                    }
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+    </table>
+</div>
+</div>
+</div>

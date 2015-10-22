@@ -1,14 +1,11 @@
-﻿using Aims.Areas.ModBusinessPlan.Models;
-using Aims.Areas.ModIndicator.Models;
-using Aims.Areas.ModProject.Models;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Areas.ModReport.Models
+﻿namespace Aims.Areas.ModReport.Models
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using ModBusinessPlan.Models;
+    using ModIndicator.Models;
+    using ModProject.Models;
+
     public class MonthlyActualReport
     {
         public Guid monthlyActualId { get; set; }

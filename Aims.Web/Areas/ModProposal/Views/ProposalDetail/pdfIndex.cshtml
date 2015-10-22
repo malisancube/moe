@@ -1,592 +1,643 @@
 ﻿@model Aims.Areas.ModProposal.ViewModel.ProposalDetail
 
 @{
-    
+
     Layout = null;
     int i = 0, j = 0, k = 0, l = 0, m = 0, n = 0, p = 0, q = 0, r = 0;
-    string classval = "", classvalrow = "", classvalrow2 = "", classvalrow3 = "", classvalrow4= "", classvalrow5 = "";
+    string classval = "", classvalrow = "", classvalrow2 = "", classvalrow3 = "", classvalrow4 = "", classvalrow5 = "";
     string classvalrow6 = "", classvalrow7 = "", classvalrow8 = "";
 }
 <html>
 <STYLE TYPE="text/css">
- .breakhere { page-break-after: always }
- table {
-	color:#666;
-	font-size:small;
-	border:#ccc 1px solid;
-    width:100%;
-}
-table th {
-	border-top:1px solid #fafafa;
-	border-bottom:1px solid #e0e0e0;
+    .breakhere { page-break-after: always }
 
-	background: #000000;
-    color:#ffffff;
-}
-table tr {
-	text-align:left;
-}
-table td {
-	border-top: 1px solid #ffffff;
-	border-bottom:1px solid #e0e0e0;
-	border-left: 1px solid #e0e0e0;
-}
+    table {
+        border: #ccc 1px solid;
+        color: #666;
+        font-size: small;
+        width: 100%;
+    }
+
+    table th {
+        background: #000000;
+        border-bottom: 1px solid #e0e0e0;
+
+        border-top: 1px solid #fafafa;
+        color: #ffffff;
+    }
+
+    table tr { text-align: left; }
+
+    table td {
+        border-bottom: 1px solid #e0e0e0;
+        border-left: 1px solid #e0e0e0;
+        border-top: 1px solid #ffffff;
+    }
 </STYLE>
 <body>
 <div class="panel panel-default">
-  <div class="panel-heading"><strong>PROPOSAL BASIC INFO</strong></div>
-  <div class="panel-body" style="font-size:small">
-       
-    <table style="width:100%" class="table table-striped table-hover table-condensed">
-        <tr>
-            <td style="width:11%">
-                <label for="name" style="width:auto"><b>PROPOSAL TITLE: </b></label>
-            </td>
-            <td style="width:89%">
-                <strong> @Html.DisplayFor(modelItem=>Model.proposal.proposalShortTitle)</strong>
-            </td>
-            
-        </tr>
-        </table>
-    <table style="width:100%">
-        <tr>
-            <td style="width:11%">
-                <label for="name" style="width:auto"><b>PROPOSAL GOAL: </b></label>
-            </td>
-            <td style="width:11%">
-                            <label for="name" style="width:auto"><b>PROPOSAL GOAL: </b></label>
-                        </td>
-                        <td style="width:69%">
-
-                            @Html.DisplayFor(modelItem => Model.proposal.proposalGoal)
-
-                        </td>
-                        <td style="width:10%"><b>Financial Year</b></td>
-                        <td style="width:10%">@Html.DisplayFor(modelItem=>Model.proposal.FinancialYears.financialYearName)</td>
-
-          
-        </tr>
-         </table>
-     <table style="width:100%">
-        <tr>
-            <td style="width:11%">
-                <label for="name" style="width:auto"><b>MANAGER: </b></label>
-            </td>
-            <td style="width:40%">
-                @Html.DisplayFor(modelItem=>Model.proposal.Persons.FullName)
-            </td>
-            <td style="text-align:right">
-                <label for="name" style="width:auto"><b>PROJECT DURATION: </b></label>
-            </td>
-             <td>
-                @Html.DisplayFor(modelItem=>Model.proposal.projectDuration) Months
-            </td>
-        </tr>
-    </table>
-   
-
-    <table style="width:100%">
-        <tr>
-            <td style="width:11%">
-                <label for="name" style="width:auto"><b>PROPOSED BUDGET: </b></label>
-            </td>
-            <td style="width:40%">
-                @Html.DisplayFor(modeItem=>Model.proposal.currencyType) - @Html.DisplayFor(modelItem=>Model.proposal.proposedBudget)
-            </td>
-            <td style="text-align:right">
-                <label for="name" style="width:auto"><b>PROPOSAL STATUS: </b></label>
-            </td>
-             <td>
-               @Html.DisplayFor(modelItem=>Model.proposal.ProposalStatuses.proposalStatusName)
-            </td>
-        </tr>
-    </table>
-<table style="width:100%">
-    <tr></tr>
-</table>
-      </div>
+    <div class="panel-heading">
+        <strong>PROPOSAL BASIC INFO</strong>
     </div>
-      <div class="panel panel-default" >
-  <div class="panel-heading"><strong>PROPOSAL OBJECTIVES</strong></div>
-  <div class="panel-body" style="font-size:small" id="div1">
-    
-      <table style="width:100%">
-    <tr valign="top">
-     <td style="width:11%">
-                <label for="name" style="width:auto"><b>PROPOSAL OBJECTIVES: </b></label>
-            </td>
-    <td style="width:89%">
-        <table class="table table-hover" id="table0">
-            <thead>
-                <tr>
-                    <th>
-                        PROPOSAL OBJECTIVE
-                    </th>
-                   
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.objectiveList)
-                {
-                    i++;
-        
-                    if(i % 2 == 0)
-                    {
-                        classval = "background: #ededed;";
-                    }
-                    else{
-                        classval = "";
-                    }
-                <tr style="vertical-align:top;@classval">
-                      <td>
-                          @item.objective
-                      </td>
-                    </tr>
-                }
-            </tbody>
+    <div class="panel-body" style="font-size: small">
+
+        <table style="width: 100%" class="table table-striped table-hover table-condensed">
+            <tr>
+                <td style="width: 11%">
+                    <label for="name" style="width: auto">
+                        <b>PROPOSAL TITLE: </b>
+                    </label>
+                </td>
+                <td style="width: 89%">
+                    <strong> @Html.DisplayFor(modelItem => Model.proposal.proposalShortTitle)</strong>
+                </td>
+
+            </tr>
         </table>
-    </td>
-        </tr>
-</table>
-      </div>
-          </div>
+        <table style="width: 100%">
+            <tr>
+                <td style="width: 11%">
+                    <label for="name" style="width: auto">
+                        <b>PROPOSAL GOAL: </b>
+                    </label>
+                </td>
+                <td style="width: 11%">
+                    <label for="name" style="width: auto">
+                        <b>PROPOSAL GOAL: </b>
+                    </label>
+                </td>
+                <td style="width: 69%">
+
+                    @Html.DisplayFor(modelItem => Model.proposal.proposalGoal)
+
+                </td>
+                <td style="width: 10%">
+                    <b>Financial Year</b>
+                </td>
+                <td style="width: 10%">@Html.DisplayFor(modelItem => Model.proposal.FinancialYears.financialYearName)</td>
+
+
+            </tr>
+        </table>
+        <table style="width: 100%">
+            <tr>
+                <td style="width: 11%">
+                    <label for="name" style="width: auto">
+                        <b>MANAGER: </b>
+                    </label>
+                </td>
+                <td style="width: 40%">
+                    @Html.DisplayFor(modelItem => Model.proposal.Persons.FullName)
+                </td>
+                <td style="text-align: right">
+                    <label for="name" style="width: auto">
+                        <b>PROJECT DURATION: </b>
+                    </label>
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => Model.proposal.projectDuration) Months
+                </td>
+            </tr>
+        </table>
+
+
+        <table style="width: 100%">
+            <tr>
+                <td style="width: 11%">
+                    <label for="name" style="width: auto">
+                        <b>PROPOSED BUDGET: </b>
+                    </label>
+                </td>
+                <td style="width: 40%">
+                    @Html.DisplayFor(modeItem => Model.proposal.currencyType) - @Html.DisplayFor(modelItem => Model.proposal.proposedBudget)
+                </td>
+                <td style="text-align: right">
+                    <label for="name" style="width: auto">
+                        <b>PROPOSAL STATUS: </b>
+                    </label>
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => Model.proposal.ProposalStatuses.proposalStatusName)
+                </td>
+            </tr>
+        </table>
+        <table style="width: 100%">
+            <tr></tr>
+        </table>
+    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <strong>PROPOSAL OBJECTIVES</strong>
+    </div>
+    <div class="panel-body" style="font-size: small" id="div1">
+
+        <table style="width: 100%">
+            <tr valign="top">
+                <td style="width: 11%">
+                    <label for="name" style="width: auto">
+                        <b>PROPOSAL OBJECTIVES: </b>
+                    </label>
+                </td>
+                <td style="width: 89%">
+                    <table class="table table-hover" id="table0">
+                        <thead>
+                        <tr>
+                            <th>
+                                PROPOSAL OBJECTIVE
+                            </th>
+
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.objectiveList)
+                        {
+                            i++;
+
+                            if (i%2 == 0)
+                            {
+                                classval = "background: #ededed;";
+                            }
+                            else
+                            {
+                                classval = "";
+                            }
+                            <tr style="vertical-align: top; @classval">
+                                <td>
+                                    @item.objective
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
 <div>
-<div class="panel panel-default" style="width:49%;float:left;overflow:hidden">
-  <div class="panel-heading"><strong>PROPOSAL SUBMITTING OFFICES</strong></div>
-  <div class="panel-body" style="font-size:small">
-    
-      <table style="width:100%">
-            <tr valign="top">
-                  <td style="width:11%">
-                
-            </td>
-                 <td style="width:89%">
-                     <table style="width:100%" class="table table-hover" id="table1">
-        <thead>
-            <tr>
-               
-                <th>
-                    OFFICE NAME
-                </th>
-              
-                <th> OFFICE TYPE</th>
-                
-               
-            </tr>
-        </thead>
-            <tbody>
-                @foreach (var item in Model.submittingOfficeList)
-                {
-                     j++;
-        
-                    if(j % 2 == 0)
-                    {
-                        classvalrow = "background: #ededed;";
-                    }
-                    else{
-                        classvalrow = "";
-                    }
-                <tr style="vertical-align:top;@classvalrow">
-                      <td>
-                          @item.AmrefOffices.amrefOfficeName
-                      </td>
-                         <td>
-                             @item.AmrefOffices.AmrefOfficeType.AmrefOfficeTypeName
-
-                         </td>
-                    </tr>
-                }
-            </tbody>
-    </table>
-                 </td>
-               
-             </tr>
-      </table>
-      </div>
-    </div>
- 
-
-   
-<div class="panel panel-default" style="width:49%;float:right;overflow:hidden">
-  <div class="panel-heading"><strong>PROPOSAL IMPLEMENTING OFFICE</strong></div>
-  <div class="panel-body" style="font-size:small">
-       
-       <table style="width:100%">
-           <tr>
-               <td style="width:11%"></td>
-               <td style="width:89%">
-                   <table style="width:100%" class="table table-hover" id="table2">
-                   <thead>
-            <tr>
-                
-                <th>
-                    OFFICE NAME
-                </th>
-               
-                <th>
-                    OFFICE TYPE
-                </th>
-               
-                
-            </tr>
-        </thead>
-            <tbody>
-                @foreach (var item in Model.implementingOfficeList)
-                {
-                    k++;
-        
-                    if(k % 2 == 0)
-                    {
-                        classvalrow2 = "background: #ededed;";
-                    }
-                    else{
-                        classvalrow2 = "";
-                    }
-                <tr style="vertical-align:top;@classvalrow2">
-                       <td>
-                           @item.AmrefOffices.amrefOfficeName
-                       </td>
-                        <td>
-                            @item.AmrefOffices.AmrefOfficeType.AmrefOfficeTypeName
-                        </td>
-                    </tr>
-                }
-            </tbody>
-                       </table>
-               </td>
-           </tr>
-        
-    </table>       
-      </div>
-    </div>
-    </div>
-<table style="width:100%;height:0.5%">
-    <tr></tr>
-</table>
-<div class="panel panel-default" style="width:49%;float:left;overflow:hidden;height:auto">
-  <div class="panel-heading"><strong> SUPPORTING OFFICE</strong></div>
-  <div class="panel-body" style="font-size:small">
-    <table style="width:100%">
-      
-         <tr valign="top">
-            <td style="width:11%">
-             
-            </td>
-                 <td style="width:89%">
-                      <table class="table table-hover" id="table3">
-            <thead>
-                <tr>
-                    <th>
-                        OFFICE NAME
-                    </th>
-                    <th>
-                        OFFICE TYPE
-                    </th>
-                    <th>
-                       
-                    </th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.supportOfficeList)
-                {
-                    l++;
-        
-                    if(l % 2 == 0)
-                    {
-                        classvalrow3 = "background: #ededed;";
-                    }
-                    else{
-                        classvalrow3 = "";
-                    }
-                <tr style="vertical-align:top;@classvalrow3">
-                        <td>
-                            @item.AmrefOffices.amrefOfficeName
-                        </td>
-                        <td>
-                            @item.AmrefOffices.AmrefOfficeType.AmrefOfficeTypeName
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-                 </td>
-            </tr>
-        </table>
-      </div>
-    </div>
-<div class="panel panel-default" style="width:49%;float:right;overflow:hidden;height:auto">
-  <div class="panel-heading"><strong> PROPOSAL DONORS</strong></div>
-  <div class="panel-body" style="font-size:small">
-     <table style="width:100%">
-  
-         <tr>
-             <td style="width:11%">
-                
-            </td>
-            <td style="width:89%">
-                <table class="table table-hover" id="table4">
-           <thead>
-               <tr>
-                   <th>
-                       DONOR NAME
-                   </th>
-                   <th>
-                       DONOR TYPE
-                   </th>
-                   
-               </tr>
-           </thead>
-           <tbody>
-               @foreach (var item in Model.donorList)
-               {
-                   m++;
-        
-                    if(m % 2 == 0)
-                    {
-                        classvalrow4 = "background: #ededed;";
-                    }
-                    else{
-                        classvalrow4 = "";
-                    }
-                <tr style="vertical-align:top;@classvalrow4">
-                       <td>
-                           @item.Donors.donorName
-                       </td>
-                       <td>
-                           @item.Donors.DonorCategoryTypes.categoryName
-                       </td>
-                    </tr>
-               }
-           </tbody>
-       </table>
-            </td>
-         </tr>
-    </table>
-      </div>
-    </div>
-    
-<table style="width:100%">
-    <tr></tr>
-</table>
-<div style="width:100%">
-<div class="panel panel-default" style="width:49%;float:left;overflow:hidden;height:auto">
-  <div class="panel-heading"><strong>PROPOSAL STRATEGIC DIRECTIONS</strong></div>
-  <div class="panel-body" style="font-size:small">
-       <table style="width:100%">
-     
-            <tr valign="top">
-           <td style="width:11%">
-             
-            </td>
-           <td style="width:89%">
-                <table class="table table-hover" id="table5">
-            <thead>
-                <tr>
-                   
-                     <th>
-                        SD Code
-                    </th>
-                    <th>
-                        SD Name
-                    </th>
-                    
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.strategicDirectionList)
-                {
-                   n++;
-        
-                    if(n % 2 == 0)
-                    {
-                        classvalrow5 = "background: #ededed;";
-                    }
-                    else{
-                        classvalrow5 = "";
-                    }
-                <tr style="vertical-align:top;@classvalrow5">
-                        <td>
-                            @item.StrategicDirections.StrategicDirectionNumber
-                        </td>
-                       <td>
-                           @item.StrategicDirections.strategicDirectionName
-                       </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-           </td>
-           </tr>
-       </table>
-      </div>
-    </div>
-    <div class="panel panel-default" style="width:49%;float:right;overflow:hidden;height:auto">
-  <div class="panel-heading"><strong>PROPOSAL LOCATIONS</strong></div>
-  <div class="panel-body" style="font-size:small">
-       <table style="width:100%">
-    
-           <tr>
-                <td style="width:11%">
-              
-           </td>
-           <td style="width:89%">
-                <table class="table table-hover" id="table6">
-            <thead>
-                <tr>
-                    <th>
-                        Location Name
-                    </th>
-                    <th>
-                       Location Level
-                    </th>
-                    
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.locationList)
-                {
-                     p++;
-        
-                    if(p % 2 == 0)
-                    {
-                        classvalrow6 = "background: #ededed;";
-                    }
-                    else{
-                        classvalrow6 = "";
-                    }
-                <tr style="vertical-align:top;@classvalrow6">
-                       <td>
-                           @item.locations.locationName
-                       </td>
-                         <td>
-                             @item.locations.LocationLevels.locationLevelName
-                         </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-           </td> 
-           </tr>
-      </table>
-      </div>
+    <div class="panel panel-default" style="float: left; overflow: hidden; width: 49%;">
+        <div class="panel-heading">
+            <strong>PROPOSAL SUBMITTING OFFICES</strong>
         </div>
+        <div class="panel-body" style="font-size: small">
+
+            <table style="width: 100%">
+                <tr valign="top">
+                    <td style="width: 11%">
+
+                    </td>
+                    <td style="width: 89%">
+                        <table style="width: 100%" class="table table-hover" id="table1">
+                            <thead>
+                            <tr>
+
+                                <th>
+                                    OFFICE NAME
+                                </th>
+
+                                <th> OFFICE TYPE</th>
+
+
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var item in Model.submittingOfficeList)
+                            {
+                                j++;
+
+                                if (j%2 == 0)
+                                {
+                                    classvalrow = "background: #ededed;";
+                                }
+                                else
+                                {
+                                    classvalrow = "";
+                                }
+                                <tr style="vertical-align: top; @classvalrow">
+                                    <td>
+                                        @item.AmrefOffices.amrefOfficeName
+                                    </td>
+                                    <td>
+                                        @item.AmrefOffices.AmrefOfficeType.AmrefOfficeTypeName
+
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </td>
+
+                </tr>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="panel panel-default" style="float: right; overflow: hidden; width: 49%;">
+        <div class="panel-heading">
+            <strong>PROPOSAL IMPLEMENTING OFFICE</strong>
+        </div>
+        <div class="panel-body" style="font-size: small">
+
+            <table style="width: 100%">
+                <tr>
+                    <td style="width: 11%"></td>
+                    <td style="width: 89%">
+                        <table style="width: 100%" class="table table-hover" id="table2">
+                            <thead>
+                            <tr>
+
+                                <th>
+                                    OFFICE NAME
+                                </th>
+
+                                <th>
+                                    OFFICE TYPE
+                                </th>
+
+
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var item in Model.implementingOfficeList)
+                            {
+                                k++;
+
+                                if (k%2 == 0)
+                                {
+                                    classvalrow2 = "background: #ededed;";
+                                }
+                                else
+                                {
+                                    classvalrow2 = "";
+                                }
+                                <tr style="vertical-align: top; @classvalrow2">
+                                    <td>
+                                        @item.AmrefOffices.amrefOfficeName
+                                    </td>
+                                    <td>
+                                        @item.AmrefOffices.AmrefOfficeType.AmrefOfficeTypeName
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+
+            </table>
+        </div>
+    </div>
+</div>
+<table style="height: 0.5%; width: 100%;">
+    <tr></tr>
+</table>
+<div class="panel panel-default" style="float: left; height: auto; overflow: hidden; width: 49%;">
+    <div class="panel-heading">
+        <strong> SUPPORTING OFFICE</strong>
+    </div>
+    <div class="panel-body" style="font-size: small">
+        <table style="width: 100%">
+
+            <tr valign="top">
+                <td style="width: 11%">
+
+                </td>
+                <td style="width: 89%">
+                    <table class="table table-hover" id="table3">
+                        <thead>
+                        <tr>
+                            <th>
+                                OFFICE NAME
+                            </th>
+                            <th>
+                                OFFICE TYPE
+                            </th>
+                            <th>
+
+                            </th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.supportOfficeList)
+                        {
+                            l++;
+
+                            if (l%2 == 0)
+                            {
+                                classvalrow3 = "background: #ededed;";
+                            }
+                            else
+                            {
+                                classvalrow3 = "";
+                            }
+                            <tr style="vertical-align: top; @classvalrow3">
+                                <td>
+                                    @item.AmrefOffices.amrefOfficeName
+                                </td>
+                                <td>
+                                    @item.AmrefOffices.AmrefOfficeType.AmrefOfficeTypeName
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+<div class="panel panel-default" style="float: right; height: auto; overflow: hidden; width: 49%;">
+    <div class="panel-heading">
+        <strong> PROPOSAL DONORS</strong>
+    </div>
+    <div class="panel-body" style="font-size: small">
+        <table style="width: 100%">
+
+            <tr>
+                <td style="width: 11%">
+
+                </td>
+                <td style="width: 89%">
+                    <table class="table table-hover" id="table4">
+                        <thead>
+                        <tr>
+                            <th>
+                                DONOR NAME
+                            </th>
+                            <th>
+                                DONOR TYPE
+                            </th>
+
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.donorList)
+                        {
+                            m++;
+
+                            if (m%2 == 0)
+                            {
+                                classvalrow4 = "background: #ededed;";
+                            }
+                            else
+                            {
+                                classvalrow4 = "";
+                            }
+                            <tr style="vertical-align: top; @classvalrow4">
+                                <td>
+                                    @item.Donors.donorName
+                                </td>
+                                <td>
+                                    @item.Donors.DonorCategoryTypes.categoryName
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<table style="width: 100%">
+    <tr></tr>
+</table>
+<div style="width: 100%">
+    <div class="panel panel-default" style="float: left; height: auto; overflow: hidden; width: 49%;">
+        <div class="panel-heading">
+            <strong>PROPOSAL STRATEGIC DIRECTIONS</strong>
+        </div>
+        <div class="panel-body" style="font-size: small">
+            <table style="width: 100%">
+
+                <tr valign="top">
+                    <td style="width: 11%">
+
+                    </td>
+                    <td style="width: 89%">
+                        <table class="table table-hover" id="table5">
+                            <thead>
+                            <tr>
+
+                                <th>
+                                    SD Code
+                                </th>
+                                <th>
+                                    SD Name
+                                </th>
+
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var item in Model.strategicDirectionList)
+                            {
+                                n++;
+
+                                if (n%2 == 0)
+                                {
+                                    classvalrow5 = "background: #ededed;";
+                                }
+                                else
+                                {
+                                    classvalrow5 = "";
+                                }
+                                <tr style="vertical-align: top; @classvalrow5">
+                                    <td>
+                                        @item.StrategicDirections.StrategicDirectionNumber
+                                    </td>
+                                    <td>
+                                        @item.StrategicDirections.strategicDirectionName
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div class="panel panel-default" style="float: right; height: auto; overflow: hidden; width: 49%;">
+        <div class="panel-heading">
+            <strong>PROPOSAL LOCATIONS</strong>
+        </div>
+        <div class="panel-body" style="font-size: small">
+            <table style="width: 100%">
+
+                <tr>
+                    <td style="width: 11%">
+
+                    </td>
+                    <td style="width: 89%">
+                        <table class="table table-hover" id="table6">
+                            <thead>
+                            <tr>
+                                <th>
+                                    Location Name
+                                </th>
+                                <th>
+                                    Location Level
+                                </th>
+
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var item in Model.locationList)
+                            {
+                                p++;
+
+                                if (p%2 == 0)
+                                {
+                                    classvalrow6 = "background: #ededed;";
+                                }
+                                else
+                                {
+                                    classvalrow6 = "";
+                                }
+                                <tr style="vertical-align: top; @classvalrow6">
+                                    <td>
+                                        @item.locations.locationName
+                                    </td>
+                                    <td>
+                                        @item.locations.LocationLevels.locationLevelName
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
 
 </div>
-<table style="width:100%">
+<table style="width: 100%">
     <tr></tr>
 </table>
-       
-      
+
+
 <div class="panel panel-default">
-  <div class="panel-heading"><strong>PROPOSAL SUBMISSIONS</strong></div>
-  <div class="panel-body" style="font-size:small">
-      
-<table style="width:100%">
-    <tr></tr>
-</table>
-   
- <table style="width:100%;border:none">
-     <tr valign="top">
-         <td style="width:11%">
-             <label for="name" style="width:auto"><b>SUBMISSIONS: </b></label>
-         </td>
-         <td style="width:89%">
-             <table class="table table-hover" id="table7">
-            <thead>
-                <tr>
-                    <th>
-                        DOC FILE NAME
-                    </th>
-                    <th>
-                        DOC VERSION
-                    </th>
-                    <th>
-                        SUBMISSION TYPE
-                    </th>
-                    <th>
-                        SUBMISSION DATE
-                    </th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.submissionList)
-                {
-                    q++;
-        
-                    if(q % 2 == 0)
-                    {
-                        classvalrow7 = "background: #ededed;";
-                    }
-                    else{
-                        classvalrow7 = "";
-                    }
-                <tr style="vertical-align:top;@classvalrow7">
-                    <td>
-                        @item.docfilename
-                    </td>
-                        <td>
-                            @item.documentVersion
-                        </td>
-                        <td>
-                            @item.ProposalSubmissionTypes.submissionTypeName
-                        </td>
-                        <td>
-                            @item.submissionDate
+    <div class="panel-heading">
+        <strong>PROPOSAL SUBMISSIONS</strong>
+    </div>
+    <div class="panel-body" style="font-size: small">
 
-                        </td>
+        <table style="width: 100%">
+            <tr></tr>
+        </table>
+
+        <table style="border: none; width: 100%;">
+            <tr valign="top">
+                <td style="width: 11%">
+                    <label for="name" style="width: auto">
+                        <b>SUBMISSIONS: </b>
+                    </label>
+                </td>
+                <td style="width: 89%">
+                    <table class="table table-hover" id="table7">
+                        <thead>
+                        <tr>
+                            <th>
+                                DOC FILE NAME
+                            </th>
+                            <th>
+                                DOC VERSION
+                            </th>
+                            <th>
+                                SUBMISSION TYPE
+                            </th>
+                            <th>
+                                SUBMISSION DATE
+                            </th>
                         </tr>
-                }
-            </tbody>
-        </table>
-         </td>
-     </tr>
- </table>
- </div>
-              </div>
- 
-      <div class="panel panel-default">
-  <div class="panel-heading"><strong>PROPOSAL FEEDBACKS</strong></div>
-  <div class="panel-body" style="font-size:small">       
-   <table style="width:100%;border:none">
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.submissionList)
+                        {
+                            q++;
 
-       <tr valign="top">
-           <td style="width:11%">
-               <label for="name" style="width:auto"><b>PROPOSAL FEEDBACKS: </b></label>
-           </td>
-           <td style="width:89%">
-               <table class="table table-hover" id="table8">
-            <thead>
-                <tr style="background-color:darkred">
-                    <th>
-                        FEEDBACK NAME
-                    </th>
-                   
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.proposalFeedbacks)
-                {
-                    r++;
-        
-                    if(r % 2 == 0)
-                    {
-                        classvalrow8 = "background: #ededed;";
-                    }
-                    else{
-                        classvalrow8 = "";
-                    }
-                <tr style="vertical-align:top;@classvalrow8">
-                       <td>@item.proposalFeedbackName</td>
-                    </tr>
-                }
-            </tbody>
+                            if (q%2 == 0)
+                            {
+                                classvalrow7 = "background: #ededed;";
+                            }
+                            else
+                            {
+                                classvalrow7 = "";
+                            }
+                            <tr style="vertical-align: top; @classvalrow7">
+                                <td>
+                                    @item.docfilename
+                                </td>
+                                <td>
+                                    @item.documentVersion
+                                </td>
+                                <td>
+                                    @item.ProposalSubmissionTypes.submissionTypeName
+                                </td>
+                                <td>
+                                    @item.submissionDate
+
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
         </table>
-           </td>
-       </tr>
-   </table>
-   
-  </div>
+    </div>
+</div>
+
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <strong>PROPOSAL FEEDBACKS</strong>
+    </div>
+    <div class="panel-body" style="font-size: small">
+        <table style="border: none; width: 100%;">
+
+            <tr valign="top">
+                <td style="width: 11%">
+                    <label for="name" style="width: auto">
+                        <b>PROPOSAL FEEDBACKS: </b>
+                    </label>
+                </td>
+                <td style="width: 89%">
+                    <table class="table table-hover" id="table8">
+                        <thead>
+                        <tr style="background-color: darkred">
+                            <th>
+                                FEEDBACK NAME
+                            </th>
+
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.proposalFeedbacks)
+                        {
+                            r++;
+
+                            if (r%2 == 0)
+                            {
+                                classvalrow8 = "background: #ededed;";
+                            }
+                            else
+                            {
+                                classvalrow8 = "";
+                            }
+                            <tr style="vertical-align: top; @classvalrow8">
+                                <td>@item.proposalFeedbackName</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+    </div>
 </div>
 </body>
-

@@ -1,16 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModIndicator.Models;
-using Aims.Models;
-using Aims.ViewModel;
-using System.Reflection;
-
-namespace Aims.Areas.ModIndicator.Controllers
+using Systusing System;
+    using System.Collections.Generic;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Reflection;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Aims.ViewModel;
+    using Models;
 { 
     public class AggregatorController : Controller
     {

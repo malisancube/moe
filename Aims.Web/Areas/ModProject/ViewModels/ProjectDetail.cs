@@ -1,27 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using Aims.Areas.ModProject.Models;
-using Aims.Areas.ModDonor.Models;
-using Aims.Areas.ModAmrefOffice.Models;
-using Aims.Areas.ModLocation.Models;
-using Aims.Areas.ModBusinessPlan.Models;
-//using Aims.Areas.DocumentStorage.Models;
-using Aims.Models;
-using Aims.Areas.ModReport.ViewModels.Projects;
+﻿//using Aims.Areas.DocumentStorage.Models;
 
 namespace Aims.Areas.ModProject.ViewModels
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using Aims.Models;
+    using Models;
+    using ModReport.ViewModels.Projects;
+
     public class ProjectDetail
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
 
         public ProjectProfileReport projectProfileReport = new ProjectProfileReport();
 
         public Project project { get; set; }
-       
-        public IEnumerable<ProjectAttribute> projectAttributes{get; set;}
+
+        public IEnumerable<ProjectAttribute> projectAttributes { get; set; }
         public IEnumerable<ProjectImplementingOffice> implementingOffices { get; set; }
         public IEnumerable<ProjectDonor> donors { get; set; }
         public IEnumerable<ProjectHeathSystemBlock> healthSystemBlocks { get; set; }
@@ -50,97 +46,113 @@ namespace Aims.Areas.ModProject.ViewModels
         {
             projectLessons = (from pa in db.ProjectLessons where pa.projectId.Equals(projectId) select pa).ToList();
             return projectLessons;
-
         }
+
         public IEnumerable<ProjectImplementingOffice> getImplementingOfficeById(Guid projectId)
         {
-            implementingOffices = (from pi in db.ProjectImplementingOffices where pi.projectId.Equals(projectId) select pi).ToList();
+            implementingOffices =
+                (from pi in db.ProjectImplementingOffices where pi.projectId.Equals(projectId) select pi).ToList();
 
             return implementingOffices;
-
         }
-        
+
         public IEnumerable<ProjectDonor> getDonorById(Guid projectId)
         {
             donors = (from pd in db.ProjectDonors where pd.projectId.Equals(projectId) select pd).ToList();
             return donors;
         }
+
         public IEnumerable<ProjectHeathSystemBlock> getHealthSystemBlocksById(Guid projectId)
         {
-            healthSystemBlocks = (from phs in db.ProjectHeathSystemBlocks where phs.projectId.Equals(projectId) select phs).ToList();
+            healthSystemBlocks =
+                (from phs in db.ProjectHeathSystemBlocks where phs.projectId.Equals(projectId) select phs).ToList();
             return healthSystemBlocks;
         }
+
         public IEnumerable<ProjectLocation> getLocationById(Guid projectId)
         {
             locations = (from pl in db.ProjectLocations where pl.projectId.Equals(projectId) select pl).ToList();
             return locations;
         }
+
         public IEnumerable<ProjectPartner> getProjectPartnerById(Guid projectId)
         {
             projectPartners = (from pp in db.ProjectPartners where pp.projectId.Equals(projectId) select pp).ToList();
             return projectPartners;
         }
+
         public IEnumerable<ProjectStrategicDirection> getStrategicDirectionById(Guid projectId)
         {
-            strategicDirections = (from ps in db.projectStrategicDirections where ps.projectId.Equals(projectId) select ps).ToList();
+            strategicDirections =
+                (from ps in db.projectStrategicDirections where ps.projectId.Equals(projectId) select ps).ToList();
             return strategicDirections;
         }
+
         public IEnumerable<ProjectSupportOffice> getSupportOfficeById(Guid projectId)
         {
-            supportOffices = (from ps in db.ProjectSupportOffices where ps.projectId.Equals(projectId) select ps).ToList();
+            supportOffices =
+                (from ps in db.ProjectSupportOffices where ps.projectId.Equals(projectId) select ps).ToList();
             return supportOffices;
         }
+
         public IEnumerable<ProjectAnnualBudget> getAnnualBudgetById(Guid projectId)
         {
             annualBudgets = db.ProjectAnnualBudgets.Where(ab => ab.projectId == projectId).ToList();
             return annualBudgets;
         }
+
         public IEnumerable<ProjectChallenge> getChallengesById(Guid projectId)
         {
             projectChallenges = db.ProjectChallenges.Where(pc => pc.projectId == projectId).ToList();
             return projectChallenges;
         }
+
         public IEnumerable<ProjectInnovation> getInnovationsById(Guid projectId)
         {
             projectInnovations = db.ProjectInnovations.Where(pi => pi.projectId == projectId).ToList();
             return projectInnovations;
         }
+
         public IEnumerable<ProjectCountry> getCountriesById(Guid projectId)
         {
             projectCountries = db.ProjectCountries.Where(pc => pc.projectId == projectId).ToList();
             return projectCountries;
         }
+
         public IEnumerable<ProjectObjective> getObjectivesById(Guid projectId)
         {
             projectObjectives = db.ProjectObjectives.Where(po => po.projectId == projectId).ToList();
             return projectObjectives;
         }
+
         public IEnumerable<ProjectOutcome> getOutcomesById(Guid projectId)
         {
             projectOutcomes = db.ProjectOutcomes.Where(po => po.projectId == projectId).ToList();
             return projectOutcomes;
         }
+
         public IEnumerable<ProjectOutput> getOutputsById(Guid projectId)
         {
             projectOutputs = db.ProjectOutputs.Where(po => po.projectId == projectId).ToList();
             return projectOutputs;
         }
+
         public IEnumerable<ProjectAchievement> getAchievementsById(Guid projectId)
         {
             projectAchievements = db.ProjectAchievements.Where(pa => pa.projectId == projectId).ToList();
             return projectAchievements;
         }
+
         public IEnumerable<ProjectResearchQuestion> getResearchQuestionsById(Guid projectId)
         {
             projectResearchQuestions = db.ProjectResearchQuestions.Where(pr => pr.projectId == projectId).ToList();
             return projectResearchQuestions;
         }
+
         public IEnumerable<ProjectAttribute> getProjectAttributesById(Guid projectId)
         {
             projectAttributes = db.ProjectAttributes.Where(pr => pr.projectId == projectId).ToList();
             return projectAttributes;
         }
-            
-    
     }
 }

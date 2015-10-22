@@ -1,10 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Areas.ModProposal.Models
+using System.ComponentMousing System;
+    using System.ComponentModel.DataAnnotations;namespace Aims.Areas.ModProposal.Models
 {
     public class ProposalFeedback
     {

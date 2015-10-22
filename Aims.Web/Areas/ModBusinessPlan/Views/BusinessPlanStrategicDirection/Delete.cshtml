@@ -1,4 +1,4 @@
-﻿ @model Aims.Areas.ModBusinessPlan.Models.BusinessPlanStrategicDirection
+﻿@model Aims.Areas.ModBusinessPlan.Models.BusinessPlanStrategicDirection
 
 @{
     ViewBag.Title = "Delete Business plan Strategic Direction";
@@ -6,31 +6,31 @@
 }
 
 
-
 <h3>Are you sure you want to delete this?</h3>
 <fieldset>
     <legend>Business Plan Strategic Direction</legend>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.businessPlanId)
+        @Html.DisplayNameFor(model => model.businessPlanId)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.BusinessPlans.businessPlanName)
     </div>
 
     <div class="display-label">
-         @Html.DisplayNameFor(model => model.StrategicDirectionName)
+        @Html.DisplayNameFor(model => model.StrategicDirectionName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.StrategicDirectionName)
     </div>
 
-    
+
 </fieldset>
-@using (Html.BeginForm()) {
+@using (Html.BeginForm())
+{
     @Html.AntiForgeryToken()
     <p>
-        <input type="submit" value="Delete" /> |
+        <input type="submit" value="Delete"/> |
         @Html.ActionLink("Back to List", "Index")
     </p>
 }

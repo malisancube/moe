@@ -45,44 +45,45 @@
         <th></th>
     </tr>
 
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.Projects.projectShortTitle)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.indicator)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.financialYearId)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.quarter)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.men)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.women)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.boys)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.girls)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.other)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.typeOfMeasure)
-        </td>
-        <td>
-            @Html.ActionLink("Edit", "Edit", new { id=item.indicatorTargetId }) |
-            @Html.ActionLink("Details", "Details", new { id=item.indicatorTargetId }) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.indicatorTargetId })
-        </td>
-    </tr>
-}
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Projects.projectShortTitle)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.indicator)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.financialYearId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.quarter)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.men)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.women)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.boys)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.girls)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.other)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.typeOfMeasure)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new {id = item.indicatorTargetId}) |
+                @Html.ActionLink("Details", "Details", new {id = item.indicatorTargetId}) |
+                @Html.ActionLink("Delete", "Delete", new {id = item.indicatorTargetId})
+            </td>
+        </tr>
+    }
 
 </table>

@@ -1,51 +1,54 @@
-﻿@model IEnumerable<Aims.Areas.ModMonitoring.Models.Targets.MonthlyTarget>
-@using Aims.Models;
-@using Aims.Areas.ModMonitoring.Models.Actuals;
+﻿@using Aims.Areas.ModMonitoring.Models.Actuals
+@using Aims.Models
+@model IEnumerable<Aims.Areas.ModMonitoring.Models.Targets.MonthlyTarget>
 @{
     ViewBag.Title = "Index";
     Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
 }
 
 
-
- <div class="panel panel-default">
-      <div class="panel-heading"><strong>SET INDICATOR TARGETS FOR: @Html.ActionLink((ViewBag.projectTitle as String), "../ProjectDetail/Index", new { area="ModProject",projectId=ViewBag.projectId},new { style="color:white"}) for @ViewBag.financialYearName</strong></div>
-    <div class="panel-body" style="font-size:small">
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <strong>SET INDICATOR TARGETS FOR: @Html.ActionLink((ViewBag.projectTitle as String), "../ProjectDetail/Index", new {area = "ModProject", ViewBag.projectId}, new {style = "color:white"}) for @ViewBag.financialYearName</strong>
+    </div>
+    <div class="panel-body" style="font-size: small">
         <p>
-             @Html.ActionLink("Edit Target Data", "../MonthlyTarget/Edit", new { projectId = ViewBag.projectId, fincancialYearId = ViewBag.fincancialYearId }, new { style="color:blue"}) | 
+            @Html.ActionLink("Edit Target Data", "../MonthlyTarget/Edit", new {ViewBag.projectId, ViewBag.fincancialYearId}, new {style = "color:blue"}) |
             @{
-                Guid id=ViewBag.projectId;
-                Guid id1=ViewBag.fincancialYearId;
-                AimsDataContext db = new AimsDataContext();
+                Guid id = ViewBag.projectId;
+                Guid id1 = ViewBag.fincancialYearId;
+                var db = new AimsDataContext();
                 List<MonthlyActual> ma = db.MonthlyActuals.Where(m => m.projectId.Equals(id) && m.financialYearId.Equals(id1)).ToList();
-                if(ma.Count>0)
+                if (ma.Count > 0)
                 {
-                    @Html.ActionLink("Edit Actual Data", "../IndicatorMonthlyActual/Edit", new { projectId = ViewBag.projectId, fincancialYearId = ViewBag.fincancialYearId }, new { style="color:blue"})
-                }else
+                    @Html.ActionLink("Edit Actual Data", "../IndicatorMonthlyActual/Edit", new {ViewBag.projectId, ViewBag.fincancialYearId}, new {style = "color:blue"})
+                }
+                else
                 {
-                    @Html.ActionLink("Enter Actual Data", "../IndicatorMonthlyActual/Create", new { projectId = ViewBag.projectId, fincancialYearId = ViewBag.fincancialYearId }, new { style="color:blue"})
-                } 
+                    @Html.ActionLink("Enter Actual Data", "../IndicatorMonthlyActual/Create", new {ViewBag.projectId, ViewBag.fincancialYearId}, new {style = "color:blue"})
+                }
             }
-            
-         
-      </p>
-     <table id="dataTable" class="display">
-         <thead>
-         <tr><th>Indicator</th><th style="border:ridge">Oct</th><th style="border:ridge">Nov</th><th style="border:ridge">Dec</th><th style="border:ridge">Jan</th><th style="border:ridge">Feb</th><th style="border:ridge">Mar</th><th style="border:ridge">Apr</th><th style="border:ridge">May</th><th style="border:ridge">Jun</th><th style="border:ridge">Jul</th><th style="border:ridge">Aug</th><th style="border:ridge">Sept</th></tr>
-        </thead>
-         <tbody>
-             @foreach (var item in Model)
-        {
-           foreach (var item2 in item.Indicators)
-           { 
-               <tr>
-            <td> @item2.indicatorName</td><td style="border:ridge">@item.October</td><td style="border:ridge">@item.November</td><td style="border:ridge">@item.December</td><td style="border:ridge">@item.January</td><td style="border:ridge">@item.February</td><td style="border:ridge">@item.March</td><td style="border:ridge">@item.April</td><td style="border:ridge">@item.May</td><td style="border:ridge">@item.June</td><td style="border:ridge">@item.July</td><td style="border:ridge">@item.August</td><td style="border:ridge">@item.September</td>
-              </tr>
-            
-           }
-        }
+
+
+        </p>
+        <table id="dataTable" class="display">
+            <thead>
+            <tr>
+                <th>Indicator</th><th style="border: ridge">Oct</th><th style="border: ridge">Nov</th><th style="border: ridge">Dec</th><th style="border: ridge">Jan</th><th style="border: ridge">Feb</th><th style="border: ridge">Mar</th><th style="border: ridge">Apr</th><th style="border: ridge">May</th><th style="border: ridge">Jun</th><th style="border: ridge">Jul</th><th style="border: ridge">Aug</th><th style="border: ridge">Sept</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                foreach (var item2 in item.Indicators)
+                {
+                    <tr>
+                        <td> @item2.indicatorName</td><td style="border: ridge">@item.October</td><td style="border: ridge">@item.November</td><td style="border: ridge">@item.December</td><td style="border: ridge">@item.January</td><td style="border: ridge">@item.February</td><td style="border: ridge">@item.March</td><td style="border: ridge">@item.April</td><td style="border: ridge">@item.May</td><td style="border: ridge">@item.June</td><td style="border: ridge">@item.July</td><td style="border: ridge">@item.August</td><td style="border: ridge">@item.September</td>
+                    </tr>
+                }
+            }
             </tbody>
 
-     </table>
-        </div>
- </div>
+        </table>
+    </div>
+</div>

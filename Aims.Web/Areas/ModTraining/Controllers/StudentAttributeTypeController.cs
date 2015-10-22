@@ -1,18 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.Models;
-using Aims.Models;
-
-namespace Aims.Areas.ModTraining.Controllers
+﻿namespace Aims.Areas.ModTraining.Controllers
 {
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
+
     public class StudentAttributeTypeController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
 
         //
         // GET: /ModTraining/StudentAttributeType/
@@ -25,9 +22,9 @@ namespace Aims.Areas.ModTraining.Controllers
         //
         // GET: /ModTraining/StudentAttributeType/Details/5
 
-        public ActionResult Details(Guid id )
+        public ActionResult Details(Guid id)
         {
-            StudentAttributeType studentattributetype = db.StudentAttributeTypes.Find(id);
+            var studentattributetype = db.StudentAttributeTypes.Find(id);
             if (studentattributetype == null)
             {
                 return HttpNotFound();
@@ -47,7 +44,6 @@ namespace Aims.Areas.ModTraining.Controllers
         // POST: /ModTraining/StudentAttributeType/Create
 
         [HttpPost]
-   
         public ActionResult Create(StudentAttributeType studentattributetype)
         {
             if (ModelState.IsValid)
@@ -64,9 +60,9 @@ namespace Aims.Areas.ModTraining.Controllers
         //
         // GET: /ModTraining/StudentAttributeType/Edit/5
 
-        public ActionResult Edit(Guid id )
+        public ActionResult Edit(Guid id)
         {
-            StudentAttributeType studentattributetype = db.StudentAttributeTypes.Find(id);
+            var studentattributetype = db.StudentAttributeTypes.Find(id);
             if (studentattributetype == null)
             {
                 return HttpNotFound();
@@ -95,7 +91,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ActionResult Delete(Guid id)
         {
-            StudentAttributeType studentattributetype = db.StudentAttributeTypes.Find(id);
+            var studentattributetype = db.StudentAttributeTypes.Find(id);
             if (studentattributetype == null)
             {
                 return HttpNotFound();
@@ -110,7 +106,7 @@ namespace Aims.Areas.ModTraining.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(Guid id)
         {
-            StudentAttributeType studentattributetype = db.StudentAttributeTypes.Find(id);
+            var studentattributetype = db.StudentAttributeTypes.Find(id);
             db.StudentAttributeTypes.Remove(studentattributetype);
             db.SaveChanges();
             return RedirectToAction("Index");

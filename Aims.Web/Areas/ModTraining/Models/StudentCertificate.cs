@@ -1,18 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Areas.ModTraining.Models
+﻿namespace Aims.Areas.ModTraining.Models
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+
     public class StudentCertificate
     {
         [Key]
         public Guid studentCertficateId { get; set; }
 
-        [Display(Name="Course Name")]
-        [Required(ErrorMessage="Course Name is mandatory field")]
+        [Display(Name = "Course Name")]
+        [Required(ErrorMessage = "Course Name is mandatory field")]
         public Guid studentId { get; set; }
 
         [Display(Name = "Certificate Serial")]
@@ -36,7 +33,5 @@ namespace Aims.Areas.ModTraining.Models
         public DateTime dateCollected { get; set; }
 
         public virtual Student Students { get; set; }
-
-        
     }
 }

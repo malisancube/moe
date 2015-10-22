@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Models;
-using Aims.Areas.ModFundraise.ViewModels;
-
-namespace Aims.Areas.ModFundraise.Controllers
+using Systusing System;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using ViewModels;.Areas.ModFundraise.Controllers
 {
     public class OrganisationDetailController : Controller
     {

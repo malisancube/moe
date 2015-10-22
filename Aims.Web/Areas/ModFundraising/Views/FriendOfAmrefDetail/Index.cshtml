@@ -6,7 +6,7 @@
 }
 
 <script type="text/javascript">
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#dataTable').dataTable({
             "bJQueryUI": true
 
@@ -69,59 +69,60 @@
         });
 
     });
-      </script>  
+</script>
 <p>
-    @Html.ActionLink("Edit Friend Profile", "../FriendOfAmrefDetail/Edit", new { friendOfAmrefId=Model.friendOfAmref.friendOfAmrefId})
+    @Html.ActionLink("Edit Friend Profile", "../FriendOfAmrefDetail/Edit", new {Model.friendOfAmref.friendOfAmrefId})
 </p>
 <div class="panel panel-default">
-  <div class="panel-heading"><strong>FRIEND OF AMREF PROFILE</strong></div>
-  <div class="panel-body" style="font-size:small">
+<div class="panel-heading">
+    <strong>FRIEND OF AMREF PROFILE</strong>
+</div>
+<div class="panel-body" style="font-size: small">
 <table width="100%" class="table table-striped table-hover table-condensed">
     <tr>
-        <td style="width:11%">
+        <td style="width: 11%">
             <b>FRIEND NAME</b>
         </td>
-        <td style="width:40%">
-            <input type="text" style="width:100%" class="form-control" value="@Html.DisplayFor(modelItem=>Model.friendOfAmref.friendOfAmrefName)" readonly/>
+        <td style="width: 40%">
+            <input type="text" style="width: 100%" class="form-control" value="@Html.DisplayFor(modelItem => Model.friendOfAmref.friendOfAmrefName)" readonly/>
         </td>
-        <td style="width:11%;text-align:right">
+        <td style="text-align: right; width: 11%;">
             <b>FRIEND TYPE</b>
         </td>
-        <td style="width:39%">
-            <input type="text" style="width:100%" class="form-control" value="@Html.DisplayFor(modelItem=>Model.friendOfAmref.FriendOfAmrefTypes.friendOfAmrefTypeName)" readonly />
+        <td style="width: 39%">
+            <input type="text" style="width: 100%" class="form-control" value="@Html.DisplayFor(modelItem => Model.friendOfAmref.FriendOfAmrefTypes.friendOfAmrefTypeName)" readonly/>
         </td>
 
     </tr>
-     <tr>
-        <td style="width:11%">
+    <tr>
+        <td style="width: 11%">
             <b>COUNTRY</b>
         </td>
-        <td style="width:40%">
-            <input type="text" style="width:100%" class="form-control" value="@Html.DisplayFor(modelItem=>Model.friendOfAmref.Countries.countryName)" readonly/>
+        <td style="width: 40%">
+            <input type="text" style="width: 100%" class="form-control" value="@Html.DisplayFor(modelItem => Model.friendOfAmref.Countries.countryName)" readonly/>
         </td>
-        <td style="width:11%;text-align:right">
+        <td style="text-align: right; width: 11%;">
             <b>AMREF FOCAL PERSON</b>
         </td>
-        <td style="width:39%">
-            <input type="text" style="width:100%" class="form-control" value="@Html.DisplayFor(modelItem=>Model.friendOfAmref.personId)" readonly />
+        <td style="width: 39%">
+            <input type="text" style="width: 100%" class="form-control" value="@Html.DisplayFor(modelItem => Model.friendOfAmref.personId)" readonly/>
         </td>
 
     </tr>
 </table>
-<table style="width:100%">
+<table style="width: 100%">
     <tr></tr>
 </table>
 
 
-
-<table style="width:100%">
+<table style="width: 100%">
     <tr valign="top">
-        <td style="width:11%">
+        <td style="width: 11%">
             <b>CONTACT ADDRESSES </b>
         </td>
-        <td style="width:40%">
-            <table id="" class="display" style="width:100%">
-            <thead>
+        <td style="width: 40%">
+            <table id="" class="display" style="width: 100%">
+                <thead>
                 <tr>
                     <th>
                         Contact Type
@@ -130,8 +131,8 @@
                         Contact Value
                     </th>
                 </tr>
-            </thead>
-            <tbody>
+                </thead>
+                <tbody>
                 @foreach (var item in Model.friendOfAmrefContacts)
                 {
                     <tr>
@@ -143,93 +144,93 @@
                         </td>
                     </tr>
                 }
-            </tbody>
+                </tbody>
 
-        </table>
+            </table>
         </td>
-        <td style="width:11%;text-align:right">
+        <td style="text-align: right; width: 11%;">
             <b>EXTERNAL CONTACTS </b>
         </td>
-        <td style="width:39%">
-            <table style="width:100%" class="display">
-    <thead>
-        <tr>
-            <th>
-                External Contact Name
-            </th>
-            <th>
-                External Contact Address
-            </th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model.friendExternalContacts)
-        {
-            <tr>
-                <td>
-                    @item.externalContactName
-                </td>
-                <td>
-                    @item.externalContactAddress
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+        <td style="width: 39%">
+            <table style="width: 100%" class="display">
+                <thead>
+                <tr>
+                    <th>
+                        External Contact Name
+                    </th>
+                    <th>
+                        External Contact Address
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.friendExternalContacts)
+                {
+                    <tr>
+                        <td>
+                            @item.externalContactName
+                        </td>
+                        <td>
+                            @item.externalContactAddress
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
         </td>
     </tr>
 </table>
-<table style="width:100%">
+<table style="width: 100%">
     <tr></tr>
 </table>
-<table style="width:100%">
-    <tr valign="top">    
+<table style="width: 100%">
+    <tr valign="top">
 
-         
-         <td style="width:11%">
+
+        <td style="width: 11%">
             <b>ORGANISATION CONTACTS </b>
         </td>
-        <td style="width:40%">
+        <td style="width: 40%">
             <table id="" class="display">
-    <thead>
-        <tr>
-            <th>
-                Organisation
-            </th>
-            <th>
-               Contact Still Active
-            </th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model.friendOrganisationContact)
-        {
-            <tr>
-                <td>
-                    @item.Organisations.organisationName
-                </td>
-                <td>
-                    @item.contactActive
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+                <thead>
+                <tr>
+                    <th>
+                        Organisation
+                    </th>
+                    <th>
+                        Contact Still Active
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.friendOrganisationContact)
+                {
+                    <tr>
+                        <td>
+                            @item.Organisations.organisationName
+                        </td>
+                        <td>
+                            @item.contactActive
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
         </td>
     </tr>
 </table>
-<table style="width:100%">
+<table style="width: 100%">
     <tr></tr>
 </table>
 
-<table style="width:100%">
+<table style="width: 100%">
     <tr valign="top">
-        <td style="width:11%">
+        <td style="width: 11%">
             <b> FUNDRAISING ACTIONS</b>
         </td>
-        <td style="width:89%">
-             <table style="width:100%" class="display">
-            <thead>
+        <td style="width: 89%">
+            <table style="width: 100%" class="display">
+                <thead>
                 <tr>
                     <th>
                         Action Description
@@ -241,7 +242,7 @@
                         Outcome in Cash
                     </th>
                     <th>
-                        Outcome in Kind 
+                        Outcome in Kind
                     </th>
                     <th>
                         Remarks
@@ -251,38 +252,38 @@
                     </th>
                 </tr>
 
-            </thead>
-            <tbody>
+                </thead>
+                <tbody>
                 @foreach (var item in Model.fundRaisingActions)
                 {
                     <tr>
-                        
-            <td>
-                @item.actionDescription
-           </td>
-          
-            <td>
-                @item.dateDue
-            </td>
-            <td>
-                @item.outcomeInCash
-            </td>
-            <td>
-                @item.outcomeInKind
-            </td>
-             <td>
-                @item.remarks
-           </td>
-            <td>
-                @item.actionDone
-            </td>
+
+                        <td>
+                            @item.actionDescription
+                        </td>
+
+                        <td>
+                            @item.dateDue
+                        </td>
+                        <td>
+                            @item.outcomeInCash
+                        </td>
+                        <td>
+                            @item.outcomeInKind
+                        </td>
+                        <td>
+                            @item.remarks
+                        </td>
+                        <td>
+                            @item.actionDone
+                        </td>
                     </tr>
                 }
-            </tbody>
-        </table>
+                </tbody>
+            </table>
         </td>
     </tr>
 </table>
 
-   </div>
-    </div>
+</div>
+</div>

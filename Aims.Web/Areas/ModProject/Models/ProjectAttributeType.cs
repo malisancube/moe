@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-
+usiusing System;
+    using System.ComponentModel.DataAnnotations;
 namespace Aims.Areas.ModProject.Models
 {
     public class ProjectAttributeType

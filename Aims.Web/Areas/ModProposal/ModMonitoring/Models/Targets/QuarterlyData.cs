@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-using Aims.Areas.ModIndicator.Models;
-
-namespace Aims.Areas.ModMonitoring.Models.Targets
+﻿namespace Aims.Areas.ModMonitoring.Models.Targets
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using ModIndicator.Models;
+
     public class QuarterlyData
     {
         public Guid quarterlyDataId { get; set; }

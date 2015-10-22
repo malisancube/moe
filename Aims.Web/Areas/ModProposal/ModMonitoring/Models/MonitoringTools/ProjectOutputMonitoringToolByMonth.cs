@@ -1,25 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-using Aims.Areas.ModProject.Models;
-using Aims.Areas.ModIndicator.Models;
-
-namespace Aims.Areas.ModMonitoring.Models.MonitoringTools
+﻿namespace Aims.Areas.ModMonitoring.Models.MonitoringTools
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using ModProject.Models;
+
     public class ProjectOutputMonitoringToolByMonth
     {
         [Key]
         public Guid outputmonitoringToolId { get; set; }
-        [Display(Name="Project")]
-        [Required(ErrorMessage="Project Title is a mandatory field")]
+
+        [Display(Name = "Project")]
+        [Required(ErrorMessage = "Project Title is a mandatory field")]
         public Guid projectId { get; set; }
-        [Display(Name="Output indicator")]
-        [Required(ErrorMessage="The Output indicator is a mandatory field")]
+
+        [Display(Name = "Output indicator")]
+        [Required(ErrorMessage = "The Output indicator is a mandatory field")]
         public Guid indicatorId { get; set; }
-        [Display(Name="First Month target")]
+
+        [Display(Name = "First Month target")]
         public int month1Target { get; set; }
+
         public int month1Actual { get; set; }
         public int month2Target { get; set; }
         public int month2Actual { get; set; }

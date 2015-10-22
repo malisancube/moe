@@ -1,20 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Models;
-using Aims.Areas.ModTraining.Models;
-using System.Data;
-using System.Reflection;
-using System.Data.Entity;
-
-namespace Aims.Areas.ModTraining.Controllers
+﻿namespace Aims.Areas.ModTraining.Controllers
 {
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Reflection;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
+
     public class CourseSubExamController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
-        private ActivityLog al = new ActivityLog();
+        private readonly AimsDataContext db = new AimsDataContext();
+        private readonly ActivityLog al = new ActivityLog();
         //
         // GET: /ModTraining/CourseSubExam/
 
@@ -47,24 +44,27 @@ namespace Aims.Areas.ModTraining.Controllers
         [HttpPost]
         public ActionResult Create(CourseSubExam coursesubexam)
         {
-
             if (ModelState.IsValid)
             {
-                string name = db.CourseSubExams.Where(cs => cs.subExamName == coursesubexam.subExamName && cs.courseExamId == coursesubexam.courseExamId).Select(cs => cs.subExamName).FirstOrDefault();
+                var name =
+                    db.CourseSubExams.Where(
+                        cs =>
+                            cs.subExamName == coursesubexam.subExamName && cs.courseExamId == coursesubexam.courseExamId)
+                        .Select(cs => cs.subExamName)
+                        .FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Course Sub Exam [" + name + "] for this course exam exists";
-                    return RedirectToAction("Edit", "CourseDetail", new { courseId = db.CourseExams.Find(coursesubexam.courseExamId).courseId });
+                    return RedirectToAction("Edit", "CourseDetail",
+                        new {db.CourseExams.Find(coursesubexam.courseExamId).courseId});
                 }
-                else
-                {
-                    coursesubexam.courseSubExamId = Guid.NewGuid();
-                    db.CourseSubExams.Add(coursesubexam);
-                    db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), coursesubexam.courseSubExamId);
-                    return RedirectToAction("Edit", "CourseDetail", new { courseId = db.CourseExams.Find(coursesubexam.courseExamId).courseId });
-                }
-               
+                coursesubexam.courseSubExamId = Guid.NewGuid();
+                db.CourseSubExams.Add(coursesubexam);
+                db.SaveChanges();
+                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                    coursesubexam.courseSubExamId);
+                return RedirectToAction("Edit", "CourseDetail",
+                    new {db.CourseExams.Find(coursesubexam.courseExamId).courseId});
             }
             return View();
         }
@@ -74,7 +74,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ActionResult Edit(Guid id)
         {
-            CourseSubExam cse = db.CourseSubExams.Find(id);
+            var cse = db.CourseSubExams.Find(id);
             ViewBag.courseExamId = cse.courseExamId;
             ViewBag.examName = db.CourseExams.Find(cse.courseExamId).Exams.examName;
             return View(cse);
@@ -88,20 +88,25 @@ namespace Aims.Areas.ModTraining.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.CourseSubExams.Where(cs => cs.subExamName == coursesubexam.subExamName && cs.courseExamId == coursesubexam.courseExamId && cs.courseSubExamId!=coursesubexam.courseSubExamId).Select(cs => cs.subExamName).FirstOrDefault();
+                var name =
+                    db.CourseSubExams.Where(
+                        cs =>
+                            cs.subExamName == coursesubexam.subExamName && cs.courseExamId == coursesubexam.courseExamId &&
+                            cs.courseSubExamId != coursesubexam.courseSubExamId)
+                        .Select(cs => cs.subExamName)
+                        .FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Course Sub Exam [" + name + "] for this course exam exists";
-                    return RedirectToAction("Edit", "CourseDetail", new { courseId = db.CourseExams.Find(coursesubexam.courseExamId).courseId });
+                    return RedirectToAction("Edit", "CourseDetail",
+                        new {db.CourseExams.Find(coursesubexam.courseExamId).courseId});
                 }
-                else
-                {
-                    db.Entry(coursesubexam).State = EntityState.Modified;
-                    db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), coursesubexam.courseSubExamId);
-                    return RedirectToAction("Edit", "CourseDetail", new { courseId = db.CourseExams.Find(coursesubexam.courseExamId).courseId });
-                }
-                
+                db.Entry(coursesubexam).State = EntityState.Modified;
+                db.SaveChanges();
+                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                    coursesubexam.courseSubExamId);
+                return RedirectToAction("Edit", "CourseDetail",
+                    new {db.CourseExams.Find(coursesubexam.courseExamId).courseId});
             }
             return View(coursesubexam);
         }
@@ -111,7 +116,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ActionResult Delete(Guid id)
         {
-            CourseSubExam cse = db.CourseSubExams.Find(id);
+            var cse = db.CourseSubExams.Find(id);
             return View(cse);
         }
 
@@ -121,10 +126,10 @@ namespace Aims.Areas.ModTraining.Controllers
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
         {
-            CourseSubExam cse = db.CourseSubExams.Find(id);
+            var cse = db.CourseSubExams.Find(id);
             db.CourseSubExams.Remove(cse);
             db.SaveChanges();
-            return RedirectToAction("Edit", "CourseDetail", new { courseId = db.CourseExams.Find(cse.courseExamId).courseId });
+            return RedirectToAction("Edit", "CourseDetail", new {db.CourseExams.Find(cse.courseExamId).courseId});
         }
     }
 }

@@ -1,20 +1,18 @@
-﻿using Aims.Areas.ModReport.ViewModels;
-using Aims.Models;
-using Rotativa;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Web;
-using System.Web.Mvc;
-
-namespace Aims.Areas.ModReport.Controllers
+﻿namespace Aims.Areas.ModReport.Controllers
 {
+    using System;
+    using System.Text;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Rotativa;
+    using ViewModels;
+
     public class ProgrammeReportController : Controller
     {
         //
         // GET: /ModReport/ProgrammeReport/
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
+
         public ActionResult Index()
         {
             return View();
@@ -22,26 +20,31 @@ namespace Aims.Areas.ModReport.Controllers
 
         public ActionResult GeneralHpcReport()
         {
-            ProgrammeReport pr = new ProgrammeReport();
-            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
-            ViewBag.fincancialYearId = new SelectList(pr.allFinancialYears().OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
-           
+            var pr = new ProgrammeReport();
+            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName),
+                "amrefOfficeId", "amrefOfficeName");
+            ViewBag.fincancialYearId = new SelectList(pr.allFinancialYears().OrderBy(f => f.financialYearName),
+                "fincancialYearId", "financialYearName");
+
             return View(pr);
         }
 
         public ActionResult GeneralHpcReportPdf()
         {
-            ProgrammeReport pr = new ProgrammeReport();
-            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
-            ViewBag.fincancialYearId = new SelectList(pr.allFinancialYears().OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
+            var pr = new ProgrammeReport();
+            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName),
+                "amrefOfficeId", "amrefOfficeName");
+            ViewBag.fincancialYearId = new SelectList(pr.allFinancialYears().OrderBy(f => f.financialYearName),
+                "fincancialYearId", "financialYearName");
 
             return new ViewAsPdf(pr);
         }
 
         [HttpPost]
-        public ActionResult GeneralHpcReport( Guid amrefOfficeId, Guid fincancialYearId)
+        public ActionResult GeneralHpcReport(Guid amrefOfficeId, Guid fincancialYearId)
         {
-            return RedirectToAction("Index", "CountryofficeProgrammeReport", new { financialYearId = fincancialYearId, officeId = amrefOfficeId });
+            return RedirectToAction("Index", "CountryofficeProgrammeReport",
+                new {financialYearId = fincancialYearId, officeId = amrefOfficeId});
         }
 
 
@@ -72,42 +75,44 @@ namespace Aims.Areas.ModReport.Controllers
                 ViewBag.fileExtension = ".doc";
                 ViewBag.contentType = "vnd.word";
             }
-            string excelname = "General_Hpc_Report";
+            var excelname = "General_Hpc_Report";
             ViewBag.filename = excelname;
 
-            ProgrammeReport pr = new ProgrammeReport();
-            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
-            ViewBag.fincancialYearId = new SelectList(pr.allFinancialYears().OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
+            var pr = new ProgrammeReport();
+            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName),
+                "amrefOfficeId", "amrefOfficeName");
+            ViewBag.fincancialYearId = new SelectList(pr.allFinancialYears().OrderBy(f => f.financialYearName),
+                "fincancialYearId", "financialYearName");
 
             return View(pr);
-
         }
 
         //
         // GET: /ModReport/ProgrammeReport/Details/5
         public ActionResult projectsPerSdAndHsB(Guid strategicDirectionId, Guid healthSystemBlockId)
         {
-            ProgrammeReport pr = new ProgrammeReport();
-            pr.strategicDirection=db.StrategicDirections.Find(strategicDirectionId);
-            pr.healthSystemBlock=db.HealthSystemBlocks.Find(healthSystemBlockId);
-            
+            var pr = new ProgrammeReport();
+            pr.strategicDirection = db.StrategicDirections.Find(strategicDirectionId);
+            pr.healthSystemBlock = db.HealthSystemBlocks.Find(healthSystemBlockId);
+
             return View(pr);
         }
 
         public ActionResult projectPerSD(Guid strategicDirectionId)
         {
-            ProgrammeReport pr = new ProgrammeReport();
+            var pr = new ProgrammeReport();
             pr.strategicDirection = db.StrategicDirections.Find(strategicDirectionId);
             return View(pr);
         }
 
         public ActionResult projectPerHSB(Guid healthSystemBlockId)
         {
-            ProgrammeReport pr = new ProgrammeReport();
+            var pr = new ProgrammeReport();
             pr.healthSystemBlock = db.HealthSystemBlocks.Find(healthSystemBlockId);
 
             return View(pr);
         }
+
         public ActionResult Details(int id)
         {
             return View();
@@ -115,7 +120,7 @@ namespace Aims.Areas.ModReport.Controllers
 
         public ActionResult CurrentOpenProjects(Guid financialYearId)
         {
-            ProgrammeReport pr = new ProgrammeReport();
+            var pr = new ProgrammeReport();
             pr.financialYear = db.FinancialYears.Find(financialYearId);
 
             return View(pr);
@@ -124,7 +129,7 @@ namespace Aims.Areas.ModReport.Controllers
         //download report for currentOpenProjects
         public ActionResult CurrentOpenProjectsPDF(Guid financialYearId)
         {
-            ProgrammeReport pr = new ProgrammeReport();
+            var pr = new ProgrammeReport();
             pr.financialYear = db.FinancialYears.Find(financialYearId);
 
             return new ViewAsPdf(pr);
@@ -133,7 +138,7 @@ namespace Aims.Areas.ModReport.Controllers
         //download excel and word for currentopenprojects
         public ActionResult CurrentOpenProjectsDownload(Guid financialYearId, String exportTo)
         {
-            ProgrammeReport pr = new ProgrammeReport();
+            var pr = new ProgrammeReport();
             pr.financialYear = db.FinancialYears.Find(financialYearId);
 
             object exportToFile = new StringBuilder(exportTo.ToUpper()).ToString();
@@ -157,17 +162,17 @@ namespace Aims.Areas.ModReport.Controllers
                 ViewBag.fileExtension = ".doc";
                 ViewBag.contentType = "vnd.word";
             }
-            string filename = "Open_Projects_in_" + pr.financialYear.financialYearName;
+            var filename = "Open_Projects_in_" + pr.financialYear.financialYearName;
             ViewBag.filename = filename;
 
             return View(pr);
         }
 
-          //
+        //
         // GET: /ModReport/ProgrammeReport/Create
         public ActionResult projectStartedInFinancialYear(Guid financialYearId)
         {
-            ProgrammeReport pr = new ProgrammeReport();
+            var pr = new ProgrammeReport();
             pr.financialYear = db.FinancialYears.Find(financialYearId);
 
             return View(pr);
@@ -176,7 +181,7 @@ namespace Aims.Areas.ModReport.Controllers
         //download report for projectStartedInFinancial
         public ActionResult projectStartedInFinancialYearPDF(Guid financialYearId)
         {
-            ProgrammeReport pr = new ProgrammeReport();
+            var pr = new ProgrammeReport();
             pr.financialYear = db.FinancialYears.Find(financialYearId);
 
             return new ViewAsPdf(pr);
@@ -185,7 +190,7 @@ namespace Aims.Areas.ModReport.Controllers
         //download excel and word for projectStartedInFinancial
         public ActionResult projectStartedInFinancialYearDownload(Guid financialYearId, String exportTo)
         {
-            ProgrammeReport pr = new ProgrammeReport();
+            var pr = new ProgrammeReport();
             pr.financialYear = db.FinancialYears.Find(financialYearId);
 
             object exportToFile = new StringBuilder(exportTo.ToUpper()).ToString();
@@ -209,12 +214,12 @@ namespace Aims.Areas.ModReport.Controllers
                 ViewBag.fileExtension = ".doc";
                 ViewBag.contentType = "vnd.word";
             }
-            string filename = "Open_Projects_in_" + pr.financialYear.financialYearName;
+            var filename = "Open_Projects_in_" + pr.financialYear.financialYearName;
             ViewBag.filename = filename;
 
             return View(pr);
         }
-        
+
         public ActionResult Create()
         {
             return View();
@@ -222,7 +227,7 @@ namespace Aims.Areas.ModReport.Controllers
 
         public ActionResult projectsEndedInFinancialYear(Guid financialYearId)
         {
-            ProgrammeReport pr = new ProgrammeReport();
+            var pr = new ProgrammeReport();
             pr.financialYear = db.FinancialYears.Find(financialYearId);
 
             return View(pr);
@@ -231,7 +236,7 @@ namespace Aims.Areas.ModReport.Controllers
         //download report for projectsEndedInFinancialYear
         public ActionResult projectsEndedInFinancialYearPDF(Guid financialYearId)
         {
-            ProgrammeReport pr = new ProgrammeReport();
+            var pr = new ProgrammeReport();
             pr.financialYear = db.FinancialYears.Find(financialYearId);
 
             return new ViewAsPdf(pr);
@@ -240,7 +245,7 @@ namespace Aims.Areas.ModReport.Controllers
         //download excel and word for projectsEndedInFinancialYear
         public ActionResult projectsEndedInFinancialYearDownload(Guid financialYearId, String exportTo)
         {
-            ProgrammeReport pr = new ProgrammeReport();
+            var pr = new ProgrammeReport();
             pr.financialYear = db.FinancialYears.Find(financialYearId);
 
             object exportToFile = new StringBuilder(exportTo.ToUpper()).ToString();
@@ -264,11 +269,12 @@ namespace Aims.Areas.ModReport.Controllers
                 ViewBag.fileExtension = ".doc";
                 ViewBag.contentType = "vnd.word";
             }
-            string filename = "Projects_Ended_in_" + pr.financialYear.financialYearName;
+            var filename = "Projects_Ended_in_" + pr.financialYear.financialYearName;
             ViewBag.filename = filename;
 
             return View(pr);
         }
+
         //
         // POST: /ModReport/ProgrammeReport/Create
 

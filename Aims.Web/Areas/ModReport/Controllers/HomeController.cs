@@ -1,15 +1,13 @@
 ﻿using Aims.Areas.ModReport.ViewModels;
 using Aims.Models;
-using DotNet.Highcharts;
-using DotNet.Highcharts.Enums;
-using DotNet.Highcharts.Helpers;
-using DotNet.Highcharts.Options;
-using DotNet.Highcharts.Attributes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
+using DotNet.Highusing System.Drawing;
+    using System.Linq;
+    using System.Web.Mvc;
+    using DotNet.Highcharts;
+    using DotNet.Highcharts.Enums;
+    using DotNet.Highcharts.Helpers;
+    using DotNet.Highcharts.Options;
+    using ViewModels;ing System.Web.Mvc;
 
 namespace Aims.Areas.ModReport.Controllers
 {

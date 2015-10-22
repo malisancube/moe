@@ -1,8 +1,9 @@
 ﻿@model Aims.Areas.ModRAWB.Models.WorkplanNumbers
 
-<tr @if (Model != null) {
-    @:data-pkey="@Model.workplanNmbersId"
-}>
+<tr @if (Model != null)
+    {
+        @:data-pkey="@Model.workplanNmbersId"
+    }>
     <td>
         @Html.DropDownList("workplanId", String.Empty)
         @Html.ValidationMessageFor(model => model.workplanId)
@@ -56,10 +57,15 @@
         @Html.ValidationMessageFor(model => model.sepNum)
     </td>
     <td>
-@if (ViewContext.RouteData.Values["Action"].ToString() == "Edit") {
-        <button class="editRow">Save</button><button class="cancelEditRow">Cancel</button>
-} else {
-        <button class="createRow">Create</button><button class="cancelCreateRow">Cancel</button>
-}
+        @if (ViewContext.RouteData.Values["Action"].ToString() == "Edit")
+        {
+            <button class="editRow">Save</button>
+            <button class="cancelEditRow">Cancel</button>
+        }
+        else
+        {
+            <button class="createRow">Create</button>
+            <button class="cancelCreateRow">Cancel</button>
+        }
     </td>
 </tr>

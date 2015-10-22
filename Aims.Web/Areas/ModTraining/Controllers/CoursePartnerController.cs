@@ -1,20 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.Models;
-using Aims.Models;
-using System.Reflection;
+﻿namespace Aims.Areas.ModTraining.Controllers
+{
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Reflection;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
 
-namespace Aims.Areas.ModTraining.Controllers
-{ 
     public class CoursePartnerController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
-        private ActivityLog al = new ActivityLog();
+        private readonly AimsDataContext db = new AimsDataContext();
+        private readonly ActivityLog al = new ActivityLog();
         //
         // GET: /Training/CoursePartner/
 
@@ -29,10 +26,10 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ViewResult Details(Guid id)
         {
-            CoursePartner coursepartner = db.CoursePartners.Find(id);
+            var coursepartner = db.CoursePartners.Find(id);
             return View(coursepartner);
         }
-        
+
         //
         // GET: /Training/CoursePartner/Create
 
@@ -41,7 +38,7 @@ namespace Aims.Areas.ModTraining.Controllers
             ViewBag.courseId = new SelectList(db.Courses, "courseId", "courseName");
             ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName");
             return View();
-        } 
+        }
 
         //
         // POST: /Training/CoursePartner/Create
@@ -51,35 +48,36 @@ namespace Aims.Areas.ModTraining.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.CoursePartners.Where(cp => cp.partnerId == coursepartner.partnerId && cp.courseId == coursepartner.courseId).Select(cp => cp.Partners.partnerName).FirstOrDefault();
+                var name =
+                    db.CoursePartners.Where(
+                        cp => cp.partnerId == coursepartner.partnerId && cp.courseId == coursepartner.courseId)
+                        .Select(cp => cp.Partners.partnerName)
+                        .FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Course Partner with name [" + name + "] for this course exists";
-                    return RedirectToAction("Edit", "CourseDetail", new { courseId = coursepartner.courseId }); 
+                    return RedirectToAction("Edit", "CourseDetail", new {coursepartner.courseId});
                 }
-                else
-                {
-                    coursepartner.coursePartnerId = Guid.NewGuid();
-                    db.CoursePartners.Add(coursepartner);
-                    db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), coursepartner.coursePartnerId);
-                    TempData["SuccessMessage"] = "Success!! Course Partner Added Successfully";
-                    return RedirectToAction("Edit", "CourseDetail", new { courseId = coursepartner.courseId });  
-                }
-                
+                coursepartner.coursePartnerId = Guid.NewGuid();
+                db.CoursePartners.Add(coursepartner);
+                db.SaveChanges();
+                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                    coursepartner.coursePartnerId);
+                TempData["SuccessMessage"] = "Success!! Course Partner Added Successfully";
+                return RedirectToAction("Edit", "CourseDetail", new {coursepartner.courseId});
             }
 
             ViewBag.courseId = new SelectList(db.Courses, "courseId", "courseName", coursepartner.courseId);
             ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName", coursepartner.partnerId);
             return View(coursepartner);
         }
-        
+
         //
         // GET: /Training/CoursePartner/Edit/5
- 
+
         public ActionResult Edit(Guid id)
         {
-            CoursePartner coursepartner = db.CoursePartners.Find(id);
+            var coursepartner = db.CoursePartners.Find(id);
             ViewBag.courseId = new SelectList(db.Courses, "courseId", "courseName", coursepartner.courseId);
             ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName", coursepartner.partnerId);
             return View(coursepartner);
@@ -95,8 +93,9 @@ namespace Aims.Areas.ModTraining.Controllers
             {
                 db.Entry(coursepartner).State = EntityState.Modified;
                 db.SaveChanges();
-                al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), coursepartner.coursePartnerId);
-                return RedirectToAction("Edit", "CourseDetail", new { courseId = coursepartner.courseId });
+                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                    coursepartner.coursePartnerId);
+                return RedirectToAction("Edit", "CourseDetail", new {coursepartner.courseId});
             }
             ViewBag.courseId = new SelectList(db.Courses, "courseId", "courseName", coursepartner.courseId);
             ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName", coursepartner.partnerId);
@@ -105,10 +104,10 @@ namespace Aims.Areas.ModTraining.Controllers
 
         //
         // GET: /Training/CoursePartner/Delete/5
- 
+
         public ActionResult Delete(Guid id)
         {
-            CoursePartner coursepartner = db.CoursePartners.Find(id);
+            var coursepartner = db.CoursePartners.Find(id);
             return View(coursepartner);
         }
 
@@ -117,13 +116,14 @@ namespace Aims.Areas.ModTraining.Controllers
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {            
-            CoursePartner coursepartner = db.CoursePartners.Find(id);
+        {
+            var coursepartner = db.CoursePartners.Find(id);
             db.CoursePartners.Remove(coursepartner);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), coursepartner.coursePartnerId);
+            al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
+                coursepartner.coursePartnerId);
             TempData["SuccessMessage"] = "Success!! Course Partner Deleted Successfully";
-            return RedirectToAction("Edit", "CourseDetail", new { courseId = coursepartner.courseId });
+            return RedirectToAction("Edit", "CourseDetail", new {coursepartner.courseId});
         }
 
         protected override void Dispose(bool disposing)

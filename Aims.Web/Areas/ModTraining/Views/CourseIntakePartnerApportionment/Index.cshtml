@@ -26,26 +26,27 @@
         <th></th>
     </tr>
 
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.intakeId)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Partners.partnerName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.amountPartner)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.amountAmref)
-        </td>
-        <td>
-            @Html.ActionLink("Edit", "Edit", new { id=item.courseIntakePartnerApportionmentId }) |
-            @Html.ActionLink("Details", "Details", new { id=item.courseIntakePartnerApportionmentId }) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.courseIntakePartnerApportionmentId })
-        </td>
-    </tr>
-}
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.intakeId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Partners.partnerName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.amountPartner)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.amountAmref)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new {id = item.courseIntakePartnerApportionmentId}) |
+                @Html.ActionLink("Details", "Details", new {id = item.courseIntakePartnerApportionmentId}) |
+                @Html.ActionLink("Delete", "Delete", new {id = item.courseIntakePartnerApportionmentId})
+            </td>
+        </tr>
+    }
 
 </table>

@@ -1,28 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModTraining.Models;
-using Aims.Models;
+﻿namespace Aims.Areas.ModTraining.Controllers
+{
+    using System;
+    using System.Data.Entity;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Aims.Models;
+    using Models;
 
-namespace Aims.Areas.ModTraining.Controllers
-{ 
     public class FeeItemController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/FeeItem/
 
         public ViewResult Index(Guid courseId)
         {
-            var feeitems = db.FeeItems.Where(f=>f.CourseUnits.courseId.Equals(courseId));
-            Course course=db.Courses.Find(courseId);
-          ViewBag.courseName = course.courseName;
-          ViewBag.courseId = courseId;
+            var feeitems = db.FeeItems.Where(f => f.CourseUnits.courseId.Equals(courseId));
+            var course = db.Courses.Find(courseId);
+            ViewBag.courseName = course.courseName;
+            ViewBag.courseId = courseId;
             return View(feeitems.ToList());
         }
 
@@ -31,7 +28,7 @@ namespace Aims.Areas.ModTraining.Controllers
 
         public ViewResult Details(Guid id)
         {
-            FeeItem feeitem = db.FeeItems.Find(id);
+            var feeitem = db.FeeItems.Find(id);
             return View(feeitem);
         }
 
@@ -43,7 +40,7 @@ namespace Aims.Areas.ModTraining.Controllers
             ViewBag.courseUnitId = courseUnitId;
             ViewBag.courseUnitName = db.CourseUnits.Find(courseUnitId).Units.unitName;
             return View();
-        } 
+        }
 
         //
         // POST: /Training/FeeItem/Create
@@ -56,22 +53,22 @@ namespace Aims.Areas.ModTraining.Controllers
                 feeitem.courseFeeId = Guid.NewGuid();
                 db.FeeItems.Add(feeitem);
                 db.SaveChanges();
-                return RedirectToAction("Edit", "CourseDetail", new { courseId=db.CourseUnits.Find(feeitem.courseUnitId).courseId});  
+                return RedirectToAction("Edit", "CourseDetail", new {db.CourseUnits.Find(feeitem.courseUnitId).courseId});
             }
 
             ViewBag.courseUnitId = new SelectList(db.CourseUnits, "courseUnitId", "courseUnitName", feeitem.courseUnitId);
             return View(feeitem);
         }
-        
+
         //
         // GET: /Training/FeeItem/Edit/5
- 
+
         public ActionResult Edit(Guid id)
         {
-            FeeItem feeitem = db.FeeItems.Find(id);
+            var feeitem = db.FeeItems.Find(id);
             ViewBag.courseUnitId = feeitem.courseUnitId;
             ViewBag.courseUnitName = db.CourseUnits.Find(feeitem.courseUnitId).Units.unitName;
-           // ViewBag.courseUnitId = new SelectList(db.CourseUnits, "courseUnitId", "courseUnitName", feeitem.courseUnitId);
+            // ViewBag.courseUnitId = new SelectList(db.CourseUnits, "courseUnitId", "courseUnitName", feeitem.courseUnitId);
             return View(feeitem);
         }
 
@@ -85,7 +82,7 @@ namespace Aims.Areas.ModTraining.Controllers
             {
                 db.Entry(feeitem).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Edit", "CourseDetail", new { courseId = db.CourseUnits.Find(feeitem.courseUnitId).courseId }); 
+                return RedirectToAction("Edit", "CourseDetail", new {db.CourseUnits.Find(feeitem.courseUnitId).courseId});
             }
             ViewBag.courseUnitId = new SelectList(db.CourseUnits, "courseUnitId", "courseUnitName", feeitem.courseUnitId);
             return View(feeitem);
@@ -93,10 +90,10 @@ namespace Aims.Areas.ModTraining.Controllers
 
         //
         // GET: /Training/FeeItem/Delete/5
- 
+
         public ActionResult Delete(Guid id)
         {
-            FeeItem feeitem = db.FeeItems.Find(id);
+            var feeitem = db.FeeItems.Find(id);
             return View(feeitem);
         }
 
@@ -105,11 +102,11 @@ namespace Aims.Areas.ModTraining.Controllers
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {            
-            FeeItem feeitem = db.FeeItems.Find(id);
+        {
+            var feeitem = db.FeeItems.Find(id);
             db.FeeItems.Remove(feeitem);
             db.SaveChanges();
-            return RedirectToAction("Edit", "CourseDetail", new { courseId = db.CourseUnits.Find(feeitem.courseUnitId).courseId }); 
+            return RedirectToAction("Edit", "CourseDetail", new {db.CourseUnits.Find(feeitem.courseUnitId).courseId});
         }
 
         protected override void Dispose(bool disposing)
