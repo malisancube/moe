@@ -1,0 +1,8 @@
+﻿@{
+    ViewBag.Title = "Location Hierarchy";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section moduleItem{
+ @Html.ActionLink("Location", "../Location/Index") |@Html.ActionLink("Countries", "../Country/Index") |@Html.ActionLink("Location Levels", "../LocationLevel/Index") | @Html.ActionLink("Location Type", "../LocationType/Index") | @Html.ActionLink("Location Type by Country", "../LocationTypeCountry/Index") |@Html.ActionLink("Country Status", "../CountryStatus/Index")
+    }

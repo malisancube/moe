@@ -1,0 +1,43 @@
+﻿@model Aims.Areas.ModProposal.Models.ProposalSubmission
+
+@{
+    ViewBag.Title = "Delete";
+   // Layout = "~/Areas/ModProposal/Views/Shared/_ModProposalLayout.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>Proposal Submission</legend>
+
+    <div class="display-label">Proposal Title</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Proposals.proposalLongTitle)
+    </div>
+
+    <div class="display-label">Submission Date</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.submissionDate)
+    </div>
+
+    <div class="display-label">Doc Filename</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.docfilename)
+    </div>
+
+    <div class="display-label">Document Version</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.documentVersion)
+    </div>
+
+    <div class="display-label">Proposal Submission Type</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.ProposalSubmissionTypes.submissionTypeName)
+    </div>
+</fieldset>
+@using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> 
+    </p>
+}

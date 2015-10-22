@@ -1,0 +1,55 @@
+﻿@model Aims.Areas.ModMonitoring.Models.Actuals.MonthlyActual
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>MonthlyActual</legend>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.financialYearId)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.financialYearId)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.Projects.projectShortTitle)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Projects.projectShortTitle)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.Disaggregators.disaggregatorDescription)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Disaggregators.disaggregatorDescription)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.month)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.month)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.Indicatorvalue)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Indicatorvalue)
+    </div>
+</fieldset>
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    <p>
+        <input type="submit" value="Delete" /> |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+}

@@ -1,0 +1,26 @@
+﻿@model Aims.Areas.Training.Models.CoursePartner
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModTraining/Views/Shared/_CourseLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>CoursePartner</legend>
+
+    <div class="display-label">Courses</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Courses.courseName)
+    </div>
+
+    <div class="display-label">Partners</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Partners.partnerName)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.coursePartnerId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

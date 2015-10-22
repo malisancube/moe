@@ -1,0 +1,26 @@
+﻿@model Aims.Areas.ModReport.Models.ProjectReport
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/ModReport/Views/Shared/_ModReportLayout.cshtml";
+}
+<link href="~/Content/ui-lightness/jquery-ui-1.10.4.custom.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/jquery-ui-1.10.4.custom.min.js"></script>
+
+
+<h2>Index</h2>
+
+  @Scripts.Render("~/bundles/HighChart")
+    <table style="width:100%">
+        @foreach(var item in Model.amrefOffices)
+        {
+            
+        <tr>
+           <td>  @Html.ActionLink(item.amrefOfficeName, "projectByImplementingOffices", new { id=item.amrefOfficeId },new { style = "color:blue" }) </td>          
+        </tr>
+        }
+    </table>
+
+
+     

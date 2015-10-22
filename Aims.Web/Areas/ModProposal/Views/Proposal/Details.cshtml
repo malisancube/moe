@@ -1,0 +1,72 @@
+﻿@model Aims.Areas.ModProposal.Models.Proposal
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModProposal/Views/Shared/_ModProposalLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>Proposal</legend>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.proposalShortTitle)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.proposalShortTitle)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.proposalLongTitle)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.proposalLongTitle)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.projectDuration)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.projectDuration)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.proposedBudget)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.proposedBudget)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.currencyType)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.currencyType)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.proposalGoal)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.proposalGoal)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.ProposalStatuses.proposalStatusName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.ProposalStatuses.proposalStatusName)
+    </div>
+
+    <div class="display-label">
+         @Html.DisplayNameFor(model => model.Persons.LastName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Persons.LastName)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.proposalId }) |
+    @Html.ActionLink("Back to Proposal List", "Index")
+</p>

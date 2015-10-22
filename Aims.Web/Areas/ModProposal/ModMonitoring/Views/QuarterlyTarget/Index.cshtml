@@ -1,0 +1,63 @@
+﻿@model IEnumerable<Aims.Areas.ModMonitoring.Models.Targets.QuarterlyTarget>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
+}
+
+
+
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>Quarterly Targets for @ViewBag.templateName</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table id="dataTable" class="display">
+    <thead>
+    <tr>
+        <th>
+            Project Title
+        </th>
+        <th>
+            Financial Year
+        </th>
+        <th>
+            Quarter
+        </th>
+        <th>
+            Target Closed
+        </th>
+        <th></th>
+    </tr>
+        </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.ProjectIndicatorReportTemplate.Projects.projectLongTitle)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.FinancialYears.financialYearName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.quarter)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.targetClosed)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.quarterlyTargetId,projectIndicatorReportTemplateId = item.projectIndicatorReportTemplateId },new { style="color:blue"}) |
+            @if(item.targetClosed==true)
+            {
+                 @Html.ActionLink("Open Target", "OpenTarget", new { quarterlyTargetId=item.quarterlyTargetId, projectIndicatorReportTemplateId = item.projectIndicatorReportTemplateId },new { style="color:blue"})
+            }else{
+                 @Html.ActionLink("Close Target", "CloseTarget", new { quarterlyTargetId=item.quarterlyTargetId, projectIndicatorReportTemplateId = item.projectIndicatorReportTemplateId },new { style="color:blue"})
+            } |
+            @Html.ActionLink("Target Data", "", new { id=item.quarterlyTargetId },new { style="color:blue"}) |
+            @Html.ActionLink("Actual Data", "", new { id=item.quarterlyTargetId },new { style="color:blue"})
+        </td>
+    </tr>
+}
+        </tbody>
+
+</table>
+      </div>
+    </div>

@@ -1,0 +1,223 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModAmrefOffice.Models;
+using Aims.Models;
+using System.Reflection;
+using Aims.ViewModel;
+
+namespace Aims.Areas.ModAmrefOffice.Controllers
+{ 
+    public class AmrefOfficeController : Controller
+    {
+        private AimsDataContext db = new AimsDataContext();
+        private ActivityLog al = new ActivityLog();
+        private UserManager usermanager = new UserManager();
+        //
+        // GET: /ModAmrefOffice/AmrefOffice/
+
+        public ViewResult Index()
+        {
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
+            var amrefoffices = db.AmrefOffices.Include(a => a.Country).Include(a => a.AmrefOfficeType).OrderBy(a=>a.amrefOfficeName);
+            ViewBag.authorised = authorised;
+            return View(amrefoffices.ToList());
+        }
+
+        //
+        // GET: /ModAmrefOffice/AmrefOffice/Details/5
+
+        public ViewResult Details(Guid id)
+        {
+            AmrefOffice amrefoffice = db.AmrefOffices.Find(id);
+            return View(amrefoffice);
+        }
+
+       
+        //
+        // GET: /ModAmrefOffice/AmrefOffice/Create
+
+        public ActionResult Create()
+        {
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
+            if (authorised == true)
+            {
+                ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c => c.countryName), "countryId", "countryName");
+                ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true).OrderBy(a => a.AmrefOfficeTypeName), "amrefOfficeTypeId", "AmrefOfficeTypeName");
+
+            }
+            else
+            {
+                TempData["UnAuthorised"] = "You are not Authorised to access this module";
+                return View();
+            }
+            
+            return View();
+        } 
+
+        //
+        // POST: /ModAmrefOffice/AmrefOffice/Create
+
+        [HttpPost]
+        public ActionResult Create(AmrefOffice amrefoffice)
+        {
+            if (ModelState.IsValid)
+            {
+                string officeName = db.AmrefOffices.Where(a => a.amrefOfficeName == amrefoffice.amrefOfficeName && a.amrefOfficeId!=amrefoffice.amrefOfficeId).Select(a => a.amrefOfficeName).FirstOrDefault();
+                if (!String.IsNullOrEmpty(officeName))
+                {
+                    TempData["FailMessage"] = "Failed!! Amref Office with Name [" + officeName + "] Exists.";
+                    ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c => c.countryName), "countryId", "countryName");
+                    ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true).OrderBy(a => a.AmrefOfficeTypeName), "amrefOfficeTypeId", "AmrefOfficeTypeName");
+            
+                    return View("Create");
+                }
+                else
+                {
+                    amrefoffice.amrefOfficeId = Guid.NewGuid();
+                    db.AmrefOffices.Add(amrefoffice);
+                    db.SaveChanges();
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefoffice.amrefOfficeId);
+                    TempData["SuccessMessage"] = "Success!! Amref Office Added Successfully";
+                    return RedirectToAction("Index");  
+                }
+               
+            }
+
+            ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c => c.countryName), "countryId", "countryName");
+            ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true).OrderBy(a => a.AmrefOfficeTypeName), "amrefOfficeTypeId", "AmrefOfficeTypeName");
+            
+            return View(amrefoffice);
+        }
+        
+        //
+        // GET: /ModAmrefOffice/AmrefOffice/Edit/5
+ 
+        public ActionResult Edit(Guid id)
+        {
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
+            if (authorised == true)
+            {
+                AmrefOffice amrefoffice = db.AmrefOffices.Find(id);
+                ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true), "countryId", "countryName", amrefoffice.countryId);
+                ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true), "amrefOfficeTypeId", "AmrefOfficeTypeName", amrefoffice.amrefOfficeTypeId);
+                return View(amrefoffice);
+            }
+            else
+            {
+                TempData["UnAuthorised"] = "You are not Authorised to access this module";
+                return View();
+            }
+           
+        }
+
+        //
+        // POST: /ModAmrefOffice/AmrefOffice/Edit/5
+
+        [HttpPost]
+        public ActionResult Edit(AmrefOffice amrefoffice)
+        {
+            if (ModelState.IsValid)
+            {
+
+                string officeName = db.AmrefOffices.Where(a => a.amrefOfficeName == amrefoffice.amrefOfficeName && a.amrefOfficeId!=amrefoffice.amrefOfficeId).Select(a => a.amrefOfficeName).FirstOrDefault();
+                if (!String.IsNullOrEmpty(officeName))
+                {
+                    TempData["FailMessage"] = "Failed!! Amref Office with Name [" + officeName + "] Exists.";
+                    ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true), "countryId", "countryName", amrefoffice.countryId);
+                    ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true), "amrefOfficeTypeId", "AmrefOfficeTypeName", amrefoffice.amrefOfficeTypeId);
+                    return View("Edit");
+                }
+                else
+                {
+                    db.Entry(amrefoffice).State = EntityState.Modified;
+                    db.SaveChanges();
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefoffice.amrefOfficeId);
+                    TempData["SuccessMessage"] = "Success!! Amref Office Updated Successfully";
+                    return RedirectToAction("Index");
+                }
+               
+            }
+            ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true), "countryId", "countryName", amrefoffice.countryId);
+            ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true), "amrefOfficeTypeId", "AmrefOfficeTypeName", amrefoffice.amrefOfficeTypeId);
+            return View(amrefoffice);
+        }
+        public ActionResult Deactivate(Guid amrefOfficeId)
+        {
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
+            if (authorised == true)
+            {
+                AmrefOffice amrefoffice = db.AmrefOffices.Find(amrefOfficeId);
+                amrefoffice.amrefOfficeStatus = false;
+                db.Entry(amrefoffice).State = EntityState.Modified;
+                db.SaveChanges();
+                return RedirectToAction("Index");
+            }
+            else
+            {
+                TempData["FailMessage"] = "You are not Authorised to access this module";
+                return View("Index");
+            }
+            
+        }
+        public ActionResult Activate(Guid amrefOfficeId)
+        {
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
+            if (authorised == true)
+            {
+                AmrefOffice amrefoffice = db.AmrefOffices.Find(amrefOfficeId);
+                amrefoffice.amrefOfficeStatus = true;
+                db.Entry(amrefoffice).State = EntityState.Modified;
+                db.SaveChanges();
+                return RedirectToAction("Index");
+            }
+            else
+            {
+                TempData["FailMessage"] = "You are not Authorised to access this module";
+                return View("Index");
+            }
+            
+        }
+        //
+        // GET: /ModAmrefOffice/AmrefOffice/Delete/5
+ 
+        public ActionResult Delete(Guid id)
+        {
+            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
+            if (authorised == true)
+            {
+                AmrefOffice amrefoffice = db.AmrefOffices.Find(id);
+                return View(amrefoffice);
+            }
+            else
+            {
+                TempData["UnAuthorised"] = "You are not Authorised to access this module";
+                return View();
+            }
+        }
+
+        //
+        // POST: /ModAmrefOffice/AmrefOffice/Delete/5
+
+        [HttpPost, ActionName("Delete")]
+        public ActionResult DeleteConfirmed(Guid id)
+        {            
+            AmrefOffice amrefoffice = db.AmrefOffices.Find(id);
+            db.AmrefOffices.Remove(amrefoffice);
+            db.SaveChanges();
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefoffice.amrefOfficeId);
+            TempData["SuccessMessage"] = "Success!! Amref Office Deleted Successfully";
+            return RedirectToAction("Index");
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            db.Dispose();
+            base.Dispose(disposing);
+        }
+    }
+}

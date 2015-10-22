@@ -1,0 +1,53 @@
+﻿@model Aims.Areas.ModProject.Models.ProjectAttribute
+
+@{
+    ViewBag.Title = "Edit";
+}
+
+<h2>Edit</h2>
+
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+
+    <fieldset>
+        <legend>ProjectAttribute</legend>
+
+        @Html.HiddenFor(model => model.projectAttributeId)
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.projectId, "Projects")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("Id", String.Empty)
+            @Html.ValidationMessageFor(model => model.projectId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.projectAttributeTypeId, "ProjectAttributeTypes")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("projectAttributeTypeId", String.Empty)
+            @Html.ValidationMessageFor(model => model.projectAttributeTypeId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.attributeValue)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.attributeValue)
+            @Html.ValidationMessageFor(model => model.attributeValue)
+        </div>
+
+        <p>
+            <input type="submit" value="Save" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,58 @@
+﻿@model Aims.Areas.ModMonitoring.Models.Targets.MonthlyTarget
+
+@{
+    ViewBag.Title = "Set Indicator Targets";
+    Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
+}
+@ViewBag.noIndicatorTemplate
+
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>SET INDICATOR TARGETS FOR: @Html.ActionLink((ViewBag.projectTitle as String), "../ProjectDetail/Index", new { area = "ModProject", projectId = ViewBag.projectId }, new { style="color:white"}) for @ViewBag.financialYearName</strong></div>
+    <div class="panel-body" style="font-size:small">
+  @if (TempData["NoTemplate"] != null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>No Indicators available for this project. Please add a template @Html.ActionLink(" Click Here", "../ProjectIndicatorReportTemplate/Create", new {area="ModMonitoring", projectId=Model.projectId},new { style = "color:blue" })</strong>
+</div>
+      }
+else
+ {
+ using (Html.BeginForm("Create","MonthlyTarget"))
+ {
+    
+     
+                    @Html.Hidden("Id",Model.projectId)
+                    @Html.Hidden("fincancialYearId",Model.fincancialYearId)
+                 
+         
+
+     int i=0;
+     
+ foreach (var item in Model.Indicators)
+{
+
+        <table style="width:100%">
+            
+                
+       <tr ><td style="column-span:all;width:100%;color:white;background-color:maroon"><strong> @item.indicatorName</strong></td></tr>
+       
+            
+            <tr><table style="width:100%">
+                <tr><td><strong>Month</strong></td><td>October</td><td>November</td><td style="border-right:outset">December</td><td>January</td><td>February</td><td style="border-right:outset">March</td><td>April</td><td>May</td><td style="border-right:outset">June</td><td>July</td><td>August</td><td style="border-right:outset">September</td></tr>
+                <tr><td><strong>Target</strong></td><td>@Html.Hidden("MonthlyTarget["+i+"].Id", Model.projectId, new { style="width:50px"})@Html.Hidden("MonthlyTarget["+i+"].indicatorId",item.indicatorId, new { style="width:50px" })@Html.TextBox("MonthlyTarget["+i+"].October",Model.October, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].November",Model.November, new { style="width:50px",autocomplete="off" })</td><td style="border-right:outset">@Html.TextBox("MonthlyTarget["+i+"].December",Model.December, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].January",Model.January, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].February",Model.February, new { style="width:50px",autocomplete="off" })</td><td style="border-right:outset">@Html.TextBox("MonthlyTarget["+i+"].March",Model.March, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].April",Model.April, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].May",Model.May, new { style="width:50px",autocomplete="off" })</td><td style="border-right:outset">@Html.TextBox("MonthlyTarget["+i+"].June",Model.June, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].July",Model.July, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].August",Model.August, new { style="width:50px",autocomplete="off" })</td><td style="border-right:outset">@Html.TextBox("MonthlyTarget["+i+"].September",Model.September, new { style="width:50px",autocomplete="off" })</td></tr>
+                            
+            </table>
+                
+            </tr>
+            
+        </table>
+      <table style="width:100%"><tr></tr></table>
+    i++;
+}
+ 
+<input type="submit" value="Save Changes" />
+ }
+ }
+        </div>
+    </div>

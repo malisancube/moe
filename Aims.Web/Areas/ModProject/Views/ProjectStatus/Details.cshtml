@@ -1,0 +1,25 @@
+﻿@model Aims.Areas.ModProject.Models.ProjectStatus
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectAdminLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>ProjectStatus</legend>
+
+    <div class="display-label">Status Name</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.statusName)
+    </div>
+    <div class="display-label">Status Active</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.statusActive)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.statusId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

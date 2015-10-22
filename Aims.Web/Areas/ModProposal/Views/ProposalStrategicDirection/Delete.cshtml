@@ -1,0 +1,30 @@
+﻿@model Aims.Areas.ModProposal.Models.ProposalStrategicDirection
+
+@{
+    ViewBag.Title = "Delete";
+   
+}
+
+<h3>Are you sure you want to delete this?</h3>
+<fieldset>
+    <legend>Proposal Strategic Direction</legend>
+
+    <div class="display-label">Proposal Short Title</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Proposals.proposalShortTitle)
+    </div>
+
+    <div class="display-label">Strategic Direction Name</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.StrategicDirections.strategicDirectionName)
+    </div>
+    <div class="display-label">Strategic Direction Code</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.StrategicDirections.StrategicDirectionNumber)
+    </div>
+</fieldset>
+@using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> 
+    </p>
+}

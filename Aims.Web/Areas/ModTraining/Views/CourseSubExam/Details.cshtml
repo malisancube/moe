@@ -1,0 +1,26 @@
+﻿@model Aims.Areas.ModTraining.Models.CourseSubExam
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModTraining/Views/Shared/_CourseLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>CourseSubExam</legend>
+
+    <div class="display-label">courseExamId</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.courseExamId)
+    </div>
+
+    <div class="display-label">subExamName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.subExamName)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.courseSubExamId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

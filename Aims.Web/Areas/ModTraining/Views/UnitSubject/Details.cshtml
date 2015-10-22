@@ -1,0 +1,26 @@
+﻿@model Aims.Areas.ModTraining.Models.UnitSubject
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModTraining/Views/Shared/_CourseLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>UnitSubject</legend>
+
+    <div class="display-label">CourseUnits</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.CourseUnits.courseUnitName)
+    </div>
+
+    <div class="display-label">Subjects</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Subjects.subjectCode)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.unitSubjectId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

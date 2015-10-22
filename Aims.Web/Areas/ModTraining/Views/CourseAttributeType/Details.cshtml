@@ -1,0 +1,21 @@
+﻿@model Aims.Areas.ModTraining.Models.CourseAttributeType
+
+@{
+    ViewBag.Title = "Course Attribute Type Details";
+    Layout = "~/Areas/ModTraining/Views/Shared/_CourseLayout.cshtml";
+}
+
+<h2>Course Attribute Type Details</h2>
+
+<fieldset>
+    <legend>Course Attribute Type</legend>
+
+    <div class="display-label">Attribute Name</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.attributeName)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.courseAttributeTypeId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

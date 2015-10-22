@@ -1,0 +1,59 @@
+﻿@model Aims.Areas.ModTraining.Models.CourseIntakePartnerApportionment
+
+@{
+    ViewBag.Title = "Create";
+}
+
+<h2>Create</h2>
+
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+
+    <fieldset>
+        <legend>CourseIntakePartnerApportionment</legend>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.intakeId)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.intakeId)
+            @Html.ValidationMessageFor(model => model.intakeId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.partnerId, "Partners")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("partnerId", String.Empty)
+            @Html.ValidationMessageFor(model => model.partnerId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.amountPartner)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.amountPartner)
+            @Html.ValidationMessageFor(model => model.amountPartner)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.amountAmref)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.amountAmref)
+            @Html.ValidationMessageFor(model => model.amountAmref)
+        </div>
+
+        <p>
+            <input type="submit" value="Create" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

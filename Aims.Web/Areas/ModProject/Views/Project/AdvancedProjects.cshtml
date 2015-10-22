@@ -1,0 +1,256 @@
+﻿@model IEnumerable<Aims.Areas.ModProject.Models.Project>
+@using Aims.Models;
+@using Aims.Areas.ModProject.Models;
+@{
+    ViewBag.Title = "Amref | Projects";
+    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
+}
+  
+@{
+    AimsDataContext db = new AimsDataContext();
+    
+<script type="text/javascript">
+    $(document).ready(function () {
+        $.datepicker.regional[""].dateFormat = 'dd/mm/yy';
+        $.datepicker.setDefaults($.datepicker.regional['']);
+    });
+</script>
+    if (ViewBag.authorised == true)
+    {
+           <p>
+    @Html.ActionLink("Create New Project", "Create", null, new { hideFocus = "hideFocus", style = "color:blue" })
+</p>
+    }
+
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>ADVANCED PROJECT SEARCH</strong></div>
+  <div class="panel-body">
+    @using (Html.BeginForm())
+      {
+            <table style="width:100%" class="table table-striped table-hover table-condensed">
+          <tr><th>Strategic Directions</th><th>Implementing Offices</th><th>Support Offices</th><th>Project Countries</th><th>Donors</th></tr>
+          <tr style="vertical-align:top">
+              <td style="width:20%">
+                  <table style="border:hidden">
+                      @foreach (var sd in db.projectStrategicDirections.Select(s => s.StrategicDirections).OrderBy(s => s.StrategicDirectionNumber).Distinct())
+                      {
+                          <tr>
+                              <td> <input type="checkbox" name="strategicDirectionId" value="@sd.strategicDirectionId" /> @sd.strategicDirectionName</td>
+                          </tr>
+                      }
+                  </table>
+                  
+              </td>
+              <td style="width:20%">
+                  <table style="border:hidden">
+                      @foreach (var office in db.ProjectImplementingOffices.Select(a => a.AmrefOffices).OrderBy(a => a.amrefOfficeName).Distinct())
+                      {
+                          <tr>
+                              <td>
+                                  <input type="checkbox" name="implementingOfficeId" value="@office.amrefOfficeId" /> @office.amrefOfficeName
+                              </td>
+                          </tr>
+                      }
+                  </table>
+              </td>
+              <td style="width:20%">
+                  <table style="border:hidden">
+                      @foreach (var office in db.ProjectSupportOffices.Select(a => a.AmrefOffices).OrderBy(a => a.amrefOfficeName).Distinct())
+                      {
+                           <tr>
+                              <td>
+                                  <input type="checkbox" name="supportOfficeId" value="@office.amrefOfficeId" /> @office.amrefOfficeName
+                              </td>
+                          </tr>
+                      }
+                  </table>
+              </td>
+              <td style="width:20%">
+                  <table style="border:hidden">
+                      @foreach (var country in db.ProjectCountries.Select(c => c.Countrys).OrderBy(c => c.countryName).Distinct())
+                      {
+                          <tr>
+                              <td>
+                                  <input type="checkbox" name="countryIds" value="@country.countryId" /> @country.countryName
+                              </td>
+                          </tr>
+                      }
+                  </table>
+              </td>
+              <td style="width:20%">
+                  <table style="border:hidden">
+                     <tr>
+                          @Html.DropDownList("donorId", (SelectList)ViewBag.donors, "Select Donor", new { style="width:100%"})
+                     </tr>
+
+                         <tr>
+                             <td>
+                                 
+                                
+                                 Budget: <select name="budgetCret">
+                                              <option value="MIN">Min</option>
+                                              <option value="Equals">Equals</option>
+                                              <option value="Max">Max</option>
+                                             </select> 
+                                 <select name="currencyType">
+                                     <option value="All">All</option>
+                                              <option value="USD">USD</option>
+                                              <option value="AED">AED</option>
+                                              <option value="CHF">CHF</option>
+                                              <option value="DKK">DKK</option>
+                                              <option value="EGP">EGP</option>
+                                               <option value="ETB">ETB</option>
+                                     <option value="EUR">EUR</option>
+                                     <option value="GBP">GBP</option>
+                                     <option value="KES">KES</option>
+                                     <option value="TZS">TZS</option>
+                                     <option value="ZAR">ZAR</option>
+                                     <option value="UGX">UGX</option>
+                                             </select>
+                                 
+                             </td>
+                         </tr>
+                      <tr>
+                          <td>
+                             Amount :<input type="text" name="amount" />
+                          </td>
+                          
+                      </tr>
+                  </table>
+              </td>
+          </tr>
+          <tr >
+              <td colspan="5" style="text-align:center">
+                  <input type="submit" value="Search"/>
+              </td>
+          </tr>
+      </table>
+      }
+    
+<table id="table16" class="display" style="font-size:small">
+    <thead style="background-color:lightblue;text-align:left;">
+        <tr>
+        <th>
+          Project Title
+        </th>
+            <th>SD</th>
+        <th>
+            C.Centre 
+       <th>Office</th>
+        <th>
+            Lead Person
+        </th>
+            <th>Currency</th>
+        <th>
+            Budget
+        </th>
+        <th>
+            Start 
+        </th>
+        <th>
+            End 
+        </th>
+       <th ></th>
+        
+            
+       
+            </tr>
+    </thead>
+    <tbody>
+
+@foreach (var item in Model) {
+    <tr style="vertical-align:top">
+        <td>
+            @Html.ActionLink(@item.projectShortTitle, "../ProjectDetail/Index", new { projectId=item.Id},new { style = "color:blue" })
+
+        </td>
+         <td style="width:7%">
+          <table style="width:100%;border:hidden">
+          @{
+    var sdirections = db.projectStrategicDirections.Where(p => p.projectId == item.Id).ToList().OrderBy(s=>s.StrategicDirections.StrategicDirectionNumber);
+    foreach (var sdirection in sdirections)
+    {
+       
+            <tr>
+                <td>
+                     @sdirection.StrategicDirections.StrategicDirectionNumber
+                </td>
+               
+            </tr>
+        
+        
+    }
+          }
+              </table>
+      </td>
+        <td style="width:5%">
+            @Html.DisplayFor(modelItem => item.costCentre)
+        </td>
+      <td style="width:7%">
+          <table style="width:100%;border:hidden">
+             
+          @{
+    var offices = db.ProjectImplementingOffices.Where(p => p.projectId == item.Id).ToList().OrderBy(a=>a.AmrefOffices.amrefOfficeName);
+    foreach(var office in offices)
+    {
+        <tr> @office.AmrefOffices.amrefOfficeName</tr>
+       
+    }
+          }
+              </table>
+      </td>
+        <td style="width:12%">
+            <a href="mailto:@item.managerEmail" style="color:blue">@Html.DisplayFor(modelItem => item.Persons.FullName)</a>
+       
+        </td>
+        <td style="width:5%">
+             @Html.DisplayFor(modelItem => item.currencyType)
+        </td>
+     
+        <td>
+            @Html.DisplayFor(modelItem => item.totalBudget)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.startDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.endDate)
+        </td>
+    
+        
+        <td style="width:5%">
+             @if (ViewBag.authorised == true)
+             {
+                 if (item.projectState == true)
+                 {
+                 @Html.ActionLink("Deactivate", "Deactivate", new { projectId = item.Id }, new { style = "color:red" })
+                 }
+                 else
+                 {
+                 @Html.ActionLink("Activate", "Activate", new { projectId = item.Id }, new { style = "color:green" })
+                 }
+             }
+             else
+             {
+                 if (item.projectState == true)
+                 {
+                 <label>Active</label>
+                 }
+                 else
+                 {
+                <label>InActive</label>
+                 }
+             }
+
+ 
+       
+        
+    </tr>
+}
+        </tbody>
+</table>
+      
+      </div>
+    </div>
+    }
+    

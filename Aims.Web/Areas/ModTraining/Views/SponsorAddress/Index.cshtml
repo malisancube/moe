@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Aims.Areas.ModTraining.Models.SponsorAddress>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Training/Views/Shared/_SponsorLayout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table>
+    <tr>
+        <th>
+            SponsorAddressTypes
+        </th>
+        <th>
+            sponsorAddressName
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.SponsorAddressTypes.addressTypeName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.sponsorAddressName)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.sponsorAddressId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.sponsorAddressId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.sponsorAddressId })
+        </td>
+    </tr>
+}
+
+</table>

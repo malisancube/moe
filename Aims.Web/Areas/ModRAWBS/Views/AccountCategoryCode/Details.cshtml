@@ -1,0 +1,31 @@
+﻿@model Aims.Areas.ModRAWB.Models.AccountCategoryCode
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModRAWB/Views/Shared/_ModRawbAdminLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>AccountCategoryCode</legend>
+
+    <div class="display-label">AccountCategoryCodeTypes</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.AccountCategoryCodeTypes.accountCategoryCodeTypeName)
+    </div>
+
+    <div class="display-label">AccountCategories</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.AccountCategories.categoryName)
+    </div>
+
+    <div class="display-label">codeValue</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.codeValue)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.accountCategoryCodeId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

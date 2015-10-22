@@ -1,0 +1,918 @@
+﻿@model Aims.Areas.ModMonitoring.ViewModel.IndicatorMonthlyActual
+@using Aims.Models;
+@using Aims.Areas.ModMonitoring.Models.Actuals;
+@using Aims.Areas.ModMonitoring.ViewModel;
+@{
+    ViewBag.Title = "Edit Monthly Actuals";
+    Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
+}
+
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>Indicator entry for @Html.ActionLink(Model.project.projectShortTitle, "../ProjectDetail/Index", new { area = "ModProject", projectId = Model.projectId }, new { style="color:white"}) for @Model.financialYear.financialYearName</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["SuccessMessage"] != null)
+      {
+          <div class="alert alert-success alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["SuccessMessage"]</strong>
+</div>
+      }
+<table style="width:100%">
+   <tr><th>#</th><th>Indicator</th> <th >Oct</th><th>Nov</th><th>Dec</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th></tr>
+    <tr></tr>
+    @using (Html.BeginForm("Edit","IndicatorMonthlyActual",FormMethod.Post))
+ {
+        int i = 0;
+        int count = 0;
+        @Html.Hidden("Id",Model.projectId)
+        @Html.Hidden("financialYearId",Model.financialYearId)
+        foreach (var item in Model.Indicators)
+        {
+            count += 1;    
+        <tr style="background-color:brown"><td style="width:3%"><label style="color:white">@count</label></td><td align="left" style="width:30%;border-right:solid;background-color:brown"><label style="color:white">@item.indicatorName</label></td>
+            
+            
+         <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().October)</label></td>
+ <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().November)</label></td>
+<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().December)</label></td>
+<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().January)</label></td>
+<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().February)</label></td>
+   <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().March)</label></td>
+<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().April)</label></td>
+            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().May)</label></td>
+             <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().June)</label></td>
+            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().July)</label></td>
+            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().August)</label></td>
+            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().September)</label></td>
+            </tr>
+        
+        
+        <tr>
+             <td></td>
+            <td style="border-right:solid">
+                    <table style="float:right">
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    {
+                        
+                        
+                        <tr><td style="backface-visibility:visible">@aggregator.Aggregators.aggregatorDescription</td>
+                            <td><table>
+                                @foreach (var disaggregator in Model.getAggregatorDisaggregator(aggregator.aggregatorId))
+                                { 
+                                    <tr><td>@disaggregator.Disaggregators.disaggregatorDescription</td></tr>
+                                
+                                }
+                     
+                                    </table>
+                            </td>
+                    </tr>
+                        
+                        i++;
+                    }
+                </table>
+            
+            </td>
+
+
+         @*   Create fields for each month*@
+
+
+
+            <td>
+                    <table style="float:left;width:auto">
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    {
+                        
+                        
+                        <tr>
+                            <td><table style="border:hidden">
+                                @foreach (var disaggregator in Model.getAggregatorDisaggregator(aggregator.aggregatorId))
+                                { 
+                                    AimsDataContext db=new AimsDataContext();
+                                    IndicatorMonthlyActual ima = new IndicatorMonthlyActual();
+
+                                    Guid ind = ima.getIndicatorDisaggregator(disaggregator.disaggregatorId, item.indicatorId);
+                                    Guid id = db.MonthlyActuals.Where(m => m.aggregatorId == aggregator.aggregatorId && m.indicatorDisaggregatorId == ind && m.month == "October" && m.financialYearId == Model.financialYearId && m.projectId==Model.projectId).Select(m => m.monthlyActualId).FirstOrDefault();
+
+                                    if (id == Guid.Parse("00000000-0000-0000-0000-000000000000"))
+                                    {
+                                        MonthlyActual ma=new MonthlyActual();
+                                        ma.monthlyActualId=Guid.NewGuid();
+                                        ma.projectId=Model.projectId;
+                                        ma.financialYearId=Model.financialYearId;
+                                        ma.indicatorDisaggregatorId = ind;
+                                        ma.aggregatorId = aggregator.aggregatorId;
+                                        ma.month="October";
+                                        ma.Indicatorvalue=0;
+                                        db.MonthlyActuals.Add(ma);
+                                        db.SaveChanges();
+                                        //id1.monthlyActualId=ma.monthlyActualId;
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@ma.monthlyActualId" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@ma.indicatorDisaggregatorId" />
+                                        <input type="hidden" name="month" value="@ma.month"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@ma.Indicatorvalue"/>
+
+                                    </td>
+                                             </tr>
+                                    }else 
+                                    {
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@id" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="month" value="October"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.Disaggregators.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().Indicatorvalue)"/>
+
+                                    </td>
+
+                                </tr>    
+                                    }
+                               
+                                    
+                                
+                                }
+                     
+                                    </table>
+                            </td>
+                    </tr>
+                        
+                        i++;
+                    }
+                </table>
+            
+            </td>
+            
+            <td>
+                    <table style="float:left;width:auto">
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    {
+                        
+                        
+                        <tr>
+                            <td><table style="border:hidden">
+                                @foreach (var disaggregator in Model.getAggregatorDisaggregator(aggregator.aggregatorId))
+                                { 
+                               AimsDataContext db=new AimsDataContext();
+                                    IndicatorMonthlyActual ima = new IndicatorMonthlyActual();
+
+                                    Guid ind = ima.getIndicatorDisaggregator(disaggregator.disaggregatorId, item.indicatorId);
+                                    Guid id = db.MonthlyActuals.Where(m => m.aggregatorId == aggregator.aggregatorId && m.indicatorDisaggregatorId == ind && m.month == "November" && m.financialYearId == Model.financialYearId && m.projectId==Model.projectId).Select(m => m.monthlyActualId).FirstOrDefault();
+
+                                    if (id == Guid.Parse("00000000-0000-0000-0000-000000000000"))
+                                    {
+                                        MonthlyActual ma=new MonthlyActual();
+                                        ma.monthlyActualId=Guid.NewGuid();
+                                        ma.projectId=Model.projectId;
+                                        ma.financialYearId=Model.financialYearId;
+                                        ma.indicatorDisaggregatorId = ind;
+                                        ma.aggregatorId = aggregator.aggregatorId;
+                                        ma.month="November";
+                                        ma.Indicatorvalue=0;
+                                        db.MonthlyActuals.Add(ma);
+                                        db.SaveChanges();
+                                        //id1.monthlyActualId=ma.monthlyActualId;
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@ma.monthlyActualId" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@ma.indicatorDisaggregatorId" />
+                                        <input type="hidden" name="month" value="@ma.month"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@ma.Indicatorvalue"/>
+
+                                    </td>
+                                             </tr>
+                                    }else 
+                                    {
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@id" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="month" value="November"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.Disaggregators.disaggregatorId,item.indicatorId) && m.month=="November").FirstOrDefault().Indicatorvalue)"/>
+
+                                    </td>
+
+                                </tr>    
+                                    } 
+                                    
+                                
+                                }
+                     
+                                    </table>
+                            </td>
+                    </tr>
+                        
+                        i++;
+                    }
+                </table>
+            
+            </td>
+            
+            <td>
+                    <table style="float:left;width:auto">
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    {
+                        
+                        
+                        <tr>
+                            <td><table style="border:hidden">
+                                @foreach (var disaggregator in Model.getAggregatorDisaggregator(aggregator.aggregatorId))
+                                { 
+                                AimsDataContext db=new AimsDataContext();
+                                    IndicatorMonthlyActual ima = new IndicatorMonthlyActual();
+
+                                    Guid ind = ima.getIndicatorDisaggregator(disaggregator.disaggregatorId, item.indicatorId);
+                                    Guid id = db.MonthlyActuals.Where(m => m.aggregatorId == aggregator.aggregatorId && m.indicatorDisaggregatorId == ind && m.month == "December" && m.financialYearId == Model.financialYearId && m.projectId==Model.projectId).Select(m => m.monthlyActualId).FirstOrDefault();
+
+                                    if (id == Guid.Parse("00000000-0000-0000-0000-000000000000"))
+                                    {
+                                        MonthlyActual ma=new MonthlyActual();
+                                        ma.monthlyActualId=Guid.NewGuid();
+                                        ma.projectId=Model.projectId;
+                                        ma.financialYearId=Model.financialYearId;
+                                        ma.indicatorDisaggregatorId = ind;
+                                        ma.aggregatorId = aggregator.aggregatorId;
+                                        ma.month="December";
+                                        ma.Indicatorvalue=0;
+                                        db.MonthlyActuals.Add(ma);
+                                        db.SaveChanges();
+                                        //id1.monthlyActualId=ma.monthlyActualId;
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@ma.monthlyActualId" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@ma.indicatorDisaggregatorId" />
+                                        <input type="hidden" name="month" value="@ma.month"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@ma.Indicatorvalue"/>
+
+                                    </td>
+                                             </tr>
+                                    }else 
+                                    {
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@id" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="month" value="December"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.Disaggregators.disaggregatorId,item.indicatorId) && m.month=="December").FirstOrDefault().Indicatorvalue)"/>
+
+                                    </td>
+
+                                </tr>    
+                                    }
+                                    
+                                
+                                }
+                     
+                                    </table>
+                            </td>
+                    </tr>
+                        
+                        i++;
+                    }
+                </table>
+            
+            </td>
+            
+            <td>
+                    <table style="float:left;width:auto">
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    {
+                        
+                        
+                        <tr>
+                            <td><table style="border:hidden">
+                                @foreach (var disaggregator in Model.getAggregatorDisaggregator(aggregator.aggregatorId))
+                                { 
+                               AimsDataContext db=new AimsDataContext();
+                                    IndicatorMonthlyActual ima = new IndicatorMonthlyActual();
+
+                                    Guid ind = ima.getIndicatorDisaggregator(disaggregator.disaggregatorId, item.indicatorId);
+                                    Guid id = db.MonthlyActuals.Where(m => m.aggregatorId == aggregator.aggregatorId && m.indicatorDisaggregatorId == ind && m.month == "January" && m.financialYearId == Model.financialYearId && m.projectId==Model.projectId).Select(m => m.monthlyActualId).FirstOrDefault();
+
+                                    if (id == Guid.Parse("00000000-0000-0000-0000-000000000000"))
+                                    {
+                                        MonthlyActual ma=new MonthlyActual();
+                                        ma.monthlyActualId=Guid.NewGuid();
+                                        ma.projectId=Model.projectId;
+                                        ma.financialYearId=Model.financialYearId;
+                                        ma.indicatorDisaggregatorId = ind;
+                                        ma.aggregatorId = aggregator.aggregatorId;
+                                        ma.month="January";
+                                        ma.Indicatorvalue=0;
+                                        db.MonthlyActuals.Add(ma);
+                                        db.SaveChanges();
+                                        //id1.monthlyActualId=ma.monthlyActualId;
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@ma.monthlyActualId" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@ma.indicatorDisaggregatorId" />
+                                        <input type="hidden" name="month" value="@ma.month"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@ma.Indicatorvalue"/>
+
+                                    </td>
+                                             </tr>
+                                    }else 
+                                    {
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@id" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="month" value="January"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.Disaggregators.disaggregatorId,item.indicatorId) && m.month=="January").FirstOrDefault().Indicatorvalue)"/>
+
+                                    </td>
+
+                                </tr>    
+                                    }  
+                                    
+                                
+                                }
+                     
+                                    </table>
+                            </td>
+                    </tr>
+                        
+                        i++;
+                    }
+                </table>
+            
+            </td>
+            
+            <td>
+                    <table style="float:left;width:auto">
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    {
+                        
+                        
+                        <tr>
+                            <td><table style="border:hidden">
+                                @foreach (var disaggregator in Model.getAggregatorDisaggregator(aggregator.aggregatorId))
+                                { 
+                                AimsDataContext db=new AimsDataContext();
+                                    IndicatorMonthlyActual ima = new IndicatorMonthlyActual();
+
+                                    Guid ind = ima.getIndicatorDisaggregator(disaggregator.disaggregatorId, item.indicatorId);
+                                    Guid id = db.MonthlyActuals.Where(m => m.aggregatorId == aggregator.aggregatorId && m.indicatorDisaggregatorId == ind && m.month == "February" && m.financialYearId == Model.financialYearId && m.projectId==Model.projectId).Select(m => m.monthlyActualId).FirstOrDefault();
+
+                                    if (id == Guid.Parse("00000000-0000-0000-0000-000000000000"))
+                                    {
+                                        MonthlyActual ma=new MonthlyActual();
+                                        ma.monthlyActualId=Guid.NewGuid();
+                                        ma.projectId=Model.projectId;
+                                        ma.financialYearId=Model.financialYearId;
+                                        ma.indicatorDisaggregatorId = ind;
+                                        ma.aggregatorId = aggregator.aggregatorId;
+                                        ma.month="February";
+                                        ma.Indicatorvalue=0;
+                                        db.MonthlyActuals.Add(ma);
+                                        db.SaveChanges();
+                                        //id1.monthlyActualId=ma.monthlyActualId;
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@ma.monthlyActualId" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@ma.indicatorDisaggregatorId" />
+                                        <input type="hidden" name="month" value="@ma.month"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@ma.Indicatorvalue"/>
+
+                                    </td>
+                                             </tr>
+                                    }else 
+                                    {
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@id" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="month" value="February"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.Disaggregators.disaggregatorId,item.indicatorId) && m.month=="February").FirstOrDefault().Indicatorvalue)"/>
+
+                                    </td>
+
+                                </tr>    
+                                    } 
+                                    
+                                
+                                }
+                     
+                                    </table>
+                            </td>
+                    </tr>
+                        
+                        i++;
+                    }
+                </table>
+            
+            </td>
+            
+            <td>
+                    <table style="float:left;width:auto">
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    {
+                        
+                        
+                        <tr>
+                            <td><table style="border:hidden">
+                                @foreach (var disaggregator in Model.getAggregatorDisaggregator(aggregator.aggregatorId))
+                                { 
+                               AimsDataContext db=new AimsDataContext();
+                                    IndicatorMonthlyActual ima = new IndicatorMonthlyActual();
+
+                                    Guid ind = ima.getIndicatorDisaggregator(disaggregator.disaggregatorId, item.indicatorId);
+                                    Guid id = db.MonthlyActuals.Where(m => m.aggregatorId == aggregator.aggregatorId && m.indicatorDisaggregatorId == ind && m.month == "March" && m.financialYearId == Model.financialYearId && m.projectId==Model.projectId).Select(m => m.monthlyActualId).FirstOrDefault();
+
+                                    if (id == Guid.Parse("00000000-0000-0000-0000-000000000000"))
+                                    {
+                                        MonthlyActual ma=new MonthlyActual();
+                                        ma.monthlyActualId=Guid.NewGuid();
+                                        ma.projectId=Model.projectId;
+                                        ma.financialYearId=Model.financialYearId;
+                                        ma.indicatorDisaggregatorId = ind;
+                                        ma.aggregatorId = aggregator.aggregatorId;
+                                        ma.month="March";
+                                        ma.Indicatorvalue=0;
+                                        db.MonthlyActuals.Add(ma);
+                                        db.SaveChanges();
+                                        //id1.monthlyActualId=ma.monthlyActualId;
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@ma.monthlyActualId" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@ma.indicatorDisaggregatorId" />
+                                        <input type="hidden" name="month" value="@ma.month"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@ma.Indicatorvalue"/>
+
+                                    </td>
+                                             </tr>
+                                    }else 
+                                    {
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@id" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="month" value="March"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.Disaggregators.disaggregatorId,item.indicatorId) && m.month=="March").FirstOrDefault().Indicatorvalue)"/>
+
+                                    </td>
+
+                                </tr>    
+                                    }
+                                    
+                                
+                                }
+                     
+                                    </table>
+                            </td>
+                    </tr>
+                        
+                        i++;
+                    }
+                </table>
+            
+            </td>
+            
+            <td>
+                    <table style="float:left;width:auto">
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    {
+                        
+                        
+                        <tr>
+                            <td><table style="border:hidden">
+                                @foreach (var disaggregator in Model.getAggregatorDisaggregator(aggregator.aggregatorId))
+                                { 
+                              AimsDataContext db=new AimsDataContext();
+                                    IndicatorMonthlyActual ima = new IndicatorMonthlyActual();
+
+                                    Guid ind = ima.getIndicatorDisaggregator(disaggregator.disaggregatorId, item.indicatorId);
+                                    Guid id = db.MonthlyActuals.Where(m => m.aggregatorId == aggregator.aggregatorId && m.indicatorDisaggregatorId == ind && m.month == "April" && m.financialYearId == Model.financialYearId && m.projectId==Model.projectId).Select(m => m.monthlyActualId).FirstOrDefault();
+
+                                    if (id == Guid.Parse("00000000-0000-0000-0000-000000000000"))
+                                    {
+                                        MonthlyActual ma=new MonthlyActual();
+                                        ma.monthlyActualId=Guid.NewGuid();
+                                        ma.projectId=Model.projectId;
+                                        ma.financialYearId=Model.financialYearId;
+                                        ma.indicatorDisaggregatorId = ind;
+                                        ma.aggregatorId = aggregator.aggregatorId;
+                                        ma.month="April";
+                                        ma.Indicatorvalue=0;
+                                        db.MonthlyActuals.Add(ma);
+                                        db.SaveChanges();
+                                        //id1.monthlyActualId=ma.monthlyActualId;
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@ma.monthlyActualId" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@ma.indicatorDisaggregatorId" />
+                                        <input type="hidden" name="month" value="@ma.month"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@ma.Indicatorvalue"/>
+
+                                    </td>
+                                             </tr>
+                                    }else 
+                                    {
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@id" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="month" value="April"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.Disaggregators.disaggregatorId,item.indicatorId) && m.month=="April").FirstOrDefault().Indicatorvalue)"/>
+
+                                    </td>
+
+                                </tr>    
+                                    }
+                                    
+                                
+                                }
+                     
+                                    </table>
+                            </td>
+                    </tr>
+                        
+                        i++;
+                    }
+                </table>
+            
+            </td>
+            
+            <td>
+                    <table style="float:left;width:auto">
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    {
+                        
+                        
+                        <tr>
+                            <td><table style="border:hidden">
+                                @foreach (var disaggregator in Model.getAggregatorDisaggregator(aggregator.aggregatorId))
+                                { 
+                               AimsDataContext db=new AimsDataContext();
+                                    IndicatorMonthlyActual ima = new IndicatorMonthlyActual();
+
+                                    Guid ind = ima.getIndicatorDisaggregator(disaggregator.disaggregatorId, item.indicatorId);
+                                    Guid id = db.MonthlyActuals.Where(m => m.aggregatorId == aggregator.aggregatorId && m.indicatorDisaggregatorId == ind && m.month == "May" && m.financialYearId == Model.financialYearId && m.projectId==Model.projectId).Select(m => m.monthlyActualId).FirstOrDefault();
+
+                                    if (id == Guid.Parse("00000000-0000-0000-0000-000000000000"))
+                                    {
+                                        MonthlyActual ma=new MonthlyActual();
+                                        ma.monthlyActualId=Guid.NewGuid();
+                                        ma.projectId=Model.projectId;
+                                        ma.financialYearId=Model.financialYearId;
+                                        ma.indicatorDisaggregatorId = ind;
+                                        ma.aggregatorId = aggregator.aggregatorId;
+                                        ma.month="May";
+                                        ma.Indicatorvalue=0;
+                                        db.MonthlyActuals.Add(ma);
+                                        db.SaveChanges();
+                                        //id1.monthlyActualId=ma.monthlyActualId;
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@ma.monthlyActualId" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@ma.indicatorDisaggregatorId" />
+                                        <input type="hidden" name="month" value="@ma.month"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@ma.Indicatorvalue"/>
+
+                                    </td>
+                                             </tr>
+                                    }else 
+                                    {
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@id" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="month" value="May"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.Disaggregators.disaggregatorId,item.indicatorId) && m.month=="May").FirstOrDefault().Indicatorvalue)"/>
+
+                                    </td>
+
+                                </tr>    
+                                    }
+                                    
+                                
+                                }
+                     
+                                    </table>
+                            </td>
+                    </tr>
+                        
+                        i++;
+                    }
+                </table>
+            
+            </td>
+            
+            <td>
+                    <table style="float:left;width:auto">
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    {
+                        
+                        
+                        <tr>
+                            <td><table style="border:hidden">
+                                @foreach (var disaggregator in Model.getAggregatorDisaggregator(aggregator.aggregatorId))
+                                { 
+                               AimsDataContext db=new AimsDataContext();
+                                    IndicatorMonthlyActual ima = new IndicatorMonthlyActual();
+
+                                    Guid ind = ima.getIndicatorDisaggregator(disaggregator.disaggregatorId, item.indicatorId);
+                                    Guid id = db.MonthlyActuals.Where(m => m.aggregatorId == aggregator.aggregatorId && m.indicatorDisaggregatorId == ind && m.month == "June" && m.financialYearId == Model.financialYearId && m.projectId==Model.projectId).Select(m => m.monthlyActualId).FirstOrDefault();
+
+                                    if (id == Guid.Parse("00000000-0000-0000-0000-000000000000"))
+                                    {
+                                        MonthlyActual ma=new MonthlyActual();
+                                        ma.monthlyActualId=Guid.NewGuid();
+                                        ma.projectId=Model.projectId;
+                                        ma.financialYearId=Model.financialYearId;
+                                        ma.indicatorDisaggregatorId = ind;
+                                        ma.aggregatorId = aggregator.aggregatorId;
+                                        ma.month="June";
+                                        ma.Indicatorvalue=0;
+                                        db.MonthlyActuals.Add(ma);
+                                        db.SaveChanges();
+                                        //id1.monthlyActualId=ma.monthlyActualId;
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@ma.monthlyActualId" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@ma.indicatorDisaggregatorId" />
+                                        <input type="hidden" name="month" value="@ma.month"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@ma.Indicatorvalue"/>
+
+                                    </td>
+                                             </tr>
+                                    }else 
+                                    {
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@id" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="month" value="June"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.Disaggregators.disaggregatorId,item.indicatorId) && m.month=="June").FirstOrDefault().Indicatorvalue)"/>
+
+                                    </td>
+
+                                </tr>    
+                                    } 
+                                    
+                                
+                                }
+                     
+                                    </table>
+                            </td>
+                    </tr>
+                        
+                        i++;
+                    }
+                </table>
+            
+            </td>
+            
+            <td>
+                    <table style="float:left;width:auto">
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    {
+                        
+                        
+                        <tr>
+                            <td><table style="border:hidden">
+                                @foreach (var disaggregator in Model.getAggregatorDisaggregator(aggregator.aggregatorId))
+                                { 
+                               AimsDataContext db=new AimsDataContext();
+                                    IndicatorMonthlyActual ima = new IndicatorMonthlyActual();
+
+                                    Guid ind = ima.getIndicatorDisaggregator(disaggregator.disaggregatorId, item.indicatorId);
+                                    Guid id = db.MonthlyActuals.Where(m => m.aggregatorId == aggregator.aggregatorId && m.indicatorDisaggregatorId == ind && m.month == "July" && m.financialYearId == Model.financialYearId && m.projectId==Model.projectId).Select(m => m.monthlyActualId).FirstOrDefault();
+
+                                    if (id == Guid.Parse("00000000-0000-0000-0000-000000000000"))
+                                    {
+                                        MonthlyActual ma=new MonthlyActual();
+                                        ma.monthlyActualId=Guid.NewGuid();
+                                        ma.projectId=Model.projectId;
+                                        ma.financialYearId=Model.financialYearId;
+                                        ma.indicatorDisaggregatorId = ind;
+                                        ma.aggregatorId = aggregator.aggregatorId;
+                                        ma.month="July";
+                                        ma.Indicatorvalue=0;
+                                        db.MonthlyActuals.Add(ma);
+                                        db.SaveChanges();
+                                        //id1.monthlyActualId=ma.monthlyActualId;
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@ma.monthlyActualId" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@ma.indicatorDisaggregatorId" />
+                                        <input type="hidden" name="month" value="@ma.month"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@ma.Indicatorvalue"/>
+
+                                    </td>
+                                             </tr>
+                                    }else 
+                                    {
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@id" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="month" value="July"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.Disaggregators.disaggregatorId,item.indicatorId) && m.month=="July").FirstOrDefault().Indicatorvalue)"/>
+
+                                    </td>
+
+                                </tr>    
+                                    }
+                                    
+                                
+                                }
+                     
+                                    </table>
+                            </td>
+                    </tr>
+                        
+                        i++;
+                    }
+                </table>
+            
+            </td>
+            
+            <td>
+                    <table style="float:left;width:auto">
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    {
+                        
+                        
+                        <tr>
+                            <td><table style="border:hidden">
+                                @foreach (var disaggregator in Model.getAggregatorDisaggregator(aggregator.aggregatorId))
+                                { 
+                               AimsDataContext db=new AimsDataContext();
+                                    IndicatorMonthlyActual ima = new IndicatorMonthlyActual();
+
+                                    Guid ind = ima.getIndicatorDisaggregator(disaggregator.disaggregatorId, item.indicatorId);
+                                    Guid id = db.MonthlyActuals.Where(m => m.aggregatorId == aggregator.aggregatorId && m.indicatorDisaggregatorId == ind && m.month == "August" && m.financialYearId == Model.financialYearId && m.projectId==Model.projectId).Select(m => m.monthlyActualId).FirstOrDefault();
+
+                                    if (id == Guid.Parse("00000000-0000-0000-0000-000000000000"))
+                                    {
+                                        MonthlyActual ma=new MonthlyActual();
+                                        ma.monthlyActualId=Guid.NewGuid();
+                                        ma.projectId=Model.projectId;
+                                        ma.financialYearId=Model.financialYearId;
+                                        ma.indicatorDisaggregatorId = ind;
+                                        ma.aggregatorId = aggregator.aggregatorId;
+                                        ma.month="August";
+                                        ma.Indicatorvalue=0;
+                                        db.MonthlyActuals.Add(ma);
+                                        db.SaveChanges();
+                                        //id1.monthlyActualId=ma.monthlyActualId;
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@ma.monthlyActualId" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@ma.indicatorDisaggregatorId" />
+                                        <input type="hidden" name="month" value="@ma.month"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@ma.Indicatorvalue"/>
+
+                                    </td>
+                                             </tr>
+                                    }else 
+                                    {
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@id" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="month" value="August"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.Disaggregators.disaggregatorId,item.indicatorId) && m.month=="August").FirstOrDefault().Indicatorvalue)"/>
+
+                                    </td>
+
+                                </tr>    
+                                    }
+                                    
+                                
+                                }
+                     
+                                    </table>
+                            </td>
+                    </tr>
+                        
+                        i++;
+                    }
+                </table>
+            
+            </td>
+            
+            <td>
+                    <table style="float:left;width:auto">
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    {
+                        
+                        
+                        <tr>
+                            <td><table style="border:hidden">
+                                @foreach (var disaggregator in Model.getAggregatorDisaggregator(aggregator.aggregatorId))
+                                { 
+                               AimsDataContext db=new AimsDataContext();
+                                    IndicatorMonthlyActual ima = new IndicatorMonthlyActual();
+
+                                    Guid ind = ima.getIndicatorDisaggregator(disaggregator.disaggregatorId, item.indicatorId);
+                                    Guid id = db.MonthlyActuals.Where(m => m.aggregatorId == aggregator.aggregatorId && m.indicatorDisaggregatorId == ind && m.month == "September" && m.financialYearId == Model.financialYearId && m.projectId==Model.projectId).Select(m => m.monthlyActualId).FirstOrDefault();
+
+                                    if (id == Guid.Parse("00000000-0000-0000-0000-000000000000"))
+                                    {
+                                        MonthlyActual ma=new MonthlyActual();
+                                        ma.monthlyActualId=Guid.NewGuid();
+                                        ma.projectId=Model.projectId;
+                                        ma.financialYearId=Model.financialYearId;
+                                        ma.indicatorDisaggregatorId = ind;
+                                        ma.aggregatorId = aggregator.aggregatorId;
+                                        ma.month = "September";
+                                        ma.Indicatorvalue=0;
+                                        db.MonthlyActuals.Add(ma);
+                                        db.SaveChanges();
+                                        //id1.monthlyActualId=ma.monthlyActualId;
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@ma.monthlyActualId" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@ma.indicatorDisaggregatorId" />
+                                        <input type="hidden" name="month" value="@ma.month"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@ma.Indicatorvalue"/>
+
+                                    </td>
+                                             </tr>
+                                    }else 
+                                    {
+                                         <tr style="border:none">
+                                    <td>
+                                        @*<input type="hidden" name="monthlyActualId" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId) && m.month=="October").FirstOrDefault().monthlyActualId)" />*@
+                                        <input type="hidden" name="monthlyActualId" value="@id" />
+                                      <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="month" value="September"/>
+                                        <input type="text" style="width:50px" name="IndicatorValue" value="@Html.DisplayFor(n=>Model.MonthlyActuals.Where(m=>m.aggregatorId==aggregator.aggregatorId && m.indicatorDisaggregatorId==Model.getIndicatorDisaggregator(disaggregator.Disaggregators.disaggregatorId,item.indicatorId) && m.month=="September").FirstOrDefault().Indicatorvalue)"/>
+
+                                    </td>
+
+                                </tr>    
+                                    }
+                                    
+                                
+                                }
+                     
+                                    </table>
+                            </td>
+                    </tr>
+                        
+                        i++;
+                    }
+                </table>
+            
+            </td>
+         
+            </tr>
+        }
+     <tr><td colspan="14">        <input type="submit" value="Save Changes" />
+       </td></tr>
+    }
+
+</table>
+      </div>
+    </div>

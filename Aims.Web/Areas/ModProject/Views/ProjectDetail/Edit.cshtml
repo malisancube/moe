@@ -1,0 +1,1952 @@
+﻿@model Aims.Areas.ModProject.ViewModels.ProjectDetail
+@using Aims.Models;
+@using Aims.ViewModel;
+@{
+    ViewBag.Title = "Edit Project Profile";
+    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
+}
+
+<script src="~/Scripts/jquery-1.8.3.js"></script>
+<script src="~/Scripts/jquery-ui-1.9.2.custom.min.js"></script>
+
+<link href="~/Content/ui-lightness/jquery-ui-1.9.2.custom.min.css" rel="stylesheet" />
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $(".btnAdd").button({
+            icons: {
+                primary: "ui-icon-circle-plus"
+            },
+            text: false,
+            label: "Add"
+        });
+        $(".btnEdit").button({
+            icons: {
+                primary: "ui-icon-circle-check"
+            },
+            text: false,
+            label: "Save"
+        });
+    });
+        
+</script>
+    
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".sdName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../ProjectDetail/LoadStrategicDirections",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.sdName, value: item.sdName,strategicDirectionId:item.strategicDirectionId };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('.strategicDirectionId');
+                var index = inp.index(".sdName");
+                $(inp[index + 1]).val(ui.item.strategicDirectionId);
+            }
+
+        });
+        $(".countryName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../ProjectDetail/LoadCountries",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.countryName, value: item.countryName, countryId:item.countryId };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('.countryId');
+                var index = inp.index(".countryName");
+                $(inp[index + 1]).val(ui.item.countryId);
+            }
+
+        });
+
+        $(".donorName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../ProjectDetail/LoadDonors",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.donorName, value: item.donorName,donorId:item.donorId };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('.donorId');
+                var index = inp.index(".donorName");
+                $(inp[index + 1]).val(ui.item.donorId);
+            }
+
+        });
+        
+        $(".officeName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../ProjectDetail/LoadOffices",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.officeNamme, value: item.officeNamme, amrefOfficeId: item.amrefOfficeId };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('.amrefOfficeId');
+                var index = inp.index(".officeName");
+                $(inp[index + 1]).val(ui.item.amrefOfficeId);
+            }
+
+        });
+        $(".hsbName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../ProjectDetail/LoadHealthSystemBlocks",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.hsbName, value: item.hsbName,healthSystemBlockId:item.healthSystemBlockId };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('.healthSystemBlockId');
+                var index = inp.index(".hsbName");
+                $(inp[index + 1]).val(ui.item.healthSystemBlockId);
+            }
+
+        });
+        $(".locName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../ProjectDetail/LoadLocations",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.LocationName, value: item.LocationName,locationId:item.locationId };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('.locationId');
+                var index = inp.index(".locName");
+                $(inp[index + 1]).val(ui.item.locationId);
+            }
+
+        });
+        $(".openDialog").button({
+            icons: {
+                primary: "ui-icon-trash"
+            },
+            text: false,
+            label: "Delete Item"
+        });
+       
+
+    })
+</script>
+  
+ <script type="text/javascript">
+
+     $.ajaxSetup({ cache: false });
+
+     $(document).ready(function () {
+         $(".openDialog").live("click", function (e) {
+             e.preventDefault();
+
+             $("<div></div>")
+                 .addClass("dialog")
+                 .attr("id", $(this).attr("data-dialog-id"))
+                 .appendTo("body")
+                 .dialog({
+                     title: $(this).attr("data-dialog-title"),
+                     close: function () { $(this).remove() },
+                     modal: true,
+                     height: 500,
+                     width: 600,
+                     left: 0
+                 })
+                 .load(this.href);
+         });
+
+         $(".close").live("click", function (e) {
+             e.preventDefault();
+             $(this).closest(".dialog").dialog("close");
+         });
+     });
+</script>
+<script type="text/javascript">
+    $(document).ready(function () {
+       
+            $("#dialog").dialog();
+       
+    })
+    jQuery(function ($) {
+        var focusedElementId = "";
+        var prm = Sys.WebForms.PageRequestManager.getInstance();
+
+        prm.add_beginRequest(function (source, args) {
+            var fe = document.activeElement;
+            if (fe != null) {
+                focusedElementId = fe.id;
+            } else {
+                focusedElementId = "";
+            }
+        });
+
+        prm.add_endRequest(function (source, args) {
+            if (focusedElementId != "") {
+                $("#" + focusedElementId).focus();
+            }
+        });
+    });
+
+</script>
+<script type="text/javascript">
+    //$(document).ready(function () {
+    //    $("#projectLesson").submit(function () {
+    //        var f = $("#projectLesson");
+    //        var action = f.attr("action");
+    //        var serializedForm = f.serialize();
+    //        $.post(action, serializedForm,
+    //                  function (data) {
+    //                      $("#ajaxDiv").html(data.Text);
+    //                  });
+    //        return false;
+    //    });
+    //});
+    $(document).ready(function () {
+
+        // Hide the "busy" Gif at load:
+        //$("#divProcessing").hide();
+
+        // Attach click handler to the submit button:
+        $("#process").click(function () {
+            $("#projectLesson").submit();
+        });
+
+        // Handle the form submit event, and make the Ajax request:
+        $("#projectLesson").on("submit", function (event) {
+            event.preventDefault();
+
+            // Show the "busy" Gif:
+            // $("#divProcessing").show();
+            var url = $("#projectLesson").attr("action");
+            var formData = $("#projectLesson").serialize();
+            $.ajax({
+                url: url,
+                type: "POST",
+                data: formData,
+                dataType: "json",
+                success: function (resp) {
+                    if (resp.result != null) 
+                        // window.location.href = resp.redirectUrl;
+                         $("#ajaxDiv").html(resp.result);
+
+                        window.location.href = 'ModProject/Project/Index';
+                    return;
+
+                    
+                    // Hide the "busy" gif:
+                    //$("#divProcessing").hide();
+
+                    // Do something useful with the data:
+
+                },
+                error: function () {
+                    alert("error");
+                }
+            })
+        });
+    })
+</script>
+
+
+ @if (TempData["UnAuthorised"] != null)
+      {
+          <div class="alert alert-warning alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>You are not Authorised to edit this project detail information. Please request administrative priviledges by clicking @Html.ActionLink("HERE", "Create","ProjectUserGroup",new{area=""},new { hideFocus="hideFocus", style="color:blue" })</strong>
+</div>
+   
+      }
+      else
+      //if (TempData["UnAuthorised"] == null)
+      {
+<p>
+    @Html.ActionLink("Back to View Page", "../ProjectDetail/Index", new { projectId = Model.project.Id }, new { style = "color:blue" }) |
+     @Html.ActionLink("Project Report Templates", "../ProjectIndicatorReportTemplate/Create", new { area = "ModMonitoring", projectId = Model.project.Id }, new { style = "color:blue" }) |
+    @Html.ActionLink("Enter Project Data", "../MonthlyActual/setTargets", new { area = "ModMonitoring", projectId = Model.project.Id }, new { style = "color:blue" })|
+    @Html.ActionLink("Project Documents", "../ProjectDocument/Index", new { projectId = Model.project.Id }, new { style = "color:blue" }) 
+    
+</p>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>EDIT PROJECT PROFILE</strong></div>
+  <div class="panel-body" style="font-size:small">
+ @if (TempData["SuccessMessage"] != null)
+ {
+          <div class="alert alert-success alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["SuccessMessage"]</strong>
+</div>
+ }
+       @if (TempData["FailMessage"] != null)
+       {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+       }
+      @if (TempData["WarningMessage"] != null)
+      {
+          <div class="alert alert-warning alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["WarningMessage"]</strong>
+</div>
+      }
+       <div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT BASIC INFO</strong></div>
+  <div class="panel-body">
+    <table style="width:100%">
+        <tr>
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT TITLE: </b></label>
+            </td>
+            <td style="width:50%">
+                <b>@Html.DisplayFor(modelItem => Model.project.projectLongTitle)</b>
+            </td>
+            <td style="text-align:left;width:11%">
+                <label for="name"><b> COST CENTRE: </b></label>
+            </td>
+            <td>
+               @Html.DisplayFor(modelItem => Model.project.costCentre)
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <label for="name" style="width:auto"><b>STATUS: </b></label>
+            </td>
+            <td style="width:25%">
+                
+               @Html.DisplayFor(modelItem => Model.project.projectStatuses.projectStatusName)
+            
+               
+            </td>
+            <td>
+                <label for="name" style="width:auto"><b>RECIPIENT TYPE: </b></label>
+            </td>
+            <td style="width:50%">
+               
+              @Html.DisplayFor(modelItem => Model.project.projectRecepientTypes.recepientTypeName)
+               
+            </td>
+        </tr>
+         </table>
+     <table style="width:100%">
+        <tr>
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>MANAGER: </b></label>
+            </td>
+            <td style="width:40%">
+              @Html.DisplayFor(modelItem => Model.project.Persons.FullName)
+            </td>
+            <td style="text-align:right">
+                <label for="name" style="width:auto"><b>CONTACT: </b></label>
+            </td>
+             <td>
+                <a href="mailto:@Html.DisplayFor(modelItem => Model.project.managerEmail)" style="color:blue">@Html.DisplayFor(modelItem => Model.project.managerEmail)</a>
+            </td>
+        </tr>
+    </table>
+    <table style="width:100%">
+        <tr>
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT DURATION</b></label>
+            </td>
+            <td style="width:8%">
+                <label for="name" style="width:auto"><b>Start Date </b></label>
+            </td>
+             <td style="width:15%">
+                @Html.DisplayFor(modelItem => Model.project.startDate)
+            </td>
+  
+            <td style="text-align:right;width:8%" >
+                <label for="name" style="width:auto"><b>End Date: </b></label>
+            </td>
+             <td style="width:15%;">
+              @Html.DisplayFor(modelItem => Model.project.endDate)
+            </td>
+        </tr>
+        </table>
+
+       <table style="width:100%">
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT DESCRIPTION: </b></label>
+            </td>
+            <td style="width:89%">
+               
+                          @Html.DisplayFor(modelItem => Model.project.projectDescription)
+                     
+                
+            </td>
+           
+        </tr>
+    </table>
+
+     <table style="width:100%">
+        <tr>
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT GOAL: </b></label>
+            </td>
+            <td>
+               
+                @Html.DisplayFor(modelItem => Model.project.projectGoal)
+            </td>
+           
+        </tr>
+    </table>
+      </div>
+           </div>
+      <div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT BUDGET</strong></div>
+  <div class="panel-body">
+          <table style="width:100%">
+           <tr valign="center">
+         
+            <td style="width:11%">
+                Add Annual Budget
+            </td>
+            <td style="width:89%">
+               @using (Html.BeginForm("Create", "ProjectAnnualBudget", FormMethod.Post))
+               {
+                   <table style="width:100%">
+                       <tr>
+                           <td style="width:12%;text-align:right">
+                <label for="name" style="width:auto">Financial Year:</label>
+            </td>
+            <td style="width:33%">
+                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                 @Html.DropDownList("fincancialYearId", (SelectList)ViewBag.fincancialYearId, "Financial Year", new { @class = "form-control", required = "required" })
+                
+            </td>
+            <td style="width:10%;text-align:right">
+                <b>Amount</b>
+            </td>
+                      
+            <td style="width:30%">
+                <input type="number" name="amount" class="form-control" style="width:100%" placeholder="Amount.." />
+            </td>
+            <td style="width:5%">
+                 <button type="submit" class="btnAdd"></button>
+            </td>
+                       </tr>
+                   </table>
+                   
+    
+               }
+            </td>
+        </tr>
+    </table>
+      <table style="width:100%">
+  
+    <tr valign="top">
+         <td style="width:11%">
+ 
+                         <label for="name" style="width:auto"><b>TOTAL BUDGET: </b></label>
+
+            </td>
+        <td style="width:30%">
+           @Html.DisplayFor(model => Model.project.currencyType): @Html.DisplayFor(modelItem => Model.project.totalBudget)
+        </td>
+        <td style="width:10%;text-align:right">
+
+                        <label for="name" style="width:auto"><b>ANNUAL BUDGETS: </b></label>
+
+        </td>
+        <td style="width:50%">
+            <table style="width:100%;float:right" class="display">
+            <thead>
+                <tr>
+                  
+                    <th>
+                        FINANCIAL YEAR
+                    </th>
+                    <th>
+                        AMOUNT
+                    </th>
+                    <th></th>
+                   
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.annualBudgets)
+                {
+                    <tr>
+                       @using (Html.BeginForm("Edit", "ProjectAnnualBudget", FormMethod.Post))
+                       {
+                         
+                                   <td style="width:45%">
+                            <input type="hidden" name="fincancialYearId" value="@item.fincancialYearId" />
+                            @item.FinancialYears.financialYearName
+                        </td>
+                           <td style="width:15%">
+                                <input type="hidden" name="currencyType" value="@item.currencyType" />
+                            @item.currencyType
+                           </td>
+                        <td style="width:30%">
+                            
+                            <input type="number" name="amount" class="form-control" style="width:100%" placeholder="Amount.." value="@item.amount"/>
+                            
+                        </td>
+                                   <td style="width:5%">
+                                        <button type="submit" class="btnEdit"></button>
+                                   </td>
+                         <td style="width:5%">
+                            @Html.ActionLink("Delete", "../ProjectAnnualBudget/Delete", new { id = item.projectAnnualBudgetId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Annual Budget" })
+                        </td>
+                              
+                        
+                       }
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+
+        </td>
+    </tr>
+</table>
+      </div>
+          </div>
+       <div>
+          <div class="panel panel-default" style="width:49%;float:left;overflow:hidden">
+  <div class="panel-heading"><strong>PROJECT DONOR</strong></div>
+  <div class="panel-body" style="font-size:small">
+   <table style="width:100%">
+        <tr valign="center">
+            <td style="width:11%;font-style:italic">
+                Add Donor
+            </td>
+            <td style="width:89%">
+                @using (Html.BeginForm("Create", "ProjectDonor", FormMethod.Post))
+                {
+            <table style="width:100%;border:none">
+        <tr>
+            
+            <td style="width:95%">
+                <input type="hidden" name="Id" value="@Model.project.Id" />
+               <input type="text" name="donorName" class="donorName" style="width:100%;border-radius:4px;height:34px" placeholder="Donor Name" required="required"/>
+                <input type="hidden" name="donorId" class="donorId" />
+            </td>
+            <td style="width:5%">
+                  <button type="submit" class="btnAdd"></button>
+            </td>
+
+        </tr>
+    </table>
+                }
+            </td>
+            </tr>
+         <tr>
+                  <td style="width:11%">
+                <label for="name" style="width:auto"><b>DONORS: </b></label>
+            </td>
+                 <td style="width:89%">
+                     <table style="width:100%" class="table table-hover">
+            <thead>
+                <tr>
+                    
+                    <th>
+                        DONOR NAME
+                    </th>
+                    <th></th>
+                    <th></th>
+                   
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.donors)
+                {
+                    <tr>
+                        @using (Html.BeginForm("Edit", "ProjectDonor", FormMethod.Post))
+                        {
+                        <td style="width:88%">
+                            <input type="hidden" name="projectDonorId" value="@item.projectDonorId" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                           <input type="hidden" name="donorNamme" class="donorNamme" style="width:100%;border-radius:4px;height:34px" placeholder="Donor Name" required="required" value="@item.Donors.donorName"/>
+                            <input type="hidden" name="donorId" class="donorId" value="@item.donorId"/>
+                            @item.Donors.donorName
+                        </td>
+                        <td style="width:5%">
+                           <!-- <button type="submit" class="btnEdit"></button> -->
+                        </td>
+                        <td style="width:5%">
+                            @Html.ActionLink("Delete", "../ProjectDonor/Delete", new { id = item.projectDonorId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Donor" })
+                        </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+                 </td>
+                 </tr>
+        </table>
+
+      </div>
+    </div>
+
+   
+<div class="panel panel-default" style="width:49%;float:right;overflow:hidden">
+  <div class="panel-heading"><strong>PROJECT PARTNERS</strong></div>
+  <div class="panel-body" style="font-size:small">
+       
+         <table style="width:100%">
+          <tr>
+            <td style="width:11%">
+                Add Partner
+            </td>
+            <td style="width:89%">
+                @using (Html.BeginForm("Create", "ProjectPartner", FormMethod.Post))
+                {
+            <table style="width:100%">
+        <tr>
+            
+            <td style="width:95%">
+                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                <input type="text" id="partnerName" class="form-control" name="partnerName" style="width:100%" required="required" placeholder=" Partner Name..."/>
+            </td>
+            <td style="width:5%">
+                  <button type="submit" class="btnAdd"></button>
+            </td>
+          
+        </tr>
+    </table>
+                }
+            </td>
+        </tr>
+           
+          <tr>
+                  <td style="width:11%;text-align:right">
+            <label for="name" style="width:auto"><b>PARTNERS: </b></label>
+        </td>
+                 <td style="width:89%">
+                      <table style="width:100%" class="display" id="">
+        <thead>
+            <tr>
+
+                <th>
+                    PARTNER NAME
+                </th>
+                <th></th>
+                <th></th>
+                
+            </tr>
+        </thead>
+           <tbody>
+               @foreach (var item in Model.projectPartners)
+               {
+                   <tr>
+                       @using (Html.BeginForm("Edit", "ProjectPartner", FormMethod.Post))
+                       {
+                            <td style="width:94%">
+                           <input type="hidden" name="projectPartnerId" value="@item.projectPartnerId" />
+                           <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                           <input type="text" value="@item.partnerName" class="form-control" name="partnerName" style="width:100%;height:30px" />
+
+                       </td>
+                       <td style="width:3%">
+                           <button type="submit" class="btnEdit"></button>
+                       </td>
+                       }
+                      
+                       <td style="width:3%">
+                           @Html.ActionLink("Delete", "../ProjectPartner/Delete", new { id = item.projectPartnerId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Partner" })
+                       </td>
+                      
+                   </tr>
+               }
+           </tbody>
+    </table>
+                 </td>
+             </tr>
+        </table>
+      </div>
+    </div>
+    </div>
+      <table style="width:100%"><tr></tr></table>     
+       <div>
+          <div class="panel panel-default" style="width:49%;float:left;overflow:hidden">
+  <div class="panel-heading"><strong>PROJECT IMPLEMENTING OFFICES</strong></div>
+  <div class="panel-body" style="font-size:small">
+
+  <table style="width:100%">
+    <tr>
+            <td style="width:11%;font-style:italic">
+                Add Office
+            </td>
+            <td style="width:89%">
+                @using (Html.BeginForm("Create", "ProjectImplementingOffice", FormMethod.Post))
+                {
+            <table style="width:100%;border:none">
+        <tr>
+            
+            <td style="width:95%">
+                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                <input type="text" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Project Implementing Office"/>
+                <input type="hidden" class="amrefOfficeId" name="amrefOfficeId" />
+            </td>
+            <td style="width:5%">
+                  <button type="submit" class="btnAdd"></button>
+            </td>
+
+        </tr>
+    </table>
+                }
+            </td>
+        </tr>
+          <tr valign="top">
+                  <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT IMPLEMENTING OFFICE: </b></label>
+            </td>
+                 <td style="width:89%">
+                     <table style="width:100%" class="display" id="">
+        <thead>
+            <tr>
+                
+                <th>
+                    OFFICE NAME
+                </th>
+                
+                <th></th>
+                <th></th>
+               
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.implementingOffices)
+                {
+                    <tr>
+                        @using (Html.BeginForm("Edit", "ProjectImplementingOffice", FormMethod.Post))
+                        {
+                        <td style="width:90%">
+                            <input type="hidden" name="projectImplementingOfficeId" value="@item.projectImplementingOfficeId" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                           <input type="hidden" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Implementing Office" value="@item.AmrefOffices.amrefOfficeName"/>
+                           <input type="hidden" class="amrefOfficeId" name="amrefOfficeId" value="@item.amrefOfficeId"/>
+                            @item.AmrefOffices.amrefOfficeName
+                        </td>
+                        <td style="width:5%">
+                            <!-- <button type="submit" class="btnEdit"></button> -->
+                        </td>
+                        <td style="width:5%">
+                            @Html.ActionLink("Delete", "../ProjectImplementingOffice/Delete", new { id = item.projectImplementingOfficeId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Implementing Office" })
+                        </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+    </table>
+                 </td>
+                 </tr>
+    </table>
+      </div>
+    </div>
+
+   
+<div class="panel panel-default" style="width:49%;float:right;overflow:hidden">
+  <div class="panel-heading"><strong>PROJECT SUPPORTING OFFICES</strong></div>
+  <div class="panel-body" style="font-size:small">
+       <table style="width:100%">
+          <tr>
+            <td style="width:11%">
+                Add Office
+            </td>
+            <td style="width:89%">
+                @using (Html.BeginForm("Create", "ProjectSupportOffice", FormMethod.Post))
+                {
+            <table style="width:100%">
+        <tr>
+            
+            <td style="width:95%">
+                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                <input type="text" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Project Support Office"/>
+                <input type="hidden" class="amrefOfficeId" name="amrefOfficeId" />
+            </td>
+            <td style="width:5%">
+                  <button type="submit" class="btnAdd"></button>
+            </td>
+          
+        </tr>
+    </table>
+                }
+            </td>
+        </tr>
+         <tr>
+                  <td style="width:11%">
+            <label for="name" style="width:auto"><b>SUPPORT OFFICE: </b></label>
+        </td>
+                 <td style="width:89%">
+                     <table style="width:100%" class="display" id="">
+        <thead>
+            <tr>
+               
+                <th>
+                    OFFICE NAME
+                </th>
+                <th>
+                    
+                </th>
+                <th>
+
+                </th>
+                
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.supportOffices)
+                {
+                   <tr>
+                        @using (Html.BeginForm("Edit", "ProjectSupportOffice", FormMethod.Post))
+                        {
+                        <td style="width:90%">
+                            <input type="hidden" name="projectSupportOfficeId" value="@item.projectSupportOfficeId" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                           <input type="hidden" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Project Support Office" value="@item.AmrefOffices.amrefOfficeName"/>
+                            <input type="hidden" class="amrefOfficeId" name="amrefOfficeId" value="@item.amrefOfficeId"/>
+                            @item.AmrefOffices.amrefOfficeName
+                        </td>
+                        <td style="width:5%">
+                            <!-- <button type="submit" class="btnEdit"></button> -->
+                        </td>
+                        <td style="width:5%">
+                         @Html.ActionLink("Delete", "../ProjectSupportOffice/Delete", new { id = item.projectSupportOfficeId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Support Office" }) 
+                              
+
+                        </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+    </table>
+                 </td>
+             </tr>
+        </table>
+     
+      </div>
+    </div>
+    </div>
+
+
+    
+   
+  
+    <table style="width:100%"><tr></tr></table>
+       <div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT STRATEGIC DIRECTIONS</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%">
+     <tr valign="center">
+            <td style="width:11%;font-style:italic">
+                Add Strategic Direction
+            </td>
+            <td style="width:89%">
+                @using (Html.BeginForm("Create", "ProjectStrategicDirection", FormMethod.Post))
+                {
+            <table style="width:100%;border:none">
+        <tr>
+            
+            <td style="width:95%">
+                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                @Html.DropDownList("strategicDirectionId", (SelectList)ViewBag.strategicDirectionId, "Strategic Directions", new { @class = "form-control", required = "required" })
+              <!--  <input type="text" style="width:100%;border-radius:4px;height:34px" class="sdName" name="sdName" required="required" placeholder="Strategic Directions"/>
+                <input type="hidden" name="strategicDirectionId" class="strategicDirectionId"/>-->
+            </td>
+            <td style="width:5%">
+                 <button type="submit" class="btnAdd"></button>
+            </td>
+
+        </tr>
+    </table>
+                }
+            </td>
+         </tr>
+    </table>
+       <table style="width:100%">
+             <tr valign="top">
+                  <td style="width:11%">
+                <label for="name" style="width:auto"><b>STRATEGIC DIRECTIONS: </b></label>
+            </td>
+                 <td style="width:89%">
+        <table style="width:100%" class="display" id="">
+        <thead>
+            <tr>
+                
+                <th>
+                    Strategic Direction Name
+                </th>
+                <th></th>
+                <th></th>
+                
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.strategicDirections)
+                {
+                    <tr>
+                        @using (Html.BeginForm("Edit", "ProjectStrategicDirection", FormMethod.Post))
+                        {
+                        <td style="width:90%">
+                            <input type="hidden" name="projectStrategicDirectionId" value="@item.projectStrategicDirectionId" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                           <input type="hidden" style="width:100%;border-radius:4px;height:34px" class="sdName" name="sdName" required="required" placeholder="Strategic Directions" value="@item.StrategicDirections.strategicDirectionName"/>
+                           <input type="hidden" name="strategicDirectionId" class="strategicDirectionId" value="@item.strategicDirectionId"/>
+                        @item.StrategicDirections.strategicDirectionName
+                        </td>
+                        <td style="width:5%">
+                          <!-- <button type="submit" class="btnEdit"></button> -->
+                        </td>
+                        <td style="width:5%">
+                            @Html.ActionLink("Delete", "../ProjectStrategicDirection/Delete", new { id = item.projectStrategicDirectionId }, new { @class = "openDialog", data_dialog_id = "delDialog", data_dialog_title = "Delete Strategic Direction" })
+                        </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+    </table>
+                     </td>
+                 </tr>
+          </table>
+      </div>
+           </div>
+    <div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT HEALTH SYSTEM BLOCKS</strong></div>
+  <div class="panel-body" style="font-size:small">
+      <table style="width:100%">
+          <tr valign="center">
+            <td style="width:11%;text-align:right;font-style:italic">
+                Add Health System Block
+            </td>
+            <td style="width:89%">
+                @using (Html.BeginForm("Create", "ProjectHealthSystemBlock", FormMethod.Post))
+                {
+            <table style="width:100%">
+        <tr>
+            
+            <td style="width:95%">
+                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                 @Html.DropDownList("healthSystemBlockId", (SelectList)ViewBag.healthSystemBlockId, "Health System Blocks", new { @class = "form-control", required = "required" })
+                <!--<input type="text" style="width:100%;border-radius:4px;height:34px" class="hsbName" name="hsbName" placeholder="Health System Block Name"/>
+                <input type="hidden" name="healthSystemBlockId" class="healthSystemBlockId" />-->
+            </td>
+            <td style="width:5%">
+                 <button type="submit" class="btnAdd"></button>
+            </td>
+          
+        </tr>
+    </table>
+                }
+            </td>
+        </tr>
+          </table>
+     
+      <table style="width:100%">
+          <tr valign="top">
+    <td style="width:11%">
+            <label for="name" style="width:auto"><b>HEALTH SYSTEM BLOCKS: </b></label>
+        </td>
+                 <td style="width:89%">
+        <table style="width:100%" class="display" id="">
+        <thead>
+            <tr>
+               
+                <th>
+                    Health System Block Name
+                </th>
+                <th>
+                    
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.healthSystemBlocks)
+                {
+                    <tr>
+                        @using (Html.BeginForm("Edit", "ProjectHealthSystemBlock", FormMethod.Post))
+                        {
+                       <td style="width:90%">
+                            <input type="hidden" name="projectHealthSystemBlockId" value="@item.projectHealthSystemBlockId" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                           <input type="hidden" style="width:100%;border-radius:4px;height:34px" class="hsbName" name="hsbName" placeholder="Health System Block Name" value="@item.HealthSystemBlock.healthSystemBlockName"/>
+                           <input type="hidden" name="healthSystemBlockId" class="healthSystemBlockId" value="@item.healthSystemBlockId"/>
+                       @item.HealthSystemBlock.healthSystemBlockName 
+                       </td>
+                            <td style="width:5%">
+                                <!-- <button type="submit" class="btnEdit"></button> -->
+                            </td>
+                         <td style="width:5%">
+                            @Html.ActionLink("Delete", "../ProjectHealthSystemBlock/Delete", new { id = item.projectHealthSystemBlockId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Health System Block" })
+                        </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+    </table>
+                     </td>
+                 </tr>
+    </table>
+      </div>
+        </div>
+         <div>
+          <div class="panel panel-default" style="width:49%;float:left;overflow:hidden">
+  <div class="panel-heading"><strong>PROJECT BENEFICIARY COUNTRIES</strong></div>
+  <div class="panel-body" style="font-size:small">
+     
+      <table style="width:100%">
+          <tr valign="center">
+              <td style="width:11%;font-style:italic">
+                  Add Country
+              </td>
+              <td style="width:89%">
+                  @using (Html.BeginForm("Create", "ProjectCountry", FormMethod.Post, new { id = "countryForm" }))
+                  {
+                      <table style="width:100%;border:none">
+                          <tr>
+
+                              <td style="width:95%">
+                                  <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                                  <input type="text" class="countryName" name="countryName" style="width:100%;border-radius:4px;height:34px" placeholder=" Project Countries" required="required" />
+                                   <input type="hidden" name="countryId" class="countryId"/>
+                              </td>
+                              <td style="width:5%">
+                                  <button type="submit" class="btnAdd"></button>
+                              </td>
+
+                          </tr>
+                      </table>
+                  }
+              </td>
+          </tr>
+          <tr valign="top">
+              <td style="width:11%">
+                  <label for="name" style="width:auto"><b>PROJECT COUNTRIES: </b></label>
+              </td>
+              <td style="width:89%">
+                  <table style="width:100%" class="display" id="">
+                      <thead>
+                          <tr>
+
+                              <th>
+                                  COUNTRY
+                              </th>
+                              <th></th>
+                              <th></th>
+
+                          </tr>
+                      </thead>
+                      <tbody>
+                          @foreach (var item in Model.projectCountries)
+                          {
+                              <tr>
+                                  @using (Html.BeginForm("Edit", "ProjectCountry", FormMethod.Post))
+                                  {
+                                      <td style="width:90%">
+                                          <input type="hidden" name="projectCountryId" value="@item.projectCountryId" />
+                                          <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                                          <input type="hidden" class="countryName" name="countryName" style="width:100%;border-radius:4px;height:30px" placeholder=" Project Countries" required="required" value="@item.Countrys.countryName" />
+                                          <input type="hidden" name="countryId" value="@item.countryId"/>
+                                          @item.Countrys.countryName
+                                      </td>
+                                      <td style="width:5%">
+                                           <!-- <button type="submit" class="btnEdit"></button> -->
+                                      </td>
+                                      <td style="width:5%">
+                                          @Html.ActionLink("Delete", "../ProjectCountry/Delete", new { id = item.projectCountryId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Country" })
+                                      </td>
+                                  }
+                              </tr>
+                          }
+                      </tbody>
+                  </table>
+              </td>
+          </tr>
+      </table>
+
+      </div>
+    </div>
+
+   
+<div class="panel panel-default" style="width:49%;float:right;overflow:hidden">
+  <div class="panel-heading"><strong>PROJECT LOCATIONS</strong></div>
+  <div class="panel-body" style="font-size:small">
+      <table style="width:100%">
+          <tr valign="center">
+              <td style="width:11%">
+                  Add Location
+              </td>
+              <td style="width:89%">
+                  @using (Html.BeginForm("Create", "ProjectLocation", FormMethod.Post, new { id = "locForm" }))
+                  {
+                      <table style="width:100%">
+                          <tr>
+
+                              <td style="width:95%">
+                                  <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                                  <input type="text" name="locName" class="locName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Project Locations" />
+                                <input type="hidden" name="locationId" class="locationId" />
+                              </td>
+                              <td style="width:5%">
+                                  <button type="submit" class="btnAdd"></button>
+                              </td>
+
+                          </tr>
+                      </table>
+                  }
+              </td>
+          </tr>
+
+          <tr valign="top">
+              <td style="width:11%">
+                  <label for="name" style="width:auto"><b>LOCATIONS: </b></label>
+              </td>
+              <td style="width:89%">
+                  <table style="width:100%" class="display" id="">
+                      <thead>
+                          <tr>
+
+                              <th>
+                                  Location Name
+                              </th>
+
+                              <th>
+
+                              </th>
+                              <th></th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                          @foreach (var item in Model.locations)
+                          {
+                              <tr>
+                                  @using (Html.BeginForm("Edit", "ProjectLocation", FormMethod.Post))
+                                  {
+                                      <td style="width:90%">
+                                          <input type="hidden" name="projectLocationId" value="@item.projectLocationId" />
+                                          <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                                          <input type="hidden" name="locName" class="locName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Project Locations" value="@item.Locations.locationName"/>
+                                          @item.Locations.locationName
+                                         <input type="hidden" name="locationId" class="locationId" value="@item.locationId"/>
+                                      </td>
+                                      <td style="width:5%">
+                                          <!-- <button type="submit" class="btnEdit"></button> -->
+                                      </td>
+
+                                      <td style="width:5%">
+                                          @Html.ActionLink("Delete", "../ProjectLocation/Delete", new { id = item.projectLocationId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Location" })
+                                      </td>
+                                  }
+                              </tr>
+                          }
+                      </tbody>
+                  </table>
+              </td>
+          </tr>
+      </table>
+   
+      </div>
+    </div>
+    </div>
+
+  
+     <table style="width:100%"><tr></tr></table>
+    
+ <div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT OBJECTIVES</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%">
+    <tr valign="top">
+        <td style="width:11%;font-style:italic">
+            Add Project Objective
+        </td>
+        <td style="width:89%">
+            @using (Html.BeginForm("Create", "ProjectObjective", FormMethod.Post))
+            {
+    <table style="width:100%;border:hidden">
+        <tr>
+           
+            <td style="width:95%">
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+               
+                <textarea rows="1"  style="width:100%;" class="form-control" name="projectObjectiveName" id="projectObjectiveName" required="required" placeholder="Enter project objectives......"></textarea>
+            </td>
+            <td style="width:5%">
+                   <button type="submit" class="btnAdd"></button>
+            </td>
+            
+           
+        </tr>
+    </table>
+            }
+        </td>
+    </tr>
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT OBJECTIVES: </b></label>
+            </td>
+            <td style="width:89%">
+        <table style="width:100%" class="display" id="objectiveTable">
+        <thead>
+            <tr>
+                
+               
+                <th>PROJECT OBJECTIVE DESCRIPTION</th>
+                <th></th>
+                <th></th>
+                
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.projectObjectives)
+                {
+                    <tr>
+                        @using (Html.BeginForm("Edit", "ProjectObjective", FormMethod.Post))
+                        {
+                             <td style="width:88%">
+                                 <input type="hidden" name="projectObjectiveId" value="@item.projectObjectiveId" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                            <textarea rows="1" style="width:100%" class="form-control" name="projectObjectiveName">@item.projectObjectiveName</textarea>
+                            
+                        </td>
+                        <td style="width:6%">
+                           <button type="submit" class="btnEdit"></button>
+                            
+                           
+                        </td>
+                        }
+                       <td style="width:6%">
+                            @Html.ActionLink("Delete", "../ProjectObjective/Delete", new { id = item.projectObjectiveId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Objective" })
+                       </td>
+                       
+                    </tr>
+                }
+            </tbody>
+    </table>
+                </td>
+            </tr>
+    </table>
+      </div>
+    </div>
+ <div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT OUTCOMES</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%">
+    <tr valign="top">
+        <td style="width:11%;font-style:italic">
+            Add Project Outcome
+        </td>
+        <td style="width:89%">
+            @using (Html.BeginForm("Create", "ProjectOutcome", FormMethod.Post))
+            {
+    <table style="width:100%;border:hidden">
+        <tr>
+            <td style="width:25%">
+                <textarea rows="1"  style="width:100%;" name="outcomeTitle" class="form-control" required="required" placeholder="Outcome Title"></textarea>
+            </td>
+           
+            <td style="width:70%">
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+               
+                <textarea rows="1"  style="width:100%;" name="outcomeDescription" class="form-control" id="outcomeDescription" required="required" placeholder="Outcome Description"></textarea>
+            </td>
+            <td style="width:5%">
+                   <button type="submit" class="btnAdd"></button>
+                
+            </td>
+            
+           
+        </tr>
+    </table>
+            }
+        </td>
+        
+    </tr>
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT OUTCOMES: </b></label>
+            </td>
+            <td style="width:89%">
+        <table style="width:100%" class="display" id="">
+        <thead>
+            <tr>
+                
+                <th>
+                    TITLE
+                </th>
+                <th>
+                    PROJECT OUTCOME DESCRIPTION
+                </th>
+                <th></th>
+                 <th></th>
+                
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.projectOutcomes)
+                {
+                    <tr>
+                        @using (Html.BeginForm("Edit", "ProjectOutcome", FormMethod.Post))
+                        {
+                            <td style="width:24%">
+                            <input type="hidden" name="projectOutcomeId" value="@item.projectOutcomeId" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                                 <textarea rows="1"  style="width:100%;" name="outcomeTitle" class="form-control" required="required" placeholder="Outcome Title">@item.outcomeTitle</textarea>
+                                <td style="width:70%">
+                            <textarea name="outcomeDescription" rows="1" class="form-control" style="width:100%" placeholder="Outcome Description">@item.outcomeDescription</textarea>
+                              </td>
+                                </td>
+                        <td style="width:3%">
+                            <button type="submit" class="btnEdit"></button>
+                        </td>
+                        }
+                        
+                         <td style="width:3%">
+                            @Html.ActionLink("Delete", "../ProjectOutcome/Delete", new { id = item.projectOutcomeId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Outcome" })
+                        </td>
+                        
+                    </tr>
+                }
+            </tbody>
+    </table>
+</td>
+            </tr>
+    </table>
+      </div>
+    </div>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT OUTPUTS</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%">
+    <tr valign="top">
+        <td style="width:11%;font-style:italic">
+            Add Project Output
+        </td>
+        <td style="width:89%">
+            @using (Html.BeginForm("Create", "ProjectOutput", FormMethod.Post))
+            {
+    <table style="width:100%;border:hidden">
+        <tr>
+           
+            <td style="width:25%">
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                 <textarea rows="1"  style="width:100%;" name="outputTitle" class="form-control" required="required" placeholder="Output Title"></textarea>
+               </td>
+            <td style="width:70%">
+                <textarea rows="1"  style="width:100%;" name="outputDescription" class="form-control" required="required" placeholder="Output Description"></textarea>
+            </td>
+            <td style="width:5%">
+                   <button type="submit" class="btnAdd"></button>
+            </td>
+            
+           
+        </tr>
+    </table>
+            }
+        </td>
+    </tr>
+        <tr valign="top">
+
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT OUTPUTS: </b></label>
+            </td>
+            <td style="width:89%">
+        <table style="width:100%" class="display" id="">
+        <thead>
+            <tr>
+                <th>
+                   TITLE
+                </th>
+                <th>
+                     PROJECT OUTPUT DESCRIPTION
+                </th>
+                <th></th>
+                <th></th>
+               
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.projectOutputs)
+                {
+                    <tr>
+                        @using (Html.BeginForm("Edit", "ProjectOutput", FormMethod.Post))
+                        {
+                             <td style="width:24%">
+                             <input type="hidden" name="projectOutputId" value="@item.projectOutputId" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                                  <textarea rows="1"  style="width:100%;" name="outputTitle" class="form-control" required="required" placeholder="Enter title">@item.outputTitle</textarea>
+                                 </td>
+                            <td style="width:70%">
+                            <textarea style="width:100%" rows="1" class="form-control" name="outputDescription"> @item.outputDescription</textarea> 
+                        </td>
+                        <td style="width:3%">
+                            <button type="submit" class="btnEdit"></button>
+                        </td>
+                        }
+                       
+                        <td style="width:3%">
+                            @Html.ActionLink("Delete", "../ProjectOutput/Delete", new { id = item.projectOutputId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Output" })
+                        </td>
+                       
+                    </tr>
+                }
+            </tbody>
+    </table>
+                </td>
+            </tr>
+    </table>
+      </div>
+    </div>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT ACHIEVEMENTS</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%">
+    <tr valign="top">
+        <td style="width:11%;font-style:italic">
+            Add Project Achievement
+        </td>
+        <td style="width:89%">
+            @using (Html.BeginForm("Create", "ProjectAchievement", FormMethod.Post))
+            {
+    <table style="width:100%;border:hidden">
+        <tr>
+           
+            <td style="width:25%">
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                 <textarea rows="1"  style="width:100%;" name="achievementTitle" class="form-control" required="required" placeholder="Achievement Title"></textarea>
+               </td>
+            <td style="width:75%">
+                <textarea rows="1"  style="width:100%;" name="achievementDescription" class="form-control" required="required" placeholder="sachievement description"></textarea>
+            </td>
+            <td style="width:5%">
+                  <button type="submit" class="btnAdd"></button>
+            </td>
+            
+           
+        </tr>
+    </table>
+            }
+        </td>
+    </tr>
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT ACHIEVEMENTS: </b></label>
+            </td>
+            <td style="width:89%">
+        <table style="width:100%" class="display" id="">
+            <thead>
+                <tr>
+                  
+                    <th>
+                     ACHIEVEMENT  TITLE
+                    </th>
+                    <th>
+                          ACHIEVEMENT DESCRIPTION
+                    </th>
+                    <th></th>
+                     <th></th>
+                </tr>
+            </thead>
+            <tbody>
+               
+                @foreach (var item in Model.projectAchievements)
+                {
+                    <tr>
+                         @using (Html.BeginForm("Edit", "ProjectAchievement", FormMethod.Post))
+                         {
+                             <td style="width:24%">
+                            <input type="hidden" name="projectAchievementId" value="@item.projectAchievementId" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                              <textarea rows="1"  style="width:100%;" name="achievementTitle" class="form-control" required="required" placeholder="Achievement Title">@item.achievementTitle</textarea>    
+                             </td>
+                             <td style="width:70%">
+                            <textarea style="width:100%" rows="1" class="form-control" name="achievementDescription" required="required">@item.achievementDescription</textarea>
+                            
+                        </td>
+                        <td style="width:3%">
+                            <button type="submit" class="btnEdit"></button>
+                        </td>
+                         }
+                        
+                        <td style="width:3%">
+                            @Html.ActionLink("Delete", "../ProjectAchievement/Delete", new { id = item.projectAchievementId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Achievement" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        
+    </table>
+   </td>
+            </tr>
+    </table>
+      </div>
+    </div>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT CHALLENGES</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%">
+      <tr valign="top">
+        <td style="width:11%;font-style:italic">
+            Add Project Challenge
+        </td>
+        <td style="width:89%">
+            @using (Html.BeginForm("Create", "ProjectChallenge", FormMethod.Post))
+            {
+    <table style="width:100%;border:hidden">
+        <tr>
+           
+            <td style="width:25%">
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                <textarea rows="1"  style="width:100%;" name="challengeTitle" class="form-control" required="required" placeholder="Challenge Title"></textarea>
+            </td>
+            <td style="width:70%">
+                <textarea rows="1"  style="width:100%;" name="challengeDescription" class="form-control" required="required" placeholder="Challenge Description"></textarea>
+            </td>
+            <td style="width:5%">
+                   <button type="submit" class="btnAdd"></button>
+            </td>
+            
+           
+        </tr>
+    </table>
+            }
+        </td>
+    </tr>
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT CHALLENGES: </b></label>
+            </td>
+            <td style="width:89%">
+        <table style="width:100%" class="display" id="">
+        <thead>
+            <tr>
+                
+                <th>
+                    CHALLENGE TITLE
+                </th>
+                <th>
+                     CHALLENGE DESCRIPTION
+                </th>
+                <th></th>
+                 <th></th>
+                
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.projectChallenges)
+                {
+                    <tr>
+                        @using (Html.BeginForm("Edit", "ProjectChallenge", FormMethod.Post))
+                        {
+                             <td style="width:24%">
+                            <input type="hidden" name="projectChallengeId" value="@item.projectChallengeId" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                            <textarea rows="1"  style="width:100%;" name="challengeTitle" class="form-control" required="required" placeholder="Challenge title">@item.challengeTitle</textarea>
+                             </td>
+                            <td style="width:70%">
+                                 <textarea style="width:100%" rows="1" class="form-control" name="challengeDescription" placeholder="Challenge Description">@item.challengeDescription</textarea>
+                            
+                        </td>
+                        <td style="width:3%">
+                            <button type="submit" class="btnEdit"></button>
+                        </td>
+                        }
+                        
+                        <td style="width:3%">
+                            @Html.ActionLink("Delete", "../ProjectChallenge/Delete", new { id = item.projectChallengeId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Challenge" })
+                        </td>
+                       
+                    </tr>
+                }
+            </tbody>
+    </table>
+                </td>
+            </tr>
+    </table>
+      </div>
+    </div>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT INNOVATIONS</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%">
+    <tr valign="top">
+        <td style="width:11%;font-style:italic">
+            Add Project Innovation
+        </td>
+        <td style="width:89%">
+            @using (Html.BeginForm("Create", "ProjectInnovation", FormMethod.Post, new { id = "innovationForm" }))
+            {
+    <table style="width:100%;border:hidden">
+        <tr>
+            
+            <td style="width:25%">
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+               <textarea rows="1"  style="width:100%;" name="innovationTitle" class="form-control" required="required" placeholder="Innovation title"></textarea>
+            </td>
+            <td style="width:70%">
+                 <textarea rows="1"  style="width:100%;" name="innovationDescription" class="form-control" id="innovationDescription" required="required" placeholder="Innovation Description"></textarea>
+            </td>
+            <td style="width:5%">
+                   <button type="submit" class="btnAdd"></button>
+            </td>
+            
+        </tr>
+    </table>
+            }
+        </td>
+    </tr>
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>PROJECT INNOVATIONS: </b></label>
+            </td>
+            <td style="width:89%">
+       <table style="width:100%" class="display" id="">
+        <thead>
+            <tr>
+                
+                <th>
+                    INNOVATION TITLE
+                </th>
+                <th>
+                     INNOVATION DESCRIPTION
+                </th>
+                <th></th>
+                 <th></th>
+               
+            </tr>
+        </thead>
+           <tbody>
+               @foreach (var item in Model.projectInnovations)
+               {
+                   <tr>
+                      @using (Html.BeginForm("Edit", "ProjectInnovation", FormMethod.Post))
+                      {
+                             <td style="width:24%">
+                            <input type="hidden" name="projectInnovationId" value="@item.projectInnovationId" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                                 <textarea rows="1"  style="width:100%;" name="innovationTitle" class="form-control" required="required" placeholder="Innovation title">@item.innovationTitle</textarea>
+                                 </td>
+                          <td style="width:70%">
+                            <textarea style="width:100%" rows="1" class="form-control" name="innovationDescription" placeholder="Innovation Description">@item.innovationDescription</textarea>
+                            
+                        </td>
+                        <td style="width:3%">
+                            <button type="submit" class="btnEdit"></button>
+                        </td>
+                      }
+                        
+                        <td style="width:3%">
+                           @Html.ActionLink("Delete", "../ProjectInnovation/Delete", new { id = item.projectInnovationId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Innovation" })
+                       </td>
+                      
+                   </tr>
+               }
+           </tbody>
+    </table>
+    </td>
+            </tr>
+    </table>
+      </div>
+    </div>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>OPERATION RESEARCH QUESTIONS</strong></div>
+  <div class="panel-body">
+<table style="width:100%">
+    <tr valign="top">
+        <td style="width:11%;font-style:italic">
+            Add Research Question
+        </td>
+        <td style="width:89%">
+            @using (Html.BeginForm("Create", "ProjectResearchQuestion", FormMethod.Post, new { id = "researchQuestionForm" }))
+            {
+    <table style="width:100%;border:hidden">
+        <tr>
+           
+            <td style="width:25%">
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                <textarea rows="1"  style="width:100%;" name="researchQuestionTitle" class="form-control" required="required" placeholder="Research Question Title"></textarea>
+               </td>
+            <td style="width:70%">
+                <textarea rows="1"  style="width:100%;" name="researchQuestionDescription" placeholder="Research Question Description" class="form-control" required="required" ></textarea>
+            </td>
+            <td style="width:5%">
+                   <button type="submit" class="btnAdd"></button>
+            </td>
+            
+           
+        </tr>
+    </table>
+            }
+        </td>
+    </tr>
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>OPERATION RESEARCH QUESTIONS: </b></label>
+            </td>
+            <td style="width:89%">
+       <table style="width:100%" class="display" id="">
+           <thead>
+               <tr>
+                   
+                   <th>
+                       TITLE
+                   </th>
+                   <th>DESCRIPTION</th>
+                   <th></th>
+                    <th></th>
+                  
+               </tr>
+           </thead>
+           <tbody>
+               @foreach (var item in Model.projectResearchQuestions)
+               {
+                   <tr>
+                       @using (Html.BeginForm("Edit", "ProjectResearchQuestion", FormMethod.Post))
+                       {
+                             <td style="width:24%">
+                            <input type="hidden" name="projectResearchQuestionId" value="@item.projectResearchQuestionId" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                                 <textarea rows="1"  style="width:100%;" name="researchQuestionTitle" class="form-control" required="required" placeholder="Research Question Title">@item.researchQuestionTitle</textarea>
+                                 </td>
+                           <td style="width:70%">
+                            <textarea style="width:100%" rows="1" class="form-control" name="researchQuestionDescription" placeholder="Research Question Description" required="required">@item.researchQuestionDescription</textarea>
+                            
+                        </td>
+                        <td style="width:3%">
+                           <button type="submit" class="btnEdit"></button>
+                        </td>
+                       }
+                        
+                        <td style="width:3%">
+                           @Html.ActionLink("Delete", "../ProjectResearchQuestion/Delete", new { id = item.projectResearchQuestionId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Operation Research Question" })
+                       </td>
+                       
+                   </tr>
+               }
+           </tbody>
+       </table>
+                </td>
+            </tr>
+    </table>
+   
+ 
+      </div>
+    </div>
+       <div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT LESSONS</strong></div>
+  <div class="panel-body" style="font-size:small">
+      <div id="ajaxDiv">
+
+      </div>
+
+     
+<table style="width:100%">
+    <tr valign="top">
+        <td style="width:11%;font-style:italic">
+            Add Project Lesson
+        </td>
+        <td style="width:89%">
+             <form id="" method="post" action="../ProjectLesson/Create">
+    <table style="width:100%;border:hidden">
+        <tr>
+           
+            <td style="width:95%">
+               <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+               
+                <textarea rows="1"  style="width:100%;" class="form-control" name="projectLessonName" id="projectLessonName" required="required" placeholder="Enter project Lesson......"></textarea>
+            </td>
+            <td style="width:5%">
+                   <input type="submit" class="btnAdd" value="Submit" id=""/>
+            </td>
+            
+           
+        </tr>
+    </table>
+                    </form>
+            
+        </td>
+    </tr>
+        <tr valign="top">
+            <td style="width:11%">
+                <label for="name" style="width:auto"><b>LESSONS LEARNT: </b></label>
+            </td>
+            <td style="width:89%">
+        <table style="width:100%" class="display" id="">
+        <thead>
+            <tr>
+                
+               
+                <th>PROJECT LESSONS</th>
+                <th></th>
+                <th></th>
+                
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.projectLessons)
+                {
+                    <tr>
+                        @using (Html.BeginForm("Edit", "ProjectLesson", FormMethod.Post, new { id = "" }))
+                        {
+                             <td style="width:88%">
+                                 <input type="hidden" name="projectLessonId" value="@item.projectLessonId" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                            <textarea rows="1" style="width:100%" class="form-control" name="projectObjectiveName">@item.projectLessonName</textarea>
+                            
+                        </td>
+                        <td style="width:6%">
+                           <input type="submit" class="btnEdit" value="Submit"/>
+                            
+                           
+                        </td>
+                        }
+                       <td style="width:6%">
+                            @Html.ActionLink("Delete", "../ProjectLesson/Delete", new { id = item.projectLessonId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Objective" })
+                       </td>
+                       
+                    </tr>
+                }
+            </tbody>
+    </table>
+                </td>
+            </tr>
+    </table>
+      </div>
+    </div>
+          <div class="panel panel-default">
+  <div class="panel-heading"><strong>PROJECT ATRIBUTES</strong></div>
+  <div class="panel-body" style="font-size:small">
+      <table style="width:100%">
+          <tr valign="center">
+            <td style="width:11%;text-align:right;font-style:italic">
+                Add Project Attribute
+            </td>
+            <td style="width:89%">
+                @using (Html.BeginForm("Create", "ProjectAttribute", FormMethod.Post))
+                {
+            <table style="width:100%">
+        <tr>
+            
+            <td style="width:50%">
+                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                 @Html.DropDownList("projectAttributeTypeId", (SelectList)ViewBag.projectAttributeTypeId, "Select Attribute Type", new { @class = "form-control", required = "required" })
+            </td>
+            <td style="width:45%">
+                <input type="text" class="form-control" name="attributeValue" required="required" placeholder="Attribute Value"/>
+            </td>
+            <td style="width:5%">
+                 <button type="submit" class="btnAdd"></button>
+            </td>
+          
+        </tr>
+    </table>
+                }
+            </td>
+        </tr>
+          </table>
+     
+      <table style="width:100%">
+          <tr valign="top">
+    <td style="width:11%">
+            <label for="name" style="width:auto"><b>PROJECT ATTRIBUTES: </b></label>
+        </td>
+                 <td style="width:89%">
+        <table style="width:100%" class="display" id="">
+        <thead>
+            <tr>
+               
+                <th>
+                    Attribute Type
+                </th>
+                 <th>
+                    Attribute Value
+                </th>
+                <th>
+                    
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+            <tbody>
+                @foreach (var item in Model.projectAttributes)
+                {
+                    <tr>
+                        @using (Html.BeginForm("Edit", "ProjectAttribute", FormMethod.Post))
+                        {
+                       <td style="width:50%">
+                            <input type="hidden" name="projectAttributeId" value="@item.projectAttributeId" />
+                            <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                           
+                           <input type="hidden" name="projectAttributeTypeId" value="@item.projectAttributeTypeId"/>
+                       @item.ProjectAttributeTypes.attributeName 
+                       </td>
+                            <td style="width:45%">
+                                <input type="text" class="form-control" name="attributeValue" required="required" placeholder="Attribute Value" value="@item.attributeValue"/>
+                            </td>
+                            <td style="width:5%">
+                                <button type="submit" class="btnEdit"></button> 
+                            </td>
+                         <td style="width:5%">
+                            @Html.ActionLink("Delete", "../ProjectAttribute/Delete", new { id = item.projectAttributeId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Attribute" })
+                        </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+    </table>
+                     </td>
+                 </tr>
+    </table>
+      </div>
+        </div>
+      </div>
+    </div>
+ }

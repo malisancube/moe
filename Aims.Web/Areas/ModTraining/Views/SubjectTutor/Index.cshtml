@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Aims.Areas.ModTraining.Models.SubjectTutor>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Training/Views/Shared/_TutorLayout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table>
+    <tr>
+        <th>
+            Tutors
+        </th>
+        <th>
+            Subjects
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Tutors.lastName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Subjects.subjectCode)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.subjectTutorId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.subjectTutorId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.subjectTutorId })
+        </td>
+    </tr>
+}
+
+</table>

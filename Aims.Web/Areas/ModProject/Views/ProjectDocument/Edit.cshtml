@@ -1,0 +1,40 @@
+﻿@model Aims.Areas.ModProject.Models.ProjectDocument
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
+}
+
+<h2>Edit</h2>
+
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <fieldset>
+        <legend>ProjectDocument</legend>
+
+        @Html.HiddenFor(model => model.projectDocumentId)
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.projectId, "Project")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("Id", String.Empty)
+            @Html.ValidationMessageFor(model => model.projectId)
+        </div>
+
+       
+        <p>
+            <input type="submit" value="Save" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

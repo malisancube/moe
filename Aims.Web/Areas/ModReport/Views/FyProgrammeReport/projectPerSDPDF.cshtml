@@ -1,0 +1,87 @@
+﻿@model Aims.Areas.ModReport.ViewModels.FyProgrammeReport
+
+@{
+    ViewBag.Title = "Project under Strategic Direction " + @Model.strategicDirection.strategicDirectionName + " in " + @Model.financialYear.financialYearName + " FY";
+}
+
+<style>
+table {
+	color:#666;
+	font-size:small;
+	border:#ccc 1px solid;
+    width:100%;
+}
+table th {
+	border-top:1px solid #fafafa;
+	border-bottom:1px solid #e0e0e0;
+
+	background: #000000;
+    color:#ffffff;
+	background: -webkit-gradient(linear, left top, left bottom, from(#ededed), to(#ebebeb));
+	background: -moz-linear-gradient(top,  #ededed,  #ebebeb);
+}
+table tr {
+	text-align:left;
+}
+table td {
+	border-top: 1px solid #ffffff;
+	border-bottom:1px solid #e0e0e0;
+	border-left: 1px solid #e0e0e0;
+}
+</style>
+<div class="panel-body" style="font-size:small">
+    <h2>Project under Strategic Direction @Model.strategicDirection.strategicDirectionName in @Model.financialYear.financialYearName FY (@Model.ListopenProjectsBySd(Model.strategicDirection.strategicDirectionId,Model.financialYear.fincancialYearId).Count())</h2>
+<table>
+            <tr>
+                <th>Count</th>
+                <th>
+                    Project Title
+                </th>
+                <th>Project Manager</th>
+                <th> Strategic Direction</th>
+                <th>Health System Block</th>
+                <th>Implementing Country</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+            </tr>
+        @{int counter=0;}
+        @foreach (var item in Model.ListopenProjectsBySd(Model.strategicDirection.strategicDirectionId,Model.financialYear.fincancialYearId).Distinct().OrderBy(p => p.projectShortTitle))
+        { 
+            <tr>
+                <td>@{counter += 1;}@counter</td>
+                <td>@item.projectShortTitle</td>
+                <td><span><label class="label label-danger">
+                    <a href="mailto:@item.managerEmail" style="color:white"> @item.Persons.FullName</a>
+                    </label></span>
+                </td>
+                <td><table>
+                    @foreach (var sd in Model.projectStrategicDirections(item.Id).OrderBy(s => s.strategicDirectionName))
+                    { 
+                    <tr><td>@sd.strategicDirectionName</td></tr>
+                    }</table>
+                </td>
+                <td>
+                    <table>
+                        @foreach (var hsb in Model.projectHealthsystemBlocks(item.Id).OrderBy(h => h.healthSystemBlockName))
+                        { 
+                        <tr><td>@hsb.healthSystemBlockName</td></tr>
+                        }
+                    </table>
+                </td>
+                <td>
+                    <table>
+
+                        @foreach (var office in Model.projectImplementingOffices(item.Id).OrderBy(f => f.amrefOfficeName))
+                        { 
+                        <tr>
+                            <td>@office.amrefOfficeName</td>
+                        </tr>
+                        } 
+                   </table>
+                </td>
+                <td>@item.startDate.ToShortDateString()</td>
+                <td>@item.endDate.ToShortDateString()</td>
+            </tr>
+        }
+    </table>
+</div>

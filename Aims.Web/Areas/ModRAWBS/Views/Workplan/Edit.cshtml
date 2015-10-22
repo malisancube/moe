@@ -1,0 +1,141 @@
+﻿@model Aims.Areas.ModRAWB.Models.Workplan
+
+<tr @if (Model != null) {
+    @:data-pkey="@Model.workplanId"
+}>
+    <td>
+        @Html.DropDownList("Id", String.Empty)
+        @Html.ValidationMessageFor(model => model.projectId)
+    </td>
+    <td>
+        @Html.DropDownList("businessPlanObjectiveId", String.Empty)
+        @Html.ValidationMessageFor(model => model.businessPlanObjectiveId)
+    </td>
+    <td>
+        @Html.DropDownList("activityDescriptionId", String.Empty)
+        @Html.ValidationMessageFor(model => model.activityDescriptionId)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.activityOutput)
+        @Html.ValidationMessageFor(model => model.activityOutput)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.persons)
+        @Html.ValidationMessageFor(model => model.persons)
+    </td>
+    <td>
+        @Html.DropDownList("accountDescriptionId", String.Empty)
+        @Html.ValidationMessageFor(model => model.accountDescriptionId)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.unitCost)
+        @Html.ValidationMessageFor(model => model.unitCost)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.riskAssumptions)
+        @Html.ValidationMessageFor(model => model.riskAssumptions)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.octNum)
+        @Html.ValidationMessageFor(model => model.octNum)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.novNum)
+        @Html.ValidationMessageFor(model => model.novNum)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.decNum)
+        @Html.ValidationMessageFor(model => model.decNum)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.janNum)
+        @Html.ValidationMessageFor(model => model.janNum)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.febNum)
+        @Html.ValidationMessageFor(model => model.febNum)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.marNum)
+        @Html.ValidationMessageFor(model => model.marNum)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.aprNum)
+        @Html.ValidationMessageFor(model => model.aprNum)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.mayNum)
+        @Html.ValidationMessageFor(model => model.mayNum)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.junNum)
+        @Html.ValidationMessageFor(model => model.junNum)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.julNum)
+        @Html.ValidationMessageFor(model => model.julNum)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.augNum)
+        @Html.ValidationMessageFor(model => model.augNum)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.sepNum)
+        @Html.ValidationMessageFor(model => model.sepNum)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.OctUnit)
+        @Html.ValidationMessageFor(model => model.OctUnit)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.novUnit)
+        @Html.ValidationMessageFor(model => model.novUnit)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.decUnit)
+        @Html.ValidationMessageFor(model => model.decUnit)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.janUnit)
+        @Html.ValidationMessageFor(model => model.janUnit)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.febUnit)
+        @Html.ValidationMessageFor(model => model.febUnit)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.marUnit)
+        @Html.ValidationMessageFor(model => model.marUnit)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.aprUnit)
+        @Html.ValidationMessageFor(model => model.aprUnit)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.mayUnit)
+        @Html.ValidationMessageFor(model => model.mayUnit)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.junUnit)
+        @Html.ValidationMessageFor(model => model.junUnit)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.julUnit)
+        @Html.ValidationMessageFor(model => model.julUnit)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.augUnit)
+        @Html.ValidationMessageFor(model => model.augUnit)
+    </td>
+    <td>
+        @Html.EditorFor(model => model.sepUnit)
+        @Html.ValidationMessageFor(model => model.sepUnit)
+    </td>
+    <td>
+@if (ViewContext.RouteData.Values["Action"].ToString() == "Edit") {
+        <button class="editRow">Save</button><button class="cancelEditRow">Cancel</button>
+} else {
+        <button class="createRow">Create</button><button class="cancelCreateRow">Cancel</button>
+}
+    </td>
+</tr>

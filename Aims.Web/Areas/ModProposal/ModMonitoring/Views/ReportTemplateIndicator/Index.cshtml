@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.ReportTemplateIndicator>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table id="dataTable" class="display">
+    <thead>
+    <tr>
+        <th>
+            IndicatorReportingTemplates
+        </th>
+        <th>
+            Indicators
+        </th>
+        <th>
+            IndicatorTypes
+        </th>
+        <th></th>
+    </tr>
+        </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.IndicatorReportingTemplates.indicatorReportTemplateName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IndicatorTypes.indicatorTypeName)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.reportTemplateIndicatorId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.reportTemplateIndicatorId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.reportTemplateIndicatorId })
+        </td>
+    </tr>
+}
+        </tbody>
+</table>

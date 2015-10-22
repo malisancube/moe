@@ -1,0 +1,36 @@
+﻿@model Aims.Areas.ModIndicator.Models.Indicator
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorLayout.cshtml";
+}
+
+<h2>Details</h2>
+
+<fieldset>
+    <legend>Indicator</legend>
+
+    <div class="display-label">indicatorName</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.indicatorName)
+    </div>
+
+    <div class="display-label">indicatorDescription</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.indicatorDescription)
+    </div>
+
+    <div class="display-label">IndicatorStatuses</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.IndicatorStatuses.indicatorStatusName)
+    </div>
+
+    <div class="display-label">globalUse</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.globalUse)
+    </div>
+</fieldset>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id=Model.indicatorId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>
