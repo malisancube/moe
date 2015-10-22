@@ -132,16 +132,18 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Bootstrapper.cs" />
-    <Compile Include="Core\Caching\ICacheClient.cs" />
-    <Compile Include="Core\Caching\InMemoryCacheClient.cs" />
-    <Compile Include="Core\EntityRepository.cs" />
-    <Compile Include="Core\Extensions\IQueryableExtensions.cs" />
-    <Compile Include="Core\Interfaces\IEntityRepository.cs" />
-    <Compile Include="Core\IoC\ActivatorServiceProvider.cs" />
-    <Compile Include="Core\IoC\SimpleInjectorDependencyResolver.cs" />
-    <Compile Include="Core\PaginatedList.cs" />
-    <Compile Include="Core\ServiceProvider.cs" />
-    <Compile Include="Core\TaskHelper.cs" />
+    <Compile Include="Caching\ICacheClient.cs" />
+    <Compile Include="Caching\InMemoryCacheClient.cs" />
+    <Compile Include="Repositories\EntityRepository.cs" />
+    <Compile Include="Repositories\IQueryableExtensions.cs" />
+    <Compile Include="IoC\IBootstrappedServiceProvider.cs" />
+    <Compile Include="Repositories\IEntityRepository.cs" />
+    <Compile Include="IoC\ActivatorServiceProvider.cs" />
+    <Compile Include="IoC\SimpleInjectorDependencyResolver.cs" />
+    <Compile Include="Repositories\PaginatedList.cs" />
+    <Compile Include="IoC\ServiceProvider.cs" />
+    <Compile Include="Utility\EnumerableExtensions.cs" />
+    <Compile Include="Utility\TaskHelper.cs" />
     <Compile Include="DateTime\BusinessDay.cs" />
     <Compile Include="DateTime\BusinessWeek.cs" />
     <Compile Include="DateTime\DateTimeExtensions.cs" />

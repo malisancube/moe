@@ -5,6 +5,7 @@
     using System;
     using System.Collections.Concurrent;
     using System.Collections.Generic;
+    using System.Diagnostics;
     using System.Linq;
     using System.Text.RegularExpressions;
     using System.Threading;
@@ -458,7 +459,7 @@
             }
             catch (Exception ex)
             {
-                // Message("Error trying to remove items from cache with this {0} pattern", pattern)//;
+                Debug.WriteLine("Error trying to remove items from cache with this {0} pattern", pattern);
             }
         }
 
@@ -476,13 +477,13 @@
                         Remove(current.Key);
                         OnItemExpired(current.Key);
 
-                        // Message("Removing expired key: key={0} expiresat={1} now={2}", current.Key, current.Value.ExpiresAt, now);
+                        Debug.WriteLine("Removing expired key: key={0} expiresat={1} now={2}", current.Key, current.Value.ExpiresAt, now);
                     }
                 }
             }
             catch (Exception ex)
             {
-                // Message("Error trying to remove expired items from cache.")//;
+                Debug.WriteLine("Error trying to remove expired items from cache.");
             }
 
             return TaskHelper.Completed();

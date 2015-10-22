@@ -1,37 +1,38 @@
 ﻿//using Microsoft.IdentityModel.Protocols.WSFederation;
-using System;
-using System.Collections.Generic;
+
 //using System.IdentityModel.Services;
 //using System.IdentityModel.Services.Configuration;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using System.Configuration;
-using System.Security.Claims;
-using Aims.Models;
-using Aims.ViewModel;
-using Aims.Areas.ModProject.Models;
+
 namespace Aims.Web.Areas.ModAdmin.Controllers
 {
+    #region References
+
+    using System;
+    using System.Linq;
+    using System.Web.Mvc;
+    using Models;
+    using ViewModel;
+
+    #endregion
+
     public class HomeController : Controller
     {
-        private AimsDataContext db = new AimsDataContext();
+        private readonly AimsDataContext db = new AimsDataContext();
         //
         // GET: /ModAdmin/Home/
 
         public ActionResult Index()
         {
-            
-            UserManager usermanager = new UserManager();
-            String logInName = HttpContext.User.Identity.Name.ToString();
+            var usermanager = new UserManager();
+            var logInName = HttpContext.User.Identity.Name;
             usermanager.isUserCreated = usermanager.validateOnLogIn(logInName);
             if (usermanager.isUserCreated == false)
             {
-               // Person person = usermanager.createPersonFromLogin(logInName);
-               // SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == person.personId).FirstOrDefault();
+                // Person person = usermanager.createPersonFromLogin(logInName);
+                // SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == person.personId).FirstOrDefault();
                 Guid personId = usermanager.getPersonIdFromUserName(logInName);
-                Simulator sim = db.Simulators.Where(s => s.adminId == personId && s.status == true).FirstOrDefault();
-               // CountryAdmin countryAdmin = db.CountryAdmins.Where(c => c.personId == personId).FirstOrDefault();
+                var sim = db.Simulators.Where(s => s.adminId == personId && s.status).FirstOrDefault();
+                // CountryAdmin countryAdmin = db.CountryAdmins.Where(c => c.personId == personId).FirstOrDefault();
                 bool superAdmin;
                 bool hqAdmin;
                 bool indicatorManager;
@@ -53,16 +54,16 @@ namespace Aims.Web.Areas.ModAdmin.Controllers
                 }
                 else
                 {
-                   superAdmin = usermanager.checkSuperAdmin(personId);
-                   hqAdmin = usermanager.checkHQAdmin(personId);
-                   indicatorManager = usermanager.checkIndicatorManager(personId);
-                   countryAdmin = usermanager.checkCountryAdmin(personId);
-                   trainingAdmin = usermanager.checkTrainingAdmin(personId);
-                   courseAdmin = usermanager.checkManagementUnitAdmin(personId);
-                   propManager = usermanager.checkProposalManager(personId);
-                   projectManager = usermanager.checkProjectUser(personId);
+                    superAdmin = usermanager.checkSuperAdmin(personId);
+                    hqAdmin = usermanager.checkHQAdmin(personId);
+                    indicatorManager = usermanager.checkIndicatorManager(personId);
+                    countryAdmin = usermanager.checkCountryAdmin(personId);
+                    trainingAdmin = usermanager.checkTrainingAdmin(personId);
+                    courseAdmin = usermanager.checkManagementUnitAdmin(personId);
+                    propManager = usermanager.checkProposalManager(personId);
+                    projectManager = usermanager.checkProjectUser(personId);
                 }
-              //  bool projectAdmin = usermanager.checkProjectUser(personId);
+                //  bool projectAdmin = usermanager.checkProjectUser(personId);
 
                 ViewBag.superAdmin = superAdmin;
                 ViewBag.hqAdmin = hqAdmin;
@@ -71,12 +72,10 @@ namespace Aims.Web.Areas.ModAdmin.Controllers
                 ViewBag.propManager = propManager;
                 ViewBag.projectManager = projectManager;
                 ViewBag.countryAdmin = countryAdmin;
-                
-               
-               
             }
             return View();
         }
+
         public void SignOut()
         {
             //WsFederationConfiguration fc = FederatedAuthentication.FederationConfiguration.WsFederationConfiguration;
@@ -90,7 +89,5 @@ namespace Aims.Web.Areas.ModAdmin.Controllers
             //FederatedAuthentication.SessionAuthenticationModule.SignOut();
             //Response.Redirect(soMessage.WriteQueryString());
         }
-
-
     }
 }

@@ -52,7 +52,6 @@ C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Aims.Tests.dll.config
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Aims.Tests.dll
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Aims.Tests.pdb
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Aims.dll
-C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Microsoft.VisualStudio.QualityTools.UnitTestFramework.dll
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Microsoft.Web.Infrastructure.dll
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Newtonsoft.Json.dll
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\System.Net.Http.Formatting.dll
@@ -76,7 +75,6 @@ C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\SimpleInjector.dll
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\EntityFramework.SqlServer.dll
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Rotativa.dll
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Aims.pdb
-C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Microsoft.VisualStudio.QualityTools.UnitTestFramework.xml
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Newtonsoft.Json.xml
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\System.Net.Http.Formatting.xml
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\System.Web.Helpers.xml

@@ -20,6 +20,9 @@
     public interface IEntityRepository<T>
         where T : class, IEntity, new()
     {
+
+        TimeSpan CacheExpiresIn { get; set; }
+
         Database Database { get; }
 
         DbContext DbContext { get; }
@@ -41,7 +44,7 @@
         /// <returns>
         ///     The <see cref="IQueryable" />.
         /// </returns>
-        IQueryable<T> GetAll();
+        IQueryable<T> GetAll(bool useCache = false);
 
         /// <summary>
         ///     The get single.
@@ -208,13 +211,21 @@
         /// <param name="id">
         ///     The id.
         /// </param>
-        /// <param name="usePrimary">
-        ///     The use primary.
+        /// <returns>
+        ///     The <see cref="T" />.
+        /// </returns>
+        T GetById(Guid id);
+
+        /// <summary>
+        ///     The get by id cached.
+        /// </summary>
+        /// <param name="id">
+        ///     The id.
         /// </param>
         /// <returns>
         ///     The <see cref="T" />.
         /// </returns>
-        T GetByIdCached(Guid id, bool usePrimary = false);
+        Task<T> GetByIdAsync(Guid id);
 
         /// <summary>
         ///     The invalidate cache.
@@ -235,17 +246,5 @@
         /// </returns>
         string GetScopedCacheKey(object cacheKey);
 
-        /// <summary>
-        ///     The enable caching.
-        /// </summary>
-        /// <param name="enabled">
-        ///     The enabled.
-        /// </param>
-        void UseCaching(bool enabled);
-    }
-
-    public interface IBootstrappedServiceProvider : IServiceProvider
-    {
-        IServiceProvider Bootstrap();
     }
 }
