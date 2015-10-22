@@ -23,9 +23,18 @@ using Rotativa;
 
 namespace AIMS.Controllers
 {
+    using Aims.Core;
+
     public class HomeController : Controller
     {
+        private readonly IEntityRepository<Project> _projectRepository;
         private AimsDataContext db = new AimsDataContext();
+
+        public HomeController(IEntityRepository<Project> projectRepository )
+        {
+            _projectRepository = projectRepository;
+        }
+
         public ActionResult Index()
         {
             //Utility t = new Utility();
