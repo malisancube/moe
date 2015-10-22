@@ -11,7 +11,7 @@ using System.Security.Claims;
 using Aims.Models;
 using Aims.ViewModel;
 using Aims.Areas.ModProject.Models;
-namespace AIMS.Areas.ModAdmin.Controllers
+namespace Aims.Web.Areas.ModAdmin.Controllers
 {
     public class HomeController : Controller
     {

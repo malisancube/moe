@@ -21,7 +21,7 @@ using Rotativa;
 //using Microsoft.WindowsAzure.ActiveDirectory;
 //using Microsoft.WindowsAzure.ActiveDirectory.GraphHelper;
 
-namespace AIMS.Controllers
+namespace Aims.Web.Controllers
 {
     using Aims.Core;
 

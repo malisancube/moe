@@ -1,6 +1,6 @@
 ﻿using System.Web.Mvc;
 
-namespace AIMS.Areas.ModRAWBS
+namespace Aims.Web.Areas.ModRAWBS
 {
     public class ModRAWBSAreaRegistration : AreaRegistration
     {
