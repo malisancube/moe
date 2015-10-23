@@ -23,24 +23,23 @@
         <th></th>
     </tr>
 
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Projects.projectShortTitle)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ProjectAttributeTypes.attributeName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.attributeValue)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new {id = item.projectAttributeId}) |
-                @Html.ActionLink("Details", "Details", new {id = item.projectAttributeId}) |
-                @Html.ActionLink("Delete", "Delete", new {id = item.projectAttributeId})
-            </td>
-        </tr>
-    }
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Projects.projectShortTitle)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ProjectAttributeTypes.attributeName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.attributeValue)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.projectAttributeId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.projectAttributeId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.projectAttributeId })
+        </td>
+    </tr>
+}
 
 </table>

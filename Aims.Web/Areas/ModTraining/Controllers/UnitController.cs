@@ -1,15 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Models;
+using Aims.Areas.ModTraining.Models;
+using System.Data;
+using System.Data.Entity;
 
+namespace Aims.Areas.ModTraining.Controllers
+{
     public class UnitController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        AimsDataContext db = new AimsDataContext();
         //
         // GET: /ModTraining/Unit/
 
@@ -43,17 +46,21 @@
         {
             if (ModelState.IsValid)
             {
-                var name = db.Units.Where(u => u.unitName == unit.unitName).Select(u => u.unitName).FirstOrDefault();
+                string name = db.Units.Where(u => u.unitName == unit.unitName).Select(u => u.unitName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Unit with name[" + name + "] Exists";
                     return View("Create");
                 }
-                unit.unitId = Guid.NewGuid();
-                db.Units.Add(unit);
-                db.SaveChanges();
-                TempData["SuccessMessage"] = "Success!! Unit Added Successfully";
-                return RedirectToAction("Index");
+                else
+                {
+                    unit.unitId = Guid.NewGuid();
+                    db.Units.Add(unit);
+                    db.SaveChanges();
+                    TempData["SuccessMessage"] = "Success!! Unit Added Successfully";
+                    return RedirectToAction("Index");
+                }
+                
             }
 
             return View(unit);
@@ -64,7 +71,7 @@
 
         public ActionResult Edit(Guid id)
         {
-            var unit = db.Units.Find(id);
+            Unit unit = db.Units.Find(id);
             return View(unit);
         }
 
@@ -76,19 +83,20 @@
         {
             if (ModelState.IsValid)
             {
-                var name =
-                    db.Units.Where(u => u.unitName == unit.unitName && u.unitId != unit.unitId)
-                        .Select(u => u.unitName)
-                        .FirstOrDefault();
+                string name = db.Units.Where(u => u.unitName == unit.unitName && u.unitId!=unit.unitId).Select(u => u.unitName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Unit with name[" + name + "] Exists";
                     return View("Edit");
                 }
-                db.Entry(unit).State = EntityState.Modified;
-                db.SaveChanges();
-                TempData["SuccessMessage"] = "Success!! Unit Added Successfully";
-                return RedirectToAction("Index");
+                else
+                {
+                    db.Entry(unit).State = EntityState.Modified;
+                    db.SaveChanges();
+                    TempData["SuccessMessage"] = "Success!! Unit Added Successfully";
+                    return RedirectToAction("Index");
+                }
+                
             }
             return View(unit);
         }
@@ -98,7 +106,7 @@
 
         public ActionResult Delete(Guid id)
         {
-            var unit = db.Units.Find(id);
+            Unit unit = db.Units.Find(id);
             return View(unit);
         }
 
@@ -108,7 +116,7 @@
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
         {
-            var unit = db.Units.Find(id);
+            Unit unit = db.Units.Find(id);
             db.Units.Remove(unit);
             db.SaveChanges();
             TempData["SuccessMessage"] = "Success!! Unit Deleted Successfully";

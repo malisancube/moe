@@ -9,77 +9,73 @@
 @if (ViewBag.authorised == true)
 {
     <p>
-        @Html.ActionLink("Add New Donor", "Create", null, new {style = "color:blue"})
-    </p>
+    @Html.ActionLink("Add New Donor", "Create", null, new { style="color:blue"})
+</p>
 }
 
 
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong>DONORS</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
-        @if (TempData["SuccessMessage"] != null)
-        {
-            <div class="alert alert-success alert-dismissable">
-                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <strong>@TempData["SuccessMessage"]</strong>
-            </div>
-        }
-        <table id="table0" class="table table-striped table-hover table-condensed">
-            <thead>
-            <tr>
-                <th>
-                    Donor Name
-                </th>
-                <th>
-                    Donor Abbrev
-                </th>
-                <th>
-                    Donor Category Type
-                </th>
-                <th>
-                    Donor Active
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.donorName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.donorAbbrev)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.DonorCategoryTypes.categoryName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.donorActive)
-                    </td>
-                    <td>
-                        @if (ViewBag.authorised == true)
-                        {
-                            @Html.ActionLink("Edit", "Edit", new {id = item.donorId}, new {style = "color:blue"})
-                            <label>|</label>
-                            if (item.donorActive)
-                            {
-                                @Html.ActionLink("Deactivate", "Deactivate", new {item.donorId}, new {style = "color:red"})
-                            }
-                            else
-                            {
-                                @Html.ActionLink("Activate", "Activate", new {item.donorId}, new {style = "color:green"})
-                            }
-                        }
-
-                    </td>
-                </tr>
-            }
-            </tbody>
-
-        </table>
-    </div>
+  <div class="panel-heading"><strong>DONORS</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["SuccessMessage"]!=null)
+      {
+          <div class="alert alert-success alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["SuccessMessage"]</strong>
 </div>
+      }
+<table id="table0" class="table table-striped table-hover table-condensed">
+    <thead>
+    <tr>
+        <th>
+            Donor Name
+        </th>
+        <th>
+            Donor Abbrev
+        </th>
+        <th>
+            Donor Category Type
+        </th>
+        <th>
+            Donor Active
+        </th>
+        <th></th>
+    </tr>
+        </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.donorName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.donorAbbrev)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DonorCategoryTypes.categoryName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.donorActive)
+        </td>
+        <td>
+            @if (ViewBag.authorised == true)
+            {
+                 @Html.ActionLink("Edit", "Edit", new { id=item.donorId },new { style = "color:blue" }) <label>|</label>
+            if (item.donorActive == true)
+             {
+                 @Html.ActionLink("Deactivate", "Deactivate", new { donorId = item.donorId }, new { style = "color:red" })
+             }
+             else
+             {
+                 @Html.ActionLink("Activate", "Activate", new { donorId = item.donorId }, new { style = "color:green" })
+             } 
+            }
+           
+        </td>
+    </tr>
+}
+        </tbody>
+
+</table>
+      </div>
+    </div>

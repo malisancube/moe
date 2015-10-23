@@ -1,13 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using Systeusing System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Aims.ViewModel;
-    using Models.IndicatorReports;g System.Reflection;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModMonitoring.Models.IndicatorReports;
+using Aims.Models;
+using Aims.ViewModel;
+using System.Reflection;
 
 namespace Aims.Areas.ModMonitoring.Controllers
 { 
@@ -129,16 +130,16 @@ namespace Aims.Areas.ModMonitoring.Controllers
 
                 //else if (ReportTemplateIndicatorAggregatorId.Count() <= 0)
                 //{
-                //    TempData["FailMessage"] = "Failed!! No Aggreg                " + indicator + " ]";
+                //    TempData["FailMessage"] = "Failed!! No Aggregators selected for [" + indicator + " ]";
 
-                //    return Redirect                Repor                 new { indicatorReportTemplateId = reporttemplateindicator.indicatorReportTemplateId });
-                                  //}
+                //    return RedirectToAction("Create", "ReportTemplateIndicator", new { indicatorReportTemplateId = reporttemplateindicator.indicatorReportTemplateId });
+                    
+                //}
                 else
                 {
                     
-                    reporttemplateindicator.reportTemplateIndicatorId = Gu
-
-                TemplateIndicators.Add(reporttemplateindicator);
+                    reporttemplateindicator.reportTemplateIndicatorId = Guid.NewGuid();
+                    db.ReportTemplateIndicators.Add(reporttemplateindicator);
                     db.SaveChanges();
                     TempData["SuccessMessage"] = "Success!! Indicator Added Succesfully to the template";
                     return RedirectToAction("Create", "ReportTemplateIndicator", new { indicatorReportTemplateId = reporttemplateindicator.indicatorReportTemplateId });

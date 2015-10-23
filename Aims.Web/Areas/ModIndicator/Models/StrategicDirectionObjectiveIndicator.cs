@@ -1,9 +1,12 @@
-﻿namespace Aims.Areas.ModIndicator.Models
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
-    using ModBusinessPlan.Models;
+﻿using Aims.Areas.ModBusinessPlan.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.ComponentModel.DataAnnotations;
 
+namespace Aims.Areas.ModIndicator.Models
+{
     public class StrategicDirectionObjectiveIndicator
     {
         public Guid strategicDirectionObjectiveIndicatorId { get; set; }
@@ -13,8 +16,9 @@
         public Guid strategicDirectionObjectiveId { get; set; }
 
         public Guid indicatorId { get; set; }
-
+        
         public virtual StrategicDirectionObjective StrategicDirectionObjectives { get; set; }
         public virtual Indicator Indicators { get; set; }
+
     }
 }

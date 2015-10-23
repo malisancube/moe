@@ -6,80 +6,76 @@
 }
 
 
-@if (ViewBag.authorised == true)
-{
-    <p>
-        @Html.ActionLink("Create New Location", "Create", null, new {style = "color:blue", hideFocus = "hideFocus"})
-    </p>
-}
+ @if (ViewBag.authorised == true)
+ {
+     <p>
+    @Html.ActionLink("Create New Location", "Create",null,new { style = "color:blue",hideFocus="hideFocus" })
+</p>
+ }
 
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong>LOCATION LIST</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
-        @if (TempData["SuccessMessage"] != null)
-        {
-            <div class="alert alert-success alert-dismissable">
-                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <strong>@TempData["SuccessMessage"]</strong>
-            </div>
-        }
-        <table id="table0" class="table table-striped table-hover table-condensed">
-            <thead>
-            <tr>
-                <th>
-                    Location Name
-                </th>
-                <th>
-                    Countries
-                </th>
-                <th>
-                    Location Level
-                </th>
-                <th>
-                    Location Active
-                </th>
-                <th>
-                    Actions
-                </th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.locationName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Countries.countryName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.LocationLevels.locationLevelName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.locationStatus)
-                    </td>
-                    <td>
-                        @if (ViewBag.authorised == true)
-                        {
-                            @Html.ActionLink("Edit", "Edit", new {id = item.locationId})
-                            <label>|</label>
-                            if (item.locationStatus == true)
-                            {
-                                @Html.ActionLink("Deactivate", "Deactivate", new {item.locationId}, new {style = "color:red"})
-                            }
-                            else
-                            {
-                                @Html.ActionLink("Activate", "Activate", new {item.locationId}, new {style = "color:green"})
-                            }
-                        }
-
-                    </td>
-                </tr>
-            }
-            </tbody>
-        </table>
-    </div>
+  <div class="panel-heading"><strong>LOCATION  LIST</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["SuccessMessage"]!=null)
+      {
+          <div class="alert alert-success alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["SuccessMessage"]</strong>
 </div>
+      }
+<table id="table0" class="table table-striped table-hover table-condensed" >
+    <thead>
+    <tr>
+        <th>
+            Location Name
+        </th>
+        <th>
+            Countries
+        </th>
+        <th>
+            Location Level
+        </th>
+        <th>
+            Location Active
+        </th>
+        <th>
+            Actions
+        </th>
+    </tr>
+        </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.locationName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Countries.countryName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.LocationLevels.locationLevelName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.locationStatus)
+        </td>
+        <td>
+             @if (ViewBag.authorised == true)
+             {
+                  @Html.ActionLink("Edit", "Edit", new { id=item.locationId }) <label>|</label>
+            if (item.locationStatus == true)
+            {
+                 @Html.ActionLink("Deactivate", "Deactivate", new { locationId = item.locationId }, new { style = "color:red" })
+            }
+            else
+            {
+                 @Html.ActionLink("Activate", "Activate", new { locationId = item.locationId }, new { style = "color:green" })
+            } 
+             }
+           
+        </td>
+    </tr>
+}
+</tbody>
+</table>
+</div>
+    </div>

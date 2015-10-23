@@ -1,8 +1,11 @@
-﻿namespace Aims.Areas.ModTraining.Models
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Web;
 
+namespace Aims.Areas.ModTraining.Models
+{
     public class ContactType
     {
         [Key]
@@ -13,6 +16,6 @@
         public String contactTypeName { get; set; }
 
         [Display(Name = "Contact Active")]
-        public bool contactActive { get; set; }
+        public bool contactActive { get;set;}
     }
 }

@@ -10,27 +10,27 @@
     <legend>PartnerContact</legend>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.Partners.partnerName)
+         @Html.DisplayNameFor(model => model.Partners.partnerName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Partners.partnerName)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.ContactTypes.contactTypeName)
+         @Html.DisplayNameFor(model => model.ContactTypes.contactTypeName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.ContactTypes.contactTypeName)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.partnerContactValue)
+         @Html.DisplayNameFor(model => model.partnerContactValue)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.partnerContactValue)
     </div>
 </fieldset>
 <p>
-    @Html.ActionLink("Edit", "Edit", new {id = Model.partnerContactId}) |
+    @Html.ActionLink("Edit", "Edit", new { id=Model.partnerContactId }) |
     @Html.ActionLink("Back to List", "Index")
 </p>

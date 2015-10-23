@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-usinusing System;
-    using System.ComponentModel.DataAnnotations;
-    using System.ComponentModel.DataAnnotations.Schema;
-    using Aims.Models;
-    using ModAmrefOffice.Models;amespace Aims.Areas.ModProposal.Models
+using System.Web;
+using Aims.Areas.ModAmrefOffice.Models;
+using System.ComponentModel.DataAnnotations;
+using Aims.Models;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Aims.Areas.ModProposal.Models
 {
     public class ProposalSubmittingOffice
     {

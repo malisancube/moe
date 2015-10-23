@@ -8,68 +8,70 @@
 @if (TempData["UnAuthorised"] != null)
 {
     <div class="alert alert-danger alert-dismissable">
-        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-        <strong>@TempData["UnAuthorised"]</strong>
-    </div>
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
 }
 else
 {
     <div class="panel panel-default">
-        <div class="panel-heading">
-            <strong>ADD NEW STRATEGIC DIRECTION</strong>
-        </div>
-        <div class="panel-body">
-            @if (TempData["FailMessage"] != null)
-            {
-                <div class="alert alert-danger alert-dismissable">
-                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                    <strong>@TempData["FailMessage"]</strong>
-                </div>
-            }
-            @using (Html.BeginForm("Create", "StrategicDirection", FormMethod.Post))
-            {
-                <table style="width: 100%">
+  <div class="panel-heading"><strong>ADD NEW STRATEGIC DIRECTION</strong></div>
+  <div class="panel-body">
+       @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+      }
+@using (Html.BeginForm("Create","StrategicDirection",FormMethod.Post)) {
+   
+  
+        <table style="width:100%">
+           
+        </table>
+        <table style="width:100%">
+            <tr valign="center">
+                <td style="width:30%;font-style:italic">
+                    Strategic Direction Code
+                </td>
+                <td>
+                    <input type="text" name="StrategicDirectionNumber" required="required" style="width:90%" class="form-control"/>
+                </td>
+            </tr>
+             <tr valign="center">
+                <td style="width:30%;font-style:italic">
+                    Strategic Direction Title
+                </td>
+                <td style="width:70%">
+                    <textarea  name="strategicDirectionName" required="required" rows="2" style="width:90%" class="form-control"></textarea>
+                </td>
+            </tr>
+            <tr valign="center">
+                <td style="width:30%;font-style:italic">
+                    Strategic Direction Status
+                </td>
+                <td style="width:70%">
+                    <input class="check-box"  name="strategicDirectionStatus" type="checkbox" value="true" /><input name="strategicDirectionStatus" type="hidden" value="false" />
 
-                </table>
-                <table style="width: 100%">
-                    <tr valign="center">
-                        <td style="font-style: italic; width: 30%;">
-                            Strategic Direction Code
-                        </td>
-                        <td>
-                            <input type="text" name="StrategicDirectionNumber" required="required" style="width: 90%" class="form-control"/>
-                        </td>
-                    </tr>
-                    <tr valign="center">
-                        <td style="font-style: italic; width: 30%;">
-                            Strategic Direction Title
-                        </td>
-                        <td style="width: 70%">
-                            <textarea name="strategicDirectionName" required="required" rows="2" style="width: 90%" class="form-control"></textarea>
-                        </td>
-                    </tr>
-                    <tr valign="center">
-                        <td style="font-style: italic; width: 30%;">
-                            Strategic Direction Status
-                        </td>
-                        <td style="width: 70%">
-                            <input class="check-box" name="strategicDirectionStatus" type="checkbox" value="true"/><input name="strategicDirectionStatus" type="hidden" value="false"/>
-
-                        </td>
-                    </tr>
-                    <tr valign="center">
-                        <td style="font-style: italic; width: 30%;">
-
-                        </td>
-                        <td>
-                            <input type="submit" value="Create"/>
-                        </td>
-                    </tr>
-                </table>
-            }
-        </div>
+                </td>
+            </tr>
+             <tr valign="center">
+                <td style="width:30%;font-style:italic">
+                    
+                </td>
+                <td>
+                    <input type="submit" value="Create" />
+                </td>
+            </tr>
+        </table>
+       
+   
+}
+      </div>
     </div>
-    <div>
-        @Html.ActionLink("Back to List", "Index", "", new {style = "color:blue"})
-    </div>
+<div>
+    @Html.ActionLink("Back to List", "Index","",new { style = "color:blue" })
+</div>
+
 }

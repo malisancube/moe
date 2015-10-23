@@ -1,12 +1,15 @@
-﻿namespace Aims.Web.Areas.ModProposal
-{
-    using System.Web.Mvc;
+﻿using System.Web.Mvc;
 
+namespace Aims.Web.Areas.ModProposal
+{
     public class ModProposalAreaRegistration : AreaRegistration
     {
         public override string AreaName
         {
-            get { return "ModProposal"; }
+            get
+            {
+                return "ModProposal";
+            }
         }
 
         public override void RegisterArea(AreaRegistrationContext context)
@@ -14,9 +17,9 @@
             context.MapRoute(
                 "ModProposal_default",
                 "ModProposal/{controller}/{action}/{id}",
-                new {controller = "Home", action = "Index", id = UrlParameter.Optional}
-                // new[] { "Aims.Areas.ModProject.Controllers" }
-                );
+                new { controller = "Home", action = "Index", id = UrlParameter.Optional }
+               // new[] { "Aims.Areas.ModProject.Controllers" }
+            );
         }
     }
 }

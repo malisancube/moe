@@ -1,15 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
 
+namespace Aims.Areas.ModTraining.Controllers
+{ 
     public class SubjectController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/Subject/
@@ -24,7 +27,7 @@
 
         public ViewResult Details(Guid id)
         {
-            var subject = db.Subjects.Find(id);
+            Subject subject = db.Subjects.Find(id);
             return View(subject);
         }
 
@@ -34,7 +37,7 @@
         public ActionResult Create()
         {
             return View();
-        }
+        } 
 
         //
         // POST: /Training/Subject/Create
@@ -47,18 +50,18 @@
                 subject.subjectId = Guid.NewGuid();
                 db.Subjects.Add(subject);
                 db.SaveChanges();
-                return RedirectToAction("Index");
+                return RedirectToAction("Index");  
             }
 
             return View(subject);
         }
-
+        
         //
         // GET: /Training/Subject/Edit/5
-
+ 
         public ActionResult Edit(Guid id)
         {
-            var subject = db.Subjects.Find(id);
+            Subject subject = db.Subjects.Find(id);
             return View(subject);
         }
 
@@ -79,10 +82,10 @@
 
         //
         // GET: /Training/Subject/Delete/5
-
+ 
         public ActionResult Delete(Guid id)
         {
-            var subject = db.Subjects.Find(id);
+            Subject subject = db.Subjects.Find(id);
             return View(subject);
         }
 
@@ -91,8 +94,8 @@
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {
-            var subject = db.Subjects.Find(id);
+        {            
+            Subject subject = db.Subjects.Find(id);
             db.Subjects.Remove(subject);
             db.SaveChanges();
             return RedirectToAction("Index");

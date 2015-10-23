@@ -7,42 +7,42 @@
 @if (TempData["UnAuthorised"] != null)
 {
     <div class="alert alert-danger alert-dismissable">
-        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-        <strong>@TempData["UnAuthorised"]</strong>
-    </div>
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
 }
 else
 {
     <h2>Delete Location</h2>
 
-    <h3>Are you sure you want to delete this location?</h3>
-    <fieldset>
-        <legend>Location</legend>
+<h3>Are you sure you want to delete this location?</h3>
+<fieldset>
+    <legend>Location</legend>
 
-        <div class="display-label">Location Name</div>
-        <div class="display-field">
-            @Html.DisplayFor(model => model.locationName)
-        </div>
+    <div class="display-label">Location Name</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.locationName)
+    </div>
 
-        <div class="display-label">Countries</div>
-        <div class="display-field">
-            @Html.DisplayFor(model => model.Countries.countryName)
-        </div>
+    <div class="display-label">Countries</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Countries.countryName)
+    </div>
 
-        <div class="display-label">Location Levels</div>
-        <div class="display-field">
-            @Html.DisplayFor(model => model.LocationLevels.locationLevelName)
-        </div>
-        <div class="display-label">Location Active</div>
-        <div class="display-field">
-            @Html.DisplayFor(model => model.locationStatus)
-        </div>
-    </fieldset>
-    using (Html.BeginForm())
-    {
-        <p>
-            <input type="submit" value="Delete"/> |
-            @Html.ActionLink("Back to List", "Index")
-        </p>
-    }
+    <div class="display-label">Location Levels</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.LocationLevels.locationLevelName)
+    </div>
+    <div class="display-label">Location Active</div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.locationStatus)
+    </div>
+</fieldset>
+using (Html.BeginForm()) {
+    <p>
+        <input type="submit" value="Delete" /> |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+}
+
 }

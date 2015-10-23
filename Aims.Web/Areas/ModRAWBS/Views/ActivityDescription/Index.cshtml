@@ -18,18 +18,17 @@
         <th></th>
     </tr>
 
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.activityDescriptionName)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new {id = item.activityDescriptionId}) |
-                @Html.ActionLink("Details", "Details", new {id = item.activityDescriptionId}) |
-                @Html.ActionLink("Delete", "Delete", new {id = item.activityDescriptionId})
-            </td>
-        </tr>
-    }
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.activityDescriptionName)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.activityDescriptionId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.activityDescriptionId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.activityDescriptionId })
+        </td>
+    </tr>
+}
 
 </table>

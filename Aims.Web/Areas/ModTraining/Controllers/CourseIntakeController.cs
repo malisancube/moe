@@ -1,17 +1,20 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Reflection;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
+using System.Reflection;
 
+namespace Aims.Areas.ModTraining.Controllers
+{ 
     public class CourseIntakeController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
-        private readonly ActivityLog al = new ActivityLog();
+        private AimsDataContext db = new AimsDataContext();
+        private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/CourseIntake/
 
@@ -26,7 +29,7 @@
 
         public ViewResult Details(Guid id)
         {
-            var courseintake = db.CourseIntakes.Find(id);
+            CourseIntake courseintake = db.CourseIntakes.Find(id);
             return View(courseintake);
         }
 
@@ -41,13 +44,12 @@
 
         public ActionResult CloseIntake(Guid intakeId, Guid courseId)
         {
-            var ci = db.CourseIntakes.Find(intakeId);
+            CourseIntake ci = db.CourseIntakes.Find(intakeId);
             ci.closed = true;
             db.Entry(ci).State = EntityState.Modified;
             db.SaveChanges();
-            al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
-                intakeId);
-            return RedirectToAction("Edit", "CourseDetail", new {courseId});
+            al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), intakeId);
+            return RedirectToAction("Edit", "CourseDetail", new { courseId = courseId });
         }
 
         //
@@ -58,24 +60,22 @@
         {
             if (ModelState.IsValid)
             {
-                var name =
-                    db.CourseIntakes.Where(
-                        ci =>
-                            ci.courseIntakeName == courseintake.courseIntakeName && ci.courseId == courseintake.courseId)
-                        .Select(ci => ci.courseIntakeName)
-                        .FirstOrDefault();
+                string name = db.CourseIntakes.Where(ci => ci.courseIntakeName == courseintake.courseIntakeName && ci.courseId == courseintake.courseId).Select(ci => ci.courseIntakeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Course Intake with name [" + name + "] for this course exists";
-                    return RedirectToAction("Edit", "CourseDetail", new {courseintake.courseId});
+                    return RedirectToAction("Edit", "CourseDetail", new { courseId = courseintake.courseId });  
                 }
-                courseintake.courseIntakeId = Guid.NewGuid();
-                db.CourseIntakes.Add(courseintake);
-                db.SaveChanges();
-                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
-                    courseintake.courseIntakeId);
-                TempData["SuccessMessage"] = "Success!! Course Intake Added Successfully";
-                return RedirectToAction("Edit", "CourseDetail", new {courseintake.courseId});
+                else
+                {
+                    courseintake.courseIntakeId = Guid.NewGuid();
+                    db.CourseIntakes.Add(courseintake);
+                    db.SaveChanges();
+                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), courseintake.courseIntakeId);
+                    TempData["SuccessMessage"] = "Success!! Course Intake Added Successfully";
+                    return RedirectToAction("Edit", "CourseDetail", new { courseId = courseintake.courseId });  
+                }
+                
             }
 
             ViewBag.courseId = new SelectList(db.Courses, "courseId", "courseName", courseintake.courseId);
@@ -86,7 +86,7 @@
         {
             try
             {
-                var ci = db.CourseIntakes.Find(id);
+                CourseIntake ci = db.CourseIntakes.Find(id);
                 if (ci == null)
                     return "Course Intake cannot be found";
                 db.CourseIntakes.Remove(ci);
@@ -98,13 +98,13 @@
                 return ex.Message;
             }
         }
-
+        
         //
         // GET: /Training/CourseIntake/Edit/5
-
+ 
         public ActionResult Edit(Guid id)
         {
-            var courseintake = db.CourseIntakes.Find(id);
+            CourseIntake courseintake = db.CourseIntakes.Find(id);
             ViewBag.courseId = new SelectList(db.Courses, "courseId", "courseName", courseintake.courseId);
             return View(courseintake);
         }
@@ -117,24 +117,21 @@
         {
             if (ModelState.IsValid)
             {
-                var name =
-                    db.CourseIntakes.Where(
-                        ci =>
-                            ci.courseIntakeName == courseintake.courseIntakeName && ci.courseId == courseintake.courseId &&
-                            ci.courseIntakeId != courseintake.courseIntakeId)
-                        .Select(ci => ci.courseIntakeName)
-                        .FirstOrDefault();
+                string name = db.CourseIntakes.Where(ci => ci.courseIntakeName == courseintake.courseIntakeName && ci.courseId == courseintake.courseId && ci.courseIntakeId != courseintake.courseIntakeId).Select(ci => ci.courseIntakeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Course Intake with name [" + name + "] for this course exists";
-                    return RedirectToAction("Edit", "CourseDetail", new {courseintake.courseId});
+                    return RedirectToAction("Edit", "CourseDetail", new { courseId = courseintake.courseId });  
                 }
-                db.Entry(courseintake).State = EntityState.Modified;
-                db.SaveChanges();
-                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
-                    courseintake.courseIntakeId);
-                TempData["SuccessMessage"] = "Success!! Course Intake Edited Successfully";
-                return RedirectToAction("Edit", "CourseDetail", new {courseintake.courseId});
+                else
+                {
+                    db.Entry(courseintake).State = EntityState.Modified;
+                    db.SaveChanges();
+                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), courseintake.courseIntakeId);
+                    TempData["SuccessMessage"] = "Success!! Course Intake Edited Successfully";
+                    return RedirectToAction("Edit", "CourseDetail", new { courseId = courseintake.courseId });
+                }
+               
             }
             ViewBag.courseId = new SelectList(db.Courses, "courseId", "courseName", courseintake.courseId);
             return View(courseintake);
@@ -142,10 +139,10 @@
 
         //
         // GET: /Training/CourseIntake/Delete/5
-
+ 
         public ActionResult Delete(Guid id)
         {
-            var courseintake = db.CourseIntakes.Find(id);
+            CourseIntake courseintake = db.CourseIntakes.Find(id);
             return View(courseintake);
         }
 
@@ -154,12 +151,12 @@
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {
-            var courseintake = db.CourseIntakes.Find(id);
+        {            
+            CourseIntake courseintake = db.CourseIntakes.Find(id);
             db.CourseIntakes.Remove(courseintake);
             db.SaveChanges();
             TempData["SuccessMessage"] = "Success!! Course Intake Deleted Successfully";
-            return RedirectToAction("Edit", "CourseDetail", new {courseintake.courseId});
+            return RedirectToAction("Edit", "CourseDetail", new { courseId = courseintake.courseId });
         }
 
         protected override void Dispose(bool disposing)

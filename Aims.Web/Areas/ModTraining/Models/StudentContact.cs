@@ -1,15 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Models
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Web;
 
+namespace Aims.Areas.ModTraining.Models
+{
     public class StudentContact
     {
         [Key]
         public Guid studentContactId { get; set; }
 
-        [Display(Name = "Student Name")]
-        [Required(ErrorMessage = "Student Name is a mandatory field")]
+        [Display(Name="Student Name")]
+        [Required(ErrorMessage="Student Name is a mandatory field")]
         public Guid studentId { get; set; }
 
         [Display(Name = "Student Contact Type")]
@@ -22,5 +25,6 @@
 
         public virtual Student Students { get; set; }
         public virtual ContactType ContactTypes { get; set; }
+
     }
 }

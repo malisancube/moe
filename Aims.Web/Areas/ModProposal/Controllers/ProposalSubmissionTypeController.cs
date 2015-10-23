@@ -1,13 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using Sysusing System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Aims.ViewModel;
-    using Models;g System.Reflection;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModProposal.Models;
+using Aims.Models;
+using Aims.ViewModel;
+using System.Reflection;
 
 namespace Aims.Areas.ModProposal.Controllers
 { 

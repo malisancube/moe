@@ -24,24 +24,23 @@
         <th></th>
     </tr>
 
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.AccountCategoryCodeTypes.accountCategoryCodeTypeName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.AccountCategories.categoryName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.codeValue)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new {id = item.accountCategoryCodeId}) |
-                @Html.ActionLink("Details", "Details", new {id = item.accountCategoryCodeId}) |
-                @Html.ActionLink("Delete", "Delete", new {id = item.accountCategoryCodeId})
-            </td>
-        </tr>
-    }
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.AccountCategoryCodeTypes.accountCategoryCodeTypeName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.AccountCategories.categoryName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.codeValue)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.accountCategoryCodeId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.accountCategoryCodeId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.accountCategoryCodeId })
+        </td>
+    </tr>
+}
 
 </table>

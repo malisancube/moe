@@ -1,17 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using Sysusing System;
-    using System.Data.Entity;
-    using System.IO;
-    using System.Linq;
-    using System.Reflection;
-    using System.Security.AccessControl;
-    using System.Web;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Microsoft.Win32;
-    using Models;posal.Controllers
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModProposal.Models;
+using Aims.Models;
+using System.IO;
+using System.Reflection;
+using System.Security.AccessControl;
+using System.Security.Principal;
+
+namespace Aims.Areas.ModProposal.Controllers
 { 
     public class ProposalSubmissionController : Controller
     {

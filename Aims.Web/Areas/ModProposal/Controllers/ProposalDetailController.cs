@@ -1,14 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Sysusing System;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Aims.ViewModel;
-    using Models;
-    using Rotativa;
-    using ViewModel;n;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModProposal.ViewModel;
+using Aims.Models;
+using Aims.Areas.ModProposal.Models;
+using Aims.ViewModel;
+using System.Reflection;
 using Rotativa;
 
 namespace Aims.Areas.ModProposal.Controllers

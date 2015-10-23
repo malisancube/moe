@@ -21,16 +21,16 @@
         @Html.DisplayFor(model => model.FinancialYears.financialYearName)
     </div>
 
+  
 
     <div class="display-label">targetClosed</div>
     <div class="display-field">
         @Html.DisplayFor(model => model.targetClosed)
     </div>
 </fieldset>
-@using (Html.BeginForm())
-{
+@using (Html.BeginForm()) {
     <p>
-        <input type="submit" value="Delete"/> |
+        <input type="submit" value="Delete" /> |
         @Html.ActionLink("Back to List", "Index")
     </p>
 }

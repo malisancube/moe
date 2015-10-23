@@ -24,26 +24,25 @@
         </th>
         <th></th>
     </tr>
-    </thead>
+        </thead>
     <tbody>
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.IndicatorReportingTemplates.indicatorReportTemplateName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.IndicatorTypes.indicatorTypeName)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new {id = item.reportTemplateIndicatorId}) |
-                @Html.ActionLink("Details", "Details", new {id = item.reportTemplateIndicatorId}) |
-                @Html.ActionLink("Delete", "Delete", new {id = item.reportTemplateIndicatorId})
-            </td>
-        </tr>
-    }
-    </tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.IndicatorReportingTemplates.indicatorReportTemplateName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IndicatorTypes.indicatorTypeName)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.reportTemplateIndicatorId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.reportTemplateIndicatorId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.reportTemplateIndicatorId })
+        </td>
+    </tr>
+}
+        </tbody>
 </table>

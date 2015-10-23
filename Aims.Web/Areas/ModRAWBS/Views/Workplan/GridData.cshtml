@@ -1,7 +1,6 @@
 ﻿@model IEnumerable<Aims.Areas.ModRAWB.Models.Workplan>
 
-@foreach (var item in Model)
-{
+@foreach (var item in Model) {
     <tr data-pkey="@item.workplanId">
         <td>
             @Html.DisplayFor(modelItem => item.Projects.projectTitle)

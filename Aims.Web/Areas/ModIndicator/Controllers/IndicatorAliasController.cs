@@ -1,13 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using Systusing System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Aims.ViewModel;
-    using Models;mespace Aims.Areas.ModIndicator.Controllers
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModIndicator.Models;
+using Aims.Models;
+using Aims.ViewModel;
+
+namespace Aims.Areas.ModIndicator.Controllers
 { 
     public class IndicatorAliasController : Controller
     {

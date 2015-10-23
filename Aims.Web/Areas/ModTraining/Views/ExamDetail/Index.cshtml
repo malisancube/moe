@@ -1,23 +1,19 @@
-﻿@using Aims.Models
-@model Aims.Areas.ModTraining.ViewModels.ExamDetail
+﻿@model Aims.Areas.ModTraining.ViewModels.ExamDetail
+@using Aims.Models;
 @{
     ViewBag.Title = "Exam Profile";
     Layout = "~/Areas/ModTraining/Views/Shared/_ExamLayout.cshtml";
 }
 <div class="panel panel-default">
-    <div class="panel-heading" style="font-size: small">
-        <strong> EXAM PROFILE: @Html.DisplayFor(model => Model.exam.examName)</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
+  <div class="panel-heading" style="font-size:small"><strong> EXAM PROFILE: @Html.DisplayFor(model=>Model.exam.examName)</strong></div>
+  <div class="panel-body" style="font-size:small">
 
 
-        <div class="panel panel-default">
-            <div class="panel-heading" style="font-size: small">
-                <strong> EXAM SERIES</strong>
-            </div>
-            <div class="panel-body" style="font-size: small">
-                <table style="width: 100%">
-                    @*<tr>
+      <div class="panel panel-default">
+  <div class="panel-heading" style="font-size:small"><strong> EXAM SERIES</strong></div>
+  <div class="panel-body" style="font-size:small">
+      <table style="width:100%">
+          @*<tr>
               <td style="width:11%">
                   Add Series
               </td>
@@ -43,92 +39,91 @@
                   }
               </td>
           </tr>*@
-                    <tr style="vertical-align: top">
-                        <td style="width: 11%">Exam Series</td>
-                        <td style="width: 89%">
-                            <table style="width: 100%">
-                                <thead>
-                                <tr>
-                                    <th>Series Name</th>
-                                    <th>Start Date</th>
-                                    <th>End Date</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach (var item in Model.examSeries)
-                                {
-                                    <tr>
-                                        <td>
-                                            @item.seriesName
-                                        </td>
-                                        <td>
-                                            @item.startDate.ToShortDateString()
-                                        </td>
-                                        <td>
-                                            @item.endDate.ToShortDateString()
-                                        </td>
-                                    </tr>
-                                }
-                                </tbody>
-                            </table>
-                        </td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-
-        <div class="panel panel-default">
-            <div class="panel-heading" style="font-size: small">
-                <strong> COURSE EXAMS</strong>
-            </div>
-            <div class="panel-body" style="font-size: small">
-                <table style="width: 100%">
-
-                    <tr style="vertical-align: top">
-                        <td style="width: 11%">Exam Series</td>
-                        <td style="width: 89%">
-                            <table style="width: 100%">
-                                <thead>
-                                <tr>
-                                    <th>Course Title</th>
-                                    <th>Course Sub Exams</th>
-
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach (var item in Model.courseExams)
-                                {
-                                    <tr style="vertical-align: top">
-                                        <td>
-                                            @item.Courses.courseName
-                                        </td>
-                                        <td>
-                                            @{
-                                                var db = new AimsDataContext();
-                                                foreach (var cs in db.CourseSubExams.Where(c => c.courseExamId == item.courseExamId))
-                                                {
-                                                    <table style="width: 100%">
-                                                        <tr>
-                                                            <td>
-                                                                @cs.subExamName
-                                                            </td>
-                                                        </tr>
-                                                    </table>
-                                                }
-                                            }
-
-                                        </td>
-
-                                    </tr>
-                                }
-                                </tbody>
-                            </table>
-                        </td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-
-
+          <tr style="vertical-align:top">
+              <td style="width:11%">Exam Series</td>
+              <td style="width:89%">
+                  <table style="width:100%">
+                      <thead>
+                          <tr>
+                              <th>Series Name</th>
+                               <th>Start Date</th>
+                              <th>End Date</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                          @foreach (var item in Model.examSeries)
+                          {
+                              <tr>
+                                  <td>
+                                      @item.seriesName
+                                  </td>
+                                  <td>
+                                      @item.startDate.ToShortDateString()
+                                  </td>
+                                  <td>
+                                      @item.endDate.ToShortDateString()
+                                  </td>
+                              </tr>
+                          }
+                      </tbody>
+                  </table>
+              </td>
+          </tr>
+      </table>
+      </div>
     </div>
-</div>
+
+       <div class="panel panel-default">
+  <div class="panel-heading" style="font-size:small"><strong> COURSE EXAMS</strong></div>
+  <div class="panel-body" style="font-size:small">
+      <table style="width:100%">
+          
+          <tr style="vertical-align:top">
+              <td style="width:11%">Exam Series</td>
+              <td style="width:89%">
+                  <table style="width:100%">
+                      <thead>
+                          <tr>
+                              <th>Course Title</th>
+                               <th>Course Sub Exams</th>
+                             
+                          </tr>
+                      </thead>
+                      <tbody>
+                          @foreach (var item in Model.courseExams)
+                          {
+                              <tr style="vertical-align:top">
+                                  <td>
+                                      @item.Courses.courseName
+                                  </td>
+                                  <td>
+                                     @{
+                                         AimsDataContext db=new AimsDataContext();
+                                         foreach (var cs in db.CourseSubExams.Where(c => c.courseExamId == item.courseExamId))
+                                         {
+                                             <table style="width:100%">
+                                                 <tr>
+                                                     <td>
+                                                         @cs.subExamName
+                                                     </td>
+                                                 </tr>
+                                             </table>
+                                         }
+                                     }
+
+                                  </td>
+                                 
+                              </tr>
+                          }
+                      </tbody>
+                  </table>
+              </td>
+          </tr>
+      </table>
+      </div>
+    </div>
+
+
+
+      </div>
+    </div>

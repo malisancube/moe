@@ -2,49 +2,48 @@
 
 @{
     ViewBag.Title = "allProjectsPdf";
-    var i = 0;
-    var classval = "";
+    int i = 0;
+    string classval = "";
 }
 <style>
-    table {
-        border: #ccc 1px solid;
-        color: #666;
-        font-size: small;
-        width: 100%;
-    }
+table {
+	color:#666;
+	font-size:small;
+	border:#ccc 1px solid;
+    width:100%;
+}
+table th {
+	border-top:1px solid #fafafa;
+	border-bottom:1px solid #e0e0e0;
 
-    table th {
-        background: #000000;
-        border-bottom: 1px solid #e0e0e0;
-
-        border-top: 1px solid #fafafa;
-        color: #ffffff;
-    }
-
-    table tr { text-align: left; }
-
-    table td {
-        border-bottom: 1px solid #e0e0e0;
-        border-left: 1px solid #e0e0e0;
-        border-top: 1px solid #ffffff;
-    }
+	background: #000000;
+    color:#ffffff;
+}
+table tr {
+	text-align:left;
+}
+table td {
+	border-top: 1px solid #ffffff;
+	border-bottom:1px solid #e0e0e0;
+	border-left: 1px solid #e0e0e0;
+}
 </style>
 <h2>Projects List</h2>
-<table style="font-size: small">
-    <tr>
-        <th>Project Title</th>
-        <th>SD</th>
-        <th>C.Centre</th>
-        <th>Office</th>
-        <th>Lead Person</th>
-        <th>Budget</th>
-        <th>Start</th>
-        <th>End</th>
-    </tr>
-    @foreach (var item in Model.getProjects().OrderBy(p => p.projectLongTitle))
+<table style="font-size:small">
+        <tr>
+            <th>Project Title</th>
+            <th>SD</th>
+            <th>C.Centre</th>
+            <th>Office</th>
+            <th>Lead Person</th>
+            <th>Budget</th>
+            <th>Start</th>
+            <th>End</th>       
+       </tr>
+    @foreach (var item in Model.getProjects().OrderBy(p=>p.projectLongTitle))
     {
         i++;
-        if (i%2 == 0)
+        if (i % 2 == 0)
         {
             classval = "background: #ededed;";
         }
@@ -52,43 +51,41 @@
         {
             classval = "";
         }
-        <tr style="vertical-align: top; @classval">
-            <td style="width: 45%">@Html.ActionLink(@item.projectShortTitle, null, null, new {style = "color:blue"})</td>
-            <td style="width: 10%">
-                <table style="border: hidden; width: 100%;">
-                    @foreach (var sd in Model.getStrategicProjectDirection(item.Id).OrderBy(d => d.StrategicDirections.StrategicDirectionNumber))
-                    {
-                        <tr style="width: 100%">
-                            <td style="border: hidden; width: 100%;">
-                                @Html.ActionLink(@sd.StrategicDirections.StrategicDirectionNumber, null, null, new {style = "color:blue"})
-                            </td>
-                        </tr>
-                    }
-                </table>
+    <tr style="vertical-align:top;@classval">
+        <td style="width:45%">@Html.ActionLink(@item.projectShortTitle, null, null,new { style = "color:blue" })</td>
+        <td style="width:10%">
+          <table style="width:100%;border:hidden">
+                  @foreach (var sd in Model.getStrategicProjectDirection(item.Id).OrderBy(d=>d.StrategicDirections.StrategicDirectionNumber))
+            { 
+            <tr style="width:100%">
+            <td style="border:hidden;width:100%;">
+                    @Html.ActionLink(@sd.StrategicDirections.StrategicDirectionNumber,null,null, new { style = "color:blue" })
             </td>
-            <td style="width: 5%">
-                @item.costCentre</td>
-
-            <td style="width: 7%">
-                <table style="border: hidden; width: 100%;">
-                    @foreach (var io in Model.getProjectImplementingOffice(item.Id))
-                    {
-                        <tr style="border-color: white">
-                            <td style="border-color: white">
-
-                                @Html.ActionLink(@io.AmrefOffices.amrefOfficeName, null, null, new {style = "color:blue"})
-                            </td>
-                        </tr>
-                    }
-                </table>
+            </tr>
+            }
+            </table>
             </td>
-            <td style="width: 12%">
-                <a href="mailto:@item.managerEmail" style="color: blue">@Html.DisplayFor(modelItem => item.Persons.FullName)</a>
-            </td>
+         <td style="width:5%">
+       @item.costCentre</td>
 
-            <td>@Html.DisplayFor(modelItem => item.totalBudget) @Html.DisplayFor(modelItem => item.currencyType)</td>
-            <td>@Html.DisplayFor(modelItem => item.startDate)</td>
-            <td>@Html.DisplayFor(modelItem => item.endDate)</td>
-        </tr>
+        <td style="width:7%">
+          <table style="width:100%;border:hidden">
+              @foreach (var io in Model.getProjectImplementingOffice(item.Id))
+                { <tr style="border-color:white">
+                    <td style="border-color:white">
+                        
+                        @Html.ActionLink(@io.AmrefOffices.amrefOfficeName,null,null, new { style = "color:blue" })
+                    </td>
+                  </tr>
+                }
+                   </table>
+        </td>
+          <td style="width:12%">
+            <a href="mailto:@item.managerEmail" style="color:blue">@Html.DisplayFor(modelItem => item.Persons.FullName)</a></td>
+        
+        <td>@Html.DisplayFor(modelItem => item.totalBudget) @Html.DisplayFor(modelItem => item.currencyType)</td>
+        <td>@Html.DisplayFor(modelItem => item.startDate)</td>
+        <td>@Html.DisplayFor(modelItem => item.endDate)</td>
+    </tr>
     }
 </table>

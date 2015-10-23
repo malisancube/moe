@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-usinusing System;
-    using System.ComponentModel.DataAnnotations;namespace Aims.Areas.ModProposal.Models
+using System.Web;
+using System.ComponentModel.DataAnnotations;
+
+namespace Aims.Areas.ModProposal.Models
 {
     public class ProposalStatus
     {

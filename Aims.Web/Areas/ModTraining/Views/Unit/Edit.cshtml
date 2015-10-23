@@ -6,44 +6,44 @@
 }
 
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong>EDIT UNIT</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
-        @if (TempData["FailMessage"] != null)
-        {
-            <div class="alert alert-danger alert-dismissable">
-                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <strong>@TempData["FailMessage"]</strong>
-            </div>
-        }
-        @using (Html.BeginForm())
-        {
-            @Html.ValidationSummary(true)
-            @Html.HiddenFor(model => model.unitId)
-            <table style="width: 50%">
-                <tr>
-                    <td style="width: 15%">
-                        Unit Name
-                    </td>
-                    <td style="width: 85%">
-                        @Html.TextBoxFor(model => model.unitName, new {@class = "form-control", placeholder = "Unit Name", required = "required"})
-                    </td>
-                </tr>
-                <tr>
-                    <td style="width: 15%">
-
-                    </td>
-                    <td style="width: 85%">
-                        <input type="submit" value="Save Details"/>
-                    </td>
-                </tr>
-            </table>
-        }
-    </div>
+  <div class="panel-heading"><strong>EDIT UNIT</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
 </div>
+      }
+      @using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+          @Html.HiddenFor(model=>model.unitId)
+    <table style="width:50%">
+        <tr>
+            <td style="width:15%">
+                Unit Name
+            </td>
+            <td style="width:85%">
+                 @Html.TextBoxFor(model => model.unitName, new { @class="form-control",placeholder="Unit Name", required="required"})
+            </td>
+        </tr>
+        <tr>
+            <td style="width:15%">
+              
+            </td>
+            <td style="width:85%">
+                 <input type="submit" value="Save Details" />
+            </td>
+        </tr>
+    </table>
+    
+}
+      </div>
+    </div>
+
 
 
 <div>
     @Html.ActionLink("Back to List", "Index")
 </div>
+

@@ -1,14 +1,16 @@
-﻿namespace Aims.Areas.ModMonitoring.Models.Targets
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
-    using Aims.Models;
-    using ModIndicator.Models;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Web;
+using Aims.Models;
+using Aims.Areas.ModIndicator.Models;
 
+namespace Aims.Areas.ModMonitoring.Models.Targets
+{
     public class TargetIndicator
     {
         private AimsDataContext db = new AimsDataContext();
-
         [Key]
         public Guid targetIndicatorId { get; set; }
 
@@ -23,13 +25,13 @@
         public virtual Target Targets { get; set; }
         public virtual Indicator Indicators { get; set; }
 
-        // // public List<IndicatorValue> IndicatorValues
-        //  {
-        //      get
-        //      {
-        ////          var iv = db.IndicatorValues.Where(i => i.targetIndicatorId == targetIndicatorId);
-        //          return iv.ToList();
-        //      }
-        //  }
+      // // public List<IndicatorValue> IndicatorValues
+      //  {
+      //      get
+      //      {
+      ////          var iv = db.IndicatorValues.Where(i => i.targetIndicatorId == targetIndicatorId);
+      //          return iv.ToList();
+      //      }
+      //  }
     }
 }

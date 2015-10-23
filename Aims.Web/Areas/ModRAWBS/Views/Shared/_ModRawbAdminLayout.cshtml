@@ -3,16 +3,16 @@
 <html>
 <head>
     <title>@ViewBag.Title</title>
-    @{
-
-        Layout = "~/Views/Shared/_Layout.cshtml";
+     @{
+    
+    Layout = "~/Views/Shared/_Layout.cshtml";
     }
 </head>
 <body>
-<div>
-    <h3>RAWB </h3>
-    @section moduleItem{@Html.ActionLink("Administration", "../../AdminMod/Home/Index") |@Html.ActionLink("Account Category Code", "../AccountCategoryCode/Index") |@Html.ActionLink("Account Category Code Type", "../AccountCategoryCodeType/Index") |@Html.ActionLink("Activity Description Code", "../ActivityDescriptionCode/Index")|@Html.ActionLink("Activity Description Code Type", "../ActivityDescriptionCodeType/Index")}
-    @RenderBody()
-</div>
+    <div>
+        <h3>RAWB </h3>
+        @section moduleItem{@Html.ActionLink("Administration","../../AdminMod/Home/Index") |@Html.ActionLink("Account Category Code","../AccountCategoryCode/Index") |@Html.ActionLink("Account Category Code Type","../AccountCategoryCodeType/Index") |@Html.ActionLink("Activity Description Code","../ActivityDescriptionCode/Index")|@Html.ActionLink("Activity Description Code Type","../ActivityDescriptionCodeType/Index")}
+        @RenderBody()
+    </div>
 </body>
 </html>

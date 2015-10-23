@@ -1,15 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
 
+namespace Aims.Areas.ModTraining.Controllers
+{ 
     public class ExamSeriesController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/ExamSeries/
@@ -24,7 +27,7 @@
 
         public ViewResult Details(Guid id)
         {
-            var examseries = db.ExamSeries.Find(id);
+            ExamSeries examseries = db.ExamSeries.Find(id);
             return View(examseries);
         }
 
@@ -35,7 +38,7 @@
         {
             ViewBag.examId = new SelectList(db.Exams, "examId", "examName");
             return View();
-        }
+        } 
 
         //
         // POST: /Training/ExamSeries/Create
@@ -48,18 +51,18 @@
                 examseries.examSeriesId = Guid.NewGuid();
                 db.ExamSeries.Add(examseries);
                 db.SaveChanges();
-                return RedirectToAction("Index");
+                return RedirectToAction("Index");  
             }
 
             return View(examseries);
         }
-
+        
         //
         // GET: /Training/ExamSeries/Edit/5
-
+ 
         public ActionResult Edit(Guid id)
         {
-            var examseries = db.ExamSeries.Find(id);
+            ExamSeries examseries = db.ExamSeries.Find(id);
             return View(examseries);
         }
 
@@ -80,10 +83,10 @@
 
         //
         // GET: /Training/ExamSeries/Delete/5
-
+ 
         public ActionResult Delete(Guid id)
         {
-            var examseries = db.ExamSeries.Find(id);
+            ExamSeries examseries = db.ExamSeries.Find(id);
             return View(examseries);
         }
 
@@ -92,8 +95,8 @@
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {
-            var examseries = db.ExamSeries.Find(id);
+        {            
+            ExamSeries examseries = db.ExamSeries.Find(id);
             db.ExamSeries.Remove(examseries);
             db.SaveChanges();
             return RedirectToAction("Index");

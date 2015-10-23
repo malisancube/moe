@@ -1,15 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
 
+namespace Aims.Areas.ModTraining.Controllers
+{ 
     public class ExamController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/Exam/
@@ -24,7 +27,7 @@
 
         public ViewResult Details(Guid id)
         {
-            var exam = db.Exams.Find(id);
+            Exam exam = db.Exams.Find(id);
             return View(exam);
         }
 
@@ -34,7 +37,7 @@
         public ActionResult Create()
         {
             return View();
-        }
+        } 
 
         //
         // POST: /Training/Exam/Create
@@ -47,18 +50,18 @@
                 exam.examId = Guid.NewGuid();
                 db.Exams.Add(exam);
                 db.SaveChanges();
-                return RedirectToAction("Index");
+                return RedirectToAction("Index");  
             }
 
             return View(exam);
         }
-
+        
         //
         // GET: /Training/Exam/Edit/5
-
+ 
         public ActionResult Edit(Guid id)
         {
-            var exam = db.Exams.Find(id);
+            Exam exam = db.Exams.Find(id);
             return View(exam);
         }
 
@@ -79,10 +82,10 @@
 
         //
         // GET: /Training/Exam/Delete/5
-
+ 
         public ActionResult Delete(Guid id)
         {
-            var exam = db.Exams.Find(id);
+            Exam exam = db.Exams.Find(id);
             return View(exam);
         }
 
@@ -91,8 +94,8 @@
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {
-            var exam = db.Exams.Find(id);
+        {            
+            Exam exam = db.Exams.Find(id);
             db.Exams.Remove(exam);
             db.SaveChanges();
             return RedirectToAction("Index");

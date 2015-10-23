@@ -11,34 +11,34 @@
     <legend>Project Indicator Details</legend>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.Indicators.indicatorName)
+         @Html.DisplayNameFor(model => model.Indicators.indicatorName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Indicators.indicatorName)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.IndicatorTypes.indicatorTypeName)
+         @Html.DisplayNameFor(model => model.IndicatorTypes.indicatorTypeName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.IndicatorTypes.indicatorTypeName)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.Projects.projectShortTitle)
+         @Html.DisplayNameFor(model => model.Projects.projectShortTitle)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Projects.projectShortTitle)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.Aggregators.aggregatorDescription)
+         @Html.DisplayNameFor(model => model.Aggregators.aggregatorDescription)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Aggregators.aggregatorDescription)
     </div>
 </fieldset>
 <p>
-    @Html.ActionLink("Edit", "Edit", new {id = Model.projectIndicatorId}) |
+    @Html.ActionLink("Edit", "Edit", new { id=Model.projectIndicatorId }) |
     @Html.ActionLink("Back to List", "Index")
 </p>

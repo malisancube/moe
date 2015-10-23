@@ -12,45 +12,44 @@
     <legend>Target</legend>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.targetDescription)
+         @Html.DisplayNameFor(model => model.targetDescription)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.targetDescription)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.ProjectIndicatorReportTemplates.projectIndicatorReportTemplateId)
+         @Html.DisplayNameFor(model => model.ProjectIndicatorReportTemplates.projectIndicatorReportTemplateId)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.ProjectIndicatorReportTemplates.IndicatorReportTemplates.indicatorReportTemplateName)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.startDate)
+         @Html.DisplayNameFor(model => model.startDate)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.startDate)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.endDate)
+         @Html.DisplayNameFor(model => model.endDate)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.endDate)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.targetClosed)
+         @Html.DisplayNameFor(model => model.targetClosed)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.targetClosed)
     </div>
 </fieldset>
-@using (Html.BeginForm())
-{
+@using (Html.BeginForm()) {
     @Html.AntiForgeryToken()
     <p>
-        <input type="submit" value="Delete"/> |
+        <input type="submit" value="Delete" /> |
         @Html.ActionLink("Back to List", "Index")
     </p>
 }

@@ -6,44 +6,41 @@
 }
 
 <p>
-    @Html.ActionLink("Add New Subject", "Create", null, new {hideFocus = "hideFocus", style = "color:blue"})
+    @Html.ActionLink("Add New Subject", "Create", null, new { hideFocus="hideFocus",style="color:blue"})
 </p>
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong>SUBJECTS</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
-        <table id="dataTable" class="display">
-            <thead>
-            <tr>
-                <th>
-                    Subject Code
-                </th>
-                <th>
-                    Subject Name
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
+  <div class="panel-heading"><strong>SUBJECTS</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table id="dataTable" class="display">
+    <thead>
+    <tr>
+        <th>
+            Subject Code
+        </th>
+        <th>
+            Subject Name
+        </th>
+        <th></th>
+    </tr>
+        </thead>
+    <tbody>
 
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.subjectCode)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.subjectName)
-                    </td>
-                    <td>
-                        @Html.ActionLink("Edit", "Edit", new {id = item.subjectId}, new {style = "color:blue"}) |
-                        @Html.ActionLink("Delete", "Delete", new {id = item.subjectId}, new {style = "color:blue"})
-                    </td>
-                </tr>
-            }
-            </tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.subjectCode)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.subjectName)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id = item.subjectId }, new { style="color:blue"}) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.subjectId }, new { style="color:blue"})
+        </td>
+    </tr>
+}
+        </tbody>
 
-        </table>
+</table>
+      </div>
     </div>
-</div>

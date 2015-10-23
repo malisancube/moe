@@ -2,73 +2,72 @@
 
 @{
     ViewBag.Title = "Index";
-    Layout = "~/Areas/ModTraining/Views/Shared/_StudentLayout.cshtml";
+  Layout = "~/Areas/ModTraining/Views/Shared/_StudentLayout.cshtml";
 }
 
 <p>
-    @Html.ActionLink("Add New Student", "Create", null, new {hideFocus = "hideFocus", style = "color:blue"})
+    @Html.ActionLink("Add New Student", "Create", null, new { hideFocus="hideFocus",style="color:blue"})
 </p>
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong>STUDENTS</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
-        <table id="dataTable" class="display">
-            <thead>
-            <tr>
-                <th>
-                    Last Name
-                </th>
-                <th>
-                    Other Names
-                </th>
-                <th>
-                    National Id/Passport
-                </th>
-                <th>
-                    Date Of Birth
-                </th>
-                <th>
-                    Gender
-                </th>
-                <th>
-                    Full Name
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach (var item in Model)
-            {
-                <tr id="@item.studentId">
-                    <td>
-                        @Html.DisplayFor(modelItem => item.lastName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.otherNames)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.nationalId)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.dateOfBirth)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.gender)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.FullName)
-                    </td>
-                    <td>
-                        @Html.ActionLink("Student Profile", "../StudentDetail/Edit", new {item.studentId}, new {style = "color:blue"}) |
-                        @Html.ActionLink("Edit", "Edit", new {id = item.studentId}, new {style = "color:blue"}) |
+  <div class="panel-heading"><strong>STUDENTS</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table id="dataTable" class="display">
+    <thead>
+    <tr>
+        <th>
+            Last Name
+        </th>
+        <th>
+            Other Names
+        </th>
+        <th>
+            National Id/Passport
+        </th>
+        <th>
+            Date Of Birth
+        </th>
+        <th>
+            Gender
+        </th>
+        <th>
+            Full Name
+        </th>
+        <th></th>
+    </tr>
+        </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr id="@item.studentId">
+        <td>
+            @Html.DisplayFor(modelItem => item.lastName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.otherNames)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.nationalId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.dateOfBirth)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.gender)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.FullName)
+        </td>
+        <td>
+             @Html.ActionLink("Student Profile", "../StudentDetail/Edit", new { studentId = item.studentId }, new { style="color:blue"}) |
+            @Html.ActionLink("Edit", "Edit", new { id=item.studentId }, new { style="color:blue"}) |
+           
+            @Html.ActionLink("Delete", "Delete", new { id=item.studentId }, new { style="color:blue"})
+        </td>
+    </tr>
+}
+        <tbody>
 
-                        @Html.ActionLink("Delete", "Delete", new {id = item.studentId}, new {style = "color:blue"})
-                    </td>
-                </tr>
-            }
-            <tbody>
-
-        </table>
+</table>
+      </div>
     </div>
-</div>
+
+  

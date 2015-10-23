@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentMusing System;
-    using System.ComponentModel.DataAnnotations;
-    using Aims.Models;espace Aims.Areas.ModProject.Models
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Web;
+using Aims.Models;
+
+namespace Aims.Areas.ModProject.Models
 {
     public class Project : IEntity
     {

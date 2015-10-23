@@ -1,8 +1,11 @@
-﻿namespace Aims.Areas.ModFundraising.Models
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Web;
 
+namespace Aims.Areas.ModFundraising.Models
+{
     public class FriendOfAmrefContact
     {
         [Key]
@@ -21,6 +24,6 @@
         public String friendOfAmrefAddress { get; set; }
 
         public virtual FriendOfAmref FriendsOfAmref { get; set; }
-        // public virtual ContactType ContactTypes { get; set; }
+       // public virtual ContactType ContactTypes { get; set; }
     }
 }

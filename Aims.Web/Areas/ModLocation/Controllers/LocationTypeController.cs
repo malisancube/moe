@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using Sysusing System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
-    using ViewModel;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModLocation.Models;
+using Aims.Models;
+using Aims.ViewModel;
 
 namespace Aims.Areas.ModLocation.Controllers
 { 

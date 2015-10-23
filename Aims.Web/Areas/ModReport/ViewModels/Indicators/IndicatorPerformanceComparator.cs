@@ -1,7 +1,11 @@
-﻿namespace Aims.Areas.ModReport.ViewModels.Indicators
-{
-    using ModIndicator.Models;
+﻿using Aims.Areas.ModIndicator.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
 
+namespace Aims.Areas.ModReport.ViewModels.Indicators
+{
     public class IndicatorPerformanceComparator
     {
         public Indicator indicator { get; set; }

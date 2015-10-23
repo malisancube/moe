@@ -1,29 +1,32 @@
-﻿namespace Aims.Areas.ModBusinessPlan.Models.CountryBusinessPlan
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.ComponentModel.DataAnnotations;
 
+namespace Aims.Areas.ModBusinessPlan.Models.CountryBusinessPlan
+{
     public class OfficeBusinessPlan
     {
         public Guid officeBusinessPlanId { get; set; }
 
-        [Display(Name = "Global Business Plan")]
-        [Required(ErrorMessage = "Global Business Plan is a mandatory Field")]
+        [Display(Name="Global Business Plan")]
+        [Required(ErrorMessage="Global Business Plan is a mandatory Field")]
         public Guid businessPlanId { get; set; }
 
-        [Display(Name = "Country Business Plan Name")]
-        [Required(ErrorMessage = "Country Business plan Name is a mandatory field")]
+        [Display(Name="Country Business Plan Name")]
+        [Required(ErrorMessage="Country Business plan Name is a mandatory field")]
         public String officeBusinessPlanName { get; set; }
-
-        [Display(Name = "Start Date")]
-        [Required(ErrorMessage = "Start Date is a mandatory field")]
+        
+        [Display(Name="Start Date")]
+        [Required(ErrorMessage="Start Date is a mandatory field")]
         public DateTime startDate { get; set; }
-
-        [Display(Name = "End Date")]
-        [Required(ErrorMessage = "End date is a mandatory field")]
+        
+        [Display(Name="End Date")]
+        [Required(ErrorMessage="End date is a mandatory field")]
         public DateTime endDate { get; set; }
-
-        [Display(Name = "Country business Plan Status")]
+        
+        [Display(Name="Country business Plan Status")]
         public bool businessPlanstatus { get; set; }
     }
 }

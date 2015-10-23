@@ -1,77 +1,80 @@
-﻿namespace Aims.Areas.ModReport.ViewModels
-{
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Aims.Models;
-    using ModAmrefOffice.Models;
-    using ModBusinessPlan.Models;
-    using Models;
-    using ModIndicator.Models;
-    using ModMonitoring.Models.Actuals;
-    using ModProject.Models;
+﻿using Aims.Areas.ModAmrefOffice.Models;
+using Aims.Areas.ModBusinessPlan.Models;
+using Aims.Areas.ModIndicator.Models;
+using Aims.Areas.ModMonitoring.Models.Actuals;
+using Aims.Areas.ModProject.Models;
+using Aims.Areas.ModReport.Models;
+using Aims.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
 
-    public class FyProgrammeReport : ProgrammeUtils
+namespace Aims.Areas.ModReport.ViewModels
+{
+    public class FyProgrammeReport:ProgrammeUtils
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
         public List<Project> projects = new List<Project>();
         public List<AmrefOffice> allAmrefOffices { get; set; }
-
-
+       
+     
         public List<Project> getOpenProjectsInCurrentFinancialYear(Guid financialYearId)
         {
-            var projects = new List<Project>();
-            var fy = db.FinancialYears.Find(financialYearId);
+            List<Project> projects = new List<Project>();
+            FinancialYear fy = db.FinancialYears.Find(financialYearId);
             projects = (from p in db.Projects where (p.endDate.Year - fy.endDate.Year) >= 0 select p).ToList();
             return projects;
         }
 
         public List<Project> getOpenProjectsInPreviousFinancialYear(Guid financialYearId)
         {
-            var projects = new List<Project>();
-            var fy = getPreviousFinancialYear(financialYearId);
+            List<Project> projects = new List<Project>();
+            FinancialYear fy = getPreviousFinancialYear(financialYearId);
             projects = (from p in db.Projects where (p.endDate.Year - fy.endDate.Year) >= 0 select p).ToList();
             return projects;
         }
 
         public ItemCount CurrentOpenProjects(Guid financialYearId)
         {
-            var projectCount = new ItemCount();
-            var fy = db.FinancialYears.Find(financialYearId);
-            var openProjects = new List<Project>();
+            ItemCount projectCount = new ItemCount();
+            FinancialYear fy = db.FinancialYears.Find(financialYearId);
+            List<Project> openProjects = new List<Project>();
             openProjects = (from p in db.Projects where (p.endDate.Year - fy.endDate.Year) >= 0 select p).ToList();
 
             projectCount.itemName = fy.financialYearName;
             projectCount.itemNumber = openProjects.Count();
 
             return projectCount;
+
         }
 
         public ItemCount PreviousOpenProjects(Guid financialYearId)
         {
-            var projectCount = new ItemCount();
-            var fy = db.FinancialYears.Find(financialYearId);
-            var prevYear = new FinancialYear();
+            ItemCount projectCount = new ItemCount();
+            FinancialYear fy = db.FinancialYears.Find(financialYearId);
+            FinancialYear prevYear = new FinancialYear();
             prevYear = getPreviousFinancialYear(financialYearId);
-            var openProjects = new List<Project>();
+            List<Project> openProjects = new List<Project>();
             openProjects = (from p in db.Projects where (p.endDate.Year - prevYear.endDate.Year) >= 0 select p).ToList();
 
             projectCount.itemName = prevYear.financialYearName;
             projectCount.itemNumber = openProjects.Count();
 
             return projectCount;
+
         }
 
         public ItemCount projectStartedInCurrentFy(Guid financialYearId)
         {
-            var projectCount = new ItemCount();
-            var fy = db.FinancialYears.Find(financialYearId);
-            var openProjects = new List<Project>();
-            var allProjects = new List<Project>();
+            ItemCount projectCount = new ItemCount();
+            FinancialYear fy = db.FinancialYears.Find(financialYearId);
+            List<Project> openProjects = new List<Project>();
+            List<Project> allProjects = new List<Project>();
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId))
+                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -80,18 +83,19 @@
             projectCount.itemNumber = openProjects.Count();
 
             return projectCount;
+
         }
 
         public ItemCount projectEndedInCurrentFy(Guid financialYearId)
         {
-            var projectCount = new ItemCount();
-            var fy = db.FinancialYears.Find(financialYearId);
-            var openProjects = new List<Project>();
-            var allProjects = new List<Project>();
+            ItemCount projectCount = new ItemCount();
+            FinancialYear fy = db.FinancialYears.Find(financialYearId);
+            List<Project> openProjects = new List<Project>();
+            List<Project> allProjects = new List<Project>();
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId))
+                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -103,18 +107,19 @@
             projectCount.itemNumber = openProjects.Count();
 
             return projectCount;
+
         }
 
         public ItemCount projectStartedInPreviousFy(Guid financialYearId)
         {
-            var projectCount = new ItemCount();
-            var fy = getPreviousFinancialYear(financialYearId);
-            var openProjects = new List<Project>();
-            var allProjects = new List<Project>();
+            ItemCount projectCount = new ItemCount();
+            FinancialYear fy = getPreviousFinancialYear(financialYearId);
+            List<Project> openProjects = new List<Project>();
+            List<Project> allProjects = new List<Project>();
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId))
+                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -123,19 +128,20 @@
             projectCount.itemNumber = openProjects.Count();
 
             return projectCount;
+
         }
 
         public ItemCount projectEndedInPreviousFy(Guid financialYearId)
         {
-            var projectCount = new ItemCount();
-            var fy = getPreviousFinancialYear(financialYearId);
-            var openProjects = new List<Project>();
-            var allProjects = new List<Project>();
+            ItemCount projectCount = new ItemCount();
+            FinancialYear fy = getPreviousFinancialYear(financialYearId);
+            List<Project> openProjects = new List<Project>();
+            List<Project> allProjects = new List<Project>();
 
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId))
+                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -147,24 +153,22 @@
             projectCount.itemNumber = openProjects.Count();
 
             return projectCount;
+
         }
 
 
         public ItemCount OpenProjectsInSD(Guid strategicDirectionId, Guid financialYearId)
         {
-            var sdirection = new StrategicDirection();
-            var projectSd = new List<Project>();
-            var openProjects = new List<Project>();
-            var allProjects = new List<Project>();
-            var ic = new ItemCount();
+            StrategicDirection sdirection = new StrategicDirection();
+            List<Project> projectSd = new List<Project>();
+            List<Project> openProjects = new List<Project>();
+            List<Project> allProjects = new List<Project>();
+            ItemCount ic = new ItemCount();
             sdirection = db.StrategicDirections.Find(strategicDirectionId);
             openProjects = getOpenProjectsInCurrentFinancialYear(financialYearId);
-            var allSDProjects = new List<Project>();
-            var allHsbProjects = new List<Project>();
-            allSDProjects =
-                (from sd in db.projectStrategicDirections
-                    where sd.strategicDirectionId.Equals(strategicDirectionId)
-                    select sd.Project).ToList();
+            List<Project> allSDProjects = new List<Project>();
+            List<Project> allHsbProjects = new List<Project>();
+            allSDProjects = (from sd in db.projectStrategicDirections where sd.strategicDirectionId.Equals(strategicDirectionId) select sd.Project).ToList();
             foreach (var item in allSDProjects)
             {
                 if (openProjects.Contains(item))
@@ -180,22 +184,20 @@
             ic.itemNumber = allProjects.Count();
 
             return ic;
+
         }
 
-        public ItemCount openProjectsInHsb(Guid healthSystemBlockId, Guid financialYearId)
+        public ItemCount openProjectsInHsb(Guid healthSystemBlockId,Guid financialYearId)
         {
-            var hsblock = new HealthSystemBlock();
-            var projectHsb = new List<Project>();
-            var openProjects = new List<Project>();
-            var allProjects = new List<Project>();
-            var ic = new ItemCount();
+            HealthSystemBlock hsblock = new HealthSystemBlock();
+            List<Project> projectHsb = new List<Project>();
+            List<Project> openProjects = new List<Project>();
+            List<Project> allProjects = new List<Project>();
+            ItemCount ic = new ItemCount();
             hsblock = db.HealthSystemBlocks.Find(healthSystemBlockId);
             openProjects = getOpenProjectsInCurrentFinancialYear(financialYearId);
-            var allHsbProjects = new List<Project>();
-            allHsbProjects =
-                (from hsb in db.ProjectHeathSystemBlocks
-                    where hsb.healthSystemBlockId.Equals(healthSystemBlockId)
-                    select hsb.Project).ToList();
+            List<Project> allHsbProjects = new List<Project>();
+            allHsbProjects = (from hsb in db.ProjectHeathSystemBlocks where hsb.healthSystemBlockId.Equals(healthSystemBlockId) select hsb.Project).ToList();
 
             foreach (var item in allHsbProjects)
             {
@@ -211,30 +213,25 @@
             ic.itemNumber = allProjects.Count();
 
             return ic;
+
         }
 
         public ItemCount projectsInSandHsb(Guid strategicDirectionId, Guid healthSystemBlockId, Guid financialYearId)
         {
-            var sdirection = new StrategicDirection();
-            var hsblock = new HealthSystemBlock();
-            var projectSd = new List<Project>();
-            var projectHsb = new List<Project>();
-            var openProjects = new List<Project>();
-            var allProjects = new List<Project>();
-            var ic = new ItemCount();
+            StrategicDirection sdirection = new StrategicDirection();
+            HealthSystemBlock hsblock = new HealthSystemBlock();
+            List<Project> projectSd = new List<Project>();
+            List<Project> projectHsb = new List<Project>();
+            List<Project> openProjects = new List<Project>();
+            List<Project> allProjects = new List<Project>();
+            ItemCount ic = new ItemCount();
             sdirection = db.StrategicDirections.Find(strategicDirectionId);
             hsblock = db.HealthSystemBlocks.Find(healthSystemBlockId);
             openProjects = getOpenProjectsInCurrentFinancialYear(financialYearId);
-            var allSDProjects = new List<Project>();
-            var allHsbProjects = new List<Project>();
-            allSDProjects =
-                (from sd in db.projectStrategicDirections
-                    where sd.strategicDirectionId.Equals(strategicDirectionId)
-                    select sd.Project).ToList();
-            allHsbProjects =
-                (from hsb in db.ProjectHeathSystemBlocks
-                    where hsb.healthSystemBlockId.Equals(healthSystemBlockId)
-                    select hsb.Project).ToList();
+            List<Project> allSDProjects = new List<Project>();
+            List<Project> allHsbProjects = new List<Project>();
+            allSDProjects = (from sd in db.projectStrategicDirections where sd.strategicDirectionId.Equals(strategicDirectionId) select sd.Project).ToList();
+            allHsbProjects = (from hsb in db.ProjectHeathSystemBlocks where hsb.healthSystemBlockId.Equals(healthSystemBlockId) select hsb.Project).ToList();
             foreach (var item in allSDProjects)
             {
                 if (openProjects.Contains(item))
@@ -258,31 +255,25 @@
             ic.itemNumber = allProjects.Count();
 
             return ic;
+
         }
 
-        public List<Project> ListopenProjectsBySdandHsb(Guid strategicDirectionId, Guid healthSystemBlockId,
-            Guid financialYearId)
+        public List<Project> ListopenProjectsBySdandHsb(Guid strategicDirectionId, Guid healthSystemBlockId,Guid financialYearId)
         {
-            var sdirection = new StrategicDirection();
-            var hsblock = new HealthSystemBlock();
-            var projectSd = new List<Project>();
-            var projectHsb = new List<Project>();
-            var openProjects = new List<Project>();
-            var allProjects = new List<Project>();
-            var ic = new ItemCount();
+            StrategicDirection sdirection = new StrategicDirection();
+            HealthSystemBlock hsblock = new HealthSystemBlock();
+            List<Project> projectSd = new List<Project>();
+            List<Project> projectHsb = new List<Project>();
+            List<Project> openProjects = new List<Project>();
+            List<Project> allProjects = new List<Project>();
+            ItemCount ic = new ItemCount();
             sdirection = db.StrategicDirections.Find(strategicDirectionId);
             hsblock = db.HealthSystemBlocks.Find(healthSystemBlockId);
             openProjects = getOpenProjectsInCurrentFinancialYear(financialYearId);
-            var allSDProjects = new List<Project>();
-            var allHsbProjects = new List<Project>();
-            allSDProjects =
-                (from sd in db.projectStrategicDirections
-                    where sd.strategicDirectionId.Equals(strategicDirectionId)
-                    select sd.Project).ToList();
-            allHsbProjects =
-                (from hsb in db.ProjectHeathSystemBlocks
-                    where hsb.healthSystemBlockId.Equals(healthSystemBlockId)
-                    select hsb.Project).ToList();
+            List<Project> allSDProjects = new List<Project>();
+            List<Project> allHsbProjects = new List<Project>();
+            allSDProjects = (from sd in db.projectStrategicDirections where sd.strategicDirectionId.Equals(strategicDirectionId) select sd.Project).ToList();
+            allHsbProjects = (from hsb in db.ProjectHeathSystemBlocks where hsb.healthSystemBlockId.Equals(healthSystemBlockId) select hsb.Project).ToList();
             foreach (var item in allSDProjects)
             {
                 if (openProjects.Contains(item) && allHsbProjects.Contains(item))
@@ -307,17 +298,14 @@
 
         public List<Project> ListopenProjectsBySd(Guid strategicDirectionId, Guid financialYearId)
         {
-            var sdirection = new StrategicDirection();
-            var projectSd = new List<Project>();
-            var openProjects = new List<Project>();
-            var ic = new ItemCount();
+            StrategicDirection sdirection = new StrategicDirection();
+            List<Project> projectSd = new List<Project>();
+            List<Project> openProjects = new List<Project>();
+            ItemCount ic = new ItemCount();
             sdirection = db.StrategicDirections.Find(strategicDirectionId);
             openProjects = getOpenProjectsInCurrentFinancialYear(financialYearId);
-            var allSDProjects = new List<Project>();
-            allSDProjects =
-                (from sd in db.projectStrategicDirections
-                    where sd.strategicDirectionId.Equals(strategicDirectionId)
-                    select sd.Project).ToList();
+            List<Project> allSDProjects = new List<Project>();
+            allSDProjects = (from sd in db.projectStrategicDirections where sd.strategicDirectionId.Equals(strategicDirectionId) select sd.Project).ToList();
             foreach (var item in allSDProjects)
             {
                 if (openProjects.Contains(item))
@@ -333,16 +321,13 @@
 
         public List<Project> ListopenProjectsByHsb(Guid healthSystemBlockId, Guid financialYearId)
         {
-            var hsblock = new HealthSystemBlock();
-            var projectHsb = new List<Project>();
-            var openProjects = new List<Project>();
+            HealthSystemBlock hsblock = new HealthSystemBlock();
+            List<Project> projectHsb = new List<Project>();
+            List<Project> openProjects = new List<Project>();
             hsblock = db.HealthSystemBlocks.Find(healthSystemBlockId);
             openProjects = getOpenProjectsInCurrentFinancialYear(financialYearId);
-            var allHsbProjects = new List<Project>();
-            allHsbProjects =
-                (from hsb in db.ProjectHeathSystemBlocks
-                    where hsb.healthSystemBlockId.Equals(healthSystemBlockId)
-                    select hsb.Project).ToList();
+            List<Project> allHsbProjects = new List<Project>();
+            allHsbProjects = (from hsb in db.ProjectHeathSystemBlocks where hsb.healthSystemBlockId.Equals(healthSystemBlockId) select hsb.Project).ToList();
 
             foreach (var item in allHsbProjects)
             {
@@ -354,17 +339,18 @@
             projectHsb.Distinct();
 
             return projectHsb;
+
         }
 
         public List<Project> ListprojectStartedInCurrentFy(Guid financialYearId)
         {
-            var fy = db.FinancialYears.Find(financialYearId);
-            var openProjects = new List<Project>();
-            var allProjects = new List<Project>();
+            FinancialYear fy = db.FinancialYears.Find(financialYearId);
+            List<Project> openProjects = new List<Project>();
+            List<Project> allProjects = new List<Project>();
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId))
+                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -376,13 +362,13 @@
 
         public List<Project> ListprojectEndedInCurrentFy(Guid financialYearId)
         {
-            var fy = db.FinancialYears.Find(financialYearId);
-            var openProjects = new List<Project>();
-            var allProjects = new List<Project>();
+            FinancialYear fy = db.FinancialYears.Find(financialYearId);
+            List<Project> openProjects = new List<Project>();
+            List<Project> allProjects = new List<Project>();
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId))
+                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -396,13 +382,13 @@
 
         public List<Project> ListprojectStartedInPreviousFy(Guid financialYearId)
         {
-            var fy = getPreviousFinancialYear(financialYearId);
-            var openProjects = new List<Project>();
-            var allProjects = new List<Project>();
+            FinancialYear fy = getPreviousFinancialYear(financialYearId);
+            List<Project> openProjects = new List<Project>();
+            List<Project> allProjects = new List<Project>();
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId))
+                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -412,14 +398,14 @@
 
         public List<Project> ListprojectsEndedInPreviousFy(Guid financialYearId)
         {
-            var fy = getPreviousFinancialYear(financialYearId);
-            var openProjects = new List<Project>();
-            var allProjects = new List<Project>();
+            FinancialYear fy = getPreviousFinancialYear(financialYearId);
+            List<Project> openProjects = new List<Project>();
+            List<Project> allProjects = new List<Project>();
 
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId))
+                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -432,32 +418,25 @@
 
         public List<Indicator> globalIndicators()
         {
-            var indicators = new List<Indicator>();
+            List<Indicator> indicators = new List<Indicator>();
             indicators = db.Indicators.Where(i => i.globalUse == true).ToList();
             return indicators;
         }
 
         public List<ItemCount> globalIndicatorValues(Guid indicatorId, Guid financialYearId)
         {
-            var fy = new FinancialYear();
+            FinancialYear fy = new FinancialYear();
             fy = db.FinancialYears.Find(financialYearId);
-            var monthlyActual = new List<MonthlyActual>();
-            monthlyActual = (from ma in db.MonthlyActuals
-                where
-                    ma.IndicatorDisaggregators.Indicators.indicatorId.Equals(indicatorId) &&
-                    ma.financialYearId.Equals(fy.fincancialYearId)
-                select ma).ToList();
-            List<string> disaggregators = (from ma in db.MonthlyActuals
-                where
-                    ma.IndicatorDisaggregators.Indicators.indicatorId.Equals(indicatorId) &&
-                    ma.financialYearId.Equals(fy.fincancialYearId)
-                select ma.IndicatorDisaggregators.Disaggregators.disaggregatorDescription).Distinct().ToList();
-            var indicatorValues = new List<ItemCount>();
+            List<MonthlyActual> monthlyActual = new List<MonthlyActual>();
+            monthlyActual = (from ma in db.MonthlyActuals where ma.IndicatorDisaggregators.Indicators.indicatorId.Equals(indicatorId) && ma.financialYearId.Equals(fy.fincancialYearId) select ma).ToList();
+            List<string> disaggregators = (from ma in db.MonthlyActuals where ma.IndicatorDisaggregators.Indicators.indicatorId.Equals(indicatorId) && ma.financialYearId.Equals(fy.fincancialYearId) select ma.IndicatorDisaggregators.Disaggregators.disaggregatorDescription).Distinct().ToList();
+            List<ItemCount> indicatorValues = new List<ItemCount>();
             foreach (var item in disaggregators)
             {
-                var ic = new ItemCount();
+                ItemCount ic = new ItemCount();
                 ic.itemName = item;
                 indicatorValues.Add(ic);
+
             }
 
             foreach (var item in monthlyActual)
@@ -476,5 +455,6 @@
 
             return indicatorValues;
         }
-    }
+       
+     }
 }

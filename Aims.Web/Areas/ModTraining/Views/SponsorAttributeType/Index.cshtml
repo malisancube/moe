@@ -6,37 +6,36 @@
 }
 
 
+
 <p>
-    @Html.ActionLink("Add Sponsor Attribute Type", "Create", null, new {hideFocus = "hideFocus", style = "color:blue"})
+    @Html.ActionLink("Add Sponsor Attribute Type", "Create", null, new { hideFocus="hideFocus",style="color:blue"})
 </p>
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong>SPONSORS</strong>
+  <div class="panel-heading"><strong>SPONSORS</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table id="dataTable" class="display">
+    <thead>
+    <tr>
+        <th>
+           Sponsor Attribute Name
+        </th>
+        <th></th>
+    </tr>
+        </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.attributeTyepeName)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id = item.sponsorAttributeTypeId }, new { style="color:blue"}) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.sponsorAttributeTypeId }, new { style="color:blue"})
+        </td>
+    </tr>
+}
+</tbody>
+</table>
+      </div>
     </div>
-    <div class="panel-body" style="font-size: small">
-        <table id="dataTable" class="display">
-            <thead>
-            <tr>
-                <th>
-                    Sponsor Attribute Name
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.attributeTyepeName)
-                    </td>
-                    <td>
-                        @Html.ActionLink("Edit", "Edit", new {id = item.sponsorAttributeTypeId}, new {style = "color:blue"}) |
-                        @Html.ActionLink("Delete", "Delete", new {id = item.sponsorAttributeTypeId}, new {style = "color:blue"})
-                    </td>
-                </tr>
-            }
-            </tbody>
-        </table>
-    </div>
-</div>
+

@@ -1,7 +1,11 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System.Web.Mvc;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
 
+namespace Aims.Areas.ModTraining.Controllers
+{
     public class HomeController : Controller
     {
         //
@@ -26,7 +30,7 @@
         public ActionResult Create()
         {
             return View();
-        }
+        } 
 
         //
         // POST: /Training/Home/Create
@@ -45,10 +49,10 @@
                 return View();
             }
         }
-
+        
         //
         // GET: /Training/Home/Edit/5
-
+ 
         public ActionResult Edit(int id)
         {
             return View();
@@ -63,7 +67,7 @@
             try
             {
                 // TODO: Add update logic here
-
+ 
                 return RedirectToAction("Index");
             }
             catch
@@ -74,7 +78,7 @@
 
         //
         // GET: /Training/Home/Delete/5
-
+ 
         public ActionResult Delete(int id)
         {
             return View();
@@ -89,7 +93,7 @@
             try
             {
                 // TODO: Add delete logic here
-
+ 
                 return RedirectToAction("Index");
             }
             catch

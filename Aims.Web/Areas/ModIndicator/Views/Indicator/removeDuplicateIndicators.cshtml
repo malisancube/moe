@@ -7,7 +7,7 @@
 
 <h2>Remove Duplicate Indicators</h2>
 
-
+    
 <table>
     <tr>
         <th>
@@ -25,27 +25,26 @@
         <th></th>
     </tr>
 
-    @foreach (var item in Model.OrderBy(i => i.indicatorName))
-    {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.indicatorId)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.indicatorName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.indicatorStatusId)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.globalUse)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new {id = item.indicatorId}) |
-                @Html.ActionLink("Details", "Details", new {id = item.indicatorId}) |
-                @Html.ActionLink("Delete", "Delete", new {id = item.indicatorId})
-            </td>
-        </tr>
-    }
+@foreach (var item in Model.OrderBy(i=>i.indicatorName)) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.indicatorId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.indicatorName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.indicatorStatusId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.globalUse)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.indicatorId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.indicatorId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.indicatorId })
+        </td>
+    </tr>
+}
 
 </table>

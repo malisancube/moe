@@ -9,148 +9,141 @@
 
 <h4>Proposals by Strategic Direction</h4>
 
-<table style="width: 100%">
+<table style="width:100%">
     <tr>
-        <th colspan="4" style="text-align: center">Proposals By Business Plan</th>
+        <th colspan="4" style="text-align:center">Proposals By Business Plan</th>
     </tr>
 
     <tr>
-        <td colspan="4">
-            <b>Proposals By Strategic Direction</b>
-        </td>
-
+        <td colspan="4"><b>Proposals By Strategic Direction</b></td>
+    
     </tr>
     <tr>
         <td colspan="4">
-            <table>
-                <tr>
-                    <td></td>
-                    @foreach (var item in Model.getAllProposalStatuses().OrderBy(s => s.proposalStatusName))
-                    {
-                        <td>@item.proposalStatusName</td>
-                    }</tr>
-
-                @foreach (var item in Model.allStrategicDirections().OrderBy(d => d.strategicDirectionName))
-                {
-                    <tr>
-                        <td>
-                            @item.strategicDirectionName
-                        </td>
-                        @foreach (var ps in Model.getAllProposalStatuses().OrderBy(s => s.proposalStatusName))
-                        {
-                            <td>
-                                @(Model.CountProposalsBySD(Model.getCurrentFinancialYear().fincancialYearId, ps.proposalStatusId, item.strategicDirectionId).itemNumber)
-                            </td>
-                        }
-
-                    </tr>
-                }
-
-            </table>
-        </td>
-
-    </tr>
-    <tr>
-        <td colspan="4">
-
-        </td>
-    </tr>
-
-    <tr>
-        <th colspan="4" style="text-align: center">Proposals By Offices</th>
-    </tr>
-    <tr>
-        <td colspan="2">
-            <b>Implementing Offices</b>
-        </td>
+<table>
+        <tr>
+    <td></td>
+    @foreach (var item in Model.getAllProposalStatuses().OrderBy(s=>s.proposalStatusName))
+    { 
+        <td>@item.proposalStatusName</td>
+           
+    }</tr>
+ 
+    @foreach(var item in Model.allStrategicDirections().OrderBy(d=>d.strategicDirectionName))
+        {<tr>
         <td>
-            <b>Supporting Offices</b>
+            @item.strategicDirectionName
         </td>
-        <td>
-            <b>Submitting Offices</b>
+            @foreach (var ps in Model.getAllProposalStatuses().OrderBy(s => s.proposalStatusName))
+            {
+                <td>
+                @(Model.CountProposalsBySD(Model.getCurrentFinancialYear().fincancialYearId, ps.proposalStatusId, item.strategicDirectionId).itemNumber)
+                </td>
+                
+            }
+           
+            </tr>
+        }
+    
+</table>
+</td>
+       
+    </tr>
+    <tr>
+        <td colspan="4">
+
         </td>
     </tr>
 
     <tr>
-        <td colspan="2" style="top: auto">
-            <table>
+        <th colspan="4" style="text-align:center">Proposals By Offices</th>
+    </tr>
+    <tr>
+    <td colspan="2"><b>Implementing Offices</b></td>
+        <td><b>Supporting Offices</b></td>
+        <td><b>Submitting Offices</b></td>
+    </tr>
+
+    <tr>
+        <td colspan="2" style="top:auto">
+       <table>
                 <tr>
                     <td></td>
                     @foreach (var item in Model.getAllProposalStatuses().OrderBy(p => p.proposalStatusName))
-                    {
+                    { 
                         <td>@item.proposalStatusName</td>
                     }
                 </tr>
                 @foreach (var so in Model.getAllImplementingOffices().OrderBy(s => s.amrefOfficeName))
-                {
-                    <tr>
-                        <td>@so.amrefOfficeName</td>
-                        @foreach (var st in Model.getAllProposalStatuses().OrderBy(t => t.proposalStatusName))
-                        {
-                            <td>@Model.CountProposalsByImplementingOffices(Model.financialYear.fincancialYearId, st.proposalStatusId, so.amrefOfficeId).itemNumber</td>
-                        }
-                    </tr>
+                { 
+                <tr>
+                    <td>@so.amrefOfficeName</td>
+                    @foreach (var st in Model.getAllProposalStatuses().OrderBy(t => t.proposalStatusName))
+                    { 
+                    <td>@Model.CountProposalsByImplementingOffices(Model.financialYear.fincancialYearId,st.proposalStatusId,so.amrefOfficeId).itemNumber</td>
+                    }
+                </tr>
                 }
             </table>
-        </td>
-
-        <td>
-            <table>
+       </td>
+        
+    <td>
+        <table>
                 <tr>
                     <td></td>
                     @foreach (var item in Model.getAllProposalStatuses().OrderBy(p => p.proposalStatusName))
-                    {
+                    { 
                         <td>@item.proposalStatusName</td>
                     }
                 </tr>
                 @foreach (var so in Model.getAllSupportOffices().OrderBy(s => s.amrefOfficeName))
-                {
-                    <tr>
-                        <td>@so.amrefOfficeName</td>
-                        @foreach (var st in Model.getAllProposalStatuses().OrderBy(t => t.proposalStatusName))
-                        {
-                            <td>@Model.CountProposalsBySupportingOffices(Model.financialYear.fincancialYearId, st.proposalStatusId, so.amrefOfficeId).itemNumber</td>
-                        }
-                    </tr>
+                { 
+                <tr>
+                    <td>@so.amrefOfficeName</td>
+                    @foreach (var st in Model.getAllProposalStatuses().OrderBy(t => t.proposalStatusName))
+                    { 
+                    <td>@Model.CountProposalsBySupportingOffices(Model.financialYear.fincancialYearId,st.proposalStatusId,so.amrefOfficeId).itemNumber</td>
+                    }
+                </tr>
                 }
             </table>
 
 
-        </td>
-
-        <td>
-            <table>
+    </td>
+    
+    <td>
+                <table>
                 <tr>
                     <td></td>
                     @foreach (var item in Model.getAllProposalStatuses().OrderBy(p => p.proposalStatusName))
-                    {
+                    { 
                         <td>@item.proposalStatusName</td>
                     }
                 </tr>
                 @foreach (var so in Model.getAllSubmittingOffices().OrderBy(s => s.amrefOfficeName))
-                {
-                    <tr>
-                        <td>@so.amrefOfficeName</td>
-                        @foreach (var st in Model.getAllProposalStatuses().OrderBy(t => t.proposalStatusName))
-                        {
-                            <td>@Model.CountProposalsBySubmittingOffices(Model.financialYear.fincancialYearId, st.proposalStatusId, so.amrefOfficeId).itemNumber</td>
-                        }
-                    </tr>
+                { 
+                <tr>
+                    <td>@so.amrefOfficeName</td>
+                    @foreach (var st in Model.getAllProposalStatuses().OrderBy(t => t.proposalStatusName))
+                    { 
+                    <td>@Model.CountProposalsBySubmittingOffices(Model.financialYear.fincancialYearId,st.proposalStatusId,so.amrefOfficeId).itemNumber</td>
+                    }
+                </tr>
                 }
             </table>
 
 
-        </td>
-
+    </td>
+    
     </tr>
     <tr>
-        <th colspan="4" style="text-align: center">Proposals By Donors</th>
+        <th colspan="4" style="text-align:center">Proposals By Donors</th>
     </tr>
     <tr>
-        <td colspan="2" style="width: 50%">Proposals By Donors</td>
-
-        <td colspan="2" style="width: 49%">Proposals By Donor Categories</td>
-
+    <td colspan="2" style="width:50%">Proposals By Donors</td>
+        
+        <td colspan="2" style="width:49%">Proposals By Donor Categories</td>
+        
     </tr>
 
     <tr>
@@ -159,47 +152,47 @@
                 <tr>
                     <td></td>
                     @foreach (var st in Model.getAllProposalStatuses().OrderBy(s => s.proposalStatusName))
-                    {
-                        <td>@st.proposalStatusName</td>
+                    { 
+                    <td>@st.proposalStatusName</td>
                     }
                 </tr>
                 @foreach (var item in Model.getAllDonors(Model.financialYear.fincancialYearId))
-                {
-                    <tr>
-                        <td>@item.donorName</td>
-                        @foreach (var d in Model.getAllProposalStatuses().OrderBy(s => s.proposalStatusName))
-                        {
-                            <td>
-                                @Model.CountProposalsByDonors(Model.financialYear.fincancialYearId, d.proposalStatusId, item.donorId).itemNumber
-                            </td>
-                        }
-                    </tr>
+                { 
+                <tr>
+                    <td>@item.donorName</td>
+                    @foreach (var d in Model.getAllProposalStatuses().OrderBy(s => s.proposalStatusName))
+                    { 
+                    <td>
+                        @Model.CountProposalsByDonors(Model.financialYear.fincancialYearId,d.proposalStatusId,item.donorId).itemNumber
+                    </td>
+                    }
+                </tr>
                 }
             </table>
         </td>
         <td colspan="2">
-            <table>
+             <table>
                 <tr>
                     <td></td>
                     @foreach (var st in Model.getAllProposalStatuses().OrderBy(s => s.proposalStatusName))
-                    {
-                        <td>@st.proposalStatusName</td>
+                    { 
+                    <td>@st.proposalStatusName</td>
                     }
                 </tr>
                 @foreach (var item in Model.getAllDonorCategoryTypes())
-                {
-                    <tr>
-                        <td>@item.categoryName</td>
-                        @foreach (var d in Model.getAllProposalStatuses().OrderBy(s => s.proposalStatusName))
-                        {
-                            <td>
-                                @Model.CountProposalsByDonorCategory(Model.financialYear.fincancialYearId, d.proposalStatusId, item.donorCategoryTypeId).itemNumber
-                            </td>
-                        }
-                    </tr>
+                { 
+                <tr>
+                    <td>@item.categoryName</td>
+                    @foreach (var d in Model.getAllProposalStatuses().OrderBy(s => s.proposalStatusName))
+                    { 
+                    <td>
+                        @Model.CountProposalsByDonorCategory(Model.financialYear.fincancialYearId,d.proposalStatusId,item.donorCategoryTypeId).itemNumber
+                    </td>
+                    }
+                </tr>
                 }
             </table>
         </td>
-
+        
     </tr>
 </table>

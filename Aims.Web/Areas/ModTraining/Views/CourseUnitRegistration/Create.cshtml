@@ -2,65 +2,65 @@
 
 @{
     ViewBag.Title = "Create";
+
 }
 
 
-<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table.css" type="text/css" rel="Stylesheet"/>
-<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table_jui.css" type="text/css" rel="Stylesheet"/>
+
+<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table.css" type="text/css" rel="Stylesheet" />
+<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table_jui.css" type="text/css" rel="Stylesheet" />
 <script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.js"></script>
 <script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.dataTables.js"></script>
-<script type="text/javascript">
-    $(document).ready(function() {
-        $('#dataTable').dataTable({
-            "bJQueryUI": true,
-            "sPaginationType": "full_numbers"
+  <script  type="text/javascript">
+      $(document).ready(function () {
+          $('#dataTable').dataTable({
+              "bJQueryUI": true,
+              "sPaginationType": "full_numbers"
 
-        });
-    })
-</script>
+          });
+      })
+      </script>
 
-@using (Html.BeginForm())
-{
+@using (Html.BeginForm()) {
     @Html.ValidationSummary(true)
-    <input type="hidden" name="intakeId" value="@ViewBag.intakeId"/>
-    <input type="hidden" name="admissionNo" value="@ViewBag.admissionNo"/>
-    <table style="border: medium; width: 100%;">
+    <input type="hidden" name="intakeId" value="@ViewBag.intakeId" />
+    <input type="hidden" name="admissionNo" value="@ViewBag.admissionNo" />
+    <table style="width:100%;border:medium">
         <thead>
-        <tr>
-            <td>
-                <strong>Intake Name</strong>
-            </td>
-            <td>@ViewBag.intakeName</td>
-        </tr>
-        <tr>
-            <td>Student Admission No</td>
-            <td>@ViewBag.admissionNo</td>
-        </tr>
+            <tr>
+                <td><strong>Intake Name</strong></td>
+                <td>@ViewBag.intakeName</td>
+            </tr>
+             <tr>
+                <td>Student Admission No</td>
+                <td>@ViewBag.admissionNo</td>
+            </tr>
         </thead>
     </table>
     <table class="display">
         <thead>
-        <tr>
-            <th>Unit Name</th>
-            <th></th>
-        </tr>
+            <tr>
+                <th>Unit Name</th>
+                <th></th>
+            </tr>
         </thead>
         <tbody>
-        @foreach (var item in ViewBag.units)
-        {
-            <tr>
+            @foreach (var item in ViewBag.units)
+            {
+                 <tr>
                 <td>
                     @item.unitName
                 </td>
                 <td>
-                    <input type="checkbox" name="unitId" value="@item.unitId"/>
+                  <input type="checkbox" name="unitId" value="@item.unitId" />
                 </td>
             </tr>
-        }
-
+            }
+           
         </tbody>
     </table>
-    <input type="submit" value="Register Selected Units"/>
+    <input type="submit" value="Register Selected Units" />
+
 }
 
 <div>

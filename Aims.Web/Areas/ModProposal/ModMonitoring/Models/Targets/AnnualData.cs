@@ -1,17 +1,19 @@
-﻿namespace Aims.Areas.ModMonitoring.Models.Targets
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
-    using Aims.Models;
-    using ModIndicator.Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.ComponentModel.DataAnnotations;
+using Aims.Areas.ModIndicator.Models;
+using Aims.Areas.ModMonitoring.Models.IndicatorReports;
+using Aims.Models;
 
+namespace Aims.Areas.ModMonitoring.Models.Targets
+{
     public class AnnualData
     {
         private AimsDataContext db = new AimsDataContext();
-
         [Key]
         public Guid annualdataId { get; set; }
-
         public Guid annualTargetId { get; set; }
 
         [Display(Name = "Indicator")]
@@ -31,9 +33,9 @@
 
         public virtual Disaggregator Disaggregators { get; set; }
 
-        // public IEnumerable<ReportTemplateIndicator> indicatorList { get; set; }
+       // public IEnumerable<ReportTemplateIndicator> indicatorList { get; set; }
 
-        /* public IEnumerable<ReportTemplateIndicator> getIndicatorList(Guid annualTargetId)
+       /* public IEnumerable<ReportTemplateIndicator> getIndicatorList(Guid annualTargetId)
         {
             var indicatorReportTemplateId=(from p in db.)
         }*/

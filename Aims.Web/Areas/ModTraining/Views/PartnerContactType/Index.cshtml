@@ -5,13 +5,11 @@
     Layout = "~/Areas/ModTraining/Views/Shared/_PartnerLayout.cshtml";
 }
 <p>
-    @Html.ActionLink("Create New", "Create", null, new {style = "color:blue", hideFocus = "hideFocus"})
+    @Html.ActionLink("Create New", "Create", null, new { style="color:blue",hideFocus="hideFocus"})
 </p>
 <div class="panel panel-default">
-<div class="panel-heading">
-    <strong>PARTNER CONTACT TYPES</strong>
-</div>
-<div class="panel-body" style="font-size: small">
+  <div class="panel-heading"><strong>PARTNER CONTACT TYPES</strong></div>
+  <div class="panel-body" style="font-size:small">
 <table id="dataTable" class="display">
     <thead>
     <tr>
@@ -20,21 +18,20 @@
         </th>
         <th></th>
     </tr>
-    </thead>
+        </thead>
     <tbody>
 
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.partnerContactTypeName)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new {id = item.partnerContactTypeId}, new {style = "color:blue"}) |
-
-                @Html.ActionLink("Delete", "Delete", new {id = item.partnerContactTypeId}, new {style = "color:blue"})
-            </td>
-        </tr>
-    }
-    </tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.partnerContactTypeName)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id = item.partnerContactTypeId }, new { style="color:blue"}) |
+          
+            @Html.ActionLink("Delete", "Delete", new { id=item.partnerContactTypeId },new { style="color:blue"})
+        </td>
+    </tr>
+}
+</tbody>
 </table>

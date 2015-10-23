@@ -69,12 +69,14 @@ namespace Aims.Areas.ModProject.Controllers
                 //if (!String.IsNullOrEmpty(activeSD))
                 //{
                 //    TempData["WarningMessage"] = "The Strategic Direction [" + activeSD + "] is Unavailable";
-                //    return                 it", "ProjectDetail", new { Id = project                d });                }
+                //    return RedirectToAction("Edit", "ProjectDetail", new { Id = projectstrategicdirection.Id });
+                //}
 
                 else
                 {
-                    projectstrategicdirection.proje                Id = Guid.NewGuid();
-                    db.projectStrategicDirections.Add(projectstrategicdirectio                     db.SaveChanges();
+                    projectstrategicdirection.projectStrategicDirectionId = Guid.NewGuid();
+                    db.projectStrategicDirections.Add(projectstrategicdirection);
+                    db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectstrategicdirection.projectStrategicDirectionId);
                     TempData["SuccessMessage"] = "Success!!  Project Strategic Direction Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectstrategicdirection.projectId });

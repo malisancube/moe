@@ -36,36 +36,35 @@
         <th></th>
     </tr>
 
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.studentId)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.StudentCourseAdmissions.courseId)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.admissionNo)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.certificateSerial)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.dateIssued)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.collected)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.dateCollected)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new {id = item.studentCertficateId}) |
-                @Html.ActionLink("Details", "Details", new {id = item.studentCertficateId}) |
-                @Html.ActionLink("Delete", "Delete", new {id = item.studentCertficateId})
-            </td>
-        </tr>
-    }
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.studentId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.StudentCourseAdmissions.courseId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.admissionNo)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.certificateSerial)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.dateIssued)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.collected)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.dateCollected)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.studentCertficateId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.studentCertficateId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.studentCertficateId })
+        </td>
+    </tr>
+}
 
 </table>

@@ -1,8 +1,11 @@
-﻿namespace Aims.Areas.ModTraining.Models
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Web;
 
+namespace Aims.Areas.ModTraining.Models
+{
     public class ExamSeries
     {
         [Key]
@@ -26,6 +29,7 @@
         [Required(ErrorMessage = "End Date is a mandatory field")]
         public DateTime endDate { get; set; }
 
-        public virtual Exam Exams { get; set; }
+        public  virtual Exam Exams { get; set; }
     }
+       
 }

@@ -6,75 +6,71 @@
 }
 
 <p>
-    @Html.ActionLink("Add New Course", "Create", null, new {hideFocus = "hideFocus", style = "color:blue"})
+    @Html.ActionLink("Add New Course", "Create", null, new { hideFocus="hideFocus",style="color:blue"})
 </p>
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong>COURSE LIST</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
-        @if (TempData["SuccessMessage"] != null)
-        {
-            <div class="alert alert-success alert-dismissable">
-                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <strong>@TempData["SuccessMessage"]</strong>
-            </div>
-        }
-        <table id="dataTable" class="display">
-            <thead>
-            <tr>
-                <th>
-                    Course Name
-                </th>
-                <th>
-                    Course Code
-                </th>
-                <th>
-                    Course Type
-                </th>
-                <th>
-                    Managing Unit
-                </th>
-                <th>
-                    Course Cost
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>
-                        @Html.ActionLink(item.courseName, "../CourseDetail/Index", new {item.courseId}, new {style = "color:blue"})
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.courseCode)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.CourseTypes.courseTypeName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.ManagingUnits.managingUnitName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.courseCost)
-                    </td>
-
-                    <td>
-                        @if (ViewBag.authorised == true)
-                        {
-                            @Html.ActionLink("Edit", "Edit", new {id = item.courseId}, new {style = "color:blue"})
-                            <label>|</label>
-                            @Html.ActionLink("Delete", "Delete", new {id = item.courseId}, new {style = "color:blue"})
-                        }
-
-                    </td>
-                </tr>
-            }
-            </tbody>
-
-        </table>
-    </div>
+  <div class="panel-heading"><strong>COURSE LIST</strong></div>
+  <div class="panel-body" style="font-size:small">
+        @if (TempData["SuccessMessage"]!=null)
+      {
+          <div class="alert alert-success alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["SuccessMessage"]</strong>
 </div>
+      }
+<table id="dataTable" class="display">
+    <thead>
+    <tr>
+        <th>
+            Course Name
+        </th>
+        <th>
+            Course Code
+        </th>
+        <th>
+            Course Type
+        </th>
+        <th>
+            Managing Unit
+        </th>
+        <th>
+            Course Cost
+        </th>
+        <th></th>
+    </tr>
+        </thead>
+    <tbody>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.ActionLink(item.courseName, "../CourseDetail/Index", new { courseId = item.courseId }, new { style="color:blue"})
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.courseCode)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CourseTypes.courseTypeName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ManagingUnits.managingUnitName)
+        </td>
+         <td>
+            @Html.DisplayFor(modelItem => item.courseCost)
+        </td>
+
+        <td>
+            @if (ViewBag.authorised==true)
+            {
+                 @Html.ActionLink("Edit", "Edit", new { id = item.courseId }, new { style="color:blue"}) <label>|</label>
+            @Html.ActionLink("Delete", "Delete", new { id=item.courseId }, new { style="color:blue"})
+            }
+           
+        </td>
+    </tr>
+}
+        </tbody>
+
+</table>
+      </div>
+    </div>

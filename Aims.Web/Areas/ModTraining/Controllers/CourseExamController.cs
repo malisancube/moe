@@ -1,17 +1,20 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Reflection;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
+using System.Reflection;
 
+namespace Aims.Areas.ModTraining.Controllers
+{ 
     public class CourseExamController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
-        private readonly ActivityLog al = new ActivityLog();
+        private AimsDataContext db = new AimsDataContext();
+        private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/CourseExam/
 
@@ -20,22 +23,19 @@
             var courseexams = db.CourseExams.Include(c => c.Courses).Include(c => c.Exams);
             return View(courseexams.ToList());
         }
-
         public JsonResult GetExams()
         {
             var examList = db.Exams.ToList();
-            var examData =
-                examList.Select(e => new SelectListItem {Text = e.examName.ToString(), Value = e.examId.ToString()});
+            var examData = examList.Select(e => new SelectListItem { Text = e.examName.ToString(), Value = e.examId.ToString() });
             return Json(examData, JsonRequestBehavior.AllowGet);
         }
-
         //
         //
         // GET: /Training/CourseExam/Details/5
 
         public ViewResult Details(Guid id)
         {
-            var courseexam = db.CourseExams.Find(id);
+            CourseExam courseexam = db.CourseExams.Find(id);
             return View(courseexam);
         }
 
@@ -47,7 +47,7 @@
             ViewBag.courseId = new SelectList(db.Courses, "courseId", "courseName");
             ViewBag.examId = new SelectList(db.Exams, "examId", "examName");
             return View();
-        }
+        } 
 
         //
         // POST: /Training/CourseExam/Create
@@ -57,22 +57,22 @@
         {
             if (ModelState.IsValid)
             {
-                var name =
-                    db.CourseExams.Where(ce => ce.courseId == courseexam.courseId && ce.examId == courseexam.examId)
-                        .Select(ce => ce.Exams.examName)
-                        .FirstOrDefault();
-                if (!String.IsNullOrEmpty(name))
+                string name = db.CourseExams.Where(ce => ce.courseId == courseexam.courseId && ce.examId == courseexam.examId).Select(ce => ce.Exams.examName).FirstOrDefault();
+              if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Course Exam with name [" + name + "] for this course exists";
-                    return RedirectToAction("Edit", "CourseDetail", new {courseexam.courseId});
+                    return RedirectToAction("Edit", "CourseDetail", new { courseId = courseexam.courseId }); 
                 }
-                courseexam.courseExamId = Guid.NewGuid();
-                db.CourseExams.Add(courseexam);
-                db.SaveChanges();
-                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
-                    courseexam.courseExamId);
-                TempData["SuccessMessage"] = "Success!! Course Exam Added Successfully";
-                return RedirectToAction("Edit", "CourseDetail", new {courseexam.courseId});
+              else
+              {
+                  courseexam.courseExamId = Guid.NewGuid();
+                  db.CourseExams.Add(courseexam);
+                  db.SaveChanges();
+                  al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), courseexam.courseExamId);
+                  TempData["SuccessMessage"] = "Success!! Course Exam Added Successfully";
+                  return RedirectToAction("Edit", "CourseDetail", new { courseId = courseexam.courseId }); 
+              }
+                 
             }
 
             ViewBag.courseId = new SelectList(db.Courses, "courseId", "courseName", courseexam.courseId);
@@ -84,7 +84,7 @@
         {
             try
             {
-                var ce = db.CourseExams.Find(id);
+                CourseExam ce = db.CourseExams.Find(id);
                 if (ce == null)
                     return "Course Exam cannot be found";
                 db.CourseExams.Remove(ce);
@@ -96,13 +96,13 @@
                 return ex.Message;
             }
         }
-
+        
         //
         // GET: /Training/CourseExam/Edit/5
-
+ 
         public ActionResult Edit(Guid id)
         {
-            var courseexam = db.CourseExams.Find(id);
+            CourseExam courseexam = db.CourseExams.Find(id);
             ViewBag.courseId = new SelectList(db.Courses, "courseId", "courseName", courseexam.courseId);
             ViewBag.examId = new SelectList(db.Exams, "examId", "examName", courseexam.examId);
             return View(courseexam);
@@ -118,9 +118,8 @@
             {
                 db.Entry(courseexam).State = EntityState.Modified;
                 db.SaveChanges();
-                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
-                    courseexam.courseExamId);
-                return RedirectToAction("Edit", "CourseDetail", new {courseexam.courseId});
+                al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), courseexam.courseExamId);
+                return RedirectToAction("Edit", "CourseDetail", new { courseId=courseexam.courseId});  
             }
             ViewBag.courseId = new SelectList(db.Courses, "courseId", "courseName", courseexam.courseId);
             ViewBag.examId = new SelectList(db.Exams, "examId", "examName", courseexam.examId);
@@ -129,10 +128,10 @@
 
         //
         // GET: /Training/CourseExam/Delete/5
-
+ 
         public ActionResult Delete(Guid id)
         {
-            var courseexam = db.CourseExams.Find(id);
+            CourseExam courseexam = db.CourseExams.Find(id);
             return View(courseexam);
         }
 
@@ -141,14 +140,13 @@
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {
-            var courseexam = db.CourseExams.Find(id);
+        {            
+            CourseExam courseexam = db.CourseExams.Find(id);
             db.CourseExams.Remove(courseexam);
             db.SaveChanges();
-            al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
-                courseexam.courseExamId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), courseexam.courseExamId);
             TempData["SuccessMessage"] = "Success!! Course Exam Deleted Successfully";
-            return RedirectToAction("Edit", "CourseDetail", new {courseexam.courseId});
+            return RedirectToAction("Edit", "CourseDetail", new { courseId=courseexam.courseId});  
         }
 
         protected override void Dispose(bool disposing)

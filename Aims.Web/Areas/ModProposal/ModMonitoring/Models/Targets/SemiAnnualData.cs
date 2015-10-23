@@ -1,9 +1,13 @@
-﻿namespace Aims.Areas.ModMonitoring.Models.Targets
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
-    using ModIndicator.Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.ComponentModel.DataAnnotations;
+using Aims.Areas.ModIndicator.Models;
 
+
+namespace Aims.Areas.ModMonitoring.Models.Targets
+{
     public class SemiAnnualData
     {
         public Guid semiAnnualDataId { get; set; }
@@ -13,7 +17,6 @@
         public Guid indicatorId { get; set; }
 
         public Guid semiAnnualTargetId { get; set; }
-
         [Display(Name = "Disaggregator")]
         [Required(ErrorMessage = "Disaggregator is a mandatory field")]
         public Guid disaggregatorId { get; set; }

@@ -6,12 +6,12 @@
 }
 
 <script type="text/javascript">
-    $(document).ready(function() {
-        $(".InActivate").click(function() {
+    $(document).ready(function () {
+        $(".InActivate").click(function () {
             var showClass = $(this);
             showClass.toggleClass("Activate");
         });
-        $(".Activate").click(function() {
+        $(".Activate").click(function () {
             var showClass = $(this);
             showClass.toggleClass("InActivate");
         });
@@ -22,74 +22,70 @@
 <p>
     @if (ViewBag.authorised == true)
     {
-        @Html.ActionLink("Add New Strategic Direction", "Create", null, new {style = "color:blue", hideFocus = "hideFocus"})
+         @Html.ActionLink("Add New Strategic Direction","Create",null,new { style="color:blue",hideFocus="hideFocus"})
     }
 </p>
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong>STRATEGIC DIRECTIONS</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
-        @if (TempData["SuccessMessage"] != null)
-        {
-            <div class="alert alert-success alert-dismissable">
-                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <strong>@TempData["SuccessMessage"]</strong>
-            </div>
-        }
-        <table id="dataTable" class="table table-striped table-hover table-condensed">
-            <thead>
-            <tr>
-
-                <th>
-                    Strategic Direction Number
-                </th>
-                <th>
-                    Strategic Direction Name
-                </th>
-                <th>
-                    Strategic Direction Status
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-
-                    <td>
-                        @Html.DisplayFor(modelItem => item.StrategicDirectionNumber)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.strategicDirectionName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.strategicDirectionStatus)
-                    </td>
-                    <td>
-                        @if (ViewBag.authorised == true)
-                        {
-                            @Html.ActionLink("Edit", "Edit", new {id = item.strategicDirectionId}, new {style = "color:blue"})
-                            <label>|</label>
-
-                            if (item.strategicDirectionStatus == true)
-                            {
-                                @Html.ActionLink("Deactivate", "Deactivate", new {item.strategicDirectionId}, new {style = "color:red"})
-                            }
-                            else
-                            {
-                                @Html.ActionLink("Activate", "Activate", new {item.strategicDirectionId}, new {style = "color:green"})
-                            }
-                        }
-
-
-
-
-                    </td>
-                </tr>
-            }
-            </tbody>
-        </table>
-    </div>
+  <div class="panel-heading"><strong>STRATEGIC DIRECTIONS</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["SuccessMessage"]!=null)
+      {
+          <div class="alert alert-success alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["SuccessMessage"]</strong>
 </div>
+      }
+<table id="dataTable" class="table table-striped table-hover table-condensed">
+    <thead>
+    <tr>
+       
+        <th>
+            Strategic Direction Number
+        </th>
+         <th>
+            Strategic Direction Name
+        </th>
+        <th>
+            Strategic Direction Status
+        </th>
+        <th></th>
+    </tr>
+        </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+       
+        <td>
+            @Html.DisplayFor(modelItem => item.StrategicDirectionNumber)
+        </td>
+         <td>
+            @Html.DisplayFor(modelItem => item.strategicDirectionName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.strategicDirectionStatus)
+        </td>
+        <td>
+             @if (ViewBag.authorised == true)
+             {
+                  @Html.ActionLink("Edit", "Edit", new { id = item.strategicDirectionId }, new { style="color:blue"}) <label>|</label>
+         
+             if (item.strategicDirectionStatus == true)
+             {
+                 @Html.ActionLink("Deactivate", "Deactivate", new { strategicDirectionId = item.strategicDirectionId }, new { style = "color:red" })
+             }
+             else
+             {
+                 @Html.ActionLink("Activate", "Activate", new { strategicDirectionId = item.strategicDirectionId }, new { style = "color:green" })
+             } 
+             }
+           
+              
+                
+             
+        </td>
+    </tr>
+}
+        </tbody>
+</table>
+      </div>
+    </div>

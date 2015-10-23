@@ -7,57 +7,56 @@
 @if (TempData["UnAuthorised"] != null)
 {
     <div class="alert alert-danger alert-dismissable">
-        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-        <strong>@TempData["UnAuthorised"]</strong>
-    </div>
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
 }
 else
 {
     <div class="panel panel-default">
-        <div class="panel-heading">
-            <strong>ADD AMREF OFFICE TYPE</strong>
-        </div>
-        <div class="panel-body" style="font-size: small">
-            @if (TempData["FailMessage"] != null)
-            {
-                <div class="alert alert-danger alert-dismissable">
-                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                    <strong>@TempData["FailMessage"]</strong>
-                </div>
-            }
-            @using (Html.BeginForm())
-            {
-                @Html.ValidationSummary(true)
-                <table style="width: 100%">
-                    <tr>
-                        <td style="width: 15%">
-                            <strong>Amref Office Type Name</strong>
-                        </td>
-                        <td style="width: 85%">
-                            <input type="text" name="AmrefOfficeTypeName" class="form-control" style="width: 100%" placeholder="Amref Office Type Name" required="required"/>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="width: 15%">
-                            <strong>Amref Office Type Status</strong>
-                        </td>
-                        <td style="width: 85%">
-                            @Html.EditorFor(model => model.officeTypeStatus) Check if Amref Office Type is Active
-                            @Html.ValidationMessageFor(model => model.officeTypeStatus)
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="width: 15%">
-
-                        <td style="width: 85%">
-                            <input type="submit" value="Create"/>
-                        </td>
-                    </tr>
-                </table>
-            }
-        </div>
+  <div class="panel-heading"><strong>ADD AMREF OFFICE TYPE</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+      }
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+     <table style="width:100%">
+        <tr>
+            <td style="width:15%">
+                <strong>Amref Office Type Name</strong>
+            </td>
+            <td style="width:85%">
+                <input type="text" name="AmrefOfficeTypeName" class="form-control" style="width:100%" placeholder="Amref Office Type Name" required="required" />
+            </td>
+        </tr>
+        <tr>
+            <td style="width:15%">
+                <strong>Amref Office Type Status</strong>
+            </td>
+            <td style="width:85%">
+                 @Html.EditorFor(model => model.officeTypeStatus) Check if Amref Office Type is Active
+            @Html.ValidationMessageFor(model => model.officeTypeStatus)
+            </td>
+        </tr>
+        <tr>
+            <td style="width:15%">
+               
+            <td style="width:85%">
+                <input type="submit" value="Create" />
+            </td>
+        </tr>
+    </table>
+   
+}
+      </div>
     </div>
 }
 
 
-@Html.ActionLink("Back to List", "Index", null, new {style = "color:blue", hideFocus = "hideFocus"})
+    @Html.ActionLink("Back to List", "Index",null,new { style="color:blue",hideFocus="hideFocus"})
+

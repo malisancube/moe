@@ -11,44 +11,37 @@
 
     <table>
         <thead>
-        <tr>
-            <th>Count</th>
-            <th>
-                Project Title
-            </th>
-            <th>Project Manager</th>
-            <th> Strategic Direction</th>
-            <th>Health System Block</th>
-            <th>Implementing Country</th>
-            <th>Start Date</th>
-            <th>End Date</th>
-        </tr>
-        </thead>
-        @{ var counter = 0; }
-        @foreach (var item in Model.ListopenProjectsByHsb(Model.healthSystemBlock.healthSystemBlockId).Distinct().OrderBy(p => p.projectShortTitle))
-        {
             <tr>
-                <td>@{ counter += 1; }@counter</td>
+                <th>Count</th>
+                <th>
+                    Project Title
+                </th>
+                <th>Project Manager</th>
+                <th> Strategic Direction</th>
+                <th>Health System Block</th>
+                <th>Implementing Country</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+            </tr>
+        </thead>
+        @{int counter=0;}
+        @foreach (var item in Model.ListopenProjectsByHsb(Model.healthSystemBlock.healthSystemBlockId).Distinct().OrderBy(p => p.projectShortTitle))
+        { 
+            <tr>
+                <td>@{counter += 1;}@counter</td>
                 <td>@item.projectShortTitle</td>
-                <td>
-                    <a href="mailto:@item.managerEmail" style="color: blue"> @item.Persons.FullName</a>
-                </td>
-                <td>
-                    <table>
-                        @foreach (var sd in Model.projectStrategicDirections(item.Id).OrderBy(s => s.strategicDirectionName))
-                        {
-                            <tr>
-                                <td>@sd.strategicDirectionName</td>
-                            </tr>
-                        }</table>
+                <td><a href="mailto:@item.managerEmail" style="color:blue"> @item.Persons.FullName</a></td>
+                <td><table>
+                    @foreach (var sd in Model.projectStrategicDirections(item.Id).OrderBy(s => s.strategicDirectionName))
+                    { 
+                    <tr><td>@sd.strategicDirectionName</td></tr>
+                    }</table>
                 </td>
                 <td>
                     <table>
                         @foreach (var hsb in Model.projectHealthsystemBlocks(item.Id).OrderBy(h => h.healthSystemBlockName))
-                        {
-                            <tr>
-                                <td>@hsb.healthSystemBlockName</td>
-                            </tr>
+                        { 
+                        <tr><td>@hsb.healthSystemBlockName</td></tr>
                         }
                     </table>
                 </td>
@@ -56,12 +49,12 @@
                     <table>
 
                         @foreach (var office in Model.projectImplementingOffices(item.Id).OrderBy(f => f.amrefOfficeName))
-                        {
-                            <tr>
-                                <td>@office.amrefOfficeName</td>
-                            </tr>
-                        }
-                    </table>
+                        { 
+                        <tr>
+                            <td>@office.amrefOfficeName</td>
+                        </tr>
+                        } 
+                   </table>
                 </td>
                 <td>@item.startDate.ToShortDateString()</td>
                 <td>@item.endDate.ToShortDateString()</td>
@@ -69,3 +62,4 @@
         }
     </table>
 </div>
+

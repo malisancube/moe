@@ -4,80 +4,72 @@
     Response.AddHeader("content-disposition", "attachment;filename=" + ViewBag.filename + ViewBag.fileExtension);
     Response.Cache.SetCacheability(HttpCacheability.NoCache);
     Response.ContentType = "application/" + ViewBag.contentType;
-    ViewBag.Title = "Open Projects in " + @Model.amrefOffice.amrefOfficeName + "in the" + @Model.financialYear.financialYearName + "Financial Year";
+    ViewBag.Title = "Open Projects in "+@Model.amrefOffice.amrefOfficeName + "in the"+ @Model.financialYear.financialYearName +"Financial Year";
 
-    var i = 0;
-    var classval = "";
+    int i = 0;
+    string classval = "";
 }
 <style>
-    table {
-        border: #ccc 1px solid;
-        color: #666;
-        font-size: small;
-        width: 100%;
-    }
+table {
+	color:#666;
+	font-size:small;
+	border:#ccc 1px solid;
+    width:100%;
+}
+table th {
+	border-top:1px solid #fafafa;
+	border-bottom:1px solid #e0e0e0;
 
-    table th {
-        background: #000000;
-        background: -webkit-gradient(linear, left top, left bottom, from(#ededed), to(#ebebeb));
-
-        background: -moz-linear-gradient(top, #ededed, #ebebeb);
-        border-bottom: 1px solid #e0e0e0;
-        border-top: 1px solid #fafafa;
-        color: #ffffff;
-    }
-
-    table tr { text-align: left; }
-
-    table td {
-        border-bottom: 1px solid #e0e0e0;
-        border-left: 1px solid #e0e0e0;
-        border-top: 1px solid #ffffff;
-    }
+	background: #000000;
+    color:#ffffff;
+	background: -webkit-gradient(linear, left top, left bottom, from(#ededed), to(#ebebeb));
+	background: -moz-linear-gradient(top,  #ededed,  #ebebeb);
+}
+table tr {
+	text-align:left;
+}
+table td {
+	border-top: 1px solid #ffffff;
+	border-bottom:1px solid #e0e0e0;
+	border-left: 1px solid #e0e0e0;
+}
 </style>
 
 <h2>Current Open Projects Download</h2>
-<div class="panel-body" style="font-size: small">
+<div class="panel-body" style="font-size:small">
     <table>
         <thead>
-        <tr>
-            <th>Count</th>
-            <th>
-                Project Title
-            </th>
-            <th>Project Manager</th>
-            <th> Strategic Direction</th>
-            <th>Health System Block</th>
-            <th>Implementing Country</th>
-            <th>Start Date</th>
-            <th>End Date</th>
-        </tr>
-        </thead>
-        @{ var counter = 0; }
-        @foreach (var item in Model.openProjects(Model.financialYear.fincancialYearId, Model.amrefOffice.amrefOfficeId).OrderBy(f => f.projectShortTitle))
-        {
             <tr>
-                <td>@{ counter += 1; }@counter</td>
+                <th>Count</th>
+                <th>
+                    Project Title
+                </th>
+                <th>Project Manager</th>
+                <th> Strategic Direction</th>
+                <th>Health System Block</th>
+                <th>Implementing Country</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+            </tr>
+        </thead>
+        @{int counter=0;}
+        @foreach (var item in Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).OrderBy(f=>f.projectShortTitle) )
+        { 
+            <tr>
+                <td>@{counter += 1;}@counter</td>
                 <td>@item.projectShortTitle</td>
-                <td>
-                    <a href="mailto:@item.managerEmail" style="color: blue"> @item.Persons.FullName</a>
-                </td>
-                <td>
-                    <table>
-                        @foreach (var sd in Model.projectStrategicDirections(item.Id).OrderBy(s => s.strategicDirectionName))
-                        {
-                            <tr>
-                                <td>@sd.strategicDirectionName</td>
-                            </tr>
-                        }</table>
+                <td><a href="mailto:@item.managerEmail" style="color:blue"> @item.Persons.FullName</a></td>
+                <td><table>
+                    @foreach (var sd in Model.projectStrategicDirections(item.Id).OrderBy(s => s.strategicDirectionName))
+                    { 
+                    <tr><td>@sd.strategicDirectionName</td></tr>
+                    }</table>
                 </td>
                 <td>
                     <table>
                         @foreach (var hsb in Model.projectHealthsystemBlocks(item.Id).OrderBy(h => h.healthSystemBlockName))
-                        {
-                            <tr>
-                                <td>@hsb.healthSystemBlockName</td>
-                            </tr>
+                        { 
+                        <tr><td>@hsb.healthSystemBlockName</td></tr>
                         }
                     </table>
                 </td>
@@ -85,12 +77,12 @@
                     <table>
 
                         @foreach (var office in Model.projectImplementingOffices(item.Id).OrderBy(f => f.amrefOfficeName))
-                        {
-                            <tr>
-                                <td>@office.amrefOfficeName</td>
-                            </tr>
-                        }
-                    </table>
+                        { 
+                        <tr>
+                            <td>@office.amrefOfficeName</td>
+                        </tr>
+                        } 
+                   </table>
                 </td>
                 <td>@item.startDate.ToShortDateString()</td>
                 <td>@item.endDate.ToShortDateString()</td>

@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Syusing System;
-    using System.ComponentModel.DataAnnotations;
-    using System.Linq;
-    using Aims.Models;Plan.Models
+using System.Web;
+using System.ComponentModel.DataAnnotations;
+using Aims.Models;
+
+namespace Aims.Areas.ModBusinessPlan.Models
 {
     public class BusinessPlanObjective
     {

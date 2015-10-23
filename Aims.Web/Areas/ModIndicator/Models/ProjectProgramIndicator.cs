@@ -1,8 +1,12 @@
-﻿namespace Aims.Areas.ModIndicator.Models
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.ComponentModel.DataAnnotations;
 
+
+namespace Aims.Areas.ModIndicator.Models
+{
     public class ProjectProgramIndicator
     {
         public Guid projectProgramIndicatorId { get; set; }

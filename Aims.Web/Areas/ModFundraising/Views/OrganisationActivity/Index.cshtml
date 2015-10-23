@@ -30,30 +30,29 @@
         <th></th>
     </tr>
 
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Organisations.organisationName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.personId)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.FriendsOfAmref.friendOfAmrefName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.activitySummary)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.dateOfActivity)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new {id = item.organisationActivityId}) |
-                @Html.ActionLink("Details", "Details", new {id = item.organisationActivityId}) |
-                @Html.ActionLink("Delete", "Delete", new {id = item.organisationActivityId})
-            </td>
-        </tr>
-    }
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Organisations.organisationName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.personId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.FriendsOfAmref.friendOfAmrefName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.activitySummary)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.dateOfActivity)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.organisationActivityId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.organisationActivityId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.organisationActivityId })
+        </td>
+    </tr>
+}
 
 </table>

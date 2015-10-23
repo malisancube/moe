@@ -30,30 +30,29 @@
         <th></th>
     </tr>
 
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Students.lastName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.CourseIntakes.Courses.courseName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.CourseIntakes.intakeName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.admissionNo)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.courseComplete)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new {id = item.studentCourseAdmissionId}) |
-                @Html.ActionLink("Details", "Details", new {id = item.studentCourseAdmissionId}) |
-                @Html.ActionLink("Delete", "Delete", new {id = item.studentCourseAdmissionId})
-            </td>
-        </tr>
-    }
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Students.lastName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CourseIntakes.Courses.courseName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CourseIntakes.intakeName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.admissionNo)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.courseComplete)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.studentCourseAdmissionId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.studentCourseAdmissionId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.studentCourseAdmissionId })
+        </td>
+    </tr>
+}
 
 </table>

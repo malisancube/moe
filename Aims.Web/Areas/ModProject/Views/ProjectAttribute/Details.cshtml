@@ -10,27 +10,27 @@
     <legend>ProjectAttribute</legend>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.Projects.projectShortTitle)
+         @Html.DisplayNameFor(model => model.Projects.projectShortTitle)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Projects.projectShortTitle)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.ProjectAttributeTypes.attributeName)
+         @Html.DisplayNameFor(model => model.ProjectAttributeTypes.attributeName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.ProjectAttributeTypes.attributeName)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.attributeValue)
+         @Html.DisplayNameFor(model => model.attributeValue)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.attributeValue)
     </div>
 </fieldset>
 <p>
-    @Html.ActionLink("Edit", "Edit", new {id = Model.projectAttributeId}) |
+    @Html.ActionLink("Edit", "Edit", new { id=Model.projectAttributeId }) |
     @Html.ActionLink("Back to List", "Index")
 </p>

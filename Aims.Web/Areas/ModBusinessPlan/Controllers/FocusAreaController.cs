@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
-    using ViewModel;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModBusinessPlan.Models;
+using Aims.Models;
+using Aims.ViewModel;
 
 namespace Aims.Areas.ModBusinessPlan.Controllers
 { 
@@ -82,11 +82,12 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
                 }
                 //if (!String.IsNullOrEmpty(faName))
                 //{
-                          ["WarningMessage"] = "The Strategic Di                D + "                
+                //    TempData["WarningMessage"] = "The Strategic Direction [" + activeSD + "] is Unavailable.";
                 //    return View("Create");
                 //}
                 else
-                                   focusarea.focusArea                
+                {
+                    focusarea.focusAreaId = Guid.NewGuid();
                    // focusarea.strategicDirectionId = focusarea.setSDId();
                     db.FocusAreas.Add(focusarea);
                     db.SaveChanges();
@@ -158,11 +159,13 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
                 }
                 //if (!String.IsNullOrEmpty(faName))
                 //{
-                //    TempData["WarningMess                ic Direction [" + activeSD + "] is Una                                     w("Edit");
+                //    TempData["WarningMessage"] = "The Strategic Direction [" + activeSD + "] is Unavailable.";
+                //    return View("Edit");
                 //}
                 else
                 {
-                   // fo                ectionId = focusarea.setSDId                     db.Entry(focusarea).State = EntityState.Modified;
+                   // focusarea.strategicDirectionId = focusarea.setSDId();
+                    db.Entry(focusarea).State = EntityState.Modified;
                     db.SaveChanges();
                     TempData["SuccessMessage"] = "Success!! Focus Area Updated Successfully";
                     return RedirectToAction("Index");

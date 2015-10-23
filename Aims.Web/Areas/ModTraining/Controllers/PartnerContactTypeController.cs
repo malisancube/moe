@@ -1,14 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Models
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
 
+namespace Aims.Areas.ModTraining.Models
+{ 
     public class PartnerContactTypeController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/PartnerContactType/
@@ -23,7 +27,7 @@
 
         public ViewResult Details(Guid id)
         {
-            var partnercontacttype = db.PartnerContactTypes.Find(id);
+            PartnerContactType partnercontacttype = db.PartnerContactTypes.Find(id);
             return View(partnercontacttype);
         }
 
@@ -33,7 +37,7 @@
         public ActionResult Create()
         {
             return View();
-        }
+        } 
 
         //
         // POST: /Training/PartnerContactType/Create
@@ -46,18 +50,18 @@
                 partnercontacttype.partnerContactTypeId = Guid.NewGuid();
                 db.PartnerContactTypes.Add(partnercontacttype);
                 db.SaveChanges();
-                return RedirectToAction("Index");
+                return RedirectToAction("Index");  
             }
 
             return View(partnercontacttype);
         }
-
+        
         //
         // GET: /Training/PartnerContactType/Edit/5
-
+ 
         public ActionResult Edit(Guid id)
         {
-            var partnercontacttype = db.PartnerContactTypes.Find(id);
+            PartnerContactType partnercontacttype = db.PartnerContactTypes.Find(id);
             return View(partnercontacttype);
         }
 
@@ -78,10 +82,10 @@
 
         //
         // GET: /Training/PartnerContactType/Delete/5
-
+ 
         public ActionResult Delete(Guid id)
         {
-            var partnercontacttype = db.PartnerContactTypes.Find(id);
+            PartnerContactType partnercontacttype = db.PartnerContactTypes.Find(id);
             return View(partnercontacttype);
         }
 
@@ -90,8 +94,8 @@
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {
-            var partnercontacttype = db.PartnerContactTypes.Find(id);
+        {            
+            PartnerContactType partnercontacttype = db.PartnerContactTypes.Find(id);
             db.PartnerContactTypes.Remove(partnercontacttype);
             db.SaveChanges();
             return RedirectToAction("Index");

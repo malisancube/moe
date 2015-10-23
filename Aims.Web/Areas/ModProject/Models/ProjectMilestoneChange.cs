@@ -1,8 +1,11 @@
-﻿namespace Aims.Areas.ModProject.Models
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.ComponentModel.DataAnnotations;
 
+namespace Aims.Areas.ModProject.Models
+{
     public class ProjectMilestoneChange
     {
         public Guid projectMilestoneChangeId { get; set; }

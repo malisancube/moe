@@ -6,58 +6,54 @@
 }
 
 
+
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong>ANNUAL TARGETS for @ViewBag.templateName</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
-        <table id="dataTable" class="display">
-            <thead>
-            <tr>
-                <th>
-                    Project Title
-                </th>
-
-                <th>
-                    Financial Year
-                </th>
-                <th>
-                    Target Closed
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach (var item in Model)
+  <div class="panel-heading"><strong>ANNUAL TARGETS for @ViewBag.templateName</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table id="dataTable" class="display">
+    <thead>
+    <tr>
+        <th>
+            Project Title
+        </th>
+        
+        <th>
+            Financial Year
+        </th>
+        <th>
+            Target Closed
+        </th>
+        <th></th>
+    </tr>
+        </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.ProjectIndicatorReportTemplate.Projects.projectLongTitle)
+        </td>
+       
+        <td>
+            @Html.DisplayFor(modelItem => item.FinancialYears.financialYearName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.targetClosed)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id = item.annualTargetId, projectIndicatorReportTemplateId = item.projectIndicatorReportTemplateId }, new { style="color:blue"}) |
+            @if(item.targetClosed==true)
             {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.ProjectIndicatorReportTemplate.Projects.projectLongTitle)
-                    </td>
-
-                    <td>
-                        @Html.DisplayFor(modelItem => item.FinancialYears.financialYearName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.targetClosed)
-                    </td>
-                    <td>
-                        @Html.ActionLink("Edit", "Edit", new {id = item.annualTargetId, item.projectIndicatorReportTemplateId}, new {style = "color:blue"}) |
-                        @if (item.targetClosed)
-                        {
-                            @Html.ActionLink("Open Target", "OpenTarget", new {item.annualTargetId, item.projectIndicatorReportTemplateId}, new {style = "color:blue"})
-                        }
-                        else
-                        {
-                            @Html.ActionLink("Close Target", "CloseTarget", new {item.annualTargetId, item.projectIndicatorReportTemplateId}, new {style = "color:blue"})
-                        }
-
-                        | @Html.ActionLink("Target Data", "", new {id = item.annualTargetId}, new {style = "color:blue"}) |
-                        @Html.ActionLink("Actual Data", "", new {id = item.annualTargetId}, new {style = "color:blue"})
-                    </td>
-                </tr>
+                 @Html.ActionLink("Open Target", "OpenTarget", new { annualTargetId=item.annualTargetId, projectIndicatorReportTemplateId = item.projectIndicatorReportTemplateId },new { style="color:blue"})
+            }else{
+                 @Html.ActionLink("Close Target", "CloseTarget", new { annualTargetId=item.annualTargetId, projectIndicatorReportTemplateId = item.projectIndicatorReportTemplateId },new { style="color:blue"})
             }
-            </tbody>
-        </table>
+           
+            | @Html.ActionLink("Target Data", "", new { id=item.annualTargetId },new { style="color:blue"}) |
+            @Html.ActionLink("Actual Data", "", new { id=item.annualTargetId },new { style="color:blue"})
+        </td>
+    </tr>
+}
+</tbody>
+</table>
+      </div>
     </div>
-</div>

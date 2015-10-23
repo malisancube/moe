@@ -2,12 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-usinusing System;
-    using System.Collections.Generic;
-    using System.ComponentModel.DataAnnotations;
-    using System.Linq;
-    using Aims.Models;
-    using ProjectReportTool;
+using System.ComponentModel.DataAnnotations;
+using Aims.Areas.ModMonitoring.Models.ProjectReportTool;
+using Aims.Models;
+
+namespace Aims.Areas.ModMonitoring.Models.IndicatorReports
 {
     public class IndicatorReportTemplate
     {

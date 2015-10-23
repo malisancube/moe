@@ -1,7 +1,10 @@
-﻿namespace Aims.Areas.ModReport.Models
-{
-    using System;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
 
+namespace Aims.Areas.ModReport.Models
+{
     public class CurrencyAmount
     {
         public String currencyType;

@@ -1,8 +1,11 @@
-﻿namespace Aims.Areas.ModTraining.Models
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Web;
 
+namespace Aims.Areas.ModTraining.Models
+{
     public class CourseSubExam
     {
         [Key]
@@ -17,5 +20,6 @@
         public String subExamName { get; set; }
 
         public virtual CourseExam CourseExams { get; set; }
+        
     }
 }

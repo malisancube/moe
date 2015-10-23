@@ -1,10 +1,14 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using ViewModels;
+﻿using Aims.Areas.ModTraining.ViewModels;
+using Aims.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
 
+namespace Aims.Areas.ModTraining.Controllers
+{
     public class ExamDetailController : Controller
     {
         //
@@ -13,10 +17,10 @@
 
         public ActionResult Index(Guid examId)
         {
-            var ed = new ExamDetail();
+            ExamDetail ed = new ExamDetail();
             ed.courseExams = ed.getCourseExams(examId);
             ed.exam = ed.getExam(examId);
-            ed.examSeries = ed.getExamSeries(examId);
+            ed.examSeries=ed.getExamSeries(examId) ;
             return View(ed);
         }
 
@@ -59,7 +63,7 @@
 
         public ActionResult Edit(Guid examId)
         {
-            var ed = new ExamDetail();
+            ExamDetail ed = new ExamDetail();
             ed.courseExams = ed.getCourseExams(examId);
             ed.exam = ed.getExam(examId);
             ed.examSeries = ed.getExamSeries(examId);

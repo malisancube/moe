@@ -1,9 +1,10 @@
 ﻿using Aims.Models;
 using System;
 using System.Collections.Generic;
-using Sysusing System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;.ModProposal.Models;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModProposal.Models;
 
 
 namespace Aims.Areas.ModProposal.Controllers

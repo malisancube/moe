@@ -6,63 +6,60 @@
 }
 
 <p>
-    @Html.ActionLink("Create New", "Create", null, new {hideFocus = "hideFocus", style = "color:blue"})
+    @Html.ActionLink("Create New", "Create", null, new { hideFocus="hideFocus",style="color:blue"})
 </p>
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong> EXAM SERIES</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
-        @if (TempData["SuccessMessage"] != null)
-        {
-            <div class="alert alert-danger alert-dismissable">
-                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <strong>@TempData["SuccessMessage"]</strong>
-            </div>
-        }
-        <table id="dataTable" class="display">
-            <thead>
-            <tr>
-                <th>
-                    Course Exam
-                </th>
-                <th>
-                    Series Name
-                </th>
-                <th>
-                    Start Date
-                </th>
-                <th>
-                    End Date
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Exams.examName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.seriesName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.startDate)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.endDate)
-                    </td>
-                    <td>
-                        @Html.ActionLink("Edit", "Edit", new {id = item.examSeriesId}, new {style = "color:blue"}) |
-                        @Html.ActionLink("Delete", "Delete", new {id = item.examSeriesId}, new {style = "color:blue"})
-                    </td>
-                </tr>
-            }
-            </tbody>
-
-        </table>
-    </div>
+  <div class="panel-heading"><strong> EXAM SERIES</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["SuccessMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["SuccessMessage"]</strong>
 </div>
+       }
+<table id="dataTable" class="display">
+    <thead>
+    <tr>
+        <th>
+            Course Exam
+        </th>
+        <th>
+            Series Name
+        </th>
+        <th>
+            Start Date
+        </th>
+        <th>
+            End Date
+        </th>
+        <th></th>
+    </tr>
+        </thead>
+    <tbody>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Exams.examName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.seriesName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.startDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.endDate)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id = item.examSeriesId }, new { style="color:blue"}) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.examSeriesId }, new { style="color:blue"})
+        </td>
+    </tr>
+}
+        </tbody>
+
+</table>
+</div>
+    </div>

@@ -4,161 +4,162 @@
 <head>
     <title>@ViewBag.Title</title>
     @{
-
-        Layout = "~/Views/Shared/_Layout.cshtml";
+    
+    Layout = "~/Views/Shared/_Layout.cshtml";
     }
-    <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_page.css" type="text/css" rel="Stylesheet"/>
-    <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table.css" type="text/css" rel="Stylesheet"/>
-    <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table_jui.css" type="text/css" rel="Stylesheet"/>
-    <script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.js"></script>
-    <script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.dataTables.js"></script>
+   <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_page.css" type="text/css" rel="Stylesheet" />
+<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table.css" type="text/css" rel="Stylesheet" />
+<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table_jui.css" type="text/css" rel="Stylesheet" />
+<script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.js"></script>
+<script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.dataTables.js"></script>
+    
+    
+        <script src="~/Scripts/jquery-1.8.3.js"></script>
+<script src="~/Scripts/jquery-ui-1.9.2.custom.min.js"></script>
+
+<link href="~/Content/ui-lightness/jquery-ui-1.9.2.custom.min.css" rel="stylesheet" />
 
 
-    <script src="~/Scripts/jquery-1.8.3.js"></script>
-    <script src="~/Scripts/jquery-ui-1.9.2.custom.min.js"></script>
 
-    <link href="~/Content/ui-lightness/jquery-ui-1.9.2.custom.min.css" rel="stylesheet"/>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#dataTable').dataTable({
+            "bJQueryUI": true,
+            "sPaginationType": "full_numbers"
 
-
-    <script type="text/javascript">
-        $(document).ready(function() {
-            $('#dataTable').dataTable({
-                "bJQueryUI": true,
-                "sPaginationType": "full_numbers"
-
-            });
-            var id = 0;
-            $('#dataTable thead tr').prepend('<th>#</th>');
-            $('#dataTable tbody tr').each(function() {
-                id += 1;
-                $(this).prepend('<td style="width:2%">' + id + '</td>');
-            });
         });
+        var id = 0;
+        $('#dataTable thead tr').prepend('<th>#</th>');
+        $('#dataTable tbody tr').each(function () {
+            id += 1;
+            $(this).prepend('<td style="width:2%">' + id + '</td>');
+        });
+    });
     </script>
     <script type="text/javascript">
-        $(document).ready(function() {
+        $(document).ready(function () {
 
             var i0 = 0;
             $('#table0 thead tr').prepend('<th>#</th>');
-            $('#table0 tbody tr').each(function() {
+            $('#table0 tbody tr').each(function () {
                 i0 += 1;
-                if ($(this).hasClass('numbering')) {
+                if($(this).hasClass('numbering')){
                     $(this).prepend('<td style="width:2%">' + i0 + '</td>');
                 }
-
+               
             });
             var i1 = 0;
             $('#table1 thead tr').prepend('<th>#</th>');
-            $('#table1 tbody tr').each(function() {
+            $('#table1 tbody tr').each(function () {
                 i1 += 1;
                 $(this).prepend('<td style="width:2%">' + i1 + '</td>');
             });
             var i2 = 0;
             $('#table2 thead tr').prepend('<th>#</th>');
-            $('#table2 tbody tr').each(function() {
+            $('#table2 tbody tr').each(function () {
                 i2 += 1;
                 $(this).prepend('<td style="width:2%">' + i2 + '</td>');
             });
             var i3 = 0;
             $('#table3 thead tr').prepend('<th>#</th>');
-            $('#table3 tbody tr').each(function() {
+            $('#table3 tbody tr').each(function () {
                 i3 += 1;
                 $(this).prepend('<td style="width:2%">' + i3 + '</td>');
             });
             var i4 = 0;
             $('#table4 thead tr').prepend('<th>#</th>');
-            $('#table4 tbody tr').each(function() {
+            $('#table4 tbody tr').each(function () {
                 i4 += 1;
                 $(this).prepend('<td style="width:2%">' + i4 + '</td>');
             });
             var i5 = 0;
             $('#table5 thead tr').prepend('<th>#</th>');
-            $('#table5 tbody tr').each(function() {
+            $('#table5 tbody tr').each(function () {
                 i5 += 1;
                 $(this).prepend('<td style="width:2%">' + i5 + '</td>');
             });
             var i6 = 0;
             $('#table6 thead tr').prepend('<th>#</th>');
-            $('#table6 tbody tr').each(function() {
+            $('#table6 tbody tr').each(function () {
                 i6 += 1;
                 $(this).prepend('<td style="width:2%">' + i6 + '</td>');
             });
             var i7 = 0;
             $('#table7 thead tr').prepend('<th>#</th>');
-            $('#table7 tbody tr').each(function() {
+            $('#table7 tbody tr').each(function () {
                 i7 += 1;
                 $(this).prepend('<td style="width:2%">' + i7 + '</td>');
             });
             var i8 = 0;
             $('#table8 thead tr').prepend('<th>#</th>');
-            $('#table8 tbody tr').each(function() {
+            $('#table8 tbody tr').each(function () {
                 i8 += 1;
                 $(this).prepend('<td style="width:2%">' + i8 + '</td>');
             });
             var i9 = 0;
             $('#table9 thead tr').prepend('<th>#</th>');
-            $('#table9 tbody tr').each(function() {
+            $('#table9 tbody tr').each(function () {
                 i9 += 1;
                 $(this).prepend('<td style="width:2%">' + i9 + '</td>');
             });
             var i10 = 0;
             $('#table10 thead tr').prepend('<th>#</th>');
-            $('#table10 tbody tr').each(function() {
+            $('#table10 tbody tr').each(function () {
                 i10 += 1;
                 $(this).prepend('<td style="width:2%">' + i10 + '</td>');
             });
             var i11 = 0;
             $('#table11 thead tr').prepend('<th>#</th>');
-            $('#table11 tbody tr').each(function() {
+            $('#table11 tbody tr').each(function () {
                 i11 += 1;
                 $(this).prepend('<td style="width:2%">' + i11 + '</td>');
             });
             var i12 = 0;
             $('#table12 thead tr').prepend('<th>#</th>');
-            $('#table12 tbody tr').each(function() {
+            $('#table12 tbody tr').each(function () {
                 i12 += 1;
                 $(this).prepend('<td style="width:2%">' + i12 + '</td>');
             });
             var i13 = 0;
             $('#table13 thead tr').prepend('<th>#</th>');
-            $('#table13 tbody tr').each(function() {
+            $('#table13 tbody tr').each(function () {
                 i13 += 1;
                 $(this).prepend('<td style="width:2%">' + i13 + '</td>');
             });
             var i14 = 0;
             $('#table14 thead tr').prepend('<th>#</th>');
-            $('#table14 tbody tr').each(function() {
+            $('#table14 tbody tr').each(function () {
                 i14 += 1;
                 $(this).prepend('<td style="width:2%">' + i14 + '</td>');
             });
             var i15 = 0;
             $('#table15 thead tr').prepend('<th>#</th>');
-            $('#table15 tbody tr').each(function() {
+            $('#table15 tbody tr').each(function () {
                 i15 += 1;
                 $(this).prepend('<td style="width:2%">' + i15 + '</td>');
             });
             var i16 = 0;
             $('#table16 thead tr').prepend('<th>#</th>');
-            $('#table16 tbody tr').each(function() {
+            $('#table16 tbody tr').each(function () {
                 i16 += 1;
                 $(this).prepend('<td style="width:2%">' + i16 + '</td>');
             });
 
         })
     </script>
-
+    
 </head>
 <body>
-<div>
+    <div>
 
-
-    @section moduleItem{@Html.ActionLink("Business Plan Main Page", "../Home/Index") |@Html.ActionLink("Business Plan List", "../BusinessPlan/Index") |@Html.ActionLink("Business Plan Status", "../BusinessPlanStatus/Index") @*|@Html.ActionLink("Business Plan Strategic Directions ", "../PopBusinessPlanStrategicDirection/Index") |@Html.ActionLink("Business Plan Focus Areas", "../PopBusinessPlanFocusArea/Index")|@Html.ActionLink("Business Plan Objectives", "../PopBusinessPlanObjective/Index")*@
+      
+@section  moduleItem{@Html.ActionLink("Business Plan Main Page", "../Home/Index") |@Html.ActionLink("Business Plan List", "../BusinessPlan/Index") |@Html.ActionLink("Business Plan Status", "../BusinessPlanStatus/Index") @*|@Html.ActionLink("Business Plan Strategic Directions ", "../PopBusinessPlanStrategicDirection/Index") |@Html.ActionLink("Business Plan Focus Areas", "../PopBusinessPlanFocusArea/Index")|@Html.ActionLink("Business Plan Objectives", "../PopBusinessPlanObjective/Index")*@
     }
-    @RenderBody()
-
-
-
-
-</div>
+        @RenderBody()
+                 
+           
+             
+     
+    </div>
 </body>
 </html>

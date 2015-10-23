@@ -6,42 +6,39 @@
 }
 
 <p>
-    @Html.ActionLink("Create New", "Create", null, new {style = "color:blue", hideFocus = "hideFocus"})
+    @Html.ActionLink("Create New", "Create", null, new { style="color:blue",hideFocus="hideFocus"})
 </p>
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong>PARTNERS</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
-        <table id="dataTable" class="display">
-            <thead>
-            <tr>
-                <th>
-
-                    Partner Name
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>
-
-                        @Html.ActionLink(item.partnerName, "../PartnerDetail/Index", new {item.partnerId}, new {style = "color:blue"})
-                    </td>
-                    <td>
-
-                        @Html.ActionLink("Edit Partner Name", "Edit", new {id = item.partnerId}, new {style = "color:blue"}) |
-                        @Html.ActionLink("Partner Profile", "../PartnerDetail/Index", new {item.partnerId}, new {style = "color:blue"}) |
-
-
-                        @Html.ActionLink("Delete Partner", "Delete", new {id = item.partnerId}, new {style = "color:blue"})
-                    </td>
-                </tr>
-            }
-            </tbody>
-        </table>
-    </div>
+  <div class="panel-heading"><strong>PARTNERS</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table id="dataTable" class="display">
+    <thead>
+    <tr>
+        <th>
+            
+            Partner Name
+        </th>
+        <th></th>
+    </tr>
+</thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            
+             @Html.ActionLink(item.partnerName, "../PartnerDetail/Index", new { partnerId=item.partnerId },new { style="color:blue"})
+        </td>
+        <td>
+          
+            @Html.ActionLink("Edit Partner Name", "Edit", new { id = item.partnerId }, new { style="color:blue"}) |
+            @Html.ActionLink("Partner Profile", "../PartnerDetail/Index", new { partnerId=item.partnerId },new { style="color:blue"}) |
+            
+            
+            @Html.ActionLink("Delete Partner", "Delete", new { id=item.partnerId },new { style="color:blue"})
+        </td>
+    </tr>
+}
+</tbody>
+</table>
 </div>
+    </div>

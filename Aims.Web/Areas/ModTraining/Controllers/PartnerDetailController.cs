@@ -1,22 +1,24 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
-    using ViewModels;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.ViewModels;
+using Aims.Models;
+using Aims.Areas.ModTraining.Models;
 
+
+namespace Aims.Areas.ModTraining.Controllers
+{
     public class PartnerDetailController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
         //
         // GET: /Training/PartnerDetail/
 
         public ActionResult Index(Guid partnerId)
         {
-            var pd = new PartnerDetail();
+            PartnerDetail pd = new PartnerDetail();
             pd.partner = pd.getPartnerById(partnerId);
             pd.partnerAttributes = pd.getPartnerAttributeById(partnerId);
             pd.partnerContacts = pd.getPartnerContactById(partnerId);
@@ -39,7 +41,7 @@
         public ActionResult Create()
         {
             return View();
-        }
+        } 
 
         //
         // POST: /Training/PartnerDetail/Create
@@ -58,30 +60,28 @@
                 return View();
             }
         }
-
+        
         //
         // GET: /Training/PartnerDetail/Edit/5
-
+ 
         public ActionResult Edit(Guid partnerId)
         {
-            var pd = new PartnerDetail();
+            PartnerDetail pd = new PartnerDetail();
             pd.partner = pd.getPartnerById(partnerId);
             pd.partnerAttributes = pd.getPartnerAttributeById(partnerId);
             pd.partnerContacts = pd.getPartnerContactById(partnerId);
             pd.partnerAttributeType = pd.getPartnerAttributeType();
             pd.partnerApportionments = pd.getPartnerApportionmentById(partnerId);
             pd.coursePartnerApportionment = pd.getCourseIntakePartnerApportionmentById(partnerId);
-            ViewBag.contactTypeId = new SelectList(db.ContactTypes.OrderBy(c => c.contactTypeName), "contactTypeId",
-                "contactTypeName");
-            ViewBag.partnerAttributeTypeId = new SelectList(db.PartnerAttributeTypes.OrderBy(p => p.attributeName),
-                "partnerAttributeTypeId", "attributeName");
-            var partnerCourseList =
-                db.CoursePartners.Where(c => c.partnerId == partnerId).Select(c => c.Courses).ToList();
-            var courseIntakeList = new List<CourseIntake>();
+            ViewBag.contactTypeId = new SelectList(db.ContactTypes.OrderBy(c=>c.contactTypeName), "contactTypeId", "contactTypeName");
+            ViewBag.partnerAttributeTypeId = new SelectList(db.PartnerAttributeTypes.OrderBy(p => p.attributeName), "partnerAttributeTypeId", "attributeName");
+            List<Course> partnerCourseList = db.CoursePartners.Where(c => c.partnerId == partnerId).Select(c=>c.Courses).ToList();
+            List<CourseIntake> courseIntakeList = new List<CourseIntake>();
             foreach (var intake in partnerCourseList)
             {
-                var ci = db.CourseIntakes.Where(c => c.courseId == intake.courseId && c.closed == false).ToList();
+                List<CourseIntake> ci = db.CourseIntakes.Where(c => c.courseId == intake.courseId && c.closed==false).ToList();
                 courseIntakeList.AddRange(ci);
+                
             }
             ViewBag.courseIntakeId = new SelectList(courseIntakeList, "courseIntakeId", "courseIntakeName");
             return View(pd);
@@ -96,7 +96,7 @@
             try
             {
                 // TODO: Add update logic here
-
+ 
                 return RedirectToAction("Index");
             }
             catch
@@ -107,7 +107,7 @@
 
         //
         // GET: /Training/PartnerDetail/Delete/5
-
+ 
         public ActionResult Delete(int id)
         {
             return View();
@@ -122,7 +122,7 @@
             try
             {
                 // TODO: Add delete logic here
-
+ 
                 return RedirectToAction("Index");
             }
             catch

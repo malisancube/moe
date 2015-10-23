@@ -1,9 +1,12 @@
-﻿namespace Aims.Areas.ModMonitoring.Models
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
-    using System.ComponentModel.DataAnnotations.Schema;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
+namespace Aims.Areas.ModMonitoring.Models
+{
     public class ResultsFrameworkShortTermOutcome
     {
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
@@ -17,6 +20,6 @@
         [Required(ErrorMessage = "Short term outcome is a mandatory field")]
         public String shortTermOutcome { get; set; }
 
-        public virtual ResultFrameworkIntermediateOutcome ResultsFrameworkIntermediateOutcomes { get; set; }
+        public virtual ResultFrameworkIntermediateOutcome   ResultsFrameworkIntermediateOutcomes { get; set; }
     }
 }

@@ -4,22 +4,22 @@
 <head>
     <title>@ViewBag.Title</title>
     @{
-
-        Layout = "~/Views/Shared/_Layout.cshtml";
+    
+    Layout = "~/Views/Shared/_Layout.cshtml";
     }
 </head>
 <body>
-<div>
+    <div>
 
+      
+@section  moduleItem{@Html.ActionLink("Main Indicator Page", "../Home/Index") 
+            }
 
-    @section moduleItem{@Html.ActionLink("Main Indicator Page", "../Home/Index")
-    }
+        @section moduleMenu{
+            @Html.ActionLink("Agencies", "../Agency/Index")|@Html.ActionLink("Indicators", "../Indicator/Index")
+            }
 
-    @section moduleMenu{
-        @Html.ActionLink("Agencies", "../Agency/Index")|@Html.ActionLink("Indicators", "../Indicator/Index")
-    }
-
-    @RenderBody()
-</div>
+        @RenderBody()
+    </div>
 </body>
 </html>

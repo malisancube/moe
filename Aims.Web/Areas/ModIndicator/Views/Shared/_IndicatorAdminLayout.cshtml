@@ -4,20 +4,20 @@
 <head>
     <title>@ViewBag.Title</title>
     @{
-
-        Layout = "~/Views/Shared/_Layout.cshtml";
+    
+    Layout = "~/Views/Shared/_Layout.cshtml";
     }
 </head>
 <body>
-<div>
+    <div>
 
-
-    @section moduleItem{@Html.ActionLink("Administration", "../../AdminMod/Home/Index") |@Html.ActionLink("Strategic Direction Indicators", "../IndicatorStrategicDirection/Index") |@Html.ActionLink("Indicator Status", "../IndicatorStatus/Index")||@Html.ActionLink("Clear Duplicate Indicators", "../Indicator/removeDuplicateIndicators")@Html.ActionLink("Indicator Type", "../IndicatorType/Index")|@Html.ActionLink("Health System Block Indicators", "../IndicatorHealthSystemBlock/Index") |@Html.ActionLink("Agency Status", "../AgencyStatus/Index") |@Html.ActionLink("Agency Category Type", "../AgencyCategoryType/Index") |
+      
+@section  moduleItem{@Html.ActionLink("Administration", "../../AdminMod/Home/Index") |@Html.ActionLink("Strategic Direction Indicators", "../IndicatorStrategicDirection/Index") |@Html.ActionLink("Indicator Status", "../IndicatorStatus/Index")||@Html.ActionLink("Clear Duplicate Indicators", "../Indicator/removeDuplicateIndicators")@Html.ActionLink("Indicator Type", "../IndicatorType/Index")|@Html.ActionLink("Health System Block Indicators", "../IndicatorHealthSystemBlock/Index") |@Html.ActionLink("Agency Status", "../AgencyStatus/Index") |@Html.ActionLink("Agency Category Type", "../AgencyCategoryType/Index") |
     }
 
+       
 
-
-    @RenderBody()
-</div>
+        @RenderBody()
+    </div>
 </body>
 </html>

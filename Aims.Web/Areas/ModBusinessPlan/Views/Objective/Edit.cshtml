@@ -6,30 +6,33 @@
 }
 
 
+
 <script src="@Url.Content("~/Scripts/jquery.validate.min.js")" type="text/javascript"></script>
 <script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")" type="text/javascript"></script>
 <script src="@Url.Content("~/Scripts/jquery-1.8.3.min.js")" type="text/javascript"></script>
 <script src="@Url.Content("~/Scripts/jquery-ui-1.9.2.custom.min.js")" type="text/javascript"></script>
 <script type="text/javascript">
-    $(document).ready(function() {
-
+    $(document).ready(function () {
+        
         $("#focusAreaId").autocomplete({
-            source: function(request, response) {
+            source: function (request, response) {
                 $.ajax({
                     url: "../Objective/LoadFocusAreas",
                     type: "POST",
                     dataType: "json",
                     data: { term: request.term },
-                    success: function(data) {
-                        response($.map(data, function(item) {
+                    success: function (data) {
+                        response($.map(data, function (item) {
                             return { label: item.faName, value: item.faName };
-                        }));
+                        }))
+
                     }
-                });
+                })
             },
             minLength: 3
 
         });
+
 
 
     })
@@ -37,82 +40,82 @@
 @if (TempData["UnAuthorised"] != null)
 {
     <div class="alert alert-danger alert-dismissable">
-        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-        <strong>@TempData["UnAuthorised"]</strong>
-    </div>
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
 }
 else
 {
     <div class="panel panel-default">
-        <div class="panel-heading">
-            <strong> EDIT OBJECTIVE</strong>
-        </div>
-        <div class="panel-body" style="font-size: small">
-            @if (TempData["FailMessage"] != null)
-            {
-                <div class="alert alert-danger alert-dismissable">
-                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                    <strong>@TempData["FailMessage"]</strong>
-                </div>
-            }
-            @if (TempData["WarningMessage"] != null)
-            {
-                <div class="alert alert-warning alert-dismissable">
-                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                    <strong>@TempData["WarningMessage"]</strong>
-                </div>
-            }
-            @using (Html.BeginForm())
-            {
-                @Html.ValidationSummary(true)
-                <table style="width: 100%">
-                    <tr>
-                        <td style="width: 15%">
-                            <b>Focus Area</b>
-                        </td>
-                        <td style="width: 85%">
-                            @Html.HiddenFor(model => model.objectiveId)
-                            <input type="text" class="form-control" style="width: 100%" name="FocusAreaName" id="focusAreaId" placeholder="Focus Area" required="required" value="@Html.DisplayFor(model => model.objectiveName)"/>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="width: 15%">
-                            <b>Objective Code</b>
-                        </td>
-                        <td style="width: 85%">
-                            <input type="text" class="form-control" style="width: 100%" name="objectiveCode" placeholder="Objective Code" required="required" value="@Html.DisplayFor(model => model.objectiveCode)"/>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="width: 15%">
-                            <b>Objective Name</b>
-                        </td>
-                        <td style="width: 85%">
-                            <input type="text" class="form-control" style="width: 100%" name="objectiveName" placeholder="Objective Name" required="required" value="@Html.DisplayFor(model => model.objectiveName)"/>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="width: 15%">
-                            <b>Objective Status</b>
-                        </td>
-                        <td style="width: 85%">
-                            @Html.EditorFor(model => model.objectiveStatus) Check is Objective is in active
-                            @Html.ValidationMessageFor(model => model.objectiveStatus)
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="width: 15%">
+  <div class="panel-heading"><strong> EDIT OBJECTIVE</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["FailMessage"] != null)
+       {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+       }
+      @if (TempData["WarningMessage"] != null)
+      {
+          <div class="alert alert-warning alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["WarningMessage"]</strong>
+</div>
+      }
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true)
+    <table style="width:100%">
+        <tr>
+            <td style="width:15%">
+                <b>Focus Area</b>
+            </td>
+            <td style="width:85%">
+                @Html.HiddenFor(model => model.objectiveId)
+                <input type="text" class="form-control" style="width:100%" name="FocusAreaName" id="focusAreaId" placeholder="Focus Area" required="required" value="@Html.DisplayFor(model => model.objectiveName)"/>
+            </td>
+        </tr>
+        <tr>
+            <td style="width:15%">
+                <b>Objective Code</b>
+            </td>
+            <td style="width:85%">
+                <input type="text" class="form-control" style="width:100%" name="objectiveCode" placeholder="Objective Code" required="required" value="@Html.DisplayFor(model => model.objectiveCode)"/>
+            </td>
+        </tr>
+        <tr>
+            <td style="width:15%">
+                <b>Objective Name</b>
+            </td>
+            <td style="width:85%">
+                <input type="text" class="form-control" style="width:100%" name="objectiveName" placeholder="Objective Name" required="required" value="@Html.DisplayFor(model => model.objectiveName)"/>
+            </td>
+        </tr>
+        <tr>
+            <td style="width:15%">
+                <b>Objective Status</b>
+            </td>
+            <td style="width:85%">
+               @Html.EditorFor(model => model.objectiveStatus) Check is Objective is in active
+            @Html.ValidationMessageFor(model => model.objectiveStatus)
+            </td>
+        </tr>
+        <tr>
+            <td style="width:15%">
+                
+            </td>
+            <td style="width:85%">
+               <button type="submit" class="btn btn-default">Save Details</button>
+            </td>
+        </tr>
+    </table>
+    
+}
+      </div>
+    </div>
+<div>
+    @Html.ActionLink("Back to List", "Index", "", new { style = "color:blue" })
+</div>
 
-                        </td>
-                        <td style="width: 85%">
-                            <button type="submit" class="btn btn-default">Save Details</button>
-                        </td>
-                    </tr>
-                </table>
-            }
-        </div>
-    </div>
-    <div>
-        @Html.ActionLink("Back to List", "Index", "", new {style = "color:blue"})
-    </div>
 }

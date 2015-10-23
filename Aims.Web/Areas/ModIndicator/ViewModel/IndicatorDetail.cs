@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Syusing System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Aims.Models;
-    using Models;reas.ModBusinessPlan.Models;
+using System.Web;
+using Aims.Areas.ModIndicator.Models;
+using Aims.Models;
+using Aims.Areas.ModProject.Models;
+using Aims.Areas.ModBusinessPlan.Models;
 namespace Aims.Areas.ModIndicator.ViewModel
 {
     public class IndicatorDetail

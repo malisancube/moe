@@ -27,27 +27,26 @@
         <th></th>
     </tr>
 
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Courses.courseName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.intakeName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.startDate)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.endDate)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new {id = item.intakeId}) |
-                @Html.ActionLink("Details", "Details", new {id = item.intakeId}) |
-                @Html.ActionLink("Delete", "Delete", new {id = item.intakeId})
-            </td>
-        </tr>
-    }
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Courses.courseName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.intakeName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.startDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.endDate)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.intakeId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.intakeId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.intakeId })
+        </td>
+    </tr>
+}
 
 </table>

@@ -1,15 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
 
+namespace Aims.Areas.ModTraining.Controllers
+{ 
     public class TutorAttributeTypeController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
 
         //
         // GET: /Training/TutorAttributeType/
@@ -24,7 +27,7 @@
 
         public ViewResult Details(Guid id)
         {
-            var tutorattributetype = db.TutorAttributeTypes.Find(id);
+            TutorAttributeType tutorattributetype = db.TutorAttributeTypes.Find(id);
             return View(tutorattributetype);
         }
 
@@ -34,7 +37,7 @@
         public ActionResult Create()
         {
             return View();
-        }
+        } 
 
         //
         // POST: /Training/TutorAttributeType/Create
@@ -47,18 +50,18 @@
                 tutorattributetype.tutorAttributeTypeId = Guid.NewGuid();
                 db.TutorAttributeTypes.Add(tutorattributetype);
                 db.SaveChanges();
-                return RedirectToAction("Index");
+                return RedirectToAction("Index");  
             }
 
             return View(tutorattributetype);
         }
-
+        
         //
         // GET: /Training/TutorAttributeType/Edit/5
-
+ 
         public ActionResult Edit(Guid id)
         {
-            var tutorattributetype = db.TutorAttributeTypes.Find(id);
+            TutorAttributeType tutorattributetype = db.TutorAttributeTypes.Find(id);
             return View(tutorattributetype);
         }
 
@@ -79,10 +82,10 @@
 
         //
         // GET: /Training/TutorAttributeType/Delete/5
-
+ 
         public ActionResult Delete(Guid id)
         {
-            var tutorattributetype = db.TutorAttributeTypes.Find(id);
+            TutorAttributeType tutorattributetype = db.TutorAttributeTypes.Find(id);
             return View(tutorattributetype);
         }
 
@@ -91,8 +94,8 @@
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {
-            var tutorattributetype = db.TutorAttributeTypes.Find(id);
+        {            
+            TutorAttributeType tutorattributetype = db.TutorAttributeTypes.Find(id);
             db.TutorAttributeTypes.Remove(tutorattributetype);
             db.SaveChanges();
             return RedirectToAction("Index");

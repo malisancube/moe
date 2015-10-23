@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Susing System;
-    using System.ComponentModel.DataAnnotations;
-    using System.ComponentModel.DataAnnotations.Schema;
-    using ModLocation.Models;namespace Aims.Areas.ModAmrefOffice.Models
+using System.Web;
+using Aims.Areas.ModLocation.Models;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Aims.Areas.ModAmrefOffice.Models
 {
     public class AmrefOffice
     {

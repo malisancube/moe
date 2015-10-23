@@ -1,18 +1,20 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Collections.Generic;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Reflection;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
+using System.Reflection;
 
+namespace Aims.Areas.ModTraining.Controllers
+{ 
     public class CourseUnitIntakeController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
-        private readonly ActivityLog al = new ActivityLog();
+        private AimsDataContext db = new AimsDataContext();
+        private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/CourseUnitIntake/
 
@@ -26,7 +28,7 @@
 
         public ViewResult Details(Guid id)
         {
-            var courseunitintake = db.CourseUnitIntakes.Find(id);
+            CourseUnitIntake courseunitintake = db.CourseUnitIntakes.Find(id);
             return View(courseunitintake);
         }
 
@@ -39,7 +41,7 @@
             ViewBag.intakeId = db.CourseIntakes.ToList();
             ViewBag.courseUnitId = db.CourseUnits.ToList();
             return View();
-        }
+        } 
 
         //
         // POST: /Training/CourseUnitIntake/Create
@@ -52,16 +54,15 @@
                 courseunitintake.courseUnitIntakeId = Guid.NewGuid();
                 db.CourseUnitIntakes.Add(courseunitintake);
                 db.SaveChanges();
-                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
-                    courseunitintake.courseUnitIntakeId);
-                return RedirectToAction("Edit", "CourseDetail", new {courseId});
+                al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), courseunitintake.courseUnitIntakeId);
+                return RedirectToAction("Edit", "CourseDetail", new { courseId = courseId });
             }
 
             return View(courseunitintake);
         }
-
         public ActionResult CreateCourse()
         {
+            
             return View();
         }
 
@@ -76,18 +77,18 @@
                 courseunitintake.courseUnitIntakeId = Guid.NewGuid();
                 db.CourseUnitIntakes.Add(courseunitintake);
                 db.SaveChanges();
-                return RedirectToAction("Edit", "CourseDetail", new {courseunitintake.CourseIntakes.courseId});
+                return RedirectToAction("Edit", "CourseDetail", new { courseId=courseunitintake.CourseIntakes.courseId});
             }
 
             return View(courseunitintake);
         }
-
+        
         //
         // GET: /Training/CourseUnitIntake/Edit/5
-
+ 
         public ActionResult Edit(Guid id)
         {
-            var courseunitintake = db.CourseUnitIntakes.Find(id);
+            CourseUnitIntake courseunitintake = db.CourseUnitIntakes.Find(id);
             return View(courseunitintake);
         }
 
@@ -101,16 +102,16 @@
             {
                 db.Entry(courseunitintake).State = EntityState.Modified;
                 db.SaveChanges();
-                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
-                    courseunitintake.courseUnitIntakeId);
-                return RedirectToAction("Edit", "CourseDetail", new {courseunitintake.CourseIntakes.courseId});
+                al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), courseunitintake.courseUnitIntakeId);
+                return RedirectToAction("Edit", "CourseDetail", new { courseId = courseunitintake.CourseIntakes.courseId });
             }
             return View(courseunitintake);
         }
-
         [HttpPost]
         public ActionResult GetCourses()
         {
+
+
             return Json(new SelectList(db.Courses, "courseId", "courseName"));
         }
 
@@ -142,18 +143,16 @@
         public JsonResult GetCoursesList()
         {
             var courseList = db.Courses.ToList();
-            var courseData =
-                courseList.Select(
-                    c => new SelectListItem {Text = c.courseName.ToString(), Value = c.courseId.ToString()});
+            var courseData = courseList.Select(c => new SelectListItem { Text = c.courseName.ToString(), Value = c.courseId.ToString() });
             return Json(courseData, JsonRequestBehavior.AllowGet);
         }
-
+       
         //
         // GET: /Training/CourseUnitIntake/Delete/5
-
-        public ActionResult Delete(Guid id, Guid courseId)
+ 
+        public ActionResult Delete(Guid id,Guid courseId)
         {
-            var courseunitintake = db.CourseUnitIntakes.Find(id);
+            CourseUnitIntake courseunitintake = db.CourseUnitIntakes.Find(id);
             ViewBag.courseId = courseId;
             return View(courseunitintake);
         }
@@ -162,12 +161,12 @@
         // POST: /Training/CourseUnitIntake/Delete/5
 
         [HttpPost, ActionName("Delete")]
-        public ActionResult DeleteConfirmed(Guid id, Guid courseId)
-        {
-            var courseunitintake = db.CourseUnitIntakes.Find(id);
+        public ActionResult DeleteConfirmed(Guid id,Guid courseId)
+        {            
+            CourseUnitIntake courseunitintake = db.CourseUnitIntakes.Find(id);
             db.CourseUnitIntakes.Remove(courseunitintake);
             db.SaveChanges();
-            return RedirectToAction("Edit", "CourseDetail", new {courseId});
+            return RedirectToAction("Edit", "CourseDetail", new { courseId = courseId });
         }
 
         protected override void Dispose(bool disposing)

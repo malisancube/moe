@@ -1,38 +1,41 @@
-﻿namespace Aims.Areas.ModReport.ViewModels.Projects
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using Aims.Areas.ModProject;
+using Aims.Areas.ModProject.Models;
+using Aims.Models;
+using Aims.Areas.ModReport.Models;
+using Aims.Areas.ModBusinessPlan.Models;
+
+namespace Aims.Areas.ModReport.ViewModels.Projects
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Aims.Models;
-    using Models;
-    using ModProject.Models;
-
-    public class ProjectProfileReport : ReportUtils
+    public class ProjectProfileReport:ReportUtils
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+       private AimsDataContext db = new AimsDataContext();
 
-        public Project project { get; set; }
-        public int? donors;
-        public int? partners;
-        public int? implementingOffices;
-        public int? SupportingOffices;
-        public int? strategicDirections;
-        public int? healthSystemBlocks;
-        public int? beneficiaryCountries;
-        public int? locations;
-        public int? objectives;
-        public int? outcomes;
-        public int? outputs;
-        public int? achievements;
-        public int? challenges;
-        public int? innovations;
-        public int? researchQuestions;
-        public int? lessons;
+       public Project project { get; set; }
+       public int? donors;
+       public int? partners;
+       public int? implementingOffices;
+       public int? SupportingOffices;
+       public int? strategicDirections;
+       public int? healthSystemBlocks;
+       public int? beneficiaryCountries;
+       public int? locations;
+       public int? objectives;
+       public int? outcomes;
+       public int? outputs;
+       public int? achievements;
+       public int? challenges;
+       public int? innovations;
+       public int? researchQuestions;
+       public int? lessons;
 
 
         public ProjectProfileReport checkProfileCompleteness(Guid projectId)
         {
-            var prr = new ProjectProfileReport();
+            ProjectProfileReport prr = new ProjectProfileReport();
             prr.project = db.Projects.Find(projectId);
             prr.donors = db.ProjectDonors.Where(d => d.projectId.Equals(projectId)).Count();
             prr.partners = db.ProjectPartners.Where(d => d.projectId.Equals(projectId)).Count();
@@ -50,17 +53,18 @@
             prr.innovations = db.ProjectInnovations.Where(d => d.projectId.Equals(projectId)).Count();
             prr.researchQuestions = db.ProjectResearchQuestions.Where(d => d.projectId.Equals(projectId)).Count();
             prr.lessons = db.ProjectLessons.Where(d => d.projectId.Equals(projectId)).Count();
-
+            
             return prr;
+        
         }
 
         public int projectProfilePercentageScore(Guid projectId)
         {
-            var rawScore = new int();
-            var totalScore = 16;
-            var percentage = new int();
+            int rawScore=new int();
+            int totalScore = 16;
+            int percentage = new int();
 
-            var prr = new ProjectProfileReport();
+            ProjectProfileReport prr = new ProjectProfileReport();
             prr = checkProfileCompleteness(projectId);
 
             if (prr.donors > 0)
@@ -128,24 +132,21 @@
                 rawScore += 1;
             }
 
-            percentage = Convert.ToInt32(rawScore*100.0/totalScore);
+            percentage = Convert.ToInt32(rawScore * 100.0 / totalScore);
 
             return percentage;
         }
 
         public List<ProjectProfileReport> countryProfileCompleteness(Guid amrefOfficeId)
         {
-            var prr = new List<ProjectProfileReport>();
-            var projectIds = new List<Guid>();
-            projectIds =
-                db.ProjectImplementingOffices.Where(m => m.amrefOfficeId.Equals(amrefOfficeId))
-                    .Select(p => p.projectId)
-                    .ToList();
-            projectIds.Distinct();
-
+            List<ProjectProfileReport> prr = new List<ProjectProfileReport>();
+            List<Guid> projectIds = new List<Guid>();
+           projectIds=db.ProjectImplementingOffices.Where(m=>m.amrefOfficeId.Equals(amrefOfficeId)).Select(p=>p.projectId).ToList();
+           projectIds.Distinct();
+            
             foreach (var item in projectIds)
             {
-                var p = new ProjectProfileReport();
+                ProjectProfileReport p = new ProjectProfileReport();
 
                 p = checkProfileCompleteness(item);
                 prr.Add(p);
@@ -156,22 +157,23 @@
 
         public List<ItemCount> CountryProjectPercentageScore(Guid amrefOfficeId)
         {
-            var ComplianceCount = new List<ItemCount>();
-            var projects = new List<Project>();
-            var fy = getCurrentFinancialYear();
-            var pu = new ProgrammeUtils();
+            List<ItemCount> ComplianceCount = new List<ItemCount>();
+            List<Project> projects = new List<Project>();
+            FinancialYear fy = getCurrentFinancialYear();
+            ProgrammeUtils pu = new ProgrammeUtils();
             projects = pu.openProjects(fy.fincancialYearId);
-
+            
 
             foreach (var item in projects)
             {
-                var ic = new ItemCount();
+                ItemCount ic = new ItemCount();
                 ic.itemName = item.projectShortTitle;
                 ic.itemNumber = projectProfilePercentageScore(item.Id);
                 ComplianceCount.Add(ic);
             }
 
             return ComplianceCount;
+
         }
     }
 }

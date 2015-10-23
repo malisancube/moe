@@ -1,19 +1,22 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Reflection;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
-    using ViewModel;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
+using Aims.ViewModel;
+using System.Reflection;
 
+namespace Aims.Areas.ModTraining.Controllers
+{ 
     public class CourseAttributeTypeController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
-        private readonly ActivityLog al = new ActivityLog();
-        private readonly UserManager usermanager = new UserManager();
+        private AimsDataContext db = new AimsDataContext();
+        private ActivityLog al = new ActivityLog();
+        private UserManager usermanager = new UserManager();
         //
         // GET: /Training/CourseAttributeType/
 
@@ -22,6 +25,7 @@
             bool authorised = usermanager.authorizeTrainingAdmin(HttpContext.User.Identity.ToString());
             ViewBag.authorised = authorised;
             return View(db.CourseAttributeTypes.ToList());
+
         }
 
         //
@@ -29,7 +33,7 @@
 
         public ViewResult Details(Guid id)
         {
-            var courseattributetype = db.CourseAttributeTypes.Find(id);
+            CourseAttributeType courseattributetype = db.CourseAttributeTypes.Find(id);
             return View(courseattributetype);
         }
 
@@ -39,13 +43,17 @@
         public ActionResult Create()
         {
             bool authorised = usermanager.authorizeTrainingAdmin(HttpContext.User.Identity.ToString());
-            if (authorised)
+            if (authorised == true)
             {
                 return View();
             }
-            TempData["UnAuthorised"] = "You are not Authorised to access this module";
-            return View();
-        }
+            else
+            {
+                TempData["UnAuthorised"] = "You are not Authorised to access this module";
+                return View();
+            }
+           
+        } 
 
         //
         // POST: /Training/CourseAttributeType/Create
@@ -55,39 +63,43 @@
         {
             if (ModelState.IsValid)
             {
-                var name =
-                    db.CourseAttributeTypes.Where(c => c.attributeName == courseattributetype.attributeName)
-                        .Select(c => c.attributeName)
-                        .FirstOrDefault();
+                string name = db.CourseAttributeTypes.Where(c => c.attributeName == courseattributetype.attributeName).Select(c => c.attributeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Course Attribute Type [" + name + "] Exists";
                     return View("Create");
                 }
-                courseattributetype.courseAttributeTypeId = Guid.NewGuid();
-                db.CourseAttributeTypes.Add(courseattributetype);
-                db.SaveChanges();
-                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
-                    courseattributetype.courseAttributeTypeId);
-                return RedirectToAction("Index");
+                else
+                {
+                    courseattributetype.courseAttributeTypeId = Guid.NewGuid();
+                    db.CourseAttributeTypes.Add(courseattributetype);
+                    db.SaveChanges();
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), courseattributetype.courseAttributeTypeId);
+                    return RedirectToAction("Index");
+                }
+                  
             }
 
             return View(courseattributetype);
         }
-
+        
         //
         // GET: /Training/CourseAttributeType/Edit/5
-
+ 
         public ActionResult Edit(Guid id)
         {
             bool authorised = usermanager.authorizeTrainingAdmin(HttpContext.User.Identity.ToString());
-            if (authorised)
+            if (authorised == true)
             {
-                var courseattributetype = db.CourseAttributeTypes.Find(id);
+                CourseAttributeType courseattributetype = db.CourseAttributeTypes.Find(id);
                 return View(courseattributetype);
             }
-            TempData["UnAuthorised"] = "You are not Authorised to access this module";
-            return View();
+            else
+            {
+                TempData["UnAuthorised"] = "You are not Authorised to access this module";
+                return View();
+            }
+            
         }
 
         //
@@ -98,40 +110,41 @@
         {
             if (ModelState.IsValid)
             {
-                var name =
-                    db.CourseAttributeTypes.Where(
-                        c =>
-                            c.attributeName == courseattributetype.attributeName &&
-                            c.courseAttributeTypeId != courseattributetype.courseAttributeTypeId)
-                        .Select(c => c.attributeName)
-                        .FirstOrDefault();
+                string name = db.CourseAttributeTypes.Where(c => c.attributeName == courseattributetype.attributeName && c.courseAttributeTypeId!=courseattributetype.courseAttributeTypeId).Select(c => c.attributeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Course Attribute Type [" + name + "] Exists";
                     return View("Create");
                 }
-                db.Entry(courseattributetype).State = EntityState.Modified;
-                db.SaveChanges();
-                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
-                    courseattributetype.courseAttributeTypeId);
-                return RedirectToAction("Index");
+                else
+                {
+                    db.Entry(courseattributetype).State = EntityState.Modified;
+                    db.SaveChanges();
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), courseattributetype.courseAttributeTypeId);
+                    return RedirectToAction("Index");
+                }
+                
             }
             return View(courseattributetype);
         }
 
         //
         // GET: /Training/CourseAttributeType/Delete/5
-
+ 
         public ActionResult Delete(Guid id)
         {
             bool authorised = usermanager.authorizeTrainingAdmin(HttpContext.User.Identity.ToString());
-            if (authorised)
+            if (authorised == true)
             {
-                var courseattributetype = db.CourseAttributeTypes.Find(id);
+                CourseAttributeType courseattributetype = db.CourseAttributeTypes.Find(id);
                 return View(courseattributetype);
             }
-            TempData["UnAuthorised"] = "You are not Authorised to access this module";
-            return View();
+            else
+            {
+                TempData["UnAuthorised"] = "You are not Authorised to access this module";
+                return View();
+            }
+            
         }
 
         //
@@ -139,8 +152,8 @@
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {
-            var courseattributetype = db.CourseAttributeTypes.Find(id);
+        {            
+            CourseAttributeType courseattributetype = db.CourseAttributeTypes.Find(id);
             db.CourseAttributeTypes.Remove(courseattributetype);
             db.SaveChanges();
             return RedirectToAction("Index");

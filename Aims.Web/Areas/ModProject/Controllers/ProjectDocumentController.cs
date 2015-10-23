@@ -1,17 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using Syusing System;
-    using System.Data.Entity;
-    using System.IO;
-    using System.Linq;
-    using System.Reflection;
-    using System.Web;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Microsoft.Win32;
-    using Models;
-    using ViewModel;ic class ProjectDocumentController : Controller
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModProject.Models;
+using Aims.Models;
+using System.IO;
+using Aims.ViewModel;
+using System.Reflection;
+
+namespace Aims.Areas.ModProject.Controllers
+{
+    public class ProjectDocumentController : Controller
     {
         private AimsDataContext db = new AimsDataContext();
         private UserManager usermanager=new UserManager();
@@ -221,9 +223,9 @@ using Syusing System;
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-    System.IO.FileionResult DeleteConfirmed(Guid id)
+        public ActionResult DeleteConfirmed(Guid id)
         {
-System.IO.FileojectDocument projectdocument = db.ProjectDocuments.Find(id);
+            ProjectDocument projectdocument = db.ProjectDocuments.Find(id);
             var path = Request.MapPath("~/App_Data/uploads/projects/" + id.ToString());
             if (System.IO.File.Exists(path))
             {

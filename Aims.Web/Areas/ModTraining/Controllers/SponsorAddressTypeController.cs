@@ -1,15 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
 
+namespace Aims.Areas.ModTraining.Controllers
+{ 
     public class SponsorAddressTypeController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/SponsorAddressType/
@@ -24,7 +27,7 @@
 
         public ViewResult Details(Guid id)
         {
-            var sponsoraddresstype = db.SponsorAddressTypes.Find(id);
+            SponsorAddressType sponsoraddresstype = db.SponsorAddressTypes.Find(id);
             return View(sponsoraddresstype);
         }
 
@@ -34,7 +37,7 @@
         public ActionResult Create()
         {
             return View();
-        }
+        } 
 
         //
         // POST: /Training/SponsorAddressType/Create
@@ -47,18 +50,18 @@
                 sponsoraddresstype.sponsorAddressTypeId = Guid.NewGuid();
                 db.SponsorAddressTypes.Add(sponsoraddresstype);
                 db.SaveChanges();
-                return RedirectToAction("Index");
+                return RedirectToAction("Index");  
             }
 
             return View(sponsoraddresstype);
         }
-
+        
         //
         // GET: /Training/SponsorAddressType/Edit/5
-
+ 
         public ActionResult Edit(Guid id)
         {
-            var sponsoraddresstype = db.SponsorAddressTypes.Find(id);
+            SponsorAddressType sponsoraddresstype = db.SponsorAddressTypes.Find(id);
             return View(sponsoraddresstype);
         }
 
@@ -79,10 +82,10 @@
 
         //
         // GET: /Training/SponsorAddressType/Delete/5
-
+ 
         public ActionResult Delete(Guid id)
         {
-            var sponsoraddresstype = db.SponsorAddressTypes.Find(id);
+            SponsorAddressType sponsoraddresstype = db.SponsorAddressTypes.Find(id);
             return View(sponsoraddresstype);
         }
 
@@ -91,8 +94,8 @@
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {
-            var sponsoraddresstype = db.SponsorAddressTypes.Find(id);
+        {            
+            SponsorAddressType sponsoraddresstype = db.SponsorAddressTypes.Find(id);
             db.SponsorAddressTypes.Remove(sponsoraddresstype);
             db.SaveChanges();
             return RedirectToAction("Index");

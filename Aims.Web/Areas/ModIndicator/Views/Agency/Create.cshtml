@@ -4,11 +4,11 @@
     ViewBag.Title = "Add Agency";
     Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorLayout.cshtml";
 }
-
+       
 <script type="text/javascript">
-
-    $document.ready(function() {
-        setTimeout(function() {
+   
+    $document.ready(function () {
+        setTimeout(function () {
             $('.alert alert-danger alert-dismissable').fadeOut(1500);
         }, 3000);
     })
@@ -16,57 +16,57 @@
 @if (TempData["UnAuthorised"] != null)
 {
     <div class="alert alert-danger alert-dismissable">
-        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-        <strong>@TempData["UnAuthorised"]</strong>
-    </div>
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
 }
 else
 {
-    <div class="panel panel-default">
-        <div class="panel-heading">
-            <strong>ADD INDICATOR AGENCY</strong>
-        </div>
-        <div class="panel-body" style="font-size: small">
-            @if (TempData["FailMessage"] != null)
-            {
-                <div class="alert alert-danger alert-dismissable">
-                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                    <strong>@TempData["FailMessage"]</strong>
-                </div>
-            }
-            @using (Html.BeginForm())
-            {
-                @Html.AntiForgeryToken()
-                @Html.ValidationSummary(true)
 
-                <table style="width: 100%">
-                    <tr>
-                        <td style="width: 15%">
-                            Agency Name
-                        </td>
-                        <td style="width: 85%">
-                            @Html.TextBoxFor(model => model.agencyName, new {@class = "form-control", placeholder = "Agency Name", required = "required", style = "width:50%"})
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="width: 15%">
-                            Agency Status
-                        </td>
-                        <td style="width: 85%">
-                            @Html.DropDownList("agencyStatusId", (SelectList) ViewBag.agencyStatusId, "Select Agency Status", new {@class = "form-control", required = "required", style = "width:50%"})
-                            @Html.ValidationMessageFor(model => model.agencyStatusId)
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="width: 15%">
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>ADD INDICATOR AGENCY</strong></div>
+  <div class="panel-body" style="font-size:small">
+@if (TempData["FailMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+}
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
 
-                        </td>
-                        <td style="width: 85%">
-                            <input type="submit" value="Submit"/>
-                        </td>
-                    </tr>
-                </table>
-            }
-        </div>
+    <table style="width:100%">
+        <tr>
+            <td style="width:15%">
+                Agency Name
+            </td>
+            <td style="width:85%">
+                 @Html.TextBoxFor(model => model.agencyName, new { @class="form-control",placeholder="Agency Name",required="required", style="width:50%"})
+            </td>
+        </tr>
+         <tr>
+            <td style="width:15%">
+                Agency Status
+            </td>
+            <td style="width:85%">
+                   @Html.DropDownList("agencyStatusId", (SelectList)ViewBag.agencyStatusId, "Select Agency Status", new { @class="form-control",required="required",style="width:50%"})
+            @Html.ValidationMessageFor(model => model.agencyStatusId)
+            </td>
+        </tr>
+          <tr>
+            <td style="width:15%">
+               
+            </td>
+            <td style="width:85%">
+                 <input type="submit" value="Submit" />
+            </td>
+        </tr>
+    </table>
+
+}
+      </div>
     </div>
+
 }

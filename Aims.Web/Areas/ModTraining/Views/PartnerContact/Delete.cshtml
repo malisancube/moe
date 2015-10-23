@@ -11,30 +11,29 @@
     <legend>PartnerContact</legend>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.Partners.partnerName)
+         @Html.DisplayNameFor(model => model.Partners.partnerName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Partners.partnerName)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.ContactTypes.contactTypeName)
+         @Html.DisplayNameFor(model => model.ContactTypes.contactTypeName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.ContactTypes.contactTypeName)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.partnerContactValue)
+         @Html.DisplayNameFor(model => model.partnerContactValue)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.partnerContactValue)
     </div>
 </fieldset>
-@using (Html.BeginForm())
-{
+@using (Html.BeginForm()) {
     <p>
-        <input type="submit" value="Delete"/> |
+        <input type="submit" value="Delete" /> |
         @Html.ActionLink("Back to List", "Index")
     </p>
 }

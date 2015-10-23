@@ -6,81 +6,50 @@
 }
 
 <h2>Index</h2>
-@Html.ActionLink("Edit Tutor Profile", "Edit", new {Model.tutor.tutorId})
-<table style="width: 100%">
+@Html.ActionLink("Edit Tutor Profile", "Edit", new { tutorId=Model.tutor.tutorId})
+<table style="width:100%">
 
-    <tr>
-        <th>Tutor Profile</th>
-    </tr>
+    <tr><th>Tutor Profile</th></tr>
 
+<tr><td><table><tr style="background-color:azure;color:darkred"><td>Last Names</td><td>Full Names</td></tr>
     <tr>
         <td>
-            <table>
-                <tr style="background-color: azure; color: darkred">
-                    <td>Last Names</td><td>Full Names</td>
-                </tr>
-                <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => Model.tutor.lastName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => Model.tutor.FullName)
-                    </td>
-
-                </tr>
-            </table>
+            @Html.DisplayFor(modelItem=>Model.tutor.lastName)
         </td>
-    </tr>
-    <tr>
-        <th>TUTOR ATTRIBUTES</th>
-    </tr>
-
-    <tr style="background-color: azure; color: darkred">
         <td>
-            <table>
-                <tr>
-                    <td>Tutor Attributes</td>
-                </tr>
-            </table>
+            @Html.DisplayFor(modelItem=>Model.tutor.FullName)
         </td>
+        
     </tr>
+    </table></td></tr>
+    <tr><th>TUTOR ATTRIBUTES</th></tr>
+
+<tr style="background-color:azure;color:darkred"><td><table><tr><td>Tutor Attributes</td></tr></table></td></tr>
 
     @foreach (var item in Model.tutorAttributes)
     {
         <tr>
-
-            <td style="text-align: left; width: 100%;">
-                @Html.Label(item.TutorAttributeTypes.attributeName)
-
-            </td>
-
+           
+            <td style="width:100%; text-align:left">@Html.Label(item.TutorAttributeTypes.attributeName) 
+           
+          </td>
+            
         </tr>
     }
 
-    <tr>
-        <th>TUTOR SUBJECTS</th>
-    </tr>
-    <tr style="background-color: azure; color: darkred">
-        <td>
-            <table>
-                <tr>
-                    <td>Tutor Subjects</td>
-                </tr>
-            </table>
-        </td>
-    </tr>
+     <tr><th>TUTOR SUBJECTS</th></tr>
+    <tr style="background-color:azure;color:darkred"><td><table><tr><td>Tutor Subjects</td></tr></table></td></tr>
 
     @foreach (var item in Model.subjectTutors)
     {
         <tr>
-
-            <td>
-                @Html.Label(item.Subjects.subjectName)
-
-            </td>
-
+           
+            <td>@Html.Label(item.Subjects.subjectName) 
+           
+          </td>
+           
         </tr>
     }
 
-
-</table>
+   
+    </table>

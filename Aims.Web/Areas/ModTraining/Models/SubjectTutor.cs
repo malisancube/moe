@@ -1,12 +1,15 @@
-﻿namespace Aims.Areas.ModTraining.Models
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Web;
 
+namespace Aims.Areas.ModTraining.Models
+{
     public class SubjectTutor
     {
         [Key]
-        public Guid subjectTutorId { get; set; }
+        public Guid subjectTutorId  { get; set; }
 
         [Display(Name = "Tutor")]
         [Required(ErrorMessage = "Tutor is a mandatory field")]

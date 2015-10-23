@@ -1,15 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Models
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using Aims.Models;
+using System.ComponentModel.DataAnnotations;
 
-    public class Tutor
-    {
+namespace Aims.Areas.ModTraining.Models
+{
+    public class Tutor    {
         [Key]
         public Guid tutorId { get; set; }
 
-        [Display(Name = "Last Name")]
-        [Required(ErrorMessage = "Last Name")]
+        [Display(Name="Last Name")]
+        [Required(ErrorMessage="Last Name")]
         public String lastName { get; set; }
 
         [Display(Name = "Other Names")]
@@ -18,7 +21,11 @@
 
         public string FullName
         {
-            get { return lastName + ", " + otherNames; }
+            get
+            {
+                return lastName + ", " + otherNames;
+            }
         }
+       
     }
 }

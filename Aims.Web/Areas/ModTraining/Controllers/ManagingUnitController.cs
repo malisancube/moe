@@ -1,15 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
 
+namespace Aims.Areas.ModTraining.Controllers
+{ 
     public class ManagingUnitController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/ManagingUnit/
@@ -24,7 +27,7 @@
 
         public ViewResult Details(Guid id)
         {
-            var managingunit = db.ManagingUnits.Find(id);
+            ManagingUnit managingunit = db.ManagingUnits.Find(id);
             return View(managingunit);
         }
 
@@ -34,7 +37,7 @@
         public ActionResult Create()
         {
             return View();
-        }
+        } 
 
         //
         // POST: /Training/ManagingUnit/Create
@@ -47,18 +50,18 @@
                 managingunit.managingUnitId = Guid.NewGuid();
                 db.ManagingUnits.Add(managingunit);
                 db.SaveChanges();
-                return RedirectToAction("Index");
+                return RedirectToAction("Index");  
             }
 
             return View(managingunit);
         }
-
+        
         //
         // GET: /Training/ManagingUnit/Edit/5
-
+ 
         public ActionResult Edit(Guid id)
         {
-            var managingunit = db.ManagingUnits.Find(id);
+            ManagingUnit managingunit = db.ManagingUnits.Find(id);
             return View(managingunit);
         }
 
@@ -79,10 +82,10 @@
 
         //
         // GET: /Training/ManagingUnit/Delete/5
-
+ 
         public ActionResult Delete(Guid id)
         {
-            var managingunit = db.ManagingUnits.Find(id);
+            ManagingUnit managingunit = db.ManagingUnits.Find(id);
             return View(managingunit);
         }
 
@@ -91,8 +94,8 @@
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {
-            var managingunit = db.ManagingUnits.Find(id);
+        {            
+            ManagingUnit managingunit = db.ManagingUnits.Find(id);
             db.ManagingUnits.Remove(managingunit);
             db.SaveChanges();
             return RedirectToAction("Index");

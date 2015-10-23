@@ -4,10 +4,10 @@
     ViewBag.Title = "Edit Friend of AMREF Profile";
     Layout = "~/Areas/ModFundraise/Views/Shared/_FundraisingLayout.cshtml";
 }
-
+   
 
 <script type="text/javascript">
-    $(document).ready(function() {
+    $(document).ready(function () {
 
         $(".btnAdd").button({
             icons: {
@@ -29,102 +29,100 @@
 
 
 <div class="panel panel-default">
-<div class="panel-heading">
-    <strong>EDIT FRIEND OF AMREF PROFILE</strong>
-</div>
-<div class="panel-body" style="font-size: small">
+  <div class="panel-heading"><strong>EDIT FRIEND OF AMREF PROFILE</strong></div>
+  <div class="panel-body" style="font-size:small">
 <table width="100%">
     <tr>
-        <td style="width: 11%">
+        <td style="width:11%">
             <b>FRIEND NAME</b>
         </td>
-        <td style="width: 40%">
-            <input type="text" style="width: 100%" class="form-control" value="@Html.DisplayFor(modelItem => Model.friendOfAmref.friendOfAmrefName)" readonly/>
+        <td style="width:40%">
+            <input type="text" style="width:100%" class="form-control" value="@Html.DisplayFor(modelItem=>Model.friendOfAmref.friendOfAmrefName)" readonly/>
         </td>
-        <td style="text-align: right; width: 11%;">
+        <td style="width:11%;text-align:right">
             <b>FRIEND TYPE</b>
         </td>
-        <td style="width: 39%">
-            <input type="text" style="width: 100%" class="form-control" value="@Html.DisplayFor(modelItem => Model.friendOfAmref.FriendOfAmrefTypes.friendOfAmrefTypeName)" readonly/>
+        <td style="width:39%">
+            <input type="text" style="width:100%" class="form-control" value="@Html.DisplayFor(modelItem=>Model.friendOfAmref.FriendOfAmrefTypes.friendOfAmrefTypeName)" readonly />
         </td>
 
     </tr>
-    <tr>
-        <td style="width: 11%">
+     <tr>
+        <td style="width:11%">
             <b>COUNTRY</b>
         </td>
-        <td style="width: 40%">
-            <input type="text" style="width: 100%" class="form-control" value="@Html.DisplayFor(modelItem => Model.friendOfAmref.Countries.countryName)" readonly/>
+        <td style="width:40%">
+            <input type="text" style="width:100%" class="form-control" value="@Html.DisplayFor(modelItem=>Model.friendOfAmref.Countries.countryName)" readonly/>
         </td>
-        <td style="text-align: right; width: 11%;">
+        <td style="width:11%;text-align:right">
             <b>AMREF FOCAL PERSON</b>
         </td>
-        <td style="width: 39%">
-            <input type="text" style="width: 100%" class="form-control" value="@Html.DisplayFor(modelItem => Model.friendOfAmref.personId)" readonly/>
+        <td style="width:39%">
+            <input type="text" style="width:100%" class="form-control" value="@Html.DisplayFor(modelItem=>Model.friendOfAmref.personId)" readonly />
         </td>
 
     </tr>
 </table>
-<table style="width: 100%">
+<table style="width:100%">
     <tr></tr>
 </table>
-<table style="width: 100%">
+<table style="width:100%">
     <tr valign="center">
-        <td style="font-style: italic; width: 11%;">
+        <td style="width:11%;font-style:italic">
             Add Contact Address
         </td>
-        <td style="width: 40%">
+        <td style="width:40%">
             @using (Html.BeginForm("Create", "OrganisationAddress", FormMethod.Post))
             {
-                <table style="width: 100%">
+                <table style="width:100%">
                     <tr>
-                        <td style="width: 48%">
-                            <select style="width: 100%" name="contactTypeId" class="form-control"></select>
-                        </td>
-                        <td style="width: 47%">
-                            <input style="width: 100%" name="contactValue" type="text" class="form-control" placeholder="Contact Value"/>
-                        </td>
-                        <td style="width: 5%">
-                            <input type="submit" class="btnAdd"/>
-                        </td>
+                        <td style="width:48%">
+            <select style="width:100%" name="contactTypeId" class="form-control"></select>
+        </td>
+        <td style="width:47%">
+            <input style="width:100%" name="contactValue" type="text" class="form-control" placeholder="Contact Value"/>
+        </td>
+        <td style="width:5%">
+            <input type="submit" class="btnAdd" />
+        </td>
                     </tr>
                 </table>
             }
         </td>
-
-        <td style="font-style: italic; text-align: right; width: 11%;">
+        
+        <td style="width:11%;text-align:right;font-style:italic">
             Add External Contact
         </td>
-        <td style="width: 39%">
-        @using (Html.BeginForm("Create", "OrganisationContact", FormMethod.Post))
-        {
-            <table style="width: 100%">
-                <tr>
-                    <td style="width: 48%">
-                        <input style="width: 100%" name="contactValue" type="text" placeholder="Contact Name" class="form-control"/>
-                    </td>
-                    <td style="width: 47%">
-                        <input style="width: 100%" name="contactValue" type="text" placeholder="Contact Value" class="form-control"/>
-                    </td>
-                    <td style="width: 5%">
-                        <input type="submit" class="btnAdd"/>
-                    </td>
-                </tr>
-            </table>
-        }
-
+        <td style="width:39%">
+            @using (Html.BeginForm("Create", "OrganisationContact", FormMethod.Post))
+            {
+                <table style="width:100%">
+                    <tr>
+                         <td style="width:48%">
+            <input style="width:100%" name="contactValue" type="text" placeholder="Contact Name" class="form-control"/>
+        </td>
+        <td style="width:47%">
+            <input style="width:100%" name="contactValue" type="text" placeholder="Contact Value" class="form-control"/>
+        </td>
+        <td style="width:5%">
+            <input type="submit" class="btnAdd" />
+        </td>
+                    </tr>
+                </table>
+            }
+        
     </tr>
 </table>
 
 
-<table style="width: 100%">
+<table style="width:100%">
     <tr valign="top">
-        <td style="width: 11%">
+        <td style="width:11%">
             <b>CONTACT ADDRESSES </b>
         </td>
-        <td style="width: 40%">
-            <table id="" class="display" style="width: 100%">
-                <thead>
+        <td style="width:40%">
+            <table id="" class="display" style="width:100%">
+            <thead>
                 <tr>
                     <th>
                         Contact Type
@@ -133,8 +131,8 @@
                         Contact Value
                     </th>
                 </tr>
-                </thead>
-                <tbody>
+            </thead>
+            <tbody>
                 @foreach (var item in Model.friendOfAmrefContacts)
                 {
                     <tr>
@@ -146,167 +144,168 @@
                         </td>
                     </tr>
                 }
-                </tbody>
+            </tbody>
 
-            </table>
+        </table>
         </td>
-        <td style="text-align: right; width: 11%;">
+        <td style="width:11%;text-align:right">
             <b>EXTERNAL CONTACTS </b>
         </td>
-        <td style="width: 39%">
-            <table style="width: 100%" class="display">
-                <thead>
-                <tr>
-                    <th>
-                        External Contact Name
-                    </th>
-                    <th>
-                        External Contact Address
-                    </th>
-                </tr>
-                </thead>
-                <tbody>
-                @foreach (var item in Model.friendExternalContacts)
-                {
-                    <tr>
-                        <td>
-                            @item.externalContactName
-                        </td>
-                        <td>
-                            @item.externalContactAddress
-                        </td>
-                    </tr>
-                }
-                </tbody>
-            </table>
+        <td style="width:39%">
+            <table style="width:100%" class="display">
+    <thead>
+        <tr>
+            <th>
+                External Contact Name
+            </th>
+            <th>
+                External Contact Address
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.friendExternalContacts)
+        {
+            <tr>
+                <td>
+                    @item.externalContactName
+                </td>
+                <td>
+                    @item.externalContactAddress
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
         </td>
     </tr>
 </table>
-<table style="width: 100%">
+<table style="width:100%">
     <tr></tr>
 </table>
-<table style="width: 100%">
+<table style="width:100%">
     <tr valign="center">
-        <td style="font-style: italic; width: 11%;">
+        <td style="width:11%;font-style:italic">
             Add Organisation
         </td>
-        <td style="width: 40%">
+        <td style="width:40%">
             @using (Html.BeginForm("Create", "FrAction", FormMethod.Post))
             {
-                <table style="width: 100%">
+                <table style="width:100%">
                     <tr>
-                        <td style="width: 50%">
-                            <select style="width: 100%" name="contactTypeId" class="form-control"></select>
-                        </td>
-                        <td style="font-style: italic; width: 40%;">
-                            Contact Still Active
-                        </td>
-                        <td style="width: 5%">
-                            <input class="check-box" id="closed" name="closed" type="checkbox" value="true"/><input name="closed" type="hidden" value="false"/>
-                        </td>
-                        <td style="width: 5%">
-                            <input type="submit" class="btnAdd"/>
-                        </td>
+                        <td style="width:50%">
+                            <select style="width:100%" name="contactTypeId" class="form-control"></select>
+                      </td>
+                         <td style="width:40%;font-style:italic">
+                       Contact Still Active
+                             </td>
+                         <td style="width:5%">
+             <input class="check-box" id="closed" name="closed" type="checkbox" value="true" /><input name="closed" type="hidden" value="false" />
+                               </td>
+                        <td style="width:5%">
+             <input type="submit" class="btnAdd" />
+                         </td>
                     </tr>
                 </table>
             }
         </td>
+        
 
-
-        <td style="width: 11%">
+         
+         <td style="width:11%">
             <b>ORGANISATION CONTACTS </b>
         </td>
-        <td style="width: 40%">
+        <td style="width:40%">
             <table id="" class="display">
-                <thead>
-                <tr>
-                    <th>
-                        Organisation
-                    </th>
-                    <th>
-                        Contact Still Active
-                    </th>
-                </tr>
-                </thead>
-                <tbody>
-                @foreach (var item in Model.friendOrganisationContact)
-                {
-                    <tr>
-                        <td>
-                            @item.Organisations.organisationName
-                        </td>
-                        <td>
-                            @item.contactActive
-                        </td>
-                    </tr>
-                }
-                </tbody>
-            </table>
+    <thead>
+        <tr>
+            <th>
+                Organisation
+            </th>
+            <th>
+               Contact Still Active
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.friendOrganisationContact)
+        {
+            <tr>
+                <td>
+                    @item.Organisations.organisationName
+                </td>
+                <td>
+                    @item.contactActive
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
         </td>
     </tr>
 </table>
-<table style="width: 100%">
+<table style="width:100%">
     <tr></tr>
 </table>
-<table style="width: 100%">
+<table style="width:100%">
     <tr valign="center">
-        <td style="font-style: italic; width: 11%;">
+         <td style="width:11%;font-style:italic">
             Add Fundraising Action
         </td>
-        <td style="width: 100%">
+        <td style="width:100%">
             @using (Html.BeginForm("Create", "FrAction", FormMethod.Post))
             {
-                <table style="width: 100%">
+                <table style="width:100%">
                     <tr>
-                        <td style="width: 20%">
-                            <textarea name="actionDescription" style="width: 100%" class="form-control" placeholder="Action Descrition...."></textarea>
-                        </td>
-                        <td style="font-style: italic; width: 5%;">
-                            Date Due
-                        </td>
-                        <td style="width: 8%">
-                            <input type="date" style="width: 100%" class="form-control"/>
+                         <td style="width:20%">
+            <textarea name="actionDescription" style="width:100%" class="form-control" placeholder="Action Descrition...."></textarea>
+        </td>
+        <td style="width:5%;font-style:italic">
+            Date Due
+        </td>
+        <td style="width:8%">
+            <input type="date" style="width:100%" class="form-control"/>
 
-                        </td>
-                        <td style="font-style: italic; width: 5%;">
-                            Outcome in Cash
-                        </td>
-                        <td style="width: 2%">
-                            <input class="check-box" id="closed" name="closed" type="checkbox" value="true"/><input name="closed" type="hidden" value="false"/>
-                        </td>
-                        <td style="font-style: italic; width: 5%;">
-                            Outcome in Kind
-                        </td>
-                        <td style="width: 2%">
-                            <input class="check-box" id="closed" name="closed" type="checkbox" value="true"/><input name="closed" type="hidden" value="false"/>
-                        </td>
-                        <td style="width: 18%">
-                            <textarea name="actionDescription" style="width: 100%" class="form-control" placeholder="Remarks...."></textarea>
-                        </td>
-                        <td style="font-style: italic; width: 5%;">
-                            Action Done
-                        </td>
-                        <td style="width: 2%">
-                            <input class="check-box" id="closed" name="closed" type="checkbox" value="true"/><input name="closed" type="hidden" value="false"/>
-                        </td>
-                        <td style="width: 5%">
-                            <input type="submit" class="btnAdd"/>
-                        </td>
+        </td>
+         <td style="width:5%;font-style:italic">
+            Outcome in Cash
+        </td>
+        <td style="width:2%">
+             <input class="check-box" id="closed" name="closed" type="checkbox" value="true" /><input name="closed" type="hidden" value="false" />
+        </td>
+         <td style="width:5%;font-style:italic">
+            Outcome in Kind
+        </td>
+        <td style="width:2%">
+             <input class="check-box" id="closed" name="closed" type="checkbox" value="true" /><input name="closed" type="hidden" value="false" />
+        </td>
+        <td style="width:18%">
+            <textarea name="actionDescription" style="width:100%" class="form-control" placeholder="Remarks...."></textarea>
+        </td>
+         <td style="width:5%;font-style:italic">
+            Action Done
+        </td>
+        <td style="width:2%">
+             <input class="check-box" id="closed" name="closed" type="checkbox" value="true" /><input name="closed" type="hidden" value="false" />
+        </td>
+        <td style="width:5%">
+             <input type="submit" class="btnAdd" />
+        </td>
                     </tr>
                 </table>
             }
         </td>
-
+       
     </tr>
 </table>
-<table style="width: 100%">
+<table style="width:100%">
     <tr valign="top">
-        <td style="width: 11%">
+        <td style="width:11%">
             <b> FUNDRAISING ACTIONS</b>
         </td>
-        <td style="width: 89%">
-            <table style="width: 100%" class="display">
-                <thead>
+        <td style="width:89%">
+             <table style="width:100%" class="display">
+            <thead>
                 <tr>
                     <th>
                         Action Description
@@ -318,7 +317,7 @@
                         Outcome in Cash
                     </th>
                     <th>
-                        Outcome in Kind
+                        Outcome in Kind 
                     </th>
                     <th>
                         Remarks
@@ -328,38 +327,40 @@
                     </th>
                 </tr>
 
-                </thead>
-                <tbody>
+            </thead>
+            <tbody>
                 @foreach (var item in Model.fundRaisingActions)
                 {
                     <tr>
-
-                        <td>
-                            @item.actionDescription
-                        </td>
-
-                        <td>
-                            @item.dateDue
-                        </td>
-                        <td>
-                            @item.outcomeInCash
-                        </td>
-                        <td>
-                            @item.outcomeInKind
-                        </td>
-                        <td>
-                            @item.remarks
-                        </td>
-                        <td>
-                            @item.actionDone
-                        </td>
+                        
+            <td>
+                @item.actionDescription
+           </td>
+          
+            <td>
+                @item.dateDue
+            </td>
+            <td>
+                @item.outcomeInCash
+            </td>
+            <td>
+                @item.outcomeInKind
+            </td>
+             <td>
+                @item.remarks
+           </td>
+            <td>
+                @item.actionDone
+            </td>
                     </tr>
                 }
-                </tbody>
-            </table>
+            </tbody>
+        </table>
         </td>
     </tr>
 </table>
 
-</div>
-</div>
+   </div>
+    </div>
+      
+ 

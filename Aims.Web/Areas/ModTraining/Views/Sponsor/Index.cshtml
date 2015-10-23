@@ -5,42 +5,43 @@
 }
 
 <p>
-    @Html.ActionLink("Create New Sponsor", "Create", null, new {hideFocus = "hideFocus", style = "color:blue"})
+    @Html.ActionLink("Create New Sponsor", "Create", null, new { hideFocus="hideFocus",style="color:blue"})
 </p>
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong>SPONSORS</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
-        <table id="dataTable" class="display">
-            <thead>
-            <tr>
-                <th>
-                    Sponsor Name
-                </th>
-                <th>
-                    Contact Person in AMREF
-                </th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.sponsorName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.contactPerson)
-                    </td>
-                    <td>
-                        @Html.ActionLink("Sponsor Profile", "../SponsorDetail/Edit", new {item.sponsorId}, new {style = "color:blue"})
-                    </td>
-                </tr>
-            }
-            </tbody>
-        </table>
-    </div>
+  <div class="panel-heading"><strong>SPONSORS</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table id="dataTable" class="display">
+    <thead>
+    <tr>
+        <th>
+            Sponsor Name
+        </th>
+        <th>
+            Contact Person in AMREF
+        </th>
+        <th></th>
+    </tr>
+        </thead>
+    <tbody>
+       
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.sponsorName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.contactPerson)
+        </td>
+        <td>
+          @Html.ActionLink("Sponsor Profile", "../SponsorDetail/Edit", new { sponsorId = item.sponsorId }, new { style="color:blue"}) 
+        </td>
+    </tr>
+}
+</tbody>
+</table>
 </div>
+    </div>
+
+
+
+

@@ -11,20 +11,20 @@
     <legend>ProjectDocument</legend>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.Project.projectShortTitle)
+         @Html.DisplayNameFor(model => model.Project.projectShortTitle)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Project.projectShortTitle)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.documentId)
+         @Html.DisplayNameFor(model => model.documentId)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.documentId)
     </div>
 </fieldset>
 <p>
-    @Html.ActionLink("Edit", "Edit", new {id = Model.projectDocumentId}) |
+    @Html.ActionLink("Edit", "Edit", new { id=Model.projectDocumentId }) |
     @Html.ActionLink("Back to List", "Index")
 </p>

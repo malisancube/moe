@@ -1,14 +1,15 @@
-﻿namespace Aims.Areas.ModTraining.ViewModels
-{
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using Aims.Models;
+using Aims.Areas.ModTraining.Models;
 
+namespace Aims.Areas.ModTraining.ViewModels
+{
     public class CourseDetail
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
 
         public Course course { get; set; }
 
@@ -20,9 +21,9 @@
         public IEnumerable<CourseUnitIntake> courseUnitIntakes { get; set; }
         public IEnumerable<Exam> exams { get; set; }
         public IEnumerable<Partner> partners { get; set; }
-        public IEnumerable<CourseUnitType> courseUnitType { get; set; }
+        public IEnumerable<CourseUnitType> courseUnitType {get; set; }
         public IEnumerable<CourseAttributeType> courseAttributeTypes { get; set; }
-        //   public IEnumerable<CourseUnitIntake> courseUnitIntakes { get; set; }
+     //   public IEnumerable<CourseUnitIntake> courseUnitIntakes { get; set; }
 
 
         public IEnumerable<CourseAttributeType> getCourseAttributeType()
@@ -38,6 +39,7 @@
             courseUnitType = db.CourseUnitTypes.ToList();
 
             return courseUnitType;
+        
         }
 
         public IEnumerable<Partner> getPartners()
@@ -45,7 +47,6 @@
             partners = db.Partners.ToList();
             return partners;
         }
-
         public IEnumerable<Exam> getExams()
         {
             exams = db.Exams.ToList();
@@ -76,25 +77,25 @@
         {
             courseExams = (from ce in db.CourseExams where ce.courseId.Equals(courseId) select ce).ToList();
             return courseExams;
-        }
 
+        }
         public IEnumerable<CourseIntake> getCourseIntakeById(Guid courseId)
         {
             courseIntakes = (from ci in db.CourseIntakes where ci.courseId.Equals(courseId) select ci).ToList();
             return courseIntakes;
+            
         }
-
         public IEnumerable<CoursePartner> getCoursePartnerById(Guid courseId)
         {
             coursePartners = (from cp in db.CoursePartners where cp.courseId.Equals(courseId) select cp).ToList();
             return coursePartners;
         }
-
         public IEnumerable<CourseUnitIntake> getUnitIntakesById(Guid courseId)
         {
-            courseUnitIntakes =
-                (from cui in db.CourseUnitIntakes where cui.CourseIntakes.courseId.Equals(courseId) select cui).ToList();
+            courseUnitIntakes = (from cui in db.CourseUnitIntakes where cui.CourseIntakes.courseId.Equals(courseId) select cui).ToList();
             return courseUnitIntakes;
         }
+          
+        
     }
 }

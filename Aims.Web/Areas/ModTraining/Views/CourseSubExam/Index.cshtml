@@ -21,21 +21,20 @@
         <th></th>
     </tr>
 
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.courseExamId)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.subExamName)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new {id = item.courseSubExamId}) |
-                @Html.ActionLink("Details", "Details", new {id = item.courseSubExamId}) |
-                @Html.ActionLink("Delete", "Delete", new {id = item.courseSubExamId})
-            </td>
-        </tr>
-    }
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.courseExamId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.subExamName)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.courseSubExamId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.courseSubExamId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.courseSubExamId })
+        </td>
+    </tr>
+}
 
 </table>

@@ -6,46 +6,44 @@
 }
 
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong>EDIT EXAM</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
-        @if (TempData["FailMessage"] != null)
-        {
-            <div class="alert alert-danger alert-dismissable">
-                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <strong>@TempData["FailMessage"]</strong>
-            </div>
-        }
-        @using (Html.BeginForm())
-        {
-            @Html.ValidationSummary(true)
-            @Html.HiddenFor(model => model.examId)
-            <table style="width: 100%">
-                <tr>
-                    <td style="width: 11%">
-                        <b>Exam Name</b>
-                    </td>
-                    <td style="width: 89%">
-                        @Html.TextBoxFor(model => model.examName, new {@class = "form-control", placeholder = "Exam Name", required = "required"})
-                        @Html.ValidationMessageFor(model => model.examName)
-                    </td>
-
-                </tr>
-                <tr>
-                    <td style="width: 11%">
-
-                    </td>
-                    <td style="width: 89%">
-                        <button type="submit" class="btn btn-default" id="btnSubmit">Save Details</button>
-                    </td>
-
-                </tr>
-            </table>
-        }
-
-    </div>
+  <div class="panel-heading"><strong>EDIT EXAM</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
 </div>
+       }
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+    @Html.HiddenFor(model=>model.examId)
+    <table style="width:100%">
+        <tr>
+            <td style="width:11%">
+                <b>Exam Name</b>
+            </td>
+            <td style="width:89%">
+            @Html.TextBoxFor(model => model.examName, new { @class="form-control",placeholder="Exam Name", required="required"})
+                 @Html.ValidationMessageFor(model => model.examName)
+            </td>
+
+        </tr>
+        <tr>
+            <td style="width:11%">
+
+            </td>
+            <td style="width:89%">
+                <button type="submit" class="btn btn-default" id="btnSubmit">Save Details</button>
+            </td>
+
+        </tr>
+    </table>
+
+}
+          
+      </div>
+    </div>
 <div>
     @Html.ActionLink("Back to List", "Index")
 </div>

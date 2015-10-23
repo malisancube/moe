@@ -6,63 +6,58 @@
 }
 
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong>MERGE COUNTRIES</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
-        @if (TempData["SuccessMessage"] != null)
-        {
-            <div class="alert alert-success alert-dismissable">
-                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <strong>@TempData["SuccessMessage"]</strong>
-            </div>
-        }
-        @using (Html.BeginForm("MergeCountry", "Country", FormMethod.Post))
-        {
-            <table style="width: 100%">
-                <thead>
-                <tr>
-                    <th>Parent Country</th><th>Child Countries</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr style="vertical-align: top">
-                    <td style="width: 50%">
-                        @Html.DropDownList("parentCountry", (SelectList) ViewBag.parentCountry, "Select Parent Country", new {@class = "form-control", required = "required"})
-                    </td>
-                    <td>
-                        <table class="display" id="table0">
-                            <thead>
-                            <tr>
-                                <th></th><th></th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @foreach (var item in Model)
-                            {
-                                <tr>
-                                    <td>
-                                        <input type="checkbox" name="childCountries" value="@item.countryId"/>
-
-                                    </td>
-                                    <td>
-                                        @item.countryName
-                                    </td>
-                                </tr>
-                            }
-                            </tbody>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td>
-                        <input type="submit" value="Merge Countries"/>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
-        }
-
-    </div>
+  <div class="panel-heading"><strong>MERGE COUNTRIES</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["SuccessMessage"] != null)
+       {
+          <div class="alert alert-success alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["SuccessMessage"]</strong>
 </div>
+       }
+      @using (Html.BeginForm("MergeCountry", "Country", FormMethod.Post))
+      {
+           <table style="width:100%">
+          <thead>
+              <tr><th>Parent Country</th><th>Child Countries</th></tr>
+          </thead>
+               <tbody>
+                   <tr style="vertical-align:top">
+                       <td style="width:50%">
+                            @Html.DropDownList("parentCountry", (SelectList)ViewBag.parentCountry, "Select Parent Country", new { @class="form-control",required="required"})
+                       </td>
+                       <td>
+                           <table class="display" id="table0">
+                                   <thead>
+                                       <tr><th></th><th></th></tr>
+                                   </thead>
+                                   <tbody>
+                           @foreach(var item in Model)
+                           {
+                               
+                                   <tr>
+                                       <td>
+                                           <input type="checkbox" name="childCountries" value="@item.countryId" />
+                                          
+                                       </td>
+                                       <td>
+                                             @item.countryName
+                                       </td>
+                                   </tr>
+                                      
+                               
+                           }
+                                        </tbody>
+                               </table>
+                       </td>
+                   </tr>
+                   <tr>
+                       <td></td>
+                       <td><input type="submit" value="Merge Countries" /></td>
+                   </tr>
+               </tbody>
+          </table>
+      }
+     
+      </div>
+    </div>

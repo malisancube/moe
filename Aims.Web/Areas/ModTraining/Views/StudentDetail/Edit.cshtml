@@ -1,5 +1,5 @@
-﻿@using Aims.Models
-@model Aims.Areas.ModTraining.ViewModels.StudentDetail
+﻿@model Aims.Areas.ModTraining.ViewModels.StudentDetail
+@using Aims.Models;
 
 @{
     ViewBag.Title = "Edit Student Profile";
@@ -9,13 +9,13 @@
 <script src="~/Scripts/jquery-1.8.3.js"></script>
 <script src="~/Scripts/jquery-ui-1.9.2.custom.min.js"></script>
 
-<link href="~/Content/ui-lightness/jquery-ui-1.9.2.custom.min.css" rel="stylesheet"/>
+<link href="~/Content/ui-lightness/jquery-ui-1.9.2.custom.min.css" rel="stylesheet" />
 <script type="text/javascript">
 
-    //  $.ajaxSetup({ cache: false });
+  //  $.ajaxSetup({ cache: false });
 
-    $(document).ready(function() {
-        $(".openDialog").live("click", function(e) {
+    $(document).ready(function () {
+        $(".openDialog").live("click", function (e) {
             e.preventDefault();
 
             $("<div></div>")
@@ -24,7 +24,7 @@
                 .appendTo("body")
                 .dialog({
                     title: $(this).attr("data-dialog-title"),
-                    close: function() { $(this).remove() },
+                    close: function () { $(this).remove() },
                     modal: true,
                     height: 500,
                     width: 600,
@@ -33,16 +33,16 @@
                 .load(this.href);
         });
 
-        $(".close").live("click", function(e) {
+        $(".close").live("click", function (e) {
             e.preventDefault();
             $(this).closest(".dialog").dialog("close");
         });
     })
 </script>
-
+  
 
 <script type="text/javascript">
-    $(document).ready(function() {
+    $(document).ready(function () {
 
         $(".btnAdd").button({
             icons: {
@@ -60,313 +60,303 @@
         });
     });
 
-</script>
+        </script>
 @{
-    var db = new AimsDataContext();
+    AimsDataContext db = new AimsDataContext();
 
     <p>
-        @Html.ActionLink("Student Profile View Page", "../StudentDetail/Index", new {Model.student.studentId}, new {style = "color:blue"})
+        @Html.ActionLink("Student Profile View Page", "../StudentDetail/Index", new { studentId = Model.student.studentId }, new { style="color:blue"})
     </p>
-    <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong>STUDENT PROFILE</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="alert alert-success alert-dismissable">
-            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-            <strong>@TempData["SuccessMessage"]</strong>
-        </div>
-    }
-    @if (TempData["FailMessage"] != null)
-    {
-        <div class="alert alert-danger alert-dismissable">
-            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-            <strong>@TempData["FailMessage"]</strong>
-        </div>
-    }
-    @if (TempData["WarningMessage"] != null)
-    {
-        <div class="alert alert-warning alert-dismissable">
-            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-            <strong>@TempData["WarningMessage"]</strong>
-        </div>
-    }
-    <div class="panel panel-default">
-        <div class="panel-heading">
-            <strong>BASIC INFO</strong>
-        </div>
-        <div class="panel-body" style="font-size: small">
-            <table style="width: 100%">
-                <tr>
-                    <td style="width: 11%">
-                        <b>
-                            LAST NAME
-                        </b>
-                    </td>
-                    <td style="width: 40%">
-                        <input type="text" style="width: 100%" value="@Html.DisplayFor(modelItem => Model.student.lastName)" readonly="true" class="backInput"/>
-                    </td>
-                    <td style="text-align: right; width: 11%;">
-                        <b>OTHER NAMES</b>
-                    </td>
-                    <td style="width: 39%">
-                        <input type="text" style="width: 100%" value="@Html.DisplayFor(modelItem => Model.student.otherNames)" readonly="true" class="backInput"/>
-                    </td>
-                </tr>
-            </table>
-            <table style="width: 100%">
-                <tr>
-                    <td style="width: 11%">
-                        <b>NATIONAL ID</b>
-                    </td>
-                    <td style="width: 30%">
-                        <input type="text" style="width: 100%" value="@Html.DisplayFor(modelItem => Model.student.nationalId)" readonly="true" class="backInput"/>
-                    </td>
-                    <td style="text-align: right; width: 10%;">
-                        <b>GENDER</b>
-                    </td>
-                    <td style="width: 20%">
-                        <input type="text" style="width: 100%" value="@Html.DisplayFor(modelItem => Model.student.gender)" readonly="true" class="backInput"/>
-                    </td>
-                    <td style="text-align: right; width: 10%;">
-                        <b>DATE OF BIRTH</b>
-                    </td>
-                    <td style="width: 19%">
-                        <input type="text" style="width: 100%" value="@Html.DisplayFor(modelItem => Model.student.dateOfBirth)" readonly="true" class="backInput"/>
-                    </td>
-                </tr>
-            </table>
-        </div>
-    </div>
-    <div>
-        <div class="panel panel-default" style="float: left; overflow: hidden; width: 49%;">
-            <div class="panel-heading">
-                <strong>STUDENT ATTRIBUTES</strong>
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>STUDENT PROFILE</strong></div>
+  <div class="panel-body" style="font-size:small">
+       @if (TempData["SuccessMessage"] != null)
+       {
+          <div class="alert alert-success alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["SuccessMessage"]</strong>
+</div>
+       }
+       @if (TempData["FailMessage"] != null)
+       {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+       }
+      @if (TempData["WarningMessage"] != null)
+      {
+          <div class="alert alert-warning alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["WarningMessage"]</strong>
+</div>
+      }
+      <div class="panel panel-default">
+  <div class="panel-heading"><strong>BASIC INFO</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table style="width:100%">
+    <tr>
+        <td style="width:11%">
+            <b>
+                LAST NAME
+            </b>
+        </td>
+        <td style="width:40%">
+            <input type="text" style="width:100%" value="@Html.DisplayFor(modelItem => Model.student.lastName)" readonly="true" class="backInput" />
+        </td>
+        <td style="width:11%;text-align:right">
+            <b>OTHER NAMES</b>
+        </td>
+        <td style="width:39%">
+            <input type="text" style="width:100%" value="@Html.DisplayFor(modelItem => Model.student.otherNames)" readonly="true" class="backInput" />
+        </td>
+    </tr>
+</table>
+<table style="width:100%">
+    <tr>
+        <td style="width:11%">
+            <b>NATIONAL ID</b>
+        </td>
+        <td style="width:30%">
+            <input type="text" style="width:100%" value="@Html.DisplayFor(modelItem => Model.student.nationalId)" readonly="true" class="backInput" />
+        </td>
+        <td style="width:10%;text-align:right">
+            <b>GENDER</b>
+        </td>
+        <td style="width:20%">
+            <input type="text" style="width:100%" value="@Html.DisplayFor(modelItem => Model.student.gender)" readonly="true" class="backInput" />
+        </td>
+        <td style="width:10%;text-align:right">
+            <b>DATE OF BIRTH</b>
+        </td>
+        <td style="width:19%">
+            <input type="text" style="width:100%" value="@Html.DisplayFor(modelItem => Model.student.dateOfBirth)" readonly="true" class="backInput" />
+        </td>
+    </tr>
+</table>
+      </div>
+          </div>
+        <div>
+           <div class="panel panel-default" style="width:49%;float:left;overflow:hidden">
+  <div class="panel-heading"><strong>STUDENT ATTRIBUTES</strong></div>
+  <div class="panel-body" style="font-size:small">
+      <table style="width:100%">
+          <tr>
+              <td style="width:11%">
+                  Add Attribute
+              </td>
+              <td style="width:89%">
+                  @using (Html.BeginForm("Create", "StudentAttribute", FormMethod.Post))
+                  {
+                       @Html.Hidden("studentId", Model.student.studentId);
+                  <table style="width:100%">
+                      <tr>
+                          <td style="width:47%">
+                                @Html.DropDownList("studentAttributeTypeId", (SelectList)ViewBag.studentAttributeTypeId, "Student Attribute Type", new { @class = "form-control", required = "required" })
+                 
+                          </td>
+                          <td style="width:47%">
+                              <input type="text" name="attributeValue" class="form-control" required="required" placeholder="Attribute Value" />
+                          </td>
+                          <td style="width:5%">
+                              <button type="submit" class="btnAdd"></button>
+                          </td>
+                      </tr>
+                  </table>
+                  }
+                 
+              </td>
+          </tr>
+          <tr>
+              <td style="width:11%">
+                  Student Attributes
+              </td>
+              <td style="width:89%">
+                  <table style="width:100%">
+                      <thead>
+                          <tr>
+                              <th>Attribute Type</th><th>Attribute Value</th><th></th><th></th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                          @foreach (var item in Model.studentAttributes)
+                          {
+                              using (Html.BeginForm("Edit", "StudentAttribute", FormMethod.Post))
+                              {
+                                  @Html.Hidden("studentId", Model.student.studentId);
+                                  <tr>
+                                      <td>
+                                          @Html.Hidden("studentAttributeId", item.studentAttributeId);
+                                          @Html.Hidden("studentAttributeTypeId", item.studentAttributeTypeId)
+                                          @item.StudentAttributeTypes.attributeName
+                                      </td>
+                                      <td>
+                                          @Html.TextBox("attributeValue", item.attributeValue, new { @class = "form-control", required = "required" })
+                                      </td>
+                                      <td>
+                                          <button type="submit" class="btnEdit"></button>
+                                      </td>
+                                      <td>
+                                          @Html.ActionLink("Delete", "../StudentAttribute/Delete", new { id = item.studentAttributeId },new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Student Attribute", style = "color:blue" })
+                                      </td>
+                                  </tr>
+                              }
+                          }
+                      </tbody>
+                  </table>
+              </td>
+          </tr>
+      </table>
+      </div>
+               </div>
+              <div class="panel panel-default" style="width:49%;float:right;overflow:hidden">
+  <div class="panel-heading"><strong>STUDENT CONTACTS</strong></div>
+  <div class="panel-body" style="font-size:small">
+            <table style="width:100%">
+          <tr>
+              <td style="width:11%">
+                  Add Contact
+              </td>
+              <td style="width:89%">
+                  @using (Html.BeginForm("Create", "StudentContact", FormMethod.Post))
+                  {
+                      @Html.Hidden("studentId", Model.student.studentId);
+                  <table style="width:100%">
+                      <tr>
+                          <td style="width:47%">
+                                @Html.DropDownList("contactTypeId", (SelectList)ViewBag.contactTypeId, "Contact Type", new { @class = "form-control", required = "required" })
+                 
+                          </td>
+                          <td style="width:47%">
+                              <input type="text" name="studentContactValue" class="form-control" required="required" placeholder="Contact Value" />
+                          </td>
+                          <td style="width:5%">
+                              <button type="submit" class="btnAdd"></button>
+                          </td>
+                      </tr>
+                  </table>
+                  }
+                 
+              </td>
+          </tr>
+          <tr>
+              <td style="width:11%">
+                  Student Contacts
+              </td>
+              <td style="width:89%">
+                  <table style="width:100%">
+                      <thead>
+                          <tr>
+                              <th>Contact Type</th><th>Contact Value</th><th></th><th></th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                          @foreach (var item in Model.studentContacts)
+                          {
+                              using (Html.BeginForm("Edit", "StudentContact", FormMethod.Post))
+                              {
+                                  @Html.Hidden("studentId", Model.student.studentId)
+                                  <tr>
+                                      <td>
+                                          @Html.Hidden("studentContactId", item.studentContactId)
+                                          @Html.Hidden("contactTypeId", item.contactTypeId)
+                                          @item.ContactTypes.contactTypeName
+                                      </td>
+                                      <td>
+                                          @Html.TextBox("studentContactValue", item.studentContactValue, new { @class = "form-control", required = "required" })
+                                      </td>
+                                      <td>
+                                          <button type="submit" class="btnEdit"></button>
+                                      </td>
+                                      <td>
+                                          @Html.ActionLink("Delete", "../StudentContact/Delete", new { id = item.studentContactId },new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Student Contact", style = "color:blue" })
+                                      </td>
+                                  </tr>
+                              }
+                          }
+                      </tbody>
+                  </table>
+              </td>
+          </tr>
+      </table>
+      </div>
+               </div>
             </div>
-            <div class="panel-body" style="font-size: small">
-                <table style="width: 100%">
-                    <tr>
-                        <td style="width: 11%">
-                            Add Attribute
-                        </td>
-                        <td style="width: 89%">
-                            @using (Html.BeginForm("Create", "StudentAttribute", FormMethod.Post))
-                            {
-                                @Html.Hidden("studentId", Model.student.studentId)
-                                ;
-                                <table style="width: 100%">
-                                    <tr>
-                                        <td style="width: 47%">
-                                            @Html.DropDownList("studentAttributeTypeId", (SelectList) ViewBag.studentAttributeTypeId, "Student Attribute Type", new {@class = "form-control", required = "required"})
-
-                                        </td>
-                                        <td style="width: 47%">
-                                            <input type="text" name="attributeValue" class="form-control" required="required" placeholder="Attribute Value"/>
-                                        </td>
-                                        <td style="width: 5%">
-                                            <button type="submit" class="btnAdd"></button>
-                                        </td>
-                                    </tr>
-                                </table>
-                            }
-
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="width: 11%">
-                            Student Attributes
-                        </td>
-                        <td style="width: 89%">
-                            <table style="width: 100%">
-                                <thead>
-                                <tr>
-                                    <th>Attribute Type</th><th>Attribute Value</th><th></th><th></th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach (var item in Model.studentAttributes)
-                                {
-                                    using (Html.BeginForm("Edit", "StudentAttribute", FormMethod.Post))
-                                    {
-                                        @Html.Hidden("studentId", Model.student.studentId)
-                                        ;
-                                        <tr>
-                                            <td>
-                                                @Html.Hidden("studentAttributeId", item.studentAttributeId);
-                                                @Html.Hidden("studentAttributeTypeId", item.studentAttributeTypeId)
-                                                @item.StudentAttributeTypes.attributeName
-                                            </td>
-                                            <td>
-                                                @Html.TextBox("attributeValue", item.attributeValue, new {@class = "form-control", required = "required"})
-                                            </td>
-                                            <td>
-                                                <button type="submit" class="btnEdit"></button>
-                                            </td>
-                                            <td>
-                                                @Html.ActionLink("Delete", "../StudentAttribute/Delete", new {id = item.studentAttributeId}, new {@class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Student Attribute", style = "color:blue"})
-                                            </td>
-                                        </tr>
-                                    }
-                                }
-                                </tbody>
-                            </table>
-                        </td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-        <div class="panel panel-default" style="float: right; overflow: hidden; width: 49%;">
-            <div class="panel-heading">
-                <strong>STUDENT CONTACTS</strong>
-            </div>
-            <div class="panel-body" style="font-size: small">
-                <table style="width: 100%">
-                    <tr>
-                        <td style="width: 11%">
-                            Add Contact
-                        </td>
-                        <td style="width: 89%">
-                            @using (Html.BeginForm("Create", "StudentContact", FormMethod.Post))
-                            {
-                                @Html.Hidden("studentId", Model.student.studentId)
-                                ;
-                                <table style="width: 100%">
-                                    <tr>
-                                        <td style="width: 47%">
-                                            @Html.DropDownList("contactTypeId", (SelectList) ViewBag.contactTypeId, "Contact Type", new {@class = "form-control", required = "required"})
-
-                                        </td>
-                                        <td style="width: 47%">
-                                            <input type="text" name="studentContactValue" class="form-control" required="required" placeholder="Contact Value"/>
-                                        </td>
-                                        <td style="width: 5%">
-                                            <button type="submit" class="btnAdd"></button>
-                                        </td>
-                                    </tr>
-                                </table>
-                            }
-
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="width: 11%">
-                            Student Contacts
-                        </td>
-                        <td style="width: 89%">
-                            <table style="width: 100%">
-                                <thead>
-                                <tr>
-                                    <th>Contact Type</th><th>Contact Value</th><th></th><th></th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach (var item in Model.studentContacts)
-                                {
-                                    using (Html.BeginForm("Edit", "StudentContact", FormMethod.Post))
-                                    {
-                                        @Html.Hidden("studentId", Model.student.studentId)
-                                        <tr>
-                                            <td>
-                                                @Html.Hidden("studentContactId", item.studentContactId)
-                                                @Html.Hidden("contactTypeId", item.contactTypeId)
-                                                @item.ContactTypes.contactTypeName
-                                            </td>
-                                            <td>
-                                                @Html.TextBox("studentContactValue", item.studentContactValue, new {@class = "form-control", required = "required"})
-                                            </td>
-                                            <td>
-                                                <button type="submit" class="btnEdit"></button>
-                                            </td>
-                                            <td>
-                                                @Html.ActionLink("Delete", "../StudentContact/Delete", new {id = item.studentContactId}, new {@class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Student Contact", style = "color:blue"})
-                                            </td>
-                                        </tr>
-                                    }
-                                }
-                                </tbody>
-                            </table>
-                        </td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-    </div>
-    <table style="width: 100%">
-        <tr></tr>
-    </table>
-    <div class="panel panel-default">
-        <div class="panel-heading">
-            <strong>STUDENT COURSE ADMISSIONS</strong>
-        </div>
-        <div class="panel-body" style="font-size: small">
-            <table style="width: 100%">
-                <tr>
-                    <td style="width: 11%">
-                        Add Admission
-                    </td>
-                    <td style="width: 89%">
-                        @using (Html.BeginForm("Create", "StudentCourseAdmission", FormMethod.Post))
-                        {
-                            @Html.Hidden("studentId", Model.student.studentId)
-                            <table style="width: 100%">
-                                <tr>
-                                    <td style="width: 50%">
-                                        @Html.DropDownList("courseIntakeId", (SelectList) ViewBag.courseIntakeId, "Course Intakes", new {@class = "form-control", required = "required"})
-
-                                    </td>
-                                    <td style="width: 40%">
-                                        <input type="text" name="admissionNo" class="form-control" required="required" placeholder="Admission No"/>
-                                    </td>
-                                    <td style="width: 5%">
-                                        <button type="submit" class="btnAdd"></button>
-                                    </td>
-                                </tr>
-                            </table>
-                        }
-
-                    </td>
-
-                </tr>
-                <tr style="vertical-align: top">
-                    <td style="width: 11%">
-                        Course Admissions
-                    </td>
-                    <td style="width: 89%">
-                        <table style="width: 100%">
-                            <thead>
-                            <tr>
-                                <th>Course Name</th><th>Intake</th><th>Admission No</th><th>Unit Registration</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @foreach (var item in Model.studentCourseAdmissions)
-                            {
-                                <tr style="vertical-align: top">
-                                    <td>
-                                        @item.CourseIntakes.Courses.courseName <br/>
-                                        @if (item.courseComplete)
-                                        {
-                                            @Html.ActionLink("Issue Certificate", "../StudentCertificate/Create", new {studentCourceAdmissionId = item.studentCourseAdmissionId, courseTitle = item.CourseIntakes.Courses.courseName}, new {@class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Issue Student Certificate", style = "color:blue"})
-                                        }
-                                        else
-                                        {
-                                            var a = db.CourseUnits.Where(cu => cu.courseId == item.CourseIntakes.courseId).Count();
-                                            var b = db.CourseUnitRegistrations.Where(cu => cu.admissionNo == item.admissionNo && cu.unitComplete).Count();
-                                            var c = a - b;
-                                            <label>Number of Completed Units: @b</label>
-                                            <br/>
-                                            <label>Number of Incomplete Units: @c</label>
-                                        }
-                                    </td>
-                                    <td>
-                                        @item.CourseIntakes.courseIntakeName
-                                    </td>
-                                    <td>
-                                        @item.admissionNo
-                                    </td>
-
+<table style="width:100%">
+    <tr></tr>
+</table>
+                    <div class="panel panel-default">
+  <div class="panel-heading"><strong>STUDENT COURSE ADMISSIONS</strong></div>
+  <div class="panel-body" style="font-size:small">
+      <table style="width:100%">
+          <tr>
+              <td style="width:11%">
+                  Add Admission
+              </td>
+              <td style="width:89%">
+                  @using (Html.BeginForm("Create", "StudentCourseAdmission", FormMethod.Post))
+                  {
+                      @Html.Hidden("studentId", Model.student.studentId)
+                      <table style="width:100%">
+                      <tr>
+                          <td style="width:50%">
+                   @Html.DropDownList("courseIntakeId", (SelectList)ViewBag.courseIntakeId, "Course Intakes", new { @class = "form-control", required = "required" })
+                 
+              </td>
+              <td style="width:40%">
+                  <input type="text" name="admissionNo" class="form-control" required="required" placeholder="Admission No" />
+              </td>
+              <td style="width:5%">
+                   <button type="submit" class="btnAdd"></button>
+              </td>
+                      </tr>
+                  </table>
+                  }
+                  
+              </td>
+              
+          </tr>
+          <tr style="vertical-align:top">
+              <td style="width:11%">
+                  Course Admissions
+              </td>
+              <td style="width:89%">
+                  <table style="width:100%">
+                      <thead>
+                          <tr>
+                              <th>Course Name</th><th>Intake</th><th>Admission No</th><th>Unit Registration</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                          @foreach (var item in Model.studentCourseAdmissions)
+                          {
+                              <tr style="vertical-align:top">
+                                  <td>
+                                      @item.CourseIntakes.Courses.courseName <br />
+                                      @if (item.courseComplete == true)
+                                      {
+                                            @Html.ActionLink("Issue Certificate", "../StudentCertificate/Create", new { studentCourceAdmissionId = item.studentCourseAdmissionId, courseTitle = item.CourseIntakes.Courses.courseName }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Issue Student Certificate", style = "color:blue" })
+                                 
+                                     
+                                      }
+                                      else
+                                      {
+                                          int a = db.CourseUnits.Where(cu => cu.courseId == item.CourseIntakes.courseId).Count();
+                                          int b = db.CourseUnitRegistrations.Where(cu => cu.admissionNo == item.admissionNo && cu.unitComplete == true).Count();
+                                          int c = a - b;
+                                          <label>Number of Completed Units:  @b</label><br />
+                                         <label>Number of Incomplete Units:  @c</label>
+                                         
+                                          
+                                      }
+                                  </td>
+                                  <td>
+                                      @item.CourseIntakes.courseIntakeName
+                                  </td>
+                                  <td>
+                                      @item.admissionNo
+                                 </td>
+                                 
                                     @*   @if (item.courseComplete == true)
                                       {
                                           <td>
@@ -383,114 +373,108 @@
                                        
                                           
                                       }*@
-                                    <td>
+                                  <td>
+                                      
+                                          @if (item.courseComplete == false)
+                                          {
+                                              <table><tr><td>
+                                                   @Html.ActionLink("Register Units", "../CourseUnitRegistration/Create", new { intakeId = item.courseIntakeId, admissionNo = item.admissionNo }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Course Unit Registration", style = "color:blue" })
+                                 
+                                                  </td></tr></table>
+                                          }
+                                          
+                                                 
+                                       <table style="width:100%">
+                                              <thead>
+                                                  <tr>
+                                                      <th>
+                                                          Unit Name
+                                                      </th>
+                                                      <th></th>
+                                                  </tr>
+                                              </thead>
+                                      @foreach (var unit in db.CourseUnitRegistrations.Where(cu => cu.admissionNo == item.admissionNo).Distinct())
+                                      {
+                                         
+                                              <tr>
+                                                  <td>
+                                                      @unit.Units.unitName
+                                                  </td>
+                                                  <td>
+                                                       @if (unit.unitComplete == false)
+                                                       {
+                                                      @Html.ActionLink("Delete", "../CourseUnitRegistration/Delete", new { id = unit.courseUnitRegistrationId, studentId = Model.student.studentId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Course Unit Registration", style = "color:blue" })  <label>|</label>
+                                                      @Html.ActionLink("Invoice", "../CourseUnitRegistration/Invoice", new { courseUnitId = unit.unitId, admissionNo = unit.admissionNo }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Invoice", style = "color:blue" })  <label>|</label>
+                                                     
+                                                           @Html.ActionLink("Mark as Complete", "../CourseUnitRegistration/ClearUnit", new { id = unit.courseUnitRegistrationId, studentId = Model.student.studentId }, new { style = "color:blue" })
+                                                       }
+                                                       else
+                                                       {
+                                                            @Html.ActionLink("Invoice", "../CourseUnitRegistration/Invoice", new { courseUnitId = unit.unitId, admissionNo = unit.admissionNo }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Invoice", style = "color:blue" })  <label>|</label>
+                                                          
+                                                           <label>Completed</label>
+                                                       }
+                                                  </td>
+                                              </tr>
+                                          
+                                      }
+                                           </table>
+                                  </td>
+                                  
+                                  
+                              </tr>
+                                          }
+                      </tbody>
+                  </table>
+              </td>
+          </tr>
+      </table>
+      </div>
+                        </div>
 
-                                        @if (item.courseComplete == false)
-                                        {
-                                            <table>
-                                                <tr>
-                                                    <td>
-                                                        @Html.ActionLink("Register Units", "../CourseUnitRegistration/Create", new {intakeId = item.courseIntakeId, item.admissionNo}, new {@class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Course Unit Registration", style = "color:blue"})
-
-                                                    </td>
-                                                </tr>
-                                            </table>
-                                        }
-
-
-                                        <table style="width: 100%">
-                                            <thead>
-                                            <tr>
-                                                <th>
-                                                    Unit Name
-                                                </th>
-                                                <th></th>
-                                            </tr>
-                                            </thead>
-                                            @foreach (var unit in db.CourseUnitRegistrations.Where(cu => cu.admissionNo == item.admissionNo).Distinct())
-                                            {
-                                                <tr>
-                                                    <td>
-                                                        @unit.Units.unitName
-                                                    </td>
-                                                    <td>
-                                                        @if (unit.unitComplete == false)
-                                                        {
-                                                            @Html.ActionLink("Delete", "../CourseUnitRegistration/Delete", new {id = unit.courseUnitRegistrationId, Model.student.studentId}, new {@class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Course Unit Registration", style = "color:blue"})
-                                                            <label>|</label>
-                                                            @Html.ActionLink("Invoice", "../CourseUnitRegistration/Invoice", new {courseUnitId = unit.unitId, unit.admissionNo}, new {@class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Invoice", style = "color:blue"})
-                                                            <label>|</label>
-
-                                                            @Html.ActionLink("Mark as Complete", "../CourseUnitRegistration/ClearUnit", new {id = unit.courseUnitRegistrationId, Model.student.studentId}, new {style = "color:blue"})
-                                                        }
-                                                        else
-                                                        {
-                                                            @Html.ActionLink("Invoice", "../CourseUnitRegistration/Invoice", new {courseUnitId = unit.unitId, unit.admissionNo}, new {@class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Invoice", style = "color:blue"})
-                                                            <label>|</label>
-
-                                                            <label>Completed</label>
-                                                        }
-                                                    </td>
-                                                </tr>
-                                            }
-                                        </table>
-                                    </td>
+   <div class="panel panel-default">
+  <div class="panel-heading"><strong>STUDENT CERTIFICATES</strong></div>
+  <div class="panel-body" style="font-size:small">
+      <table style="width:100%">
+          <tr style="vertical-align:top">
+              <td style="width:11%">
+                  Student Certificates
+              </td>
+              <td style="width:89%">
+                       <table style="width:100%">
+          <thead>
+              <tr>
+                  <th>Course Title</th>
+                   <th>Admission No</th>
+                   <th>Certificate Serial</th>
+                   <th>Date Issue</th>
+                   <th>Date Collected</th>
+                   <th></th>
+              </tr>
+          </thead>
+          <tbody>
+              @foreach (var item in Model.studentCertificates)
+              {
+                  <tr>
+                      <td>@db.StudentCourseAdmissions.Where(sc => sc.admissionNo == item.admissionNo).Select(sc => sc.CourseIntakes.Courses.courseName).FirstOrDefault()</td>
+                      <td>@item.admissionNo</td>
+                      <td>@item.certificateSerial</td>
+                      <td>@item.dateIssued.ToShortDateString()</td>
+                      <td>@item.dateCollected.ToShortDateString()</td>
+                      <td></td>
+                  </tr>
+              }
+          </tbody>
+      </table>
+              </td>
+          </tr>
+      </table>
+ 
+      </div>
+       </div>
 
 
-                                </tr>
-                            }
-                            </tbody>
-                        </table>
-                    </td>
-                </tr>
-            </table>
-        </div>
+      </div>
     </div>
 
-    <div class="panel panel-default">
-        <div class="panel-heading">
-            <strong>STUDENT CERTIFICATES</strong>
-        </div>
-        <div class="panel-body" style="font-size: small">
-            <table style="width: 100%">
-                <tr style="vertical-align: top">
-                    <td style="width: 11%">
-                        Student Certificates
-                    </td>
-                    <td style="width: 89%">
-                        <table style="width: 100%">
-                            <thead>
-                            <tr>
-                                <th>Course Title</th>
-                                <th>Admission No</th>
-                                <th>Certificate Serial</th>
-                                <th>Date Issue</th>
-                                <th>Date Collected</th>
-                                <th></th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @foreach (var item in Model.studentCertificates)
-                            {
-                                <tr>
-                                    <td>@db.StudentCourseAdmissions.Where(sc => sc.admissionNo == item.admissionNo).Select(sc => sc.CourseIntakes.Courses.courseName).FirstOrDefault()</td>
-                                    <td>@item.admissionNo</td>
-                                    <td>@item.certificateSerial</td>
-                                    <td>@item.dateIssued.ToShortDateString()</td>
-                                    <td>@item.dateCollected.ToShortDateString()</td>
-                                    <td></td>
-                                </tr>
-                            }
-                            </tbody>
-                        </table>
-                    </td>
-                </tr>
-            </table>
-
-        </div>
-    </div>
-
-
-    </div>
-    </div>
-}
+                          }

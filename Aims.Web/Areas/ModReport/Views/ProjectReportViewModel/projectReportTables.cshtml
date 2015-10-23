@@ -7,19 +7,15 @@
 
 <h2>Project Report Tables</h2>
 
-<table style="width: 100%;">
-    <tr style="background: #000; color: #fff; vertical-align: top;">
-        <th>
-            <h4>Projects By Implementing Office</h4>
-        </th>
+<table style="width:100%;">
+    <tr style="vertical-align: top; background: #000; color: #fff;">
+        <th><h4>Projects By Implementing Office</h4></th>
         <th></th>
-        <th>
-            <h4>Projects By Supporting Offices</h4>
-        </th>
+        <th><h4>Projects By Supporting Offices</h4></th>
     </tr>
     <tr style="vertical-align: top;">
         <td>
-            <table style="width: 100%;">
+            <table style="width:100%;">
                 <tr>
                     <th>
                         Implementing Office
@@ -33,25 +29,24 @@
                     </th>
                 </tr>
 
-                @foreach (var item in Model.projectByImplementingOffices)
-                {
-                    <tr>
-                        <td>
-                            @Html.DisplayFor(modelitem => item.itemName)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => item.itemNumber)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => item.statusNumber)
-                        </td>
-                    </tr>
-                }
+            @foreach (var item in Model.projectByImplementingOffices) {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelitem=>item.itemName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem=>item.itemNumber)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.statusNumber)
+                    </td>
+                </tr>
+            }
             </table>
         </td>
         <td></td>
         <td>
-            <table style="width: 100%;">
+            <table style="width:100%;">
                 <tr>
                     <th>
                         Supporting Office
@@ -65,38 +60,31 @@
                     </th>
                 </tr>
 
-                @foreach (var item in Model.projectBySupportingOffices)
-                {
-                    <tr>
-                        <td>
-                            @Html.DisplayFor(modelitem => item.itemName)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => item.itemNumber)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => item.statusNumber)
-                        </td>
-                    </tr>
-                }
+            @foreach (var item in Model.projectBySupportingOffices) {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelitem=>item.itemName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem=>item.itemNumber)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.statusNumber)
+                    </td>
+                </tr>
+            }
             </table>
         </td>
     </tr>
-    <tr>
-        <td colspan="3">&nbsp;</td>
-    </tr>
-    <tr style="background: #000; color: #fff; vertical-align: top;">
-        <td>
-            <h4>Projects By Donors</h4>
-        </td>
+    <tr><td colspan="3">&nbsp;</td></tr>
+    <tr style="vertical-align: top; background: #000; color: #fff;">
+        <td><h4>Projects By Donors</h4></td>
         <td></td>
-        <td>
-            <h4>Projects By Strategic Directions</h4>
-        </td>
+        <td><h4>Projects By Strategic Directions</h4></td>
     </tr>
     <tr style="vertical-align: top;">
         <td>
-            <table style="width: 100%;">
+            <table style="width:100%;">
                 <tr>
                     <th>
                         Donor Category
@@ -110,25 +98,24 @@
                     </th>
                 </tr>
 
-                @foreach (var item in Model.projectByDonors)
-                {
-                    <tr>
-                        <td>
-                            @Html.DisplayFor(modelitem => item.itemName)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => item.itemNumber)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => item.statusNumber)
-                        </td>
-                    </tr>
-                }
+            @foreach (var item in Model.projectByDonors) {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelitem=>item.itemName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem=>item.itemNumber)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.statusNumber)
+                    </td>
+                </tr>
+            }
             </table>
         </td>
         <td></td>
         <td>
-            <table style="width: 100%;">
+            <table style="width:100%;">
                 <tr>
                     <th>
                         Strategic Direction
@@ -142,30 +129,25 @@
                     </th>
                 </tr>
 
-                @foreach (var item in Model.projectByStrategicDirections)
-                {
-                    <tr>
-                        <td>
-                            @Html.DisplayFor(modelitem => item.itemName)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => item.itemNumber)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => item.statusNumber)
-                        </td>
-                    </tr>
-                }
+            @foreach (var item in Model.projectByStrategicDirections) {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelitem=>item.itemName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem=>item.itemNumber)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.statusNumber)
+                    </td>
+                </tr>
+            }
             </table>
         </td>
     </tr>
-    <tr>
-        <td colspan="3">&nbsp;</td>
-    </tr>
-    <tr style="background: #000; color: #fff; vertical-align: top;">
-        <td>
-            <h4>Projects By Health System Blocks</h4>
-        </td>
+    <tr><td colspan="3">&nbsp;</td></tr>
+    <tr style="vertical-align: top; background: #000; color: #fff;">
+        <td><h4>Projects By Health System Blocks</h4></td>
         <td colspan="2"></td>
     </tr>
     <tr style="vertical-align: top;">
@@ -183,20 +165,19 @@
                     </th>
                 </tr>
 
-                @foreach (var item in Model.projectByHealthSystemBlocks)
-                {
-                    <tr>
-                        <td>
-                            @Html.DisplayFor(modelitem => item.itemName)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => item.itemNumber)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(modelItem => item.statusNumber)
-                        </td>
-                    </tr>
-                }
+            @foreach (var item in Model.projectByHealthSystemBlocks) {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelitem=>item.itemName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem=>item.itemNumber)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.statusNumber)
+                    </td>
+                </tr>
+            }
             </table>
         </td>
         <td colspan="2"></td>

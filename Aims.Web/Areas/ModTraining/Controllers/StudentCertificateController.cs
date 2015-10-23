@@ -1,15 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
 
+namespace Aims.Areas.ModTraining.Controllers
+{ 
     public class StudentCertificateController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/StudentCertificate/
@@ -25,7 +28,7 @@
 
         public ViewResult Details(Guid id)
         {
-            var studentcertificate = db.StudentCertificates.Find(id);
+            StudentCertificate studentcertificate = db.StudentCertificates.Find(id);
             return View(studentcertificate);
         }
 
@@ -38,7 +41,7 @@
             ViewBag.studentAdmission = studentAdmission;
             ViewBag.courseTitle = courseTitle;
             return View();
-        }
+        } 
 
         //
         // POST: /Training/StudentCertificate/Create
@@ -48,25 +51,25 @@
         {
             if (ModelState.IsValid)
             {
-                //   Guid studentAdmissionId=db.StudentCourseAdmissions.Where()
+             //   Guid studentAdmissionId=db.StudentCourseAdmissions.Where()
                 studentcertificate.studentCertficateId = Guid.NewGuid();
                 studentcertificate.dateCollected = DateTime.Now;
                 db.StudentCertificates.Add(studentcertificate);
                 db.SaveChanges();
-                return RedirectToAction("Edit", "StudentDetail", new {studentcertificate.studentId});
+                return RedirectToAction("Edit", "StudentDetail", new { studentId=studentcertificate.studentId});  
             }
 
-            // ViewBag.courseAdmissionId = new SelectList(db.StudentCourseAdmissions, "courseAdmissionId", "courseId", studentcertificate.courseAdmissionId);
+           // ViewBag.courseAdmissionId = new SelectList(db.StudentCourseAdmissions, "courseAdmissionId", "courseId", studentcertificate.courseAdmissionId);
             return View(studentcertificate);
         }
-
+        
         //
         // GET: /Training/StudentCertificate/Edit/5
-
+ 
         public ActionResult Edit(Guid id)
         {
-            var studentcertificate = db.StudentCertificates.Find(id);
-            // ViewBag.courseAdmissionId = new SelectList(db.StudentCourseAdmissions, "courseAdmissionId", "courseId", studentcertificate.courseAdmissionId);
+            StudentCertificate studentcertificate = db.StudentCertificates.Find(id);
+           // ViewBag.courseAdmissionId = new SelectList(db.StudentCourseAdmissions, "courseAdmissionId", "courseId", studentcertificate.courseAdmissionId);
             return View(studentcertificate);
         }
 
@@ -82,16 +85,16 @@
                 db.SaveChanges();
                 return RedirectToAction("Index");
             }
-            // ViewBag.courseAdmissionId = new SelectList(db.StudentCourseAdmissions, "courseAdmissionId", "courseId", studentcertificate.courseAdmissionId);
+           // ViewBag.courseAdmissionId = new SelectList(db.StudentCourseAdmissions, "courseAdmissionId", "courseId", studentcertificate.courseAdmissionId);
             return View(studentcertificate);
         }
 
         //
         // GET: /Training/StudentCertificate/Delete/5
-
+ 
         public ActionResult Delete(Guid id)
         {
-            var studentcertificate = db.StudentCertificates.Find(id);
+            StudentCertificate studentcertificate = db.StudentCertificates.Find(id);
             return View(studentcertificate);
         }
 
@@ -100,8 +103,8 @@
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {
-            var studentcertificate = db.StudentCertificates.Find(id);
+        {            
+            StudentCertificate studentcertificate = db.StudentCertificates.Find(id);
             db.StudentCertificates.Remove(studentcertificate);
             db.SaveChanges();
             return RedirectToAction("Index");

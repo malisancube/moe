@@ -1,20 +1,24 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using ViewModels;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Models;
+using Aims.Areas.ModTraining.Models;
+using Aims.Areas.ModTraining.ViewModels;
 
+namespace Aims.Areas.ModTraining.Controllers
+{
     public class TutorDetailController : Controller
     {
         //
         // GET: /Training/TutorDetail/
 
         private AimsDataContext db = new AimsDataContext();
-
         public ActionResult Index(Guid tutorId)
         {
-            var td = new TutorDetail();
+
+            TutorDetail td = new TutorDetail();
             td.tutor = td.getTutorById(tutorId);
             td.tutorAttributes = td.getTutorAttributeById(tutorId);
             td.subjectTutors = td.getSubjectTutorById(tutorId);
@@ -35,7 +39,7 @@
         public ActionResult Create()
         {
             return View();
-        }
+        } 
 
         //
         // POST: /Training/TutorDetail/Create
@@ -54,13 +58,13 @@
                 return View();
             }
         }
-
+        
         //
         // GET: /Training/TutorDetail/Edit/5
-
+ 
         public ActionResult Edit(Guid tutorId)
         {
-            var td = new TutorDetail();
+            TutorDetail td = new TutorDetail();
             td.tutor = td.getTutorById(tutorId);
             td.tutorAttributes = td.getTutorAttributeById(tutorId);
             td.subjectTutors = td.getSubjectTutorById(tutorId);
@@ -76,7 +80,7 @@
             try
             {
                 // TODO: Add update logic here
-
+ 
                 return RedirectToAction("Index");
             }
             catch
@@ -87,7 +91,7 @@
 
         //
         // GET: /Training/TutorDetail/Delete/5
-
+ 
         public ActionResult Delete(int id)
         {
             return View();
@@ -102,7 +106,7 @@
             try
             {
                 // TODO: Add delete logic here
-
+ 
                 return RedirectToAction("Index");
             }
             catch

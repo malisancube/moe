@@ -11,20 +11,20 @@
     <legend>AggregatorDisaggregator</legend>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.Aggregators.aggregatorDescription)
+         @Html.DisplayNameFor(model => model.Aggregators.aggregatorDescription)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Aggregators.aggregatorDescription)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.Disaggregators.disaggregatorDescription)
+         @Html.DisplayNameFor(model => model.Disaggregators.disaggregatorDescription)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Disaggregators.disaggregatorDescription)
     </div>
 </fieldset>
 <p>
-    @Html.ActionLink("Edit", "Edit", new {id = Model.aggregatorDisaggregatorId}) |
+    @Html.ActionLink("Edit", "Edit", new { id=Model.aggregatorDisaggregatorId }) |
     @Html.ActionLink("Back to List", "Index")
 </p>

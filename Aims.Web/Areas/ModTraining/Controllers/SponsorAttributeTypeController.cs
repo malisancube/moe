@@ -1,15 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
 
+namespace Aims.Areas.ModTraining.Controllers
+{
     public class SponsorAttributeTypeController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
 
         //
         // GET: /ModTraining/SponsorAttributeType/
@@ -24,7 +27,7 @@
 
         public ActionResult Details(Guid id)
         {
-            var sponsorattributetype = db.SponsorAttributeTypes.Find(id);
+            SponsorAttributeType sponsorattributetype = db.SponsorAttributeTypes.Find(id);
             if (sponsorattributetype == null)
             {
                 return HttpNotFound();
@@ -48,19 +51,20 @@
         {
             if (ModelState.IsValid)
             {
-                var name =
-                    db.SponsorAttributeTypes.Where(s => s.attributeTyepeName == sponsorattributetype.attributeTyepeName)
-                        .Select(s => s.attributeTyepeName)
-                        .FirstOrDefault();
+                string name = db.SponsorAttributeTypes.Where(s => s.attributeTyepeName == sponsorattributetype.attributeTyepeName).Select(s => s.attributeTyepeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Sponsor Attribute Type [" + name + "] exists";
                     return View("Create");
                 }
-                sponsorattributetype.sponsorAttributeTypeId = Guid.NewGuid();
-                db.SponsorAttributeTypes.Add(sponsorattributetype);
-                db.SaveChanges();
-                return RedirectToAction("Index");
+                else
+                {
+                    sponsorattributetype.sponsorAttributeTypeId = Guid.NewGuid();
+                    db.SponsorAttributeTypes.Add(sponsorattributetype);
+                    db.SaveChanges();
+                    return RedirectToAction("Index");
+                }
+                
             }
 
             return View(sponsorattributetype);
@@ -71,7 +75,7 @@
 
         public ActionResult Edit(Guid id)
         {
-            var sponsorattributetype = db.SponsorAttributeTypes.Find(id);
+            SponsorAttributeType sponsorattributetype = db.SponsorAttributeTypes.Find(id);
             if (sponsorattributetype == null)
             {
                 return HttpNotFound();
@@ -87,21 +91,19 @@
         {
             if (ModelState.IsValid)
             {
-                var name =
-                    db.SponsorAttributeTypes.Where(
-                        s =>
-                            s.attributeTyepeName == sponsorattributetype.attributeTyepeName &&
-                            s.sponsorAttributeTypeId != sponsorattributetype.sponsorAttributeTypeId)
-                        .Select(s => s.attributeTyepeName)
-                        .FirstOrDefault();
+                string name = db.SponsorAttributeTypes.Where(s => s.attributeTyepeName == sponsorattributetype.attributeTyepeName && s.sponsorAttributeTypeId!=sponsorattributetype.sponsorAttributeTypeId).Select(s => s.attributeTyepeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Sponsor Attribute Type [" + name + "] exists";
                     return View("Create");
                 }
-                db.Entry(sponsorattributetype).State = EntityState.Modified;
-                db.SaveChanges();
-                return RedirectToAction("Index");
+                else
+                {
+                    db.Entry(sponsorattributetype).State = EntityState.Modified;
+                    db.SaveChanges();
+                    return RedirectToAction("Index");
+                }
+               
             }
             return View(sponsorattributetype);
         }
@@ -111,7 +113,7 @@
 
         public ActionResult Delete(Guid id)
         {
-            var sponsorattributetype = db.SponsorAttributeTypes.Find(id);
+            SponsorAttributeType sponsorattributetype = db.SponsorAttributeTypes.Find(id);
             if (sponsorattributetype == null)
             {
                 return HttpNotFound();
@@ -125,7 +127,7 @@
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
         {
-            var sponsorattributetype = db.SponsorAttributeTypes.Find(id);
+            SponsorAttributeType sponsorattributetype = db.SponsorAttributeTypes.Find(id);
             db.SponsorAttributeTypes.Remove(sponsorattributetype);
             db.SaveChanges();
             return RedirectToAction("Index");

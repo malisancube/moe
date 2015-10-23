@@ -2,6 +2,7 @@
 
 @{
     ViewBag.Title = "Delete";
+   
 }
 
 
@@ -19,9 +20,8 @@
         @Html.DisplayFor(model => model.partnerName)
     </div>
 </fieldset>
-@using (Html.BeginForm())
-{
+@using (Html.BeginForm()) {
     <p>
-        <input type="submit" value="Delete"/>
+        <input type="submit" value="Delete" /> 
     </p>
 }

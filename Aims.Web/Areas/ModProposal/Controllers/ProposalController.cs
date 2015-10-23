@@ -1,16 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using Sysusing System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Reflection;
-    using System.Text;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Aims.ViewModel;
-    using Models;
-    using Rotativa;.Areas.ModProposal.Controllers
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModProposal.Models;
+using Aims.Models;
+using Aims.ViewModel;
+using System.Reflection;
+using System.Text;
+using Rotativa;
+
+namespace Aims.Areas.ModProposal.Controllers
 {
     public class ProposalController : Controller
     {

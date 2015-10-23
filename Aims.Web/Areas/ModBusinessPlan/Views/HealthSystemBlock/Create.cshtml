@@ -7,60 +7,59 @@
 @if (TempData["UnAuthorised"] != null)
 {
     <div class="alert alert-danger alert-dismissable">
-        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-        <strong>@TempData["UnAuthorised"]</strong>
-    </div>
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["UnAuthorised"]</strong>
+</div>
 }
 else
 {
     <div class="panel panel-default">
-        <div class="panel-heading">
-            <strong>CREATE HEALTH SYSTEM BLOCK</strong>
-        </div>
-        <div class="panel-body" style="font-size: small">
-            @if (TempData["FailMessage"] != null)
-            {
-                <div class="alert alert-danger alert-dismissable">
-                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                    <strong>@TempData["FailMessage"]</strong>
-                </div>
-            }
-            @using (Html.BeginForm())
-            {
-                @Html.ValidationSummary(true)
-                <table style="width: 100%">
-                    <tr>
-                        <td style="width: 15%">
-                            <b>Health System Block Name</b>
-                        </td>
-                        <td style="width: 85%">
-                            <input type="text" class="form-control" style="width: 100%" name="healthSystemBlockName" id="healthSystemBlockName" placeholder="Health System Block Name" required="required"/>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td style="width: 15%">
-                            <b>Health System Block Status</b>
-                        </td>
-                        <td style="width: 85%">
-                            @Html.EditorFor(model => model.healthSystemBlockStatus) Check if Health System Block is active
-
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="width: 15%">
-
-                        </td>
-                        <td style="width: 85%">
-                            <button type="submit" class="btn btn-default">Submit</button>
-                        </td>
-                    </tr>
-                </table>
-            }
-        </div>
+  <div class="panel-heading"><strong>CREATE HEALTH SYSTEM BLOCK</strong></div>
+  <div class="panel-body" style="font-size:small">
+      @if (TempData["FailMessage"]!=null)
+      {
+          <div class="alert alert-danger alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  <strong>@TempData["FailMessage"]</strong>
+</div>
+      }
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+       <table style="width:100%">
+        <tr>
+            <td style="width:15%">
+                <b>Health System Block Name</b>
+            </td>
+            <td style="width:85%">
+                <input type="text" class="form-control" style="width:100%" name="healthSystemBlockName" id="healthSystemBlockName" placeholder="Health System Block Name" required="required"/>
+            </td>
+        </tr>
+        
+        <tr>
+            <td style="width:15%">
+                <b>Health System Block Status</b>
+            </td>
+            <td style="width:85%">
+               @Html.EditorFor(model => model.healthSystemBlockStatus) Check if Health System Block is active
+            
+            </td>
+        </tr>
+        <tr>
+            <td style="width:15%">
+                
+            </td>
+            <td style="width:85%">
+               <button type="submit" class="btn btn-default">Submit</button>
+            </td>
+        </tr>
+    </table>
+   
+}
+      </div>
     </div>
 
-    <div>
-        @Html.ActionLink("Back to List", "Index", "", new {style = "color:blue"})
-    </div>
+<div>
+    @Html.ActionLink("Back to List", "Index","",new { style = "color:blue" })
+</div>
+
 }

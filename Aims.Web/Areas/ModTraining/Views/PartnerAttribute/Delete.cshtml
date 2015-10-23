@@ -12,31 +12,30 @@
     <legend>PartnerAttribute</legend>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.Partners.partnerName)
+         @Html.DisplayNameFor(model => model.Partners.partnerName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.Partners.partnerName)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.PartnerAttributeTypes.attributeName)
+         @Html.DisplayNameFor(model => model.PartnerAttributeTypes.attributeName)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.PartnerAttributeTypes.attributeName)
     </div>
 
     <div class="display-label">
-        @Html.DisplayNameFor(model => model.attributeValue)
+         @Html.DisplayNameFor(model => model.attributeValue)
     </div>
     <div class="display-field">
         @Html.DisplayFor(model => model.attributeValue)
     </div>
 </fieldset>
-@using (Html.BeginForm())
-{
+@using (Html.BeginForm()) {
     @Html.AntiForgeryToken()
     <p>
-        <input type="submit" value="Delete"/> |
+        <input type="submit" value="Delete" /> |
         @Html.ActionLink("Back to List", "Index")
     </p>
 }

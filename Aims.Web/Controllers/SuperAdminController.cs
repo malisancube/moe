@@ -1,32 +1,38 @@
-﻿namespace Aims.Controllers
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Models;
+using Aims.ViewModel;
+using System.Reflection;
+namespace Aims.Controllers
 {
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Reflection;
-    using System.Web.Mvc;
-    using Models;
-    using ViewModel;
-
     public class SuperAdminController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
-        private readonly UserManager usermanager = new UserManager();
-        private readonly ActivityLog al = new ActivityLog();
+        private AimsDataContext db = new AimsDataContext();
+        private UserManager usermanager = new UserManager();
+        private ActivityLog al = new ActivityLog();
 
         //
         // GET: /SuperAdmin/
 
         public ActionResult Index()
         {
-            bool authorised = usermanager.authorizeSuperAdmin(HttpContext.User.Identity.Name);
-            if (authorised)
+            bool authorised = usermanager.authorizeSuperAdmin(HttpContext.User.Identity.Name.ToString());
+            if (authorised == true)
             {
-                var superadmins = db.SuperAdmins.Include(s => s.Persons).OrderBy(p => p.Persons.FullName);
+                var superadmins = db.SuperAdmins.Include(s => s.Persons).OrderBy(p=>p.Persons.FullName);
                 return View(superadmins.ToList());
             }
-            TempData["UnAuthorised"] = "You are not Authorised to access this module";
-            return View();
+            else
+            {
+                TempData["UnAuthorised"] = "You are not Authorised to access this module";
+                return View();
+            }
+            
         }
 
         //
@@ -34,7 +40,7 @@
 
         public ActionResult Details(Guid id)
         {
-            var superadmin = db.SuperAdmins.Find(id);
+            SuperAdmin superadmin = db.SuperAdmins.Find(id);
             if (superadmin == null)
             {
                 return HttpNotFound();
@@ -47,14 +53,17 @@
 
         public ActionResult Create()
         {
-            bool authorised = usermanager.authorizeSuperAdmin(HttpContext.User.Identity.Name);
-            if (authorised)
+            bool authorised = usermanager.authorizeSuperAdmin(HttpContext.User.Identity.Name.ToString());
+            if (authorised == true)
             {
                 ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
                 return View();
             }
-            TempData["UnAuthorised"] = "You are not Authorised to access this module";
-            return View();
+            else
+            {
+                TempData["UnAuthorised"] = "You are not Authorised to access this module";
+                return View();
+            }
         }
 
         //
@@ -72,108 +81,103 @@
                 bool trainingAdmin = usermanager.checkTrainingAdmin(superadmin.personId);
                 bool managingUnitAdmin = usermanager.checkManagementUnitAdmin(superadmin.personId);
 
-                var p = db.People.Find(superadmin.personId).FullName;
-                if (countrAdmin)
+                string p = db.People.Find(superadmin.personId).FullName;
+                if (countrAdmin == true)
                 {
                     usermanager.deleteFromCountryAdmin(superadmin.personId);
                     superadmin.superAdminId = Guid.NewGuid();
                     db.SuperAdmins.Add(superadmin);
                     db.SaveChanges();
-                    al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name,
-                        MethodBase.GetCurrentMethod().Name, superadmin.superAdminId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
                     if (usermanager.checkGuest(superadmin.personId) == true)
                     {
                         usermanager.deleteFromGuest(superadmin.personId);
                     }
-                    TempData["SuccessMessage"] = "Success!! Super Administrator Added. [" + p +
-                                                 "] Priviledges Revoked from Country Manager";
+                    TempData["SuccessMessage"] = "Success!! Super Administrator Added. [" + p + "] Priviledges Revoked from Country Manager";
                     return RedirectToAction("Index");
                 }
-                if (hqAdmin)
+                else
+                if (hqAdmin == true)
                 {
                     usermanager.deleteFromHQAdmin(superadmin.personId);
                     superadmin.superAdminId = Guid.NewGuid();
                     db.SuperAdmins.Add(superadmin);
                     db.SaveChanges();
-                    al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name,
-                        MethodBase.GetCurrentMethod().Name, superadmin.superAdminId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
                     if (usermanager.checkGuest(superadmin.personId) == true)
                     {
                         usermanager.deleteFromGuest(superadmin.personId);
                     }
-                    TempData["SuccessMessage"] = "Success!! Super Administrator Added. [" + p +
-                                                 "] Priviledges Revoked from HQ Admin";
+                    TempData["SuccessMessage"] = "Success!! Super Administrator Added. [" + p + "] Priviledges Revoked from HQ Admin";
                     return RedirectToAction("Index");
                 }
-                if (indicatorManager)
+                else if (indicatorManager == true)
                 {
                     usermanager.deleteFromHQAdmin(superadmin.personId);
                     superadmin.superAdminId = Guid.NewGuid();
                     db.SuperAdmins.Add(superadmin);
                     db.SaveChanges();
-                    al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name,
-                        MethodBase.GetCurrentMethod().Name, superadmin.superAdminId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
                     if (usermanager.checkGuest(superadmin.personId) == true)
                     {
                         usermanager.deleteFromGuest(superadmin.personId);
                     }
-                    TempData["SuccessMessage"] = "Success!! Super Administrator Added. [" + p +
-                                                 "] Priviledges Revoked from HQ Admin";
+                    TempData["SuccessMessage"] = "Success!! Super Administrator Added. [" + p + "] Priviledges Revoked from HQ Admin";
                     return RedirectToAction("Index");
                 }
-                if (trainingAdmin)
+                else if (trainingAdmin == true)
                 {
                     usermanager.deleteFromTrainingAdmin(superadmin.personId);
                     superadmin.superAdminId = Guid.NewGuid();
                     db.SuperAdmins.Add(superadmin);
                     db.SaveChanges();
-                    al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name,
-                        MethodBase.GetCurrentMethod().Name, superadmin.superAdminId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
                     if (usermanager.checkGuest(superadmin.personId) == true)
                     {
                         usermanager.deleteFromGuest(superadmin.personId);
                     }
-                    TempData["SuccessMessage"] = "Success!! Super Administrator Added. [" + p +
-                                                 "] Priviledges Revoked from Training Admin";
+                    TempData["SuccessMessage"] = "Success!! Super Administrator Added. [" + p + "] Priviledges Revoked from Training Admin";
                     return RedirectToAction("Index");
                 }
-                if (managingUnitAdmin)
+                else if (managingUnitAdmin == true)
                 {
                     usermanager.deleteFromCourseManagement(superadmin.personId);
                     superadmin.superAdminId = Guid.NewGuid();
                     db.SuperAdmins.Add(superadmin);
                     db.SaveChanges();
-                    al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name,
-                        MethodBase.GetCurrentMethod().Name, superadmin.superAdminId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
                     if (usermanager.checkGuest(superadmin.personId) == true)
                     {
                         usermanager.deleteFromGuest(superadmin.personId);
                     }
-                    TempData["SuccessMessage"] = "Success!! Super Administrator Added. [" + p +
-                                                 "] Priviledges Revoked from Management Unit Admin";
+                    TempData["SuccessMessage"] = "Success!! Super Administrator Added. [" + p + "] Priviledges Revoked from Management Unit Admin";
                     return RedirectToAction("Index");
                 }
 
-                var name =
-                    db.SuperAdmins.Where(s => s.personId == superadmin.personId)
-                        .Select(hq => hq.Persons.FullName)
-                        .FirstOrDefault();
-                if (!String.IsNullOrEmpty(name))
+                else
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + name + "] is already a Super Admin";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
-                    return View("Create");
+                    string name = db.SuperAdmins.Where(s => s.personId == superadmin.personId).Select(hq => hq.Persons.FullName).FirstOrDefault();
+                    if (!String.IsNullOrEmpty(name))
+                    {
+                        TempData["FailMessage"] = "Failed!! This person ["+name+"] is already a Super Admin";
+                        ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
+                        return View("Create");
+                    }
+                    else
+                    {
+                        superadmin.superAdminId = Guid.NewGuid();
+                        db.SuperAdmins.Add(superadmin);
+                        db.SaveChanges();
+                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
+                        if (usermanager.checkGuest(superadmin.personId) == true)
+                        {
+                            usermanager.deleteFromGuest(superadmin.personId);
+                        }
+                        return RedirectToAction("Index");
+                    }
+                    
                 }
-                superadmin.superAdminId = Guid.NewGuid();
-                db.SuperAdmins.Add(superadmin);
-                db.SaveChanges();
-                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
-                    superadmin.superAdminId);
-                if (usermanager.checkGuest(superadmin.personId) == true)
-                {
-                    usermanager.deleteFromGuest(superadmin.personId);
-                }
-                return RedirectToAction("Index");
+               
             }
 
             ViewBag.personId = new SelectList(db.People, "personId", "LastName", superadmin.personId);
@@ -185,20 +189,22 @@
 
         public ActionResult Edit(Guid id)
         {
-            var superadmin = db.SuperAdmins.Find(id);
+            SuperAdmin superadmin = db.SuperAdmins.Find(id);
             if (superadmin == null)
             {
                 return HttpNotFound();
             }
-            bool authorised = usermanager.authorizeSuperAdmin(HttpContext.User.Identity.Name);
-            if (authorised)
+            bool authorised = usermanager.authorizeSuperAdmin(HttpContext.User.Identity.Name.ToString());
+            if (authorised == true)
             {
-                ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",
-                    superadmin.personId);
+                ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", superadmin.personId);
                 return View(superadmin);
             }
-            TempData["UnAuthorised"] = "You are not Authorised to access this module";
-            return View();
+            else
+            {
+                TempData["UnAuthorised"] = "You are not Authorised to access this module";
+                return View();
+            }
         }
 
         //
@@ -216,69 +222,61 @@
                 bool trainingAdmin = usermanager.checkTrainingAdmin(superadmin.personId);
                 bool managingUnitAdmin = usermanager.checkManagementUnitAdmin(superadmin.personId);
 
-                var p = db.People.Find(superadmin.personId).FullName;
-                if (countrAdmin)
+                string p = db.People.Find(superadmin.personId).FullName;
+                if (countrAdmin == true)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p +
-                                              "] is a Country Manager. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",
-                        superadmin.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Country Manager. Please revoke the priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", superadmin.personId);
+                    return View("Edit");
+                }else
+                if (hqAdmin == true)
+                {
+                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a HQ Admin. Kindly revoke the administrative priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", superadmin.personId);
                     return View("Edit");
                 }
-                if (hqAdmin)
+                else if (indicatorManager == true)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p +
-                                              "] is a HQ Admin. Kindly revoke the administrative priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",
-                        superadmin.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is an Indcator Manager. Please revoke the priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", superadmin.personId);
                     return View("Edit");
                 }
-                if (indicatorManager)
+                else if (trainingAdmin == true)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p +
-                                              "] is an Indcator Manager. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",
-                        superadmin.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Training Admin. Please revoke the priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", superadmin.personId);
                     return View("Edit");
                 }
-                if (trainingAdmin)
+                else if (managingUnitAdmin == true)
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + p +
-                                              "] is a Training Admin. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",
-                        superadmin.personId);
-                    return View("Edit");
-                }
-                if (managingUnitAdmin)
-                {
-                    TempData["FailMessage"] = "Failed!! This person [" + p +
-                                              "] is a Course Admin. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",
-                        superadmin.personId);
+                    TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Course Admin. Please revoke the priviledges first";
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", superadmin.personId);
                     return View("Edit");
                 }
 
-                var name =
-                    db.SuperAdmins.Where(
-                        s => s.personId == superadmin.personId && s.superAdminId != superadmin.superAdminId)
-                        .Select(hq => hq.Persons.FullName)
-                        .FirstOrDefault();
-                if (!String.IsNullOrEmpty(name))
+                else
                 {
-                    TempData["FailMessage"] = "Failed!! This person [" + name + "] is already a Super Admin";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",
-                        superadmin.personId);
-                    return View("Edit");
+                    string name = db.SuperAdmins.Where(s => s.personId == superadmin.personId && s.superAdminId!=superadmin.superAdminId).Select(hq => hq.Persons.FullName).FirstOrDefault();
+                    if (!String.IsNullOrEmpty(name))
+                    {
+                        TempData["FailMessage"] = "Failed!! This person [" + name + "] is already a Super Admin";
+                        ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", superadmin.personId);
+                        return View("Edit");
+                    }
+                    else
+                    {
+                        db.Entry(superadmin).State = EntityState.Modified;
+                        db.SaveChanges();
+                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
+                        if (usermanager.checkGuest(superadmin.personId) == true)
+                        {
+                            usermanager.deleteFromGuest(superadmin.personId);
+                        }
+                        return RedirectToAction("Index");
+                    }
+                    
                 }
-                db.Entry(superadmin).State = EntityState.Modified;
-                db.SaveChanges();
-                al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
-                    superadmin.superAdminId);
-                if (usermanager.checkGuest(superadmin.personId) == true)
-                {
-                    usermanager.deleteFromGuest(superadmin.personId);
-                }
-                return RedirectToAction("Index");
+                
             }
             ViewBag.personId = new SelectList(db.People, "personId", "LastName", superadmin.personId);
             return View(superadmin);
@@ -289,18 +287,22 @@
 
         public ActionResult Delete(Guid id)
         {
-            var superadmin = db.SuperAdmins.Find(id);
+            SuperAdmin superadmin = db.SuperAdmins.Find(id);
             if (superadmin == null)
             {
                 return HttpNotFound();
             }
-            bool authorised = usermanager.authorizeSuperAdmin(HttpContext.User.Identity.Name);
-            if (authorised)
+            bool authorised = usermanager.authorizeSuperAdmin(HttpContext.User.Identity.Name.ToString());
+            if (authorised == true)
             {
+               
                 return View(superadmin);
             }
-            TempData["UnAuthorised"] = "You are not Authorised to access this module";
-            return View();
+            else
+            {
+                TempData["UnAuthorised"] = "You are not Authorised to access this module";
+                return View();
+            }
         }
 
         //
@@ -309,11 +311,10 @@
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
         {
-            var superadmin = db.SuperAdmins.Find(id);
+            SuperAdmin superadmin = db.SuperAdmins.Find(id);
             db.SuperAdmins.Remove(superadmin);
             db.SaveChanges();
-            al.saveActivityLog(GetType().Name, HttpContext.User.Identity.Name, MethodBase.GetCurrentMethod().Name,
-                superadmin.superAdminId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
             return RedirectToAction("Index");
         }
 

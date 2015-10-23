@@ -1,15 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
 
+namespace Aims.Areas.ModTraining.Controllers
+{ 
     public class TutorController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
 
         //
         // GET: /Training/Tutor/
@@ -24,7 +27,7 @@
 
         public ViewResult Details(Guid id)
         {
-            var tutor = db.Tutors.Find(id);
+            Tutor tutor = db.Tutors.Find(id);
             return View(tutor);
         }
 
@@ -34,7 +37,7 @@
         public ActionResult Create()
         {
             return View();
-        }
+        } 
 
         //
         // POST: /Training/Tutor/Create
@@ -47,18 +50,18 @@
                 tutor.tutorId = Guid.NewGuid();
                 db.Tutors.Add(tutor);
                 db.SaveChanges();
-                return RedirectToAction("Edit", "TutorDetail", new {tutor.tutorId});
+                return RedirectToAction("Edit", "TutorDetail", new { tutorId=tutor.tutorId});  
             }
 
             return View(tutor);
         }
-
+        
         //
         // GET: /Training/Tutor/Edit/5
-
+ 
         public ActionResult Edit(Guid id)
         {
-            var tutor = db.Tutors.Find(id);
+            Tutor tutor = db.Tutors.Find(id);
             return View(tutor);
         }
 
@@ -72,17 +75,17 @@
             {
                 db.Entry(tutor).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Edit", "TutorDetail", new {tutor.tutorId});
+                return RedirectToAction("Edit", "TutorDetail", new { tutorId = tutor.tutorId });  
             }
             return View(tutor);
         }
 
         //
         // GET: /Training/Tutor/Delete/5
-
+ 
         public ActionResult Delete(Guid id)
         {
-            var tutor = db.Tutors.Find(id);
+            Tutor tutor = db.Tutors.Find(id);
             return View(tutor);
         }
 
@@ -91,8 +94,8 @@
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {
-            var tutor = db.Tutors.Find(id);
+        {            
+            Tutor tutor = db.Tutors.Find(id);
             db.Tutors.Remove(tutor);
             db.SaveChanges();
             return RedirectToAction("Index");

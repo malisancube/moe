@@ -1,10 +1,14 @@
-﻿namespace Aims.Areas.ModMonitoring.Models.Actuals
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
-    using ModIndicator.Models;
-    using Targets;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.ComponentModel.DataAnnotations;
+using Aims.Areas.ModIndicator.Models;
+using Aims.Areas.ModMonitoring.Models.Actuals;
+using Aims.Areas.ModMonitoring.Models.Targets;
 
+namespace Aims.Areas.ModMonitoring.Models.Actuals
+{
     public class SemiAnnualActual
     {
         public Guid semiAnnualActualId { get; set; }

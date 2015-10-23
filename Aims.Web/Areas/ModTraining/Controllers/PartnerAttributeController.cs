@@ -1,15 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
 
+namespace Aims.Areas.ModTraining.Controllers
+{
     public class PartnerAttributeController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
 
         //
         // GET: /ModTraining/PartnerAttribute/
@@ -23,9 +26,9 @@
         //
         // GET: /ModTraining/PartnerAttribute/Details/5
 
-        public ActionResult Details(Guid id)
+        public ActionResult Details(Guid id )
         {
-            var partnerattribute = db.PartnerAttributes.Find(id);
+            PartnerAttribute partnerattribute = db.PartnerAttributes.Find(id);
             if (partnerattribute == null)
             {
                 return HttpNotFound();
@@ -39,8 +42,7 @@
         public ActionResult Create()
         {
             ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName");
-            ViewBag.partnerAttributeTypeId = new SelectList(db.PartnerAttributeTypes, "partnerAttributeTypeId",
-                "attributeName");
+            ViewBag.partnerAttributeTypeId = new SelectList(db.PartnerAttributeTypes, "partnerAttributeTypeId", "attributeName");
             return View();
         }
 
@@ -55,12 +57,11 @@
                 partnerattribute.partnerAttributeId = Guid.NewGuid();
                 db.PartnerAttributes.Add(partnerattribute);
                 db.SaveChanges();
-                return RedirectToAction("Edit", "PartnerDetail", new {partnerattribute.partnerId});
+                return RedirectToAction("Edit","PartnerDetail", new {partnerId=partnerattribute.partnerId });
             }
 
             ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName", partnerattribute.partnerId);
-            ViewBag.partnerAttributeTypeId = new SelectList(db.PartnerAttributeTypes, "partnerAttributeTypeId",
-                "attributeName", partnerattribute.partnerAttributeTypeId);
+            ViewBag.partnerAttributeTypeId = new SelectList(db.PartnerAttributeTypes, "partnerAttributeTypeId", "attributeName", partnerattribute.partnerAttributeTypeId);
             return View(partnerattribute);
         }
 
@@ -69,14 +70,13 @@
 
         public ActionResult Edit(Guid id)
         {
-            var partnerattribute = db.PartnerAttributes.Find(id);
+            PartnerAttribute partnerattribute = db.PartnerAttributes.Find(id);
             if (partnerattribute == null)
             {
                 return HttpNotFound();
             }
             ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName", partnerattribute.partnerId);
-            ViewBag.partnerAttributeTypeId = new SelectList(db.PartnerAttributeTypes, "partnerAttributeTypeId",
-                "attributeName", partnerattribute.partnerAttributeTypeId);
+            ViewBag.partnerAttributeTypeId = new SelectList(db.PartnerAttributeTypes, "partnerAttributeTypeId", "attributeName", partnerattribute.partnerAttributeTypeId);
             return View(partnerattribute);
         }
 
@@ -90,11 +90,10 @@
             {
                 db.Entry(partnerattribute).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Edit", "PartnerDetail", new {partnerattribute.partnerId});
+                return RedirectToAction("Edit", "PartnerDetail", new { partnerId = partnerattribute.partnerId });
             }
             ViewBag.partnerId = new SelectList(db.Partners, "partnerId", "partnerName", partnerattribute.partnerId);
-            ViewBag.partnerAttributeTypeId = new SelectList(db.PartnerAttributeTypes, "partnerAttributeTypeId",
-                "attributeName", partnerattribute.partnerAttributeTypeId);
+            ViewBag.partnerAttributeTypeId = new SelectList(db.PartnerAttributeTypes, "partnerAttributeTypeId", "attributeName", partnerattribute.partnerAttributeTypeId);
             return View(partnerattribute);
         }
 
@@ -103,24 +102,24 @@
 
         public ActionResult Delete(Guid id)
         {
-            var partnerattribute = db.PartnerAttributes.Find(id);
+            PartnerAttribute partnerattribute = db.PartnerAttributes.Find(id);
             if (partnerattribute == null)
             {
                 return HttpNotFound();
             }
             return View(partnerattribute);
         }
-
+        
         //
         // POST: /ModTraining/PartnerAttribute/Delete/5
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
         {
-            var partnerattribute = db.PartnerAttributes.Find(id);
+            PartnerAttribute partnerattribute = db.PartnerAttributes.Find(id);
             db.PartnerAttributes.Remove(partnerattribute);
             db.SaveChanges();
-            return RedirectToAction("Edit", "PartnerDetail", new {partnerattribute.partnerId});
+            return RedirectToAction("Edit", "PartnerDetail", new { partnerId = partnerattribute.partnerId });
         }
 
         protected override void Dispose(bool disposing)

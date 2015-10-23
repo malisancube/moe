@@ -1,9 +1,12 @@
-﻿namespace Aims.Areas.ModMonitoring.Models
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
-    using System.ComponentModel.DataAnnotations.Schema;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
+namespace Aims.Areas.ModMonitoring.Models
+{
     public class Activity
     {
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
@@ -17,6 +20,6 @@
         [Required(ErrorMessage = "Activity is a mandatory field")]
         public String activity { get; set; }
 
-        public virtual ResultFrameworkOutput ResultFrameworkOutputs { get; set; }
+        public virtual ResultFrameworkOutput    ResultFrameworkOutputs { get; set; }
     }
 }

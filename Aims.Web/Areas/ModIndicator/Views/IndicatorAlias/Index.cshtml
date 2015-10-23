@@ -24,24 +24,23 @@
         <th></th>
     </tr>
 
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.indicatorName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.indicatorDescription)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new {id = item.indicatorAliasId}) |
-                @Html.ActionLink("Details", "Details", new {id = item.indicatorAliasId}) |
-                @Html.ActionLink("Delete", "Delete", new {id = item.indicatorAliasId})
-            </td>
-        </tr>
-    }
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.indicatorName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.indicatorDescription)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.indicatorAliasId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.indicatorAliasId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.indicatorAliasId })
+        </td>
+    </tr>
+}
 
 </table>

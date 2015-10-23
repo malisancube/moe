@@ -1,10 +1,12 @@
-﻿sing System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using System.ComponentModel.Datusing System;
-    using System.ComponentModel.DataAnnotations;
-    using System.ComponentModel.DataAnnotations.Schema;ace Aims.Areas.ModProject.Models
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+//using Aims.Areas.DocumentStorage.Models;
+
+namespace Aims.Areas.ModProject.Models
 {
     public class ProjectDocument
     {

@@ -1,15 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
 
+namespace Aims.Areas.ModTraining.Controllers
+{ 
     public class CourseUnitTypeController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/CourseUnitType/
@@ -24,7 +27,7 @@
 
         public ViewResult Details(Guid id)
         {
-            var courseunittype = db.CourseUnitTypes.Find(id);
+            CourseUnitType courseunittype = db.CourseUnitTypes.Find(id);
             return View(courseunittype);
         }
 
@@ -34,7 +37,7 @@
         public ActionResult Create()
         {
             return View();
-        }
+        } 
 
         //
         // POST: /Training/CourseUnitType/Create
@@ -47,18 +50,18 @@
                 courseunittype.courseUnitTypeId = Guid.NewGuid();
                 db.CourseUnitTypes.Add(courseunittype);
                 db.SaveChanges();
-                return RedirectToAction("Index");
+                return RedirectToAction("Index");  
             }
 
             return View(courseunittype);
         }
-
+        
         //
         // GET: /Training/CourseUnitType/Edit/5
-
+ 
         public ActionResult Edit(Guid id)
         {
-            var courseunittype = db.CourseUnitTypes.Find(id);
+            CourseUnitType courseunittype = db.CourseUnitTypes.Find(id);
             return View(courseunittype);
         }
 
@@ -79,10 +82,10 @@
 
         //
         // GET: /Training/CourseUnitType/Delete/5
-
+ 
         public ActionResult Delete(Guid id)
         {
-            var courseunittype = db.CourseUnitTypes.Find(id);
+            CourseUnitType courseunittype = db.CourseUnitTypes.Find(id);
             return View(courseunittype);
         }
 
@@ -91,8 +94,8 @@
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {
-            var courseunittype = db.CourseUnitTypes.Find(id);
+        {            
+            CourseUnitType courseunittype = db.CourseUnitTypes.Find(id);
             db.CourseUnitTypes.Remove(courseunittype);
             db.SaveChanges();
             return RedirectToAction("Index");

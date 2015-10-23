@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "Details";
-    Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorAdminLayout.cshtml";
+     Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorAdminLayout.cshtml";
 }
 
 <h2>Details</h2>
@@ -21,6 +21,6 @@
     </div>
 </fieldset>
 <p>
-    @Html.ActionLink("Edit", "Edit", new {id = Model.indicatorTypeId}) |
+    @Html.ActionLink("Edit", "Edit", new { id=Model.indicatorTypeId }) |
     @Html.ActionLink("Back to List", "Index")
 </p>

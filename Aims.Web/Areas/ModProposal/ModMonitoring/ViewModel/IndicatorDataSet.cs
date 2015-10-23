@@ -1,8 +1,13 @@
-﻿namespace Aims.Areas.ModMonitoring.ViewModel
-{
-    using System.Collections.Generic;
-    using ModIndicator.Models;
+﻿
 
+using Aims.Areas.ModIndicator.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace Aims.Areas.ModMonitoring.ViewModel
+{
     public class IndicatorDataSet
     {
         public Indicator indicator { get; set; }

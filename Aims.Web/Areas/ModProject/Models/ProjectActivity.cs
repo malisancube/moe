@@ -1,14 +1,18 @@
-﻿namespace Aims.Areas.ModProject.Models
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.ComponentModel.DataAnnotations;
 
+
+namespace Aims.Areas.ModProject.Models
+{
     public class ProjectActivity
     {
         public Guid projectActivityId { get; set; }
 
-        [Display(Name = "Project Title")]
-        [Required(ErrorMessage = "Project Title is a mandatory field")]
+        [Display(Name="Project Title")]
+        [Required(ErrorMessage="Project Title is a mandatory field")]
         public Guid projectId { get; set; }
 
         [Display(Name = "Activity")]

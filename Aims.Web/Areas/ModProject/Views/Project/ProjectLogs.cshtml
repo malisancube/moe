@@ -1,62 +1,59 @@
-﻿@using Aims.Models
-@model IEnumerable<Aims.Models.ActivityLog>
+﻿@model IEnumerable<Aims.Models.ActivityLog>
+@using Aims.Models;
 @{
     ViewBag.Title = "ProjectLogs";
     Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
 }
 
 <div class="panel panel-default">
-    <div class="panel-heading">
-        <strong>PROJECT LOGS</strong>
-    </div>
-    <div class="panel-body" style="font-size: small">
-        <table id="table20" class="table table-striped table-hover table-condensed">
-            <thead>
-            <tr>
-                <th>
-                    Project Title
-                </th>
-                <th>
-                    User Identity
-                </th>
-                <th>
-                    Time
-                </th>
-                <th>
-                    Activity
-                </th>
-
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    @{
-                        var db = new AimsDataContext();
-                        string name = db.Projects.Find(item.recordId).projectShortTitle;
-                        <td>
-                            @name
-                        </td>
-                    }
-                    <td>
-                        @Html.DisplayFor(modelItem => item.userIdentity)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.activityTime)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.activity)
-                    </td>
-
-
-                    <td>
-                        @Html.ActionLink("Delete", "Delete", new {id = item.activityLogId}, new {style = "color:blue"})
-                    </td>
-                </tr>
+  <div class="panel-heading"><strong>PROJECT LOGS</strong></div>
+  <div class="panel-body" style="font-size:small">
+<table id="table20" class="table table-striped table-hover table-condensed">
+    <thead>
+    <tr>
+        <th>
+            Project Title
+        </th>
+        <th>
+           User Identity
+        </th>
+        <th>
+           Time
+        </th>
+        <th>
+            Activity
+        </th>
+        
+        <th></th>
+    </tr>
+        </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+          @{
+   AimsDataContext db=new AimsDataContext();
+   string name = db.Projects.Find(item.recordId).projectShortTitle;
+         <td>
+             @name
+         </td>
             }
-            </tbody>
-        </table>
+        <td>
+            @Html.DisplayFor(modelItem => item.userIdentity)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.activityTime)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.activity)
+        </td>  
+      
+
+        <td>
+            @Html.ActionLink("Delete", "Delete", new { id = item.activityLogId }, new { style="color:blue"})
+        </td>
+    </tr>
+}
+</tbody>
+</table>
+      </div>
     </div>
-</div>

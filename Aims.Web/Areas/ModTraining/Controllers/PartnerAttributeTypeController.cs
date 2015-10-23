@@ -1,15 +1,18 @@
-﻿namespace Aims.Areas.ModTraining.Controllers
-{
-    using System;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Web.Mvc;
-    using Aims.Models;
-    using Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Aims.Areas.ModTraining.Models;
+using Aims.Models;
 
+namespace Aims.Areas.ModTraining.Controllers
+{ 
     public class PartnerAttributeTypeController : Controller
     {
-        private readonly AimsDataContext db = new AimsDataContext();
+        private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         //
         // GET: /Training/PartnerAttributeType/
@@ -24,7 +27,7 @@
 
         public ViewResult Details(Guid id)
         {
-            var partnerattributetype = db.PartnerAttributeTypes.Find(id);
+            PartnerAttributeType partnerattributetype = db.PartnerAttributeTypes.Find(id);
             return View(partnerattributetype);
         }
 
@@ -34,7 +37,7 @@
         public ActionResult Create()
         {
             return View();
-        }
+        } 
 
         //
         // POST: /Training/PartnerAttributeType/Create
@@ -47,18 +50,18 @@
                 partnerattributetype.partnerAttributeTypeId = Guid.NewGuid();
                 db.PartnerAttributeTypes.Add(partnerattributetype);
                 db.SaveChanges();
-                return RedirectToAction("Index");
+                return RedirectToAction("Index");  
             }
 
             return View(partnerattributetype);
         }
-
+        
         //
         // GET: /Training/PartnerAttributeType/Edit/5
-
+ 
         public ActionResult Edit(Guid id)
         {
-            var partnerattributetype = db.PartnerAttributeTypes.Find(id);
+            PartnerAttributeType partnerattributetype = db.PartnerAttributeTypes.Find(id);
             return View(partnerattributetype);
         }
 
@@ -79,10 +82,10 @@
 
         //
         // GET: /Training/PartnerAttributeType/Delete/5
-
+ 
         public ActionResult Delete(Guid id)
         {
-            var partnerattributetype = db.PartnerAttributeTypes.Find(id);
+            PartnerAttributeType partnerattributetype = db.PartnerAttributeTypes.Find(id);
             return View(partnerattributetype);
         }
 
@@ -91,8 +94,8 @@
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {
-            var partnerattributetype = db.PartnerAttributeTypes.Find(id);
+        {            
+            PartnerAttributeType partnerattributetype = db.PartnerAttributeTypes.Find(id);
             db.PartnerAttributeTypes.Remove(partnerattributetype);
             db.SaveChanges();
             return RedirectToAction("Index");
