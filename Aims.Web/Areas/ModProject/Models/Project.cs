@@ -1,11 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-
-namespace Aims.Areas.ModProject.Models
+using System.ComponentMusing System;
+    using System.ComponentModel.DataAnnotations;
+    using Aims.Models;espace Aims.Areas.ModProject.Models
 {
-    using Aims.Models;
-
     public class Project : IEntity
     {
         [Key]
