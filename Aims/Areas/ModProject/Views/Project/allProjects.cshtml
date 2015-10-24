@@ -50,11 +50,11 @@
     @foreach (var item in Model.getProjects().OrderBy(p=>p.projectLongTitle))
     { 
     <tr style="vertical-align:top">
-        <td style="width:45%">    @Html.ActionLink(@item.projectShortTitle, "../ProjectDetail/Index", new { projectId=item.Id},new { style = "color:blue" })
+        <td style="width:45%">    @Html.ActionLink(@item.projectShortTitle, "../ProjectDetail/Index", new { projectId=item.projectId},new { style = "color:blue" })
 </td>
         <td style="width:10%">
           <table style="width:100%;border:hidden">
-                  @foreach (var sd in Model.getStrategicProjectDirection(item.Id).OrderBy(d=>d.StrategicDirections.StrategicDirectionNumber))
+                  @foreach (var sd in Model.getStrategicProjectDirection(item.projectId).OrderBy(d=>d.StrategicDirections.StrategicDirectionNumber))
             { 
                 <tr style="width:100%">
             <td style="border-left-color:white;border-right-color:white;width:100%;"> 
@@ -71,7 +71,7 @@
 
         <td style="width:7%">
           <table style="width:100%;border:hidden">
-              @foreach (var io in Model.getProjectImplementingOffice(item.Id))
+              @foreach (var io in Model.getProjectImplementingOffice(item.projectId))
                 { <tr style="border-color:white">
                     <td style="border-color:white">
                         
@@ -89,12 +89,12 @@
         <td>@Html.DisplayFor(modelItem => item.endDate)</td>
          <td style="width:16%">
             <div class="col-sm-12">
-                @if(Model.checkProjectEditRight(User.Identity.Name.ToString(),item.Id)==true)
+                @if(Model.checkProjectEditRight(User.Identity.Name.ToString(),item.projectId)==true)
                 {
-                    <div class="col-sm-6"><a href="Edit?id=@item.Id">
+                    <div class="col-sm-6"><a href="Edit?id=@item.projectId">
                      <img src="~/Content/images/edit.png" width="16" height="16" />
                     </a></div>
-                    <div class="col-sm-6"><a href="../../ModMonitoring/MonthlyActual/setTargets?Id=@item.Id">
+                    <div class="col-sm-6"><a href="../../ModMonitoring/MonthlyActual/setTargets?projectId=@item.projectId">
                      <img src="~/Content/images/details_open.png" width="16" height="16" />
                     </a></div>
                     

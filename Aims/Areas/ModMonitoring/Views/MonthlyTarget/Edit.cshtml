@@ -1,0 +1,45 @@
+﻿@model IEnumerable<Aims.Areas.ModMonitoring.Models.Targets.MonthlyTarget>
+
+@{
+    ViewBag.Title = "Set Indicator Targets";
+    Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
+}
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>SET INDICATOR TARGETS FOR: @Html.ActionLink((ViewBag.projectTitle as String), "../ProjectDetail/Index", new { area="ModProject",projectId=ViewBag.projectId},new { style="color:white"}) for @ViewBag.financialYearName</strong></div>
+    <div class="panel-body" style="font-size:small">
+        @using (Html.BeginForm("Edit","MonthlyTarget",FormMethod.Post))
+                {
+            <input type="hidden" name="projectId" value="@ViewBag.projectId" />
+             <input type="hidden" name="fincancialYearId" value="@ViewBag.fincancialYearId" />
+                    int i = 0;
+        <table id="dataTable" class="display">
+            <thead>
+                <tr><th>Indicator</th><th style="border:ridge">Oct</th><th style="border:ridge">Nov</th><th style="border:ridge">Dec</th><th style="border:ridge">Jan</th><th style="border:ridge">Feb</th><th style="border:ridge">Mar</th><th style="border:ridge">Apr</th><th style="border:ridge">May</th><th style="border:ridge">Jun</th><th style="border:ridge">Jul</th><th style="border:ridge">Aug</th><th style="border:ridge">Sept</th></tr>
+            </thead>
+            <tbody>
+                
+                
+                 @foreach (var item in Model)
+
+           {
+                     
+               
+               foreach (var item2 in item.Indicators)
+               {
+                   
+                   <tr>
+            <td> @item2.indicatorName</td><td>@Html.Hidden("MonthlyTarget["+i+"].monthlyTargetId",item.monthlyTargetId)@Html.Hidden("MonthlyTarget["+i+"].projectId", item.projectId)@Html.Hidden("MonthlyTarget["+i+"].fincancialYearId",item.fincancialYearId)@Html.Hidden("MonthlyTarget["+i+"].indicatorId",item.indicatorId, new { style="width:50px" })@Html.TextBox("MonthlyTarget["+i+"].October",item.October, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].November",item.November, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].December",item.December, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].January",item.January, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].February",item.February, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].March",item.March, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].April",item.April, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].May",item.May, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].June",item.June, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].July",item.July, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].August",item.August, new { style="width:50px",autocomplete="off" })</td><td>@Html.TextBox("MonthlyTarget["+i+"].September",item.September, new { style="width:50px",autocomplete="off" })</td>
+              </tr>
+                   
+               }
+               
+             
+           i++;
+                }
+                 
+            </tbody>
+        </table>
+        <input type="submit" value="Save Changes" />
+        }     
+        </div>
+    </div>

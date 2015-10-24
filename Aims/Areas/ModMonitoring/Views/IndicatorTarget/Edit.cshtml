@@ -1,0 +1,111 @@
+﻿@model Aims.Areas.ModMonitoring.Models.APDIndicatorReport.IndicatorTarget
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Areas/ModMonitoring/Views/Shared/_ModMonitoringLayout.cshtml";
+}
+
+<h2>Edit</h2>
+
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <fieldset>
+        <legend>IndicatorTarget</legend>
+
+        @Html.HiddenFor(model => model.indicatorTargetId)
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.projectId, "Projects")
+        </div>
+        <div class="editor-field">
+            @Html.DropDownList("projectId", String.Empty)
+            @Html.ValidationMessageFor(model => model.projectId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.indicator)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.indicator)
+            @Html.ValidationMessageFor(model => model.indicator)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.financialYearId)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.financialYearId)
+            @Html.ValidationMessageFor(model => model.financialYearId)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.quarter)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.quarter)
+            @Html.ValidationMessageFor(model => model.quarter)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.men)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.men)
+            @Html.ValidationMessageFor(model => model.men)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.women)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.women)
+            @Html.ValidationMessageFor(model => model.women)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.boys)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.boys)
+            @Html.ValidationMessageFor(model => model.boys)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.girls)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.girls)
+            @Html.ValidationMessageFor(model => model.girls)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.other)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.other)
+            @Html.ValidationMessageFor(model => model.other)
+        </div>
+
+        <div class="editor-label">
+            @Html.LabelFor(model => model.typeOfMeasure)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.typeOfMeasure)
+            @Html.ValidationMessageFor(model => model.typeOfMeasure)
+        </div>
+
+        <p>
+            <input type="submit" value="Save" />
+        </p>
+    </fieldset>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

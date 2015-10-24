@@ -1,8 +1,5 @@
-﻿using Aims.Core.Mail;
-using Aims.Storage;
-using Microsoft.Owin;
+﻿using Microsoft.Owin;
 using Owin;
-using RazorSharpEmail;
 
 [assembly: OwinStartupAttribute(typeof(Aims.Startup))]
 namespace Aims

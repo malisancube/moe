@@ -168,7 +168,7 @@ namespace Aims.Areas.ModReport.ViewModels.Projects
             {
                 ItemCount ic = new ItemCount();
                 ic.itemName = item.projectShortTitle;
-                ic.itemNumber = projectProfilePercentageScore(item.Id);
+                ic.itemNumber = projectProfilePercentageScore(item.projectId);
                 ComplianceCount.Add(ic);
             }
 

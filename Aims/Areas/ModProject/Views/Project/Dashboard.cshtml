@@ -1,0 +1,310 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+}
+
+<h2>Dashboard</h2>
+
+                  <!--overview start-->
+              <div class="row state-overview">
+                  <div class="col-lg-4">
+                  <!--user profile info start-->
+                  <section class="panel">
+                      <div class="profile-widget profile-widget-info">
+                          <div class="panel-body">
+                            <div class="col-lg-4 col-sm-4 profile-widget-name">
+                              <h4>Happiness Oruko</h4>               
+                              <div class="follow-ava">
+                                  <img src="img/profile-widget-avatar.jpg" alt="">
+                              </div>
+                              <h6>M&E Officer</h6>
+                            </div>
+                            <div class="col-lg-8 col-sm-8 follow-info">
+                                <p>Welcome back Happiness, Please check your pending work.</p>
+                                <p>ke\happiness.oruko</p>
+                                <h6>
+                                    <span><i class="icon_clock_alt"></i>@DateTime.Now.ToString("HH:mm")</span>
+                                    <span><i class="icon_calendar"></i>@DateTime.Now.ToString("dd-MMM-yyyy")</span>
+                                    
+                                </h6>
+                            </div>
+                            <div class="weather-category twt-category">
+                                      <ul>
+                                          <li class="active">
+                                              <h4>4</h4>
+                                              <i class="icon_close_alt2"></i> Pending Tasks
+                                          </li>
+                                          <li>
+                                              <h4>4</h4>
+                                              <i class="icon_check_alt2"></i> Completed
+                                          </li>
+                                          <li>
+                                              <h4>8</h4>
+                                              <i class="icon_plus_alt2"></i> Total Tasks
+                                          </li>
+                                      </ul>
+                                  </div>
+                          </div>
+                          <footer class="profile-widget-foot">
+                            <div class="follow-task">
+                                
+                            </div>
+                          </footer>
+                      </div>
+                  </section>
+                  <!--user profile info end-->
+                </div>
+                <!-- statics start -->
+                <div class="state col-lg-8">
+                    <div class="row">
+                      <div class="col-lg-3 col-sm-6">
+                          <section class="panel">
+                              <div class="symbol">
+                                  <i class="icon_globe"></i>
+                              </div>
+                              <div class="value">
+                                  <h1>80%</h1>
+                                  <p>Profile</p>
+                              </div>
+                          </section>
+                      </div>
+                      <div class="col-lg-3 col-sm-6">
+                          <section class="panel">
+                              <div class="symbol">
+                                  <i class="icon_tags_alt"></i>
+                              </div>
+                              <div class="value">
+                                  <h1>40%</h1>
+                                  <p>Target Setting</p>
+                              </div>
+                          </section>
+                      </div>
+                      <div class="col-lg-3 col-sm-6">
+                          <section class="panel">
+                              <div class="symbol">
+                                  <i class="icon_cart_alt"></i>
+                              </div>
+                              <div class="value">
+                                  <h1>75%</h1>
+                                  <p>Programmatic</p>
+                              </div>
+                          </section>
+                      </div>
+                      <div class="col-lg-3 col-sm-6">
+                          <section class="panel">
+                              <div class="symbol">
+                                  <i class="icon_currency"></i>
+                              </div>
+                              <div class="value">
+                                  <h1>60 %</h1>
+                                  <p>Financial</p>
+                              </div>
+                          </section>
+                      </div>
+                    </div>
+
+                    <div class="row knob-charts">
+                        <div class="col-lg-12">
+                            <div class="panel">
+                                <div class="panel-body">
+                                      <ul class="summary-list">
+                                          <li>
+                                              <a href="javascript:;">
+                                                  <input class="knob" data-readonly="true" data-width="80" data-height="80" data-displayPrevious=true  data-thickness=".1" value="20" data-fgColor="#007AFF" data-bgColor="#F7F7F7">
+                                                  <p><i class="icon_currency"></i> Evaluations</p>
+                                              </a>
+                                          </li>
+                                          <li>
+                                              <a href="javascript:;">
+                                                  <input class="knob" data-readonly="true" data-width="80" data-height="80" data-displayPrevious=true  data-thickness=".1" value="80" data-fgColor="#1b801d" data-bgColor="#F7F7F7">
+                                                  <p><i class="icon_cart_alt"></i> Quality of Service</p>
+                                              </a>
+                                          </li>
+                                          <li>
+                                              <a href="javascript:;">
+                                                  <input class="knob" data-readonly="true" data-width="80" data-height="80" data-displayPrevious=true  data-thickness=".1" value="40" data-fgColor="#FF2D55" data-bgColor="#F7F7F7">
+                                                  <p><i class="icon_easel"></i> Compliance</p>
+                                              </a>
+                                          </li>
+                                          <li>
+                                              <a href="javascript:;">
+                                                  <input class="knob" data-readonly="true" data-width="80" data-height="80" data-displayPrevious=true  data-thickness=".1" value="95" data-fgColor="#34AADC" data-bgColor="#F7F7F7">
+                                                  <p><i class="icon_datareport"></i> Task Completion</p>
+                                              </a>
+                                          </li>
+                                          <li>
+                                              <a href="javascript:;">
+                                                  <input class="knob" data-readonly="true" data-width="80" data-height="80" data-displayPrevious=true  data-thickness=".1" value="65" data-fgColor="#007AFF" data-bgColor="#F7F7F7">
+                                                  <p><i class="icon_search"></i> Publications</p>
+                                              </a>
+                                          </li>
+                                      </ul>
+                                  </div>                                
+                            </div>
+                        </div>                        
+                    </div>
+                </div>    
+                <!-- statics end -->
+              </div>
+              <!--overview end-->
+
+              <!-- project team & activity start -->
+              <div class="row">
+                  <div class="col-lg-4">
+                      <!--project team start-->
+                      <section class="panel">
+                        <div class="panel-body project-team">
+                            <div class="task-progress">
+                                  <h1>Project Team</h1>  
+                            </div>
+                        </div>
+                        <table class="table table-hover personal-task">
+                            <thead>
+                                <tr><th>Photo</th>
+                                    <th>Member/Role</th>
+                                    <th>Task  Score</th>
+                                </tr>
+                            </thead>
+                              <tbody>
+                              <tr>
+                                  <td>
+                                    <span class="profile-ava">
+                                        <img alt="" class="simple" src="img/avatar1_small.jpg">
+                                    </span>
+                                  </td>
+                                  <td>
+                                      <p class="profile-name">Anne Gitimu</p>
+                                      <p class="profile-occupation">Project Manager</p>
+                                  </td>
+                                  <td>
+                                      <span class="badge bg-success">75%</span>
+                                  </td>
+                              </tr>
+                              <tr>
+                                  <td>
+                                    <span class="profile-ava">
+                                        <img alt="" class="simple" src="img/avatar-mini.jpg">
+                                    </span>
+                                  </td>
+                                  <td>
+                                      <p class="profile-name">Happiness Oruko</p>
+                                      <p class="profile-occupation">M&E Officer</p>
+                                  </td>
+                                  <td>
+                                      <span class="badge bg-warning">58%</span>
+                                  </td>                                  
+                              </tr>
+                              <tr>
+                                  <td>
+                                    <span class="profile-ava">
+                                        <img alt="" class="simple" src="img/avatar-mini2.jpg">
+                                    </span>
+                                  </td>
+                                  <td>
+                                      <p class="profile-name">Evalin Karijo</p>
+                                      <p class="profile-occupation">Project Officer</p>
+                                  </td>
+                                  <td>
+                                      <span class="badge bg-info">67%</span>
+                                  </td>
+                              </tr>
+                              <tr>
+                                  <td>
+                                    <span class="profile-ava">
+                                        <img alt="" class="simple" src="img/avatar-mini3.jpg">
+                                    </span>
+                                  </td>
+                                  <td>
+                                      <p class="profile-name">Bennie Gilliam</p>
+                                      <p class="profile-occupation">Project Assistant</p>
+                                  </td>
+                                  <td>
+                                      <span class="badge bg-danger">30%</span>
+                                  </td>
+                              </tr>
+                        
+                              </tbody>
+                          </table>
+                      </section>
+                      <!--Project Team end-->
+                  </div>
+
+                  <div class="col-lg-8">
+                      <!--Project Activity start-->
+                      <section class="panel">
+                          <div class="panel-body progress-panel">
+                            <div class="row">
+                              <div class="col-lg-8 task-progress pull-left">
+                                  <h1>Project Activities</h1>                                  
+                              </div>
+                              <div class="col-lg-4">
+                                <span class="profile-ava pull-right">
+                                        <img alt="" class="simple" src="img/avatar1_small.jpg">
+                                        Happiness Oruko
+                                </span>                                
+                              </div>
+                            </div>
+                          </div>
+                          <table class="table table-hover personal-task">
+                              <thead>
+                                  <tr>
+                                      <th>Task</th>
+                                       <th>Person Responsible</th>
+                                      <th>Due Date</th>
+                                      <th>% Completion</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                              <tr class="selected">
+                                  <td>Develop Mid Term Evaluation tools</td>
+                                  
+                                  <td>
+                                     Happiness Oruko
+                                  </td>
+                                  <td>
+                                      10-0ct-2015
+                                  </td>
+                                  <td>
+                                    <span class="badge bg-success">75%</span>
+                                  </td>
+                              </tr>
+
+                                   <tr>
+                                  <td>Prepare Donor Report for 2014/2015 FY</td>
+                                  
+                                  <td>
+                                    Evalin Karijo
+                                  </td>
+                                  <td>
+                                      10-Nov-2015
+                                  </td>
+                                  <td>
+                                    <span class="badge bg-warning">55%</span>
+                                  </td>
+                              </tr>
+
+                                   <tr>
+                                  <td>Submit Kibra MNCH Proposal</td>
+                                  
+                                  <td>
+                                    Bennie Gilliam
+                                  </td>
+                                  <td>
+                                      31-0ct-2015
+                                  </td>
+                                  <td>
+                                    <span class="badge bg-danger">35%</span>
+                                  </td>
+                              </tr>
+                            
+                              </tbody>
+                          </table>
+                      </section>
+                      <!--Project Activity end-->
+                  </div>
+              </div>
+              <!-- project team & activity end -->
+
+         
+      
+  

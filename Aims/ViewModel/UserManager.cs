@@ -400,7 +400,7 @@ namespace Aims.ViewModel
                         List<Project> projects = (from pi in db.ProjectImplementingOffices where pi.amrefOfficeId == amrefOfficeId select pi.Projects).ToList();
                         foreach (var item in projects)
                         {
-                            if (item.Id == id)
+                            if (item.projectId == id)
                             {
                                 authorised = true;
                             }
@@ -426,7 +426,7 @@ namespace Aims.ViewModel
                         foreach (var item in projects)
                         {
 
-                            if (item.Id == id)
+                            if (item.projectId == id)
                             {
                                 authorised = true;
                             }
@@ -585,7 +585,7 @@ namespace Aims.ViewModel
         SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == persn.personId).FirstOrDefault();
         CountryAdmin countryAdmin = db.CountryAdmins.Where(c => c.personId == persn.personId).FirstOrDefault();
         HQAdmin hqAdmin = db.HQAdmins.Where(hq => hq.personId == persn.personId).FirstOrDefault();
-        List<Project> pro = db.Projects.Where(p => p.personId == persn.personId && p.Id==id).ToList();
+        List<Project> pro = db.Projects.Where(p => p.personId == persn.personId && p.projectId==id).ToList();
         List<Project> pug = pug = db.ProjectUserGroups.Where(p => p.emailAddress == persn.emailAddress && p.approved == true && p.projectId == id).Select(p=>p.Projects).ToList();
       
 
@@ -643,7 +643,7 @@ namespace Aims.ViewModel
                 {
                     foreach (var item in pug)
                     {
-                        GroupRole grpRole = db.ProjectUserGroups.Where(pu => pu.emailAddress == persn.emailAddress && pu.projectId == item.Id).Select(pu => pu.GroupRoles).FirstOrDefault();
+                        GroupRole grpRole = db.ProjectUserGroups.Where(pu => pu.emailAddress == persn.emailAddress && pu.projectId == item.projectId).Select(pu => pu.GroupRoles).FirstOrDefault();
                         Role projectRole = db.Roles.Find(grpRole.roleId);
                         authorized = this.actionAuthorised(actionType, projectRole);
                     }

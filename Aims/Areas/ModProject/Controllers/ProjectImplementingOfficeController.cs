@@ -38,7 +38,7 @@ namespace Aims.Areas.ModProject.Controllers
 
         public ActionResult Create()
         {
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle");
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle");
             ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices, "amrefOfficeId", "amrefOfficeName");
             return View();
         } 
@@ -123,7 +123,7 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult Edit(Guid id)
         {
             ProjectImplementingOffice projectimplementingoffice = db.ProjectImplementingOffices.Find(id);
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectimplementingoffice.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectimplementingoffice.projectId);
             ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices, "amrefOfficeId", "amrefOfficeName", projectimplementingoffice.amrefOfficeId);
             return View(projectimplementingoffice);
         }

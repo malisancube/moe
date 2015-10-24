@@ -130,7 +130,7 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult Edit(Guid id)
         {
             ProjectCountry projectcountry = db.ProjectCountries.Find(id);
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectcountry.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectcountry.projectId);
             ViewBag.countryId = new SelectList(db.Countries, "countryId", "countryName", projectcountry.countryId);
             return View(projectcountry);
         }

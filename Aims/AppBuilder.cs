@@ -4,23 +4,20 @@ using Newtonsoft.Json;
 using Owin;
 using SimpleInjector;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Web.Cors;
 using System.Web.Http;
-using System.Web.Mvc;
 using Aims.Core;
 using Newtonsoft.Json.Serialization;
-using SimpleInjector.Integration.Web;
-using SimpleInjector.Integration.Web.Mvc;
+using SimpleInjectorDependencyResolver = Aims.Core.SimpleInjectorDependencyResolver;
 
 namespace Aims
 {
+    
+
     public static class AppBuilder
     {
         public static void Build(IAppBuilder app)
@@ -32,25 +29,22 @@ namespace Aims
         {
             if (container == null)
                 throw new ArgumentNullException("container");
-            Config = new HttpConfiguration();
 
+            Config = new HttpConfiguration();
+            Config.DependencyResolver = new SimpleInjectorDependencyResolver(container);
             Config.Formatters.Remove(Config.Formatters.XmlFormatter);
             Config.Formatters.JsonFormatter.SerializerSettings.Formatting = Formatting.Indented;
             Config.Formatters.JsonFormatter.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
 
-            DependencyResolver.SetResolver(new SimpleInjectorDependencyResolver(container));
+            //System.Web.Mvc.DependencyResolver.SetResolver(new SimpleInjectorDependencyResolver(container));
 
-            container.RegisterMvcIntegratedFilterProvider();
-            container.RegisterMvcControllers();
-            container.RegisterWebApiControllers(Config);
-
-            //var services = GlobalConfiguration.Configuration.Services;
-            //var controllerTypes = services.GetHttpControllerTypeResolver()
-            //    .GetControllerTypes(services.GetAssembliesResolver());
-            //foreach (var controllerType in controllerTypes)
-            //{
-            //    container.Register(controllerType);
-            //}
+            var services = GlobalConfiguration.Configuration.Services;
+            var controllerTypes = services.GetHttpControllerTypeResolver()
+                .GetControllerTypes(services.GetAssembliesResolver());
+            foreach (var controllerType in controllerTypes)
+            {
+                container.Register(controllerType);
+            }
 
             VerifyContainer(container);
 
@@ -69,7 +63,6 @@ namespace Aims
                 }
             });
 
-
             //app.UseWebApi(Config);
 
             var context = new OwinContext(app.Properties);
@@ -86,11 +79,7 @@ namespace Aims
         {
             var container = new Container();
             container.Options.AllowOverridingRegistrations = true;
-            container.Options.DefaultScopedLifestyle = new WebRequestLifestyle();
-            container.RegisterPackages();
-
-            //container.RegisterPackages(container) <Core.Bootstrapper>();
-            //container.Register<Web.Bootstrapper>();
+            container.Register<Bootstrapper>();
 
             return container;
         }
@@ -125,5 +114,4 @@ namespace Aims
 
         public static HttpConfiguration Config { get; private set; }
     }
-
 }

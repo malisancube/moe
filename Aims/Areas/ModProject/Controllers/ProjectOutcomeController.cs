@@ -39,7 +39,7 @@ namespace Aims.Areas.ModProject.Controllers
 
         public ActionResult Create()
         {
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle");
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle");
             return View();
         } 
 
@@ -69,7 +69,7 @@ namespace Aims.Areas.ModProject.Controllers
                
             }
 
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectoutcome.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectoutcome.projectId);
             return View(projectoutcome);
         }
         
@@ -79,7 +79,7 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult Edit(Guid id)
         {
             ProjectOutcome projectoutcome = db.ProjectOutcomes.Find(id);
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectoutcome.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectoutcome.projectId);
             return View(projectoutcome);
         }
 
@@ -113,7 +113,7 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                
             }
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectoutcome.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectoutcome.projectId);
             return View(projectoutcome);
         }
 

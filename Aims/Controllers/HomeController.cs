@@ -21,7 +21,7 @@ using Rotativa;
 //using Microsoft.WindowsAzure.ActiveDirectory;
 //using Microsoft.WindowsAzure.ActiveDirectory.GraphHelper;
 
-namespace Aims.Web.Controllers
+namespace AIMS.Controllers
 {
     public class HomeController : Controller
     {
@@ -235,7 +235,7 @@ namespace Aims.Web.Controllers
         public JsonResult GetProjectsByCountry(Guid amrefOfficeId)
         {
             List<Project> projects = (from pi in db.ProjectImplementingOffices where pi.amrefOfficeId == amrefOfficeId select pi.Projects).ToList();
-            var projectData = projects.Select(p => new SelectListItem { Text = p.projectLongTitle.ToString(), Value = p.Id.ToString() });
+            var projectData = projects.Select(p => new SelectListItem { Text = p.projectLongTitle.ToString(), Value = p.projectId.ToString() });
             return Json(projectData, JsonRequestBehavior.AllowGet);
         }
 

@@ -108,7 +108,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectStartsWithinFinancialYear(item.projectId, fy.fincancialYearId) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -129,7 +129,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectEndsWithinFinancialYear(item.projectId, fy.fincancialYearId) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -153,7 +153,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectStartsWithinFinancialYear(item.projectId, fy.fincancialYearId) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -175,7 +175,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectEndsWithinFinancialYear(item.projectId, fy.fincancialYearId) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -383,7 +383,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectStartsWithinFinancialYear(item.projectId, fy.fincancialYearId) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -401,7 +401,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectEndsWithinFinancialYear(item.projectId, fy.fincancialYearId) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -421,7 +421,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectStartsWithinFinancialYear(item.projectId, fy.fincancialYearId) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -438,7 +438,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectEndsWithinFinancialYear(item.projectId, fy.fincancialYearId) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -505,7 +505,7 @@ namespace Aims.Areas.ModReport.ViewModels
                 foreach (var project in projects)
                 {
                     List<ProjectStrategicDirection> pss = new List<ProjectStrategicDirection>();
-                    pss = (from d in db.projectStrategicDirections where d.projectId.Equals(project.Id) && d.strategicDirectionId.Equals(item.strategicDirectionId) select d).ToList();
+                    pss = (from d in db.projectStrategicDirections where d.projectId.Equals(project.projectId) && d.strategicDirectionId.Equals(item.strategicDirectionId) select d).ToList();
 
                     if (pss != null)
                     {
@@ -542,7 +542,7 @@ namespace Aims.Areas.ModReport.ViewModels
                 foreach (var project in projects)
                 {
                     List<ProjectHeathSystemBlock> pss = new List<ProjectHeathSystemBlock>();
-                    pss = (from d in db.ProjectHeathSystemBlocks where d.projectId.Equals(project.Id) && d.healthSystemBlockId.Equals(item.healthSystemBlockId) select d).ToList();
+                    pss = (from d in db.ProjectHeathSystemBlocks where d.projectId.Equals(project.projectId) && d.healthSystemBlockId.Equals(item.healthSystemBlockId) select d).ToList();
 
                     if (pss != null)
                     {
@@ -576,7 +576,7 @@ namespace Aims.Areas.ModReport.ViewModels
             foreach (var item in projects)
             {
                 List<ProjectImplementingOffice> pio = new List<ProjectImplementingOffice>();
-                pio = (from p in db.ProjectImplementingOffices where p.projectId.Equals(item.Id) select p).ToList();
+                pio = (from p in db.ProjectImplementingOffices where p.projectId.Equals(item.projectId) select p).ToList();
                 foreach(var p in pio)
                 {
                     if(!projectImplementingOffice.Contains(p))
@@ -613,7 +613,7 @@ namespace Aims.Areas.ModReport.ViewModels
             foreach (var item in projects)
             {
                 List<ProjectSupportOffice> pio = new List<ProjectSupportOffice>();
-                pio = db.ProjectSupportOffices.Where(p => p.projectId.Equals(item.Id)).ToList();
+                pio = db.ProjectSupportOffices.Where(p => p.projectId.Equals(item.projectId)).ToList();
                 projectSupportOffice.AddRange(pio);
             }
 

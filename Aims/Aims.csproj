@@ -172,8 +172,8 @@
       <HintPath>..\packages\Microsoft.Net.Http.2.2.29\lib\net45\System.Net.Http.Primitives.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="System.Web.Cors, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.AspNet.Cors.5.2.3\lib\net45\System.Web.Cors.dll</HintPath>
+    <Reference Include="System.Web.Cors, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Cors.5.0.0\lib\net45\System.Web.Cors.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Web.DynamicData" />
@@ -386,62 +386,62 @@
     <Compile Include="Areas\ModLocation\ModLocationAreaRegistration.cs" />
     <Compile Include="Areas\ModProject\Models\Category.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectMilestoneChange.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\AnnualTargetController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\HomeController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\IndicatorActualSetController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\IndicatorMonthlyActualController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\IndicatorMonthlyDataController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\IndicatorReportTemplateController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\IndicatorTargetController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\IndicatorTargetValueController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\IndicatorValueController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\MonthlyActualController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\MonthlyTargetController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\ProjectIndicatorReportTemplateController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\QuarterlyTargetController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\ReportTemplateIndicatorController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\SemiAnnualTargetController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Controllers\WeeklyTargetController.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Actuals\AnnualActual.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Actuals\MonthlyActual.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Actuals\QuarterlyActual.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Actuals\SemiAnnualActual.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Actuals\WeeklyActual.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\APDIndicatorReport\IndicatorTargetValue.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\IndicatorReports\IndicatorReportTemplate.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\IndicatorReports\ReportTemplateIndicator.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\IndicatorReports\ReportTemplateIndicatorAggregator.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\IndicatorTarget.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\IndicatorValue.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\MonitoringTools\ProjectOutputMonitoringToolByMonth.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\ProjectReportTool\ProjectIndicatorReportTemplate.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\ResultFrameworks\Activity.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\ResultFrameworks\ResultFrameworkActivity.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\ResultFrameworks\ResultFrameworkIntermediateOutcome.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\ResultFrameworks\ResultFrameworkOutput.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\ResultFrameworks\ResultsFramework.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\ResultFrameworks\ResultsFrameworkImpact.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\ResultFrameworks\ResultsFrameworkShortTermOutcome.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Targets\AnnualData.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Targets\AnnualTarget.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Targets\MonthlyData.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Targets\MonthlyTarget.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Targets\QuarterlyData.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Targets\QuarterlyTarget.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Targets\SemiAnnualData.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Targets\SemiAnnualTarget.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Targets\Target.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Targets\TargetIndicator.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Targets\WeeklyData.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\Models\Targets\WeeklyTarget.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\ModMonitoringAreaRegistration.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\ViewModel\DisaggregatorValue.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\ViewModel\IndicatorActualSet.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\ViewModel\IndicatorDataSet.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\ViewModel\IndicatorMonthlyActual.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\ViewModel\IndicatorMonthlyData.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\ViewModel\IndicatorUtility.cs" />
-    <Compile Include="Areas\ModProposal\ModMonitoring\ViewModel\TargetDetail.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\AnnualTargetController.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\HomeController.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\IndicatorActualSetController.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\IndicatorMonthlyActualController.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\IndicatorMonthlyDataController.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\IndicatorReportTemplateController.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\IndicatorTargetController.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\IndicatorTargetValueController.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\IndicatorValueController.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\MonthlyActualController.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\MonthlyTargetController.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\ProjectIndicatorReportTemplateController.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\QuarterlyTargetController.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\ReportTemplateIndicatorController.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\SemiAnnualTargetController.cs" />
+    <Compile Include="Areas\ModMonitoring\Controllers\WeeklyTargetController.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Actuals\AnnualActual.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Actuals\MonthlyActual.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Actuals\QuarterlyActual.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Actuals\SemiAnnualActual.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Actuals\WeeklyActual.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\APDIndicatorReport\IndicatorTargetValue.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\IndicatorReports\IndicatorReportTemplate.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\IndicatorReports\ReportTemplateIndicator.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\IndicatorReports\ReportTemplateIndicatorAggregator.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\IndicatorTarget.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\IndicatorValue.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\MonitoringTools\ProjectOutputMonitoringToolByMonth.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\ProjectReportTool\ProjectIndicatorReportTemplate.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\ResultFrameworks\Activity.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\ResultFrameworks\ResultFrameworkActivity.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\ResultFrameworks\ResultFrameworkIntermediateOutcome.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\ResultFrameworks\ResultFrameworkOutput.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\ResultFrameworks\ResultsFramework.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\ResultFrameworks\ResultsFrameworkImpact.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\ResultFrameworks\ResultsFrameworkShortTermOutcome.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Targets\AnnualData.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Targets\AnnualTarget.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Targets\MonthlyData.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Targets\MonthlyTarget.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Targets\QuarterlyData.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Targets\QuarterlyTarget.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Targets\SemiAnnualData.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Targets\SemiAnnualTarget.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Targets\Target.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Targets\TargetIndicator.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Targets\WeeklyData.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\Targets\WeeklyTarget.cs" />
+    <Compile Include="Areas\ModMonitoring\ModMonitoringAreaRegistration.cs" />
+    <Compile Include="Areas\ModMonitoring\ViewModel\DisaggregatorValue.cs" />
+    <Compile Include="Areas\ModMonitoring\ViewModel\IndicatorActualSet.cs" />
+    <Compile Include="Areas\ModMonitoring\ViewModel\IndicatorDataSet.cs" />
+    <Compile Include="Areas\ModMonitoring\ViewModel\IndicatorMonthlyActual.cs" />
+    <Compile Include="Areas\ModMonitoring\ViewModel\IndicatorMonthlyData.cs" />
+    <Compile Include="Areas\ModMonitoring\ViewModel\IndicatorUtility.cs" />
+    <Compile Include="Areas\ModMonitoring\ViewModel\TargetDetail.cs" />
     <Compile Include="Areas\ModProject\Controllers\CategoryController.cs" />
     <Compile Include="Areas\ModProject\Controllers\HomeController.cs" />
     <Compile Include="Areas\ModProject\Controllers\ProjectAchievementController.cs" />
@@ -687,7 +687,6 @@
     <Compile Include="Areas\ModTraining\ViewModels\SponsorDetail.cs" />
     <Compile Include="Areas\ModTraining\ViewModels\StudentDetail.cs" />
     <Compile Include="Areas\ModTraining\ViewModels\TutorDetail.cs" />
-    <Compile Include="Bootstrapper.cs" />
     <Compile Include="Controllers\CountryAdminController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\HQAdminController.cs" />
@@ -700,6 +699,17 @@
     <Compile Include="Controllers\SimulatorController.cs" />
     <Compile Include="Controllers\SuperAdminController.cs" />
     <Compile Include="Controllers\TrainingAdminController.cs" />
+    <Compile Include="Core\IoC\ActivatorServiceProvider.cs" />
+    <Compile Include="Core\Bootstrapper.cs" />
+    <Compile Include="Core\Caching\ICacheClient.cs" />
+    <Compile Include="Core\Caching\InMemoryCacheClient.cs" />
+    <Compile Include="Core\EntityRepository.cs" />
+    <Compile Include="Core\Interfaces\IEntityRepository.cs" />
+    <Compile Include="Core\Extensions\IQueryableExtensions.cs" />
+    <Compile Include="Core\PaginatedList.cs" />
+    <Compile Include="Core\ServiceProvider.cs" />
+    <Compile Include="Core\IoC\SimpleInjectorDependencyResolver.cs" />
+    <Compile Include="Core\TaskHelper.cs" />
     <Compile Include="Default1Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -712,10 +722,6 @@
     <Compile Include="Migrations\201505311543453_Aims.Designer.cs">
       <DependentUpon>201505311543453_Aims.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201510192316446_renamedProjectId.cs" />
-    <Compile Include="Migrations\201510192316446_renamedProjectId.Designer.cs">
-      <DependentUpon>201510192316446_renamedProjectId.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\ActivityLog.cs" />
     <Compile Include="Models\AdUser.cs" />
@@ -725,6 +731,7 @@
     <Compile Include="Models\DbContextUtils.cs" />
     <Compile Include="Models\GroupRole.cs" />
     <Compile Include="Models\HQAdmin.cs" />
+    <Compile Include="Models\Interfaces\IEntity.cs" />
     <Compile Include="Models\IndicatorManager.cs" />
     <Compile Include="Models\MailManager.cs" />
     <Compile Include="Models\MailTransport.cs" />
@@ -1854,83 +1861,83 @@
     <Content Include="Areas\ModReport\Views\ProposalReport\Index.cshtml" />
     <Content Include="Areas\ModReport\Views\Shared\_ModReportLayout.cshtml" />
     <Content Include="Areas\ModReport\Views\Web.config" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\AnnualTarget\Create.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\AnnualTarget\Delete.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\AnnualTarget\Details.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\AnnualTarget\Edit.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\AnnualTarget\Index.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\Home\Index.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorMonthlyActual\Create.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorMonthlyActual\DataSummary.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorMonthlyActual\Edit.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorMonthlyActual\EditMonthlyActual.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorMonthlyActual\Index.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorMonthlyActual\Update.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorMonthlyActual\ViewData.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorMonthlyData\Index.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorReportTemplate\Create.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorReportTemplate\Delete.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorReportTemplate\Details.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorReportTemplate\Edit.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorReportTemplate\Index.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorTargetValue\Create.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorTargetValue\Index.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorTarget\Create.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorTarget\Delete.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorTarget\Details.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorTarget\Edit.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorTarget\Index.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorValue\Create.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorValue\Delete.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorValue\Details.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorValue\Edit.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorValue\Index.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\MonthlyActual\Create.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\MonthlyActual\Delete.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\MonthlyActual\Details.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\MonthlyActual\Edit.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\MonthlyActual\Index.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\MonthlyActual\setTargets.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\MonthlyActual\singleMonthCreate.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\MonthlyActual\viewData.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\MonthlyTarget\Create.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\MonthlyTarget\Delete.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\MonthlyTarget\Details.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\MonthlyTarget\Edit.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\MonthlyTarget\Index.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\ProjectIndicatorReportTemplate\Create.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\ProjectIndicatorReportTemplate\Delete.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\ProjectIndicatorReportTemplate\Details.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\ProjectIndicatorReportTemplate\Edit.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\ProjectIndicatorReportTemplate\Index.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\ProjectIndicatorReportTemplate\ReportTemplateIndicators.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\QuarterlyTarget\Create.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\QuarterlyTarget\Delete.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\QuarterlyTarget\Details.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\QuarterlyTarget\Edit.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\QuarterlyTarget\Index.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\ReportTemplateIndicator\Create.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\ReportTemplateIndicator\Delete.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\ReportTemplateIndicator\Details.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\ReportTemplateIndicator\Edit.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\ReportTemplateIndicator\Index.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\SemiAnnualTarget\Create.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\SemiAnnualTarget\Delete.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\SemiAnnualTarget\Details.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\SemiAnnualTarget\Edit.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\SemiAnnualTarget\Index.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\Shared\_ModMonitoringLayout.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\Target\Create.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\Target\Delete.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\Target\Details.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\Target\Edit.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\Target\Index.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\Web.config" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\WeeklyTaget\Create.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\WeeklyTaget\Delete.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\WeeklyTaget\Details.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\WeeklyTaget\Edit.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\WeeklyTaget\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\AnnualTarget\Create.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\AnnualTarget\Delete.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\AnnualTarget\Details.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\AnnualTarget\Edit.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\AnnualTarget\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\Home\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorMonthlyActual\Create.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorMonthlyActual\DataSummary.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorMonthlyActual\Edit.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorMonthlyActual\EditMonthlyActual.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorMonthlyActual\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorMonthlyActual\Update.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorMonthlyActual\ViewData.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorMonthlyData\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorReportTemplate\Create.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorReportTemplate\Delete.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorReportTemplate\Details.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorReportTemplate\Edit.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorReportTemplate\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorTargetValue\Create.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorTargetValue\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorTarget\Create.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorTarget\Delete.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorTarget\Details.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorTarget\Edit.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorTarget\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorValue\Create.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorValue\Delete.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorValue\Details.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorValue\Edit.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorValue\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\MonthlyActual\Create.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\MonthlyActual\Delete.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\MonthlyActual\Details.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\MonthlyActual\Edit.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\MonthlyActual\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\MonthlyActual\setTargets.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\MonthlyActual\singleMonthCreate.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\MonthlyActual\viewData.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\MonthlyTarget\Create.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\MonthlyTarget\Delete.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\MonthlyTarget\Details.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\MonthlyTarget\Edit.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\MonthlyTarget\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\ProjectIndicatorReportTemplate\Create.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\ProjectIndicatorReportTemplate\Delete.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\ProjectIndicatorReportTemplate\Details.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\ProjectIndicatorReportTemplate\Edit.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\ProjectIndicatorReportTemplate\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\ProjectIndicatorReportTemplate\ReportTemplateIndicators.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\QuarterlyTarget\Create.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\QuarterlyTarget\Delete.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\QuarterlyTarget\Details.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\QuarterlyTarget\Edit.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\QuarterlyTarget\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\ReportTemplateIndicator\Create.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\ReportTemplateIndicator\Delete.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\ReportTemplateIndicator\Details.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\ReportTemplateIndicator\Edit.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\ReportTemplateIndicator\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\SemiAnnualTarget\Create.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\SemiAnnualTarget\Delete.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\SemiAnnualTarget\Details.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\SemiAnnualTarget\Edit.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\SemiAnnualTarget\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\Shared\_ModMonitoringLayout.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\Target\Create.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\Target\Delete.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\Target\Details.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\Target\Edit.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\Target\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\Web.config" />
+    <Content Include="Areas\ModMonitoring\Views\WeeklyTaget\Create.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\WeeklyTaget\Delete.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\WeeklyTaget\Details.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\WeeklyTaget\Edit.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\WeeklyTaget\Index.cshtml" />
     <Content Include="Areas\ModIndicator\Views\AgencyStatus\Create.cshtml" />
     <Content Include="Areas\ModIndicator\Views\AgencyStatus\Delete.cshtml" />
     <Content Include="Areas\ModIndicator\Views\AgencyStatus\Details.cshtml" />
@@ -2150,7 +2157,7 @@
     <Content Include="Areas\ModReport\Views\CountryofficeProgrammeReport\projectsPerSdAndHsBPdf.cshtml" />
     <Content Include="Areas\ModReport\Views\CountryofficeProgrammeReport\selectCountryAndFy.cshtml" />
     <Content Include="Areas\ModReport\Views\CountryofficeProgrammeReport\DataCompliance.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\IndicatorActualSet\Index.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\IndicatorActualSet\Index.cshtml" />
     <Content Include="Areas\ModRAWBS\Views\AccountCategoryCodeType\Create.cshtml" />
     <Content Include="Areas\ModRAWBS\Views\AccountCategoryCodeType\Delete.cshtml" />
     <Content Include="Areas\ModRAWBS\Views\AccountCategoryCodeType\Details.cshtml" />
@@ -2196,7 +2203,7 @@
     <Content Include="Areas\ModRAWBS\Views\Workplan\Index.cshtml" />
     <Content Include="Areas\ModIndicator\Views\Indicator\removeDuplicateIndicators.cshtml" />
     <Content Include="Areas\ModIndicator\Views\Indicator\ReCreate.cshtml" />
-    <Content Include="Areas\ModProposal\ModMonitoring\Views\MonthlyActual\dataSet.cshtml" />
+    <Content Include="Areas\ModMonitoring\Views\MonthlyActual\dataSet.cshtml" />
     <Content Include="Areas\ModProject\Views\ProjectDetail\ProjectNarrative.cshtml" />
     <Content Include="Content\karmanta-lite\assets\chart-master\component.json" />
     <Content Include="Content\karmanta-lite\assets\chart-master\docs\prettify.less" />
@@ -2294,6 +2301,7 @@
     <Content Include="Content\karmanta-lite\fonts\glyphicons-halflings-regular.ttf" />
     <Content Include="Content\karmanta-lite\fonts\glyphicons-halflings-regular.woff" />
     <Content Include="Areas\ModProposal\Views\Proposal\Dashboard.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\Dashboard.cshtml" />
     <None Include="Properties\PublishProfiles\Aims_package.pubxml" />
     <None Include="Scripts\jquery-1.8.2.intellisense.js" />
     <Content Include="Scripts\jquery-1.8.2.js" />
@@ -2487,15 +2495,14 @@
     <Folder Include="Areas\ModAdmin\Models\" />
     <Folder Include="Areas\ModAdmin\Views\Shared\" />
     <Folder Include="Areas\ModIndicator\Views\IndicatorCluster\" />
+    <Folder Include="Areas\ModMonitoring\Models\LogicalFrameworks\" />
+    <Folder Include="Areas\ModMonitoring\Models\PerformanceIndicatorFrameworks\" />
     <Folder Include="Areas\ModProject\Views\ProjectDetail\Shared\" />
     <Folder Include="Areas\ModProposal\Documents\" />
-    <Folder Include="Areas\ModProposal\ModMonitoring\Models\LogicalFrameworks\" />
-    <Folder Include="Areas\ModProposal\ModMonitoring\Models\PerformanceIndicatorFrameworks\" />
     <Folder Include="Areas\ModProposal\Views\ProposalSubmission\Documents\" />
     <Folder Include="Areas\ModReport\Views\CountryProgrammeReport\" />
     <Folder Include="Areas\ModReport\Views\ProjectSummary\" />
     <Folder Include="Content\karmanta-lite\assets\jquery-file-upload\server\php\files\thumbnail\" />
-    <Folder Include="Models\Interfaces\" />
     <Folder Include="Views\GroupRole\" />
     <Folder Include="Views\UserGroup\" />
     <Folder Include="Views\UserRole\" />
@@ -2509,9 +2516,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201505311543453_Aims.resx">
       <DependentUpon>201505311543453_Aims.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201510192316446_renamedProjectId.resx">
-      <DependentUpon>201510192316446_renamedProjectId.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
@@ -2527,12 +2531,6 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Aims.Core\Aims.Core.csproj">
-      <Project>{b9addcb8-6503-4d69-b2d4-01af0d3d9599}</Project>
-      <Name>Aims.Core</Name>
-    </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

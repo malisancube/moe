@@ -60,7 +60,7 @@ namespace Aims.Controllers
                     foreach (var item in projects)
                     {
                         List<ProjectUserGroup> pug = new List<ProjectUserGroup>();
-                        pug = db.ProjectUserGroups.Where(r => r.projectId == item.Id).ToList();
+                        pug = db.ProjectUserGroups.Where(r => r.projectId == item.projectId).ToList();
                         requests.AddRange(pug);
                         ViewBag.approved = requests.Where(r => r.approved == true).Count();
                         ViewBag.notApproved = requests.Where(r => r.approved == false).Count();
@@ -132,7 +132,7 @@ namespace Aims.Controllers
         public JsonResult GetProjectsByCountry(Guid amrefOfficeId)
         {
             List<Project> projects = (from pi in db.ProjectImplementingOffices where pi.amrefOfficeId == amrefOfficeId select pi.Projects).ToList();
-            var projectData = projects.Select(p => new SelectListItem { Text = p.projectLongTitle.ToString(), Value = p.Id.ToString() });
+            var projectData = projects.Select(p => new SelectListItem { Text = p.projectLongTitle.ToString(), Value = p.projectId.ToString() });
             return Json(projectData, JsonRequestBehavior.AllowGet);
         }
 

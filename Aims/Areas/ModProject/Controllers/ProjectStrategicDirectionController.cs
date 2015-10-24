@@ -46,7 +46,7 @@ namespace Aims.Areas.ModProject.Controllers
         {
             
             ViewBag.strategicDirectionId = new SelectList(db.StrategicDirections, "strategicDirectionId", "strategicDirectionName");
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle");
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle");
             return View();
         } 
 
@@ -69,7 +69,7 @@ namespace Aims.Areas.ModProject.Controllers
                 //if (!String.IsNullOrEmpty(activeSD))
                 //{
                 //    TempData["WarningMessage"] = "The Strategic Direction [" + activeSD + "] is Unavailable";
-                //    return RedirectToAction("Edit", "ProjectDetail", new { Id = projectstrategicdirection.Id });
+                //    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectstrategicdirection.projectId });
                 //}
 
                 else
@@ -95,7 +95,7 @@ namespace Aims.Areas.ModProject.Controllers
         {
             ProjectStrategicDirection projectstrategicdirection = db.projectStrategicDirections.Find(id);
             ViewBag.strategicDirectionId = new SelectList(db.StrategicDirections, "strategicDirectionId", "strategicDirectionName", projectstrategicdirection.strategicDirectionId);
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectstrategicdirection.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectstrategicdirection.projectId);
             return View(projectstrategicdirection);
         }
 

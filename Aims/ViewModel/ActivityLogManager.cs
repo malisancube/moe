@@ -53,7 +53,7 @@ namespace Aims.ViewModel
                     List<Project> projects = (from pi in db.ProjectImplementingOffices where pi.amrefOfficeId == officeId select pi.Projects).ToList();
                     foreach (var item in projects)
                     {
-                        logs = logs.Where(a => a.ObjectName == controllerName && a.recordId==item.Id).OrderBy(a => a.activityTime).ToList();
+                        logs = logs.Where(a => a.ObjectName == controllerName && a.recordId==item.projectId).OrderBy(a => a.activityTime).ToList();
                     }
                 }
                 else if (projectAdmin != null)
@@ -61,7 +61,7 @@ namespace Aims.ViewModel
                     List<Project> projects = (from pr in db.Projects where pr.personId == personId select pr).ToList();
                     foreach (var item in projects)
                     {
-                        logs = logs.Where(a => a.ObjectName == controllerName && a.recordId == item.Id).OrderBy(a => a.activityTime).ToList();
+                        logs = logs.Where(a => a.ObjectName == controllerName && a.recordId == item.projectId).OrderBy(a => a.activityTime).ToList();
                     }
                 }
                 else if (projectManager != null)
@@ -69,7 +69,7 @@ namespace Aims.ViewModel
                     List<Project> projects = (from pr in db.ProjectUserGroups where pr.emailAddress == email select pr.Projects).ToList();
                     foreach (var item in projects)
                     {
-                        logs = logs.Where(a => a.ObjectName == controllerName && a.recordId == item.Id).OrderBy(a => a.activityTime).ToList();
+                        logs = logs.Where(a => a.ObjectName == controllerName && a.recordId == item.projectId).OrderBy(a => a.activityTime).ToList();
                     }
                 }
             return logs;
