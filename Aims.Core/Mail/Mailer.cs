@@ -58,6 +58,21 @@ namespace Aims.Core.Mail
             QueueMessage(msg);
         }
 
+        public void SendNotificationEmail(UserModel user)
+        {
+            var msg = _emailGenerator.GenerateMessage(
+                new UserModel
+                {
+                    User = user
+
+                    // BaseUrl = Settings.Current.BaseURL
+                },
+                "NotificationEmail");
+            msg.To.Add(user.EmailAddress);
+
+            QueueMessage(msg);
+        }
+
         private void QueueMessage(System.Net.Mail.MailMessage message)
         {
             CleanAddresses(message);

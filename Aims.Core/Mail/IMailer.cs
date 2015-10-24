@@ -11,5 +11,7 @@ namespace Aims.Core.Mail
         void SendPasswordReset(UserModel user);
 
         void SendVerifyEmail(UserModel user);
+
+        void SendNotificationEmail(UserModel user);
     }
 }

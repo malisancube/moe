@@ -6,9 +6,13 @@ using System.Web.Mvc;
 
 namespace Aims.Web.Controllers
 {
+    using System.Threading.Tasks;
     using Areas.ModProject.Models;
     using Core;
+    using Core.Mail;
+    using Core.Mail.Models;
     using Core.Queues.Models;
+    using Messaging;
     using Queues;
     using Storage;
 
@@ -16,23 +20,95 @@ namespace Aims.Web.Controllers
     {
         private readonly IEntityRepository<Project> _projectRepository;
         private readonly IFileStorage _storage;
+        private readonly IMessagePublisher _messagePublisher;
+        private readonly ICacheClient _cacheClient;
+        private readonly IQueue<ProjectCommand> _projectCommandQueue;
         private readonly IQueue<MailMessage> _mailQueue;
+        private readonly IMailer _mailer;
 
         // GET: Empty
-        public ActionResult Index(Project project)
-        {
-            _projectRepository.Add(project, true);
-            _projectRepository.Save();
-            return View();
-        }
 
-        public EmptyController(IEntityRepository<Project> projectRepository, 
+        public EmptyController(
+            IEntityRepository<Project> projectRepository, 
             IFileStorage storage,
-            IQueue<MailMessage> mailQueue)
+            IMailer mailer,
+            IMessagePublisher messagePublisher,
+            ICacheClient cacheClient,
+            IQueue<ProjectCommand> projectCommandQueue,
+             IQueue<MailMessage> mailQueue)
         {
             _projectRepository = projectRepository;
             _storage = storage;
+            _messagePublisher = messagePublisher;
+            _cacheClient = cacheClient;
+            _projectCommandQueue = projectCommandQueue;
             _mailQueue = mailQueue;
         }
+
+        public ActionResult Index(Project project)
+        {
+            // this adds new project to database and caches it
+            _projectRepository.Add(project, true);
+            _projectRepository.Save();
+
+            return View();
+        }
+
+        [HttpGet]
+        public ActionResult NotifyAndSendMail()
+        {
+            var notification = new TaskNotification { Critical = true, Date = DateTimeOffset.UtcNow, Message = "Do   your work!" };
+
+            // This publishes the notification to any subscriber listening. This will work nicely with SignalR for users that would be logged in
+            _messagePublisher.Publish(notification);
+
+            // This sends an email which is designated as notification, applying the model using the razor engine
+            _mailer.SendNotificationEmail(new UserModel());
+
+            // You can read from the queue. It has an api to inspect the internals
+            var numbeOfEmailnQueue = _mailQueue.GetQueueCount();
+
+            RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public ActionResult PlayWithCache()
+        {
+            // this demostrates how to use the cache manually Set and Get
+            var notification = _cacheClient.Get<TaskNotification>("system-notification");
+            _cacheClient.Set("system-notification", notification);
+
+            // Store object to file. Can be used for files, images and objects
+            _storage.SaveObject("notifications", notification);
+
+            RedirectToAction("Index");
+        }
+
+        [HttpPost]
+        public ActionResult SaveToQueue()
+        {
+            // This enqueues the command with object to be worked on by background jobs. Because its a queue we can determine more que related things 
+            _projectCommandQueue.Enqueue(new ProjectCommand(new Project()));
+
+            RedirectToAction("Index");
+        }
+
+    }
+
+    public class ProjectCommand
+    {
+        private readonly Project _project;
+
+        public ProjectCommand(Project project)
+        {
+            _project = project;
+        }
+    }
+
+    public class TaskNotification
+    {
+        public bool Critical { get; set; }
+        public DateTimeOffset Date { get; set; }
+        public object Message { get; set; }
     }
 }
