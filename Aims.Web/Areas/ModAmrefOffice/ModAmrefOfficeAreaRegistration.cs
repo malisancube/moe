@@ -1,6 +1,6 @@
 ﻿using System.Web.Mvc;
 
-namespace Aims.Web.Areas.ModAmrefOffice
+namespace AIMS.Areas.ModAmrefOffice
 {
     public class ModAmrefOfficeAreaRegistration : AreaRegistration
     {

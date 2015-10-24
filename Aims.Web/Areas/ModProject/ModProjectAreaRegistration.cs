@@ -1,23 +1,24 @@
 ﻿using System.Web.Mvc;
 
-namespace Aims.Web.Areas.ModProject
+namespace AIMS.Areas.ModProject
 {
-    public class ModProjectAreaRegistration : AreaRegistration 
+    public class ModProjectAreaRegistration : AreaRegistration
     {
-        public override string AreaName 
+        public override string AreaName
         {
-            get 
+            get
             {
                 return "ModProject";
             }
         }
 
-        public override void RegisterArea(AreaRegistrationContext context) 
+        public override void RegisterArea(AreaRegistrationContext context)
         {
             context.MapRoute(
                 "ModProject_default",
                 "ModProject/{controller}/{action}/{id}",
-                new { action = "Index", id = UrlParameter.Optional }
+                new { controller = "Home", action = "Index", id = UrlParameter.Optional },
+                new[] { "Aims.Areas.ModProject.Controllers" }
             );
         }
     }

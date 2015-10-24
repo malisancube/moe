@@ -85,12 +85,12 @@
             IQueryable<T> all = null;
             if (useCache)
             {
-                var key = $"list<{typeof(T).Name}>".ToLowerInvariant();
+                var key = string.Format("list<{0}>", typeof(T).Name).ToLowerInvariant();
                 var items = CacheClient.Get<List<T>>(GetScopedCacheKey(key));
 
                 if (items == null)
                 {
-                    Debug.WriteLine($"Cache Miss - {key}");
+                    Debug.WriteLine(string.Format("Cache Miss - {0}", key));
                     all = entitiesContext.Set<T>();
 
                     var data = all.ForEach(t => new KeyValuePair<string, T>(GetScopedCacheKey(t.Id), t)).ToDictionary(pair => pair.Key, pair => pair.Value);
@@ -100,7 +100,7 @@
                 }
                 else
                 {
-                    Debug.WriteLine($"Cache Hit - {key}({items.Count})");
+                    Debug.WriteLine(string.Format("Cache Hit - {0}({1})", key, items.Count));
                 }
 
                 return items.AsQueryable();
@@ -408,17 +408,17 @@
             var item = CacheClient.Get<T>(key);
             if (item == null)
             {
-                Debug.WriteLine($"Cache Miss: {key}");
+                Debug.WriteLine(string.Format("Cache Miss: {0}", key));
                 item = GetAll(true).FirstOrDefault(i => i.Id == id);
                 if (item != null)
                 {
-                    Debug.WriteLine($"Cache Hit: {key}");
+                    Debug.WriteLine(string.Format("Cache Hit: {0}", key));
                     CacheClient.Set(GetScopedCacheKey(id), item, this.CacheExpiresIn);
                 }
             }
             else
             {
-                Debug.WriteLine($"Cache Hit: {key}");
+                Debug.WriteLine(string.Format("Cache Miss: {0}", key));
             }
             return item;
         }
@@ -439,12 +439,12 @@
             if (item == null)
             {
                 item = await GetSingleAsync(id);
-                Debug.WriteLine($"Cache Miss: {key}");
+                Debug.WriteLine(string.Format("Cache Miss: {0}", key));
                 CacheClient.Set(GetScopedCacheKey(id), item, this.CacheExpiresIn);
             }
             else
             {
-                Debug.WriteLine($"Cache Hit: {key}");
+                Debug.WriteLine(string.Format("Cache Hit: {0}", key));
             }
             return item;
         }
@@ -461,12 +461,12 @@
             {
                 return;
             }
-            var key = $"list<{typeof(T).Name}>".ToLowerInvariant();
+            var key = string.Format("list<{0}>", typeof(T).Name).ToLowerInvariant();
 
             CacheClient.Remove(GetScopedCacheKey(key));
             if (entity != null)
             {
-                Debug.WriteLine($"Cache Add: {key}");
+                Debug.WriteLine(string.Format("Cache Add: {0}", key));
                 CacheClient.Remove(GetScopedCacheKey(entity.Id));
             }
         }

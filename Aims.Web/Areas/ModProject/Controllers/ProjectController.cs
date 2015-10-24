@@ -12,7 +12,6 @@ using Aims.ViewModel;
 using System.Reflection;
 using Aims.Areas.ModProject.ViewModels;
 using System.Text;
-using Aims.Core;
 using Rotativa;
 
 
@@ -20,20 +19,12 @@ namespace Aims.Areas.ModProject.Controllers
 {
     public class ProjectController : Controller
     {
-        private readonly IEntityRepository<Project> _projectRepository;
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         private UserManager usermanager = new UserManager();
         private ActivityLogManager alm = new ActivityLogManager();
         private ProjectSecurity projectSecurity = new ProjectSecurity();
         const int pageSize=10;
-
-        public ProjectController(IEntityRepository<Project> projectRepository)
-        {
-            _projectRepository = projectRepository;
-        }
-
-
         //
         // GET: /ModProject/Project/
 
@@ -102,6 +93,15 @@ namespace Aims.Areas.ModProject.Controllers
             return View(projects);
         }
 
+
+        public ActionResult Dashboard()
+        {
+
+            return View();
+        }
+
+
+
         public ActionResult ProjectsByUserGroup()
         {
             string LoginName = HttpContext.User.Identity.Name.ToString();
@@ -113,8 +113,6 @@ namespace Aims.Areas.ModProject.Controllers
 
         public ActionResult allProjects()
         {
-            //var all = _projectRepository.GetAll();
-
             ProjectList pl= new ProjectList();
 
             return View(pl);

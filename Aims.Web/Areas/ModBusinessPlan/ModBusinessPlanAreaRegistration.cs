@@ -1,6 +1,6 @@
 ﻿using System.Web.Mvc;
 
-namespace Aims.Web.Areas.ModBusinessPlan
+namespace AIMS.Areas.ModBusinessPlan
 {
     public class ModBusinessPlanAreaRegistration : AreaRegistration
     {
