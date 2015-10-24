@@ -607,6 +607,7 @@
     <Compile Include="Areas\ModTraining\ViewModels\TutorDetail.cs" />
     <Compile Include="Bootstrapper.cs" />
     <Compile Include="Controllers\CountryAdminController.cs" />
+    <Compile Include="Controllers\EmptyController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\HQAdminController.cs" />
     <Compile Include="Controllers\HrdAuthenticationController.cs" />
@@ -1531,6 +1532,7 @@
     <Content Include="Views\TrainingAdmin\Details.cshtml" />
     <Content Include="Views\TrainingAdmin\Edit.cshtml" />
     <Content Include="Views\TrainingAdmin\Index.cshtml" />
+    <Content Include="Views\Empty\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
