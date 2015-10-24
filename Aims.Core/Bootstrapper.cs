@@ -23,7 +23,7 @@ namespace Aims.Core
             container.Register(typeof (IEntityRepository<>), typeof (EntityRepository<>));
 
             // Currently use inmemory file storage. Later change to folder storage
-            container.Register<IFileStorage>(() => new InMemoryFileStorage(), Lifestyle.Singleton);
+            container.Register<IFileStorage>(() => new FolderFileStorage(@"\files"), Lifestyle.Singleton);
 
             container.Register<IQueue<MailMessage>>(() => new InMemoryQueue<MailMessage>(statName: "EmailsQueueSize"),
                 Lifestyle.Singleton);

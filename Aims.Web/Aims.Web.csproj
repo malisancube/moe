@@ -622,9 +622,10 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\ActivityLog.cs" />
     <Compile Include="Models\AdUser.cs" />
-    <Compile Include="Models\AimsDataContext.cs" />
+    <Compile Include="DbContext\AimsDataContext.cs" />
     <Compile Include="Models\BrowserUpLevel.cs" />
     <Compile Include="Models\CountryAdmin.cs" />
     <Compile Include="Models\DbContextUtils.cs" />

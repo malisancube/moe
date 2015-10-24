@@ -139,7 +139,6 @@
     <Compile Include="IoC\IBootstrappedServiceProvider.cs" />
     <Compile Include="Repositories\IEntityRepository.cs" />
     <Compile Include="IoC\ActivatorServiceProvider.cs" />
-    <Compile Include="IoC\SimpleInjectorDependencyResolver.cs" />
     <Compile Include="Repositories\PaginatedList.cs" />
     <Compile Include="IoC\ServiceProvider.cs" />
     <Compile Include="Utility\EnumerableExtensions.cs" />
