@@ -2,8 +2,11 @@
 {
     #region References
 
+    using System;
     using System.Data.Entity;
+    using Controllers;
     using Models;
+    using Queues;
     using SimpleInjector;
     using SimpleInjector.Packaging;
 
@@ -15,6 +18,10 @@
         {
             // Register main data context
             container.Register<DbContext, AimsDataContext>(Lifestyle.Singleton);
+
+            // Check the usage in Empty Controller
+            container.Register<IQueue<ProjectCommand>>(() => new InMemoryQueue<ProjectCommand>(), Lifestyle.Scoped);
+            
         }
     }
 }

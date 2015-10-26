@@ -88,6 +88,7 @@ namespace Aims.Web.Controllers
         public ActionResult SaveToQueue()
         {
             // This enqueues the command with object to be worked on by background jobs. Because its a queue we can determine more que related things 
+            // Check the bootstraper for this registration
             _projectCommandQueue.Enqueue(new ProjectCommand(new Project()));
 
             return RedirectToAction("Index");
