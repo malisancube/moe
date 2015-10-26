@@ -68,7 +68,7 @@ namespace Aims.Web.Controllers
             // You can read from the queue. It has an api to inspect the internals
             var numbeOfEmailnQueue = _mailQueue.GetQueueCount();
 
-            RedirectToAction("Index");
+            return RedirectToAction("Index");
         }
 
         [HttpGet]
@@ -81,7 +81,7 @@ namespace Aims.Web.Controllers
             // Store object to file. Can be used for files, images and objects
             _storage.SaveObject("notifications", notification);
 
-            RedirectToAction("Index");
+            return RedirectToAction("Index");
         }
 
         [HttpPost]
@@ -90,7 +90,7 @@ namespace Aims.Web.Controllers
             // This enqueues the command with object to be worked on by background jobs. Because its a queue we can determine more que related things 
             _projectCommandQueue.Enqueue(new ProjectCommand(new Project()));
 
-            RedirectToAction("Index");
+            return RedirectToAction("Index");
         }
 
     }
