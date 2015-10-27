@@ -452,19 +452,18 @@
         /// </returns>
         public async Task<T> GetByIdAsync(Guid id)
         {
-            var key = GetScopedCacheKey(id);
-            var item = CacheClient.Get<T>(key);
-            if (item == null)
+            var key = string.Format("list<{0}>", typeof(T).Name).ToLowerInvariant();
+            var item = GetAll(true).FirstOrDefault(i => i.Id == id);
+            if (item != null)
             {
-                item = await GetSingleAsync(id);
-                Debug.WriteLine(string.Format("Cache Miss: {0}", key));
-                CacheClient.Set(GetScopedCacheKey(id), item, this.CacheExpiresIn);
+                Debug.WriteLine(string.Format("Cache Hit: {0}", key));
+                return item;
             }
             else
             {
-                Debug.WriteLine(string.Format("Cache Hit: {0}", key));
+                Debug.WriteLine(string.Format("Cache Miss: {0}", key));
+                return await Task.FromResult(GetAll().FirstOrDefault(i => i.Id == id));
             }
-            return item;
         }
 
         /// <summary>
