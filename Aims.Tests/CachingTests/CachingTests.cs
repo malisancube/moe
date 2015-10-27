@@ -57,6 +57,8 @@
         {
             Setup();
             var id = Guid.Parse("b44f98aa-6625-488d-8384-a7fe0643bd6e");
+            dataRepository.Add(new Data { Id = id, Item = "item1" }, true);
+
             var datii = dataRepository.GetAll(true);
 
             var item = dataRepository.GetById(id);
@@ -68,6 +70,7 @@
         {
             Setup();
             var id = Guid.Parse("b44f98aa-6625-488d-8384-a7fe0643bd6e");
+            dataRepository.Add(new Data { Id = id, Item = "item1" }, true);
             var datii = dataRepository.GetAll(true);
 
             var item1 = dataRepository.GetById(id);
@@ -110,11 +113,20 @@
         public void MultipleItemsCachingWithoutSaving()
         {
             Setup();
-            dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
-            dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
-            dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
-            dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
-            var data = dataRepository.GetAll(true);
+            var id1 = Guid.NewGuid();
+            var id2 = Guid.NewGuid();
+            var id3 = Guid.NewGuid();
+            var id4 = Guid.NewGuid();
+
+            dataRepository.Add(new Data { Id = id1, Item = "item1" }, true);
+            dataRepository.Add(new Data { Id = id2, Item = "item1" }, true);
+            dataRepository.Add(new Data { Id = id3, Item = "item1" }, true);
+            dataRepository.Add(new Data { Id = id4, Item = "item1" }, true);
+
+            Assert.IsTrue(dataRepository.GetAll(true).Any(i => i.Id == id1));
+            Assert.IsTrue(dataRepository.GetAll(true).Any(i => i.Id == id2));
+            Assert.IsTrue(dataRepository.GetAll(true).Any(i => i.Id == id3));
+            Assert.IsTrue(dataRepository.GetAll(true).Any(i => i.Id == id4));
         }
 
         [TestMethod]
@@ -137,6 +149,7 @@
         public void MultipleItemsLife()
         {
             Setup();
+            dataRepository.Database.ExecuteSqlCommand(TransactionalBehavior.EnsureTransaction, "DELETE FROM Data");
             dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
             dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
             dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
@@ -144,6 +157,7 @@
             dataRepository.Save();
             var data1 = dataRepository.GetAll(true);
             var data2 = dataRepository.GetAll();
+
             Assert.AreEqual(data1.Count(), data2.Count());
         }
 

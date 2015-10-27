@@ -1,34 +1,30 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.Entity;
-using System.Data.Entity.ModelConfiguration.Conventions;
-using Aims.Areas.ModProject.Models;
-using Aims.Areas.ModDonor.Models;
-using Aims.Areas.ModLocation.Models;
-using Aims.Areas.ModAmrefOffice.Models;
-using Aims.Areas.ModMonitoring.Models.Targets;
-using Aims.Areas.ModMonitoring.Models.Actuals;
-using Aims.Areas.ModIndicator.Models;
-using Aims.Areas.ModTraining.Models;
-using Aims.Areas.ModFundraising.Models;
-using Aims.Areas.ModBusinessPlan.Models;
-using Aims.Areas.ModRAWB.Models;
-using Aims.Areas.ModProposal.Models;
-using Aims.Areas.ModFundraise.Models;
-using Aims.Areas.ModMonitoring.Models.ProjectReportTool;
-using Aims.Areas.ModMonitoring.Models.IndicatorReports;
-using Aims.Models;
-using Aims.Areas.ModMonitoring.Models;
-using Aims.Areas.ModMonitoring.Models.APDIndicatorReport;
-
-namespace Aims.Models
+﻿namespace Aims.Models
 {
+    using System.Data.Entity;
+    using System.Data.Entity.ModelConfiguration.Conventions;
+    using Areas.ModAmrefOffice.Models;
+    using Areas.ModBusinessPlan.Models;
+    using Areas.ModDonor.Models;
+    using Areas.ModFundraise.Models;
+    using Areas.ModFundraising.Models;
+    using Areas.ModIndicator.Models;
+    using Areas.ModLocation.Models;
+    using Areas.ModMonitoring.Models.Actuals;
+    using Areas.ModMonitoring.Models.APDIndicatorReport;
+    using Areas.ModMonitoring.Models.IndicatorReports;
+    using Areas.ModMonitoring.Models.ProjectReportTool;
+    using Areas.ModMonitoring.Models.Targets;
+    using Areas.ModProject.Models;
+    using Areas.ModProposal.Models;
+    using Areas.ModRAWB.Models;
+    using Areas.ModTraining.Models;
+
     public class AimsDataContext : DbContext
     {
         public AimsDataContext()
             : base("Aims")
         {
-          //  DbContextUtils<AimsDataContext>.Setinitializer(new MigrateDatabaseToLatestVersion<AimsDataContext, Aims.Migrations.Configuration>());
+            //  DbContextUtils<AimsDataContext>.Setinitializer(new MigrateDatabaseToLatestVersion<AimsDataContext, Aims.Migrations.Configuration>());
         }
 
         public DbSet<ManagementUnitAdmin> ManagementUnitAdmins { get; set; }
@@ -45,7 +41,6 @@ namespace Aims.Models
         public DbSet<Unit> Units { get; set; }
         public DbSet<Student> Students { get; set; }
         public DbSet<Person> People { get; set; }
-
 
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
@@ -71,7 +66,6 @@ namespace Aims.Models
             //   .HasRequired(id => id.IndicatorDisaggregators)
             //   .WithRequiredDependent()
             //   .WillCascadeOnDelete(false);
-
         }
 
         public DbSet<ProjectUserGroup> ProjectUserGroups { get; set; }
@@ -101,7 +95,7 @@ namespace Aims.Models
 
         //public DbSet<ProjectC>
 
-      //  public DbSet<ProjectDocumentCategory> ProjectDocumentCategory { get; set; }
+        //  public DbSet<ProjectDocumentCategory> ProjectDocumentCategory { get; set; }
 
         public DbSet<Donor> Donors { get; set; }
 
@@ -185,10 +179,9 @@ namespace Aims.Models
         public DbSet<LocationType> LocationTypes { get; set; }
 
 
-
         //public DbSet<Activity> Activities { get; set; }
 
-      public DbSet<AccountCategory> AccountCategories { get; set; }
+        public DbSet<AccountCategory> AccountCategories { get; set; }
 
         public DbSet<AccountCategoryCode> AccountCategoryCodes { get; set; }
 
@@ -201,13 +194,10 @@ namespace Aims.Models
         public DbSet<ActivityDescriptionCodeType> ActivityDescriptionCodeTypes { get; set; }
 
 
+        public DbSet<Workplan> Workplans { get; set; }
 
-         public DbSet<Workplan> Workplans { get; set; }
-
-   
 
         public DbSet<BusinessPlanObjective> BusinessPlanObjectives { get; set; }
-
 
 
         public DbSet<UserGroup> UserGroup { get; set; }
@@ -219,11 +209,10 @@ namespace Aims.Models
         //public DbSet<ApdIndicatorvalue> ApdIndicatorvalues { get; set; }
 
 
-           public DbSet<AccountDescription> AccountDescriptions { get; set; }
+        public DbSet<AccountDescription> AccountDescriptions { get; set; }
 
         public DbSet<WorkplanNumbers> WorkplanNumbers { get; set; }
 
-     
 
         public DbSet<ProjectImplementingOffice> ProjectImplementingOffices { get; set; }
 
@@ -232,7 +221,6 @@ namespace Aims.Models
         public DbSet<BusinessPlanFocusArea> BusinessPlanFocusAreas { get; set; }
 
         public DbSet<FocusArea> FocusAreas { get; set; }
-
 
 
         public DbSet<CourseAttributeType> CourseAttributeTypes { get; set; }
@@ -258,14 +246,11 @@ namespace Aims.Models
         public DbSet<StudentCourseAdmission> StudentCourseAdmissions { get; set; }
 
 
-
         public DbSet<StudentCourseSponsor> StudentCourseSponsors { get; set; }
 
         public DbSet<CourseUnitRegistration> CourseUnitRegistrations { get; set; }
 
         public DbSet<StudentCourseInvoice> StudentCourseInvoices { get; set; }
-
-
 
 
         //public DbSet<StudentExamScore> StudentExamScores { get; set; }
@@ -307,7 +292,6 @@ namespace Aims.Models
         public DbSet<FriendOfAmrefType> FriendOfAmrefTypes { get; set; }
 
 
-
         public DbSet<ContactType> ContactTypes { get; set; }
 
         public DbSet<UnitSubject> UnitSubjects { get; set; }
@@ -323,7 +307,6 @@ namespace Aims.Models
         public DbSet<SponsorAddressType> SponsorAddressTypes { get; set; }
 
 
-
         public DbSet<CourseUnitIntake> CourseUnitIntakes { get; set; }
 
         public DbSet<PartnerContact> PartnerContacts { get; set; }
@@ -335,11 +318,9 @@ namespace Aims.Models
         public DbSet<StudentCertificate> StudentCertificates { get; set; }
 
 
-
         public DbSet<StudentContact> StudentContacts { get; set; }
 
         public DbSet<StudentContactType> StudentContactTypes { get; set; }
-
 
 
         // public DbSet<MigDonorList> MigDonorLists { get; set; }
@@ -371,7 +352,7 @@ namespace Aims.Models
 
         public DbSet<StrategicDirectionIndicator> StrategicDirectionIndicators { get; set; }
 
-      public DbSet<IndicatorTarget> IndicatorTargets { get; set; }
+        public DbSet<IndicatorTarget> IndicatorTargets { get; set; }
 
         //    public DbSet<HealthSystemBlock> HealthSystemBlockIndicators { get; set; }
 
@@ -380,7 +361,6 @@ namespace Aims.Models
         public DbSet<ProjectIndicator> ProjectIndicators { get; set; }
 
         public DbSet<IndicatorAggregator> IndicatorAggregators { get; set; }
-
 
 
         public DbSet<OrganisationContact> OrganisationContacts { get; set; }
@@ -395,7 +375,6 @@ namespace Aims.Models
         public DbSet<IndicatorReportTemplate> IndicatorReportTemplates { get; set; }
 
         public DbSet<ReportTemplateIndicator> ReportTemplateIndicators { get; set; }
-
 
 
         public DbSet<AnnualTarget> AnnualTargets { get; set; }
@@ -423,6 +402,5 @@ namespace Aims.Models
         public DbSet<Target> Targets { get; set; }
 
         public DbSet<TargetIndicator> TargetIndicators { get; set; }
-
     }
 }

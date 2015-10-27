@@ -57,7 +57,7 @@ namespace Aims.Web.Controllers
         [HttpGet]
         public ActionResult NotifyAndSendMail()
         {
-            var notification = new TaskNotification { Critical = true, Date = DateTimeOffset.UtcNow, Message = "Do   your work!" };
+            var notification = new TaskNotification { Critical = true, Date = DateTimeOffset.UtcNow, Message = "Do your work!" };
 
             // This publishes the notification to any subscriber listening. This will work nicely with SignalR for users that would be logged in
             _messagePublisher.Publish(notification);
@@ -67,7 +67,7 @@ namespace Aims.Web.Controllers
 
             // You can read from the queue. It has an api to inspect the internals
             var numbeOfEmailnQueue = _mailQueue.GetQueueCount();
-
+           
             return RedirectToAction("Index");
         }
 
