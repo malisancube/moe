@@ -133,12 +133,17 @@
         public void SingleItemInvalidationDeletion()
         {
             Setup();
-            var item0 = dataRepository.GetAll().First();
-            var item = dataRepository.GetAll().ToList().Last();
+            dataRepository.Database.ExecuteSqlCommand(TransactionalBehavior.EnsureTransaction, "DELETE FROM Data");
+            dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
+            dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
+            dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
+            dataRepository.Add(new Data {Id = Guid.NewGuid(), Item = "item1"}, true);
+            dataRepository.Save();
 
-            var item1 = dataRepository.GetById(item.Id);
+            var item = dataRepository.GetAll().ToList().Last();
             dataRepository.Delete(item);
-            var item2 = dataRepository.GetById(item0.Id);
+            dataRepository.Save();
+
             var data1 = dataRepository.GetAll(true);
             var data2 = dataRepository.GetAll();
             Assert.AreEqual(data1.Count(), data2.Count());
@@ -161,6 +166,40 @@
             Assert.AreEqual(data1.Count(), data2.Count());
         }
 
+        [TestMethod]
+        public void SingleItemEdit()
+        {
+            Setup();
+            dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
+            var id = Guid.Parse("b44f98aa-6625-488d-8384-a7fe0643bd6e");
+            var item = dataRepository.GetAll().First();
+            dataRepository.Add(item);
+            dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
+            dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
+
+            item.Item = "ABCDEFG";
+            dataRepository.Edit(item, data => item.Id == id);
+
+            var item1 = dataRepository.GetById(item.Id);
+            Assert.AreEqual(item1.Item, item.Item);
+        }
+
+        [TestMethod]
+        public void SingleItemDelete()
+        {
+            Setup();
+            dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
+            var id = Guid.Parse("b44f98aa-6625-488d-8384-a7fe0643bd6e");
+            var item = new Data {Id = id, Item = "item1"};
+            dataRepository.Add(item);
+            dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
+            dataRepository.Add(new Data { Id = Guid.NewGuid(), Item = "item1" }, true);
+
+            dataRepository.Delete(item);
+            var item2 = dataRepository.GetAll().FirstOrDefault(i => i.Id == id);
+
+            Assert.IsNull(item2);
+        }
 
 
         private void Setup()

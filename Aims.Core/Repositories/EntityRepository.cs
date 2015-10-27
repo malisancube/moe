@@ -86,9 +86,8 @@
             if (useCache)
             {
                 var key = string.Format("list<{0}>", typeof(T).Name).ToLowerInvariant();
-                var items = CacheClient.Get<List<T>>(GetScopedCacheKey(key));
-
-                if (items == null)
+                var items = CacheClient.Get<List<T>>(GetScopedCacheKey(key)) ?? new List<T>();
+                if (!items.Any())
                 {
                     Debug.WriteLine(string.Format("Cache Miss - {0}", key));
                     all = entitiesContext.Set<T>();
@@ -277,13 +276,16 @@
         public virtual void Add(IEnumerable<T> entities, bool addToCache = false)
         {
             var list = entities.ToList();
+            var key = string.Format("list<{0}>", typeof(T).Name).ToLowerInvariant();
+            var items = CacheClient.Get<List<T>>(GetScopedCacheKey(key)) ?? new List<T>();
+
             foreach (var entity in list)
             {
                 entitiesContext.Set<T>().Add(entity);
                 if (CacheClient != null)
                 {
-                    var key = string.Format("list<{0}>", typeof(T).Name).ToLowerInvariant();
-                    CacheClient.Add(GetScopedCacheKey(key), new List<T> { entity }, this.CacheExpiresIn);
+                    items.Add(entity);
+                    CacheClient.Replace(GetScopedCacheKey(key), items, this.CacheExpiresIn);
                 }
             }
         }
@@ -306,11 +308,12 @@
             params Expression<Func<T, object>>[] includeProperties)
         {
             var entry = entitiesContext.Entry(entity);
+            T attachedEntity = default(T);
             if (entry.State == EntityState.Detached)
             {
                 var set = includeProperties.Aggregate(entitiesContext.Set<T>().Where(predicate),
                     (current, includeProperty) => current.Include(includeProperty));
-                var attachedEntity = set.SingleOrDefault(predicate); // You need to have access to key
+                     attachedEntity = set.SingleOrDefault(predicate); // You need to have access to key
 
                 if (set != null)
                 {
@@ -328,7 +331,11 @@
             if (CacheClient != null)
             {
                 var key = string.Format("list<{0}>", typeof(T).Name).ToLowerInvariant();
-                CacheClient.Replace(GetScopedCacheKey(key), new List<T> { entity }, this.CacheExpiresIn);
+                var items = CacheClient.Get<List<T>>(GetScopedCacheKey(key)) ?? new List<T>();
+                var index = items.IndexOf(predicate.Compile());
+                if(index > -1)
+                    items[index] = entity;
+                CacheClient.Replace(GetScopedCacheKey(key), items, this.CacheExpiresIn);
             }
         }
 
@@ -342,10 +349,16 @@
         {
             var entry = entitiesContext.Entry(entity);
             entry.State = EntityState.Deleted;
+
             if (CacheClient != null)
             {
                 var key = string.Format("list<{0}>", typeof(T).Name).ToLowerInvariant();
-                CacheClient.Remove(GetScopedCacheKey(key));
+                var items = CacheClient.Get<List<T>>(GetScopedCacheKey(key)) ?? new List<T>();
+                var index = items.IndexOf(i => i.Id == entity.Id);
+                if (index > -1)
+                    items.RemoveAt(index);
+                items.Remove(entity);
+                CacheClient.Replace(GetScopedCacheKey(key), items, this.CacheExpiresIn);
             }
         }
 
@@ -415,7 +428,6 @@
         public T GetById(Guid id)
         {
             var key = string.Format("list<{0}>", typeof(T).Name).ToLowerInvariant();
-            var items = CacheClient.Get<List<T>>(GetScopedCacheKey(key)) ?? new List<T>();
             var item = GetAll(true).FirstOrDefault(i => i.Id == id);
             if (item != null)
             {
