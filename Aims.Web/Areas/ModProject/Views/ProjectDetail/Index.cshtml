@@ -14,14 +14,14 @@
   <div class="panel-body">
      
       <p>
-          <a href="pdfIndex?Id=@Model.project.Id" target="_blank"><img class="responsive-image" src="~/Content/images/pdf.png" width="32" height="32" /></a> |
-          @*Html.ActionLink("Download", "pdfIndex", new { Id = Model.project.Id }, new { style = "color:blue" })*@
+          <a href="pdfIndex?projectId=@Model.project.projectId" target="_blank"><img class="responsive-image" src="~/Content/images/pdf.png" width="32" height="32" /></a> |
+          @*Html.ActionLink("Download", "pdfIndex", new { projectId = Model.project.projectId }, new { style = "color:blue" })*@
            @if (ViewBag.authoriseEdit == true)
       {
-               @Html.ActionLink("Edit Project Profile", "Edit", new { projectId = Model.project.Id }, new { style = "color:blue" })
+               @Html.ActionLink("Edit Project Profile", "Edit", new { projectId = Model.project.projectId }, new { style = "color:blue" })
       }
 
-     | @Html.ActionLink("View Project Data", "../MonthlyActual/viewData", new {area="ModMonitoring", projectId=Model.project.Id},new { style = "color:blue",hideFocus="hideFocus" }) |@Html.ActionLink("Project Documents", "../ProjectDocument/Index", new { projectId=Model.project.Id},new { style = "color:blue" }) 
+     | @Html.ActionLink("View Project Data", "../MonthlyActual/viewData", new {area="ModMonitoring", projectId=Model.project.projectId},new { style = "color:blue",hideFocus="hideFocus" }) |@Html.ActionLink("Project Documents", "../ProjectDocument/Index", new { projectId=Model.project.projectId},new { style = "color:blue" }) 
      
 </p>
       <div class="panel panel-default">
@@ -733,7 +733,7 @@
                 <label for="name" style="width:auto"><b>DOCUMENTS: </b></label>
             </td>
             <td style="width:68%">
-                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem=>Model.project.Id)" />
+                <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem=>Model.project.projectId)" />
                 <select id="docList" name="documentId" style="width:100%;border-left-style:groove;border-top-style:inset"></select>
             </td>
             <td style="width:5%">

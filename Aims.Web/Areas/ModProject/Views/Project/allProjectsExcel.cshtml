@@ -67,7 +67,7 @@ table td {
         <td style="width:45%">@item.projectShortTitle</td>
         <td style="width:10%">
           <table style="width:100%;">
-                  @foreach (var sd in Model.getStrategicProjectDirection(item.Id).OrderBy(d=>d.StrategicDirections.StrategicDirectionNumber))
+                  @foreach (var sd in Model.getStrategicProjectDirection(item.projectId).OrderBy(d=>d.StrategicDirections.StrategicDirectionNumber))
             { 
             <tr style="width:100%">
             <td style="width:100%;">
@@ -81,7 +81,7 @@ table td {
 
         <td style="width:7%">
           <table style="width:100%;">
-              @foreach (var io in Model.getProjectImplementingOffice(item.Id))
+              @foreach (var io in Model.getProjectImplementingOffice(item.projectId))
                 { <tr>
                     <td>
                         

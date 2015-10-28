@@ -42,7 +42,7 @@ namespace Aims.Areas.ModProject.Controllers
 
         public ActionResult Create()
         {
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle");
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle");
             ViewBag.projectAttributeTypeId = new SelectList(db.ProjectAttributeTypes, "projectAttributeTypeId", "attributeName");
             return View();
         }
@@ -72,7 +72,7 @@ namespace Aims.Areas.ModProject.Controllers
                 }
             }
 
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle", projectattribute.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", projectattribute.projectId);
             ViewBag.projectAttributeTypeId = new SelectList(db.ProjectAttributeTypes, "projectAttributeTypeId", "attributeName", projectattribute.projectAttributeTypeId);
             return View(projectattribute);
         }
@@ -87,7 +87,7 @@ namespace Aims.Areas.ModProject.Controllers
             {
                 return HttpNotFound();
             }
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle", projectattribute.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", projectattribute.projectId);
             ViewBag.projectAttributeTypeId = new SelectList(db.ProjectAttributeTypes, "projectAttributeTypeId", "attributeName", projectattribute.projectAttributeTypeId);
             return View(projectattribute);
         }
@@ -105,7 +105,7 @@ namespace Aims.Areas.ModProject.Controllers
                 TempData["SuccessMessage"] = "Success!! Project Attribute Updated Successfully.";
                 return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectattribute.projectId });
             }
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle", projectattribute.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", projectattribute.projectId);
             ViewBag.projectAttributeTypeId = new SelectList(db.ProjectAttributeTypes, "projectAttributeTypeId", "attributeName", projectattribute.projectAttributeTypeId);
             return View(projectattribute);
         }

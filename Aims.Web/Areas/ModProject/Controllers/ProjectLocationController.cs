@@ -41,7 +41,7 @@ namespace Aims.Areas.ModProject.Controllers
 
         public ActionResult Create()
         {
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle");
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle");
             return View();
         } 
 
@@ -88,7 +88,7 @@ namespace Aims.Areas.ModProject.Controllers
             {
                 
                 string projectLocName = db.ProjectLocations.Where(pl => pl.locationId == projectlocation.locationId && pl.projectId == projectlocation.projectId).Select(pl => pl.Locations.locationName).FirstOrDefault();
-                //string noChanges = db.ProjectLocations.Where(pl => pl.LocationName == projectlocation.LocationName && pl.projectLocationId == projectlocation.projectLocationId && pl.Id == projectlocation.Id).Select(pl => pl.LocationName).FirstOrDefault();
+                //string noChanges = db.ProjectLocations.Where(pl => pl.LocationName == projectlocation.LocationName && pl.projectLocationId == projectlocation.projectLocationId && pl.projectId == projectlocation.projectId).Select(pl => pl.LocationName).FirstOrDefault();
                 string activeLoc = db.Locations.Where(l => l.locationId == projectlocation.locationId && l.locationStatus == false).Select(l => l.locationName).FirstOrDefault();
                 
                 if (!String.IsNullOrEmpty(projectLocName))
@@ -124,7 +124,7 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult Edit(Guid id)
         {
             ProjectLocation projectlocation = db.ProjectLocations.Find(id);
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectlocation.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectlocation.projectId);
             return View(projectlocation);
         }
 
@@ -202,7 +202,7 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 
             }
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectlocation.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectlocation.projectId);
             return View(projectlocation);
         }
 

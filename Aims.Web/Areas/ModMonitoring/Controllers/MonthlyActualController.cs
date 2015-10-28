@@ -53,7 +53,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
             IndicatorMonthlyActual ima = new IndicatorMonthlyActual();
             ima.Indicators = ima.getProjectIndicators(projectId);
             ima.project = db.Projects.Find(projectId);
-           // ima.MonthlyTargets = ima.getProjectMonthlyTargets(Id);
+           // ima.MonthlyTargets = ima.getProjectMonthlyTargets(projectId);
             ima.financialYearId = financialYearId;
             ima.projectId = projectId;
             ima.financialYear = db.FinancialYears.Find(financialYearId);
@@ -81,7 +81,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
 
             if (!(financialYearId.Equals(null)))
             {
-                //ima.MonthlyTargets = ima.getProjectMonthlyTargets(Id);
+                //ima.MonthlyTargets = ima.getProjectMonthlyTargets(projectId);
                 List<MonthlyTarget> mt = new List<MonthlyTarget>();
                 mt = (from m in db.MonthlyTargets where m.projectId == projectId select m).ToList();
                 ima.MonthlyTargets.AddRange(mt);
@@ -133,7 +133,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
             ViewBag.fincancialYearId = new SelectList(db.FinancialYears.Where(f=>f.financialYearStatus==true), "fincancialYearId", "financialYearName");
             ViewBag.projectId = projectId;
             ViewBag.projectName = db.Projects.Find(projectId).projectShortTitle;
-            //TempData["projectName"] = db.Projects.Find(Id).projectShortTitle;
+            //TempData["projectName"] = db.Projects.Find(projectId).projectShortTitle;
 
             foreach (var item in projectIndicator)
             {
@@ -197,7 +197,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
             {
                if (ma.Count > 0&&fy.endDate.Year>2014)
                 {
-               //     return RedirectToAction("Edit", "IndicatorMonthlyActual", new { Id = Id, fincancialYearId = fincancialYearId });
+               //     return RedirectToAction("Edit", "IndicatorMonthlyActual", new { projectId = projectId, fincancialYearId = fincancialYearId });
                     return RedirectToAction("Edit", "MonthlyActual", new { projectId = projectId, financialYearId = fincancialYearId });
                 
                }
@@ -207,7 +207,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
                
                }
                
-               // return RedirectToAction("Create", "IndicatorMonthlyActual", new { Id = Id, fincancialYearId = fincancialYearId });
+               // return RedirectToAction("Create", "IndicatorMonthlyActual", new { projectId = projectId, fincancialYearId = fincancialYearId });
                return RedirectToAction("dataSet", "MonthlyActual", new { projectId = projectId, financialYearId = fincancialYearId });
                 
             
@@ -225,7 +225,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
             {
                 return HttpNotFound();
             }
-            //ViewBag.Id = new SelectList(db.Projects, "Id", "projectShortTitle", monthlyactual.Id);
+            //ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", monthlyactual.projectId);
             //ViewBag.disaggregatorId = new SelectList(db.Disaggregators, "disaggregatorId", "disaggregatorDescription", monthlyactual.IndicatorDisaggregators.disaggregatorId);
             return View(monthlyactual);
         }
@@ -243,7 +243,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
                 db.SaveChanges();
                 return RedirectToAction("Index");
             }
-            //ViewBag.Id = new SelectList(db.Projects, "Id", "projectShortTitle", monthlyactual.Id);
+            //ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", monthlyactual.projectId);
             //ViewBag.disaggregatorId = new SelectList(db.Disaggregators, "disaggregatorId", "disaggregatorDescription", monthlyactual.IndicatorDisaggregators.disaggregatorId);
             return View(monthlyactual);
         }

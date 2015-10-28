@@ -72,8 +72,50 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
             var statusdata = statuslist.Select(bs => new SelectListItem { Text = bs.statusName, Value = bs.businessPlanstatusId.ToString() });
             return Json(statusdata, JsonRequestBehavior.AllowGet);
         }
+
+
         
-        
+
+        public ActionResult Dashboard()
+        {
+
+
+            return View();
+        }
+
+        public ActionResult GlobalPerformance()
+        {
+
+
+            return View();
+        }
+
+        public ActionResult CountryBusinessPlan()
+        {
+
+            return View();
+        }
+
+        public ActionResult ProgramBusinessPlan()
+        {
+
+            return View();
+        }
+
+        public ActionResult ProgramPerformance()
+        {
+
+
+            return View();
+        }
+
+
+        public ActionResult CountryPerformance() 
+        {
+
+            return View();
+        }
+
         //
         // GET: /ModBusinessPlan/BusinessPlan/Details/5
 

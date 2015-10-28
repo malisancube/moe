@@ -61,7 +61,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
                 return RedirectToAction("Index");
             }
 
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle", indicatorvalue.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", indicatorvalue.projectId);
             return View(indicatorvalue);
         }
 
@@ -75,7 +75,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
             {
                 return HttpNotFound();
             }
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle", indicatorvalue.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", indicatorvalue.projectId);
             return View(indicatorvalue);
         }
 
@@ -92,7 +92,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
                 db.SaveChanges();
                 return RedirectToAction("Index");
             }
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle", indicatorvalue.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", indicatorvalue.projectId);
             return View(indicatorvalue);
         }
 

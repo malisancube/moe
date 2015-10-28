@@ -1,0 +1,68 @@
+﻿
+@{
+    ViewBag.Title = "proposalPipeline";
+    Layout = "~/Views/Shared/_ProposalLayoutPage.cshtml";
+}
+
+<h2>Proposal Pipeline</h2>
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+
+    <title>Proposals in the Pipeline |Global</title>
+
+  </head>
+
+  <body>
+                  
+              <div class="row">
+                  <div class="col-lg-12">
+                      <section class="panel">
+                          <header class="panel-heading">
+                              Proposals in the Pipeline
+                          </header>
+                          <div class="table-responsive">
+                            <table class="table">
+                              <thead>
+                                <tr>
+                                  <th>#</th>
+                                  <th>Proposal Title</th>
+                                  <th>Project Duration(Months)</th>
+                                  <th>Financial Year</th>
+                                  <th>Budget(US$)</th>
+                                  <th>Lead Agency</th>
+                                  <th>Lead Person</th>
+                                    <th>Status</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                   @Html.Partial("_ProposalRow", (ViewBag.Proposals as  Dictionary<int, Aims.Areas.ModProposal.Models.Proposal>))  
+                              </tbody>
+                            </table>
+                          </div>
+
+                      </section>
+                  </div>
+              </div>
+           
+           
+  
+   <div id="loading">
+    <img src='@Url.Content("~/images/spin.gif")' /><p><b>Loading more Records... @ViewBag.RecordsPerPage&hellip;</b></p>
+</div>
+
+
+  </body>
+    @section scripts{
+    <script src="~/Scripts/infiniteScroll.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $("div#loading").hide();
+        });
+        var moreRowsUrl = "/Proposals/GetProposals"; //the URL to your ActionMethod
+        //var moreRowsUrl = ' Url.RouteUrl("CustomerList")'; //if you have a route defined, you can use an Html helper like Url.RouteUrl
+        $(window).scroll(scrollHandler);
+</script>
+}
+</html>

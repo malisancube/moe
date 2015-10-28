@@ -1,0 +1,15 @@
+﻿@model Dictionary<int, Aims.Areas.ModProposal.Models.Proposal>
+
+@foreach (var item in Model)
+{
+    <tr>
+        <td>@item.Key</td>
+        <td>@item.Value.proposalShortTitle</td>
+        <td>@item.Value.projectDuration</td>
+        <td>@item.Value.FinancialYears.financialYearName</td>
+        <td>@item.Value.proposedBudget</td>
+        <td>Amref</td>
+        <td>@item.Value.Persons.FullName</td>
+        <td>@item.Value.ProposalStatuses.proposalStatusName</td>
+    </tr>
+}

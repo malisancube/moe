@@ -44,7 +44,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
         {
             var pir = db.ProjectIndicatorReportTemplates.Find(projectIndicatorReportTemplateId);
             ViewBag.projectTitle = pir.Projects.projectLongTitle;
-            ViewBag.projectId = pir.Projects.Id;
+            ViewBag.projectId = pir.Projects.projectId;
             ViewBag.projectIndicatorReportTemplateId = projectIndicatorReportTemplateId;
             ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName");
             return View();
@@ -77,7 +77,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
             SemiAnnualTarget semiannualtarget = db.SemiAnnualTargets.Find(id);
             var pir = db.ProjectIndicatorReportTemplates.Find(projectIndicatorReportTemplateId);
             ViewBag.projectTitle = pir.Projects.projectLongTitle;
-            ViewBag.projectId = pir.Projects.Id;
+            ViewBag.projectId = pir.Projects.projectId;
             ViewBag.projectIndicatorReportTemplateId = projectIndicatorReportTemplateId;
             ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName");
             ViewBag.projectIndicatorReportTemplateId = projectIndicatorReportTemplateId;

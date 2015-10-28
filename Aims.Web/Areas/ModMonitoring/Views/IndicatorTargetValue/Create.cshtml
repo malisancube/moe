@@ -39,7 +39,7 @@
     <tr>
         <th>Indicator</th><th>Quarter</th><th>Men</th><th>Women</th><th>Boys</th><th>Girls</th><th>Other</th>
     </tr>
-     <input type="hidden" name="financialYearId" value="@Model.financialYear.financialYearName" /><input type="hidden" name="Id" value="@Model.project.Id" />
+     <input type="hidden" name="financialYearId" value="@Model.financialYear.financialYearName" /><input type="hidden" name="projectId" value="@Model.project.projectId" />
     @foreach (var item in Model.indicators)
     { 
         <tr>

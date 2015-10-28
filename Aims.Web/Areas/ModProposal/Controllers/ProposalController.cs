@@ -19,7 +19,7 @@ namespace Aims.Areas.ModProposal.Controllers
         private AimsDataContext db = new AimsDataContext();
         private UserManager usermanager = new UserManager();
         private ActivityLog al = new ActivityLog();
-
+        public const int RecordsPerPage = 20;
         //
         // GET: /ModProposal/Proposal/
 
@@ -43,6 +43,114 @@ namespace Aims.Areas.ModProposal.Controllers
             var proposals = db.Proposals.Include(p => p.ProposalStatuses).Include(p => p.Persons).OrderBy(p=>p.proposalShortTitle);
             return View(proposals.ToList());
         }
+
+        public ActionResult proposalPipeline() 
+        {
+            List<Proposal> Proposals = new List<Proposal>();
+                Proposals=db.Proposals.ToList();
+
+            return View(Proposals);
+        }
+
+        public ActionResult proposalTraining() 
+        {
+
+            return View();
+        }
+
+        public ActionResult generalOpportunity()
+        {
+
+            return View();
+        }
+
+        public ActionResult anticipatedOpportunity()
+        {
+
+            return View();
+        }
+
+
+        public ActionResult opportunityUnderDev()
+        {
+
+            return View();
+        }
+
+
+
+         public ActionResult GetProposals(int? pageNum)
+        {
+            pageNum = pageNum ?? 0;
+            ViewBag.IsEndOfRecords = false;
+            if (Request.IsAjaxRequest())
+            {
+                var proposals = GetRecordsForPage(pageNum.Value);
+                ViewBag.IsEndOfRecords = (proposals.Any()) && ((pageNum.Value * RecordsPerPage) >= proposals.Last().Key);
+                return PartialView("_CustomerRow", proposals);
+            }
+            else
+            {
+                LoadAllProposalsToSession();
+                ViewBag.Proposals = GetRecordsForPage(pageNum.Value);
+                return View("Index");
+            }
+        }
+
+        public void LoadAllProposalsToSession()
+        {
+            var customerRepo = new Dictionary<int, Proposal>();
+            var proposals = db.Proposals.ToList();
+            int propIndex = 1;
+            customerRepo=proposals.ToDictionary(x=>propIndex++,x=>x);
+            Session["Proposals"] = customerRepo;
+            ViewBag.TotalNumberProposals = proposals.Count();
+        }
+
+        public Dictionary<int, Proposal> GetRecordsForPage(int pageNum)
+        {
+            Dictionary<int, Proposal> proposals = (Session["Proposals"] as Dictionary<int, Proposal>);
+
+            int from = (pageNum * RecordsPerPage);
+            int to = from + RecordsPerPage;
+
+            
+            return proposals
+                .Where(x => x.Key > from && x.Key <= to)
+                .OrderBy(x => x.Key)
+                .ToDictionary(x => x.Key, x => x.Value);
+        }
+
+        public ActionResult NewProposal()
+        {
+            bool authorised = usermanager.authorizeCreateProp(HttpContext.User.Identity.Name.ToString());
+            if (authorised)
+            {
+                ViewBag.proposalStatusId = new SelectList(db.ProposalStatus.OrderBy(p => p.proposalStatusName), "proposalStatusId", "proposalStatusName");
+                ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName");
+                ViewBag.fincancialYearId = new SelectList(db.FinancialYears.OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
+                return View();
+            }
+            else
+            {
+                TempData["UnAuthorised"] = "You are not Authorised to add a project";
+            }
+            return View();
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         public ActionResult ProposalToPdf()
         {

@@ -42,7 +42,7 @@ namespace Aims.Areas.ModProject.Controllers
             //var projects = db.Projects.Include(p => p.projectStatuses).Include(p => p.projectRecepientTypes).Include(p => p.Persons).Where(p=>p.projectState==true).OrderByDescending(p=>p.startDate).ToList();
             //foreach (var project in projects)
             //{
-            //    bool authoriseEdit = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), "Edit", project.Id);
+            //    bool authoriseEdit = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), "Edit", project.projectId);
             //    if (authoriseEdit == true)
             //    {
             //        ViewBag.authoriseEdit = authoriseEdit;
@@ -84,6 +84,34 @@ namespace Aims.Areas.ModProject.Controllers
 
         }
 
+
+        public ActionResult Dashboard() 
+        {
+
+            return View();
+        }
+
+
+        public ActionResult Profile() 
+        {
+
+            return View();
+        }
+
+        public ActionResult Target()
+        {
+
+            return View();
+        }
+
+        public ActionResult Results() 
+        {
+
+
+            return View();
+        }
+
+      
         public ActionResult CountryProjects()
         {
             string LoginName = HttpContext.User.Identity.Name.ToString();
@@ -92,15 +120,6 @@ namespace Aims.Areas.ModProject.Controllers
 
             return View(projects);
         }
-
-
-        public ActionResult Dashboard()
-        {
-
-            return View();
-        }
-
-
 
         public ActionResult ProjectsByUserGroup()
         {
@@ -218,7 +237,7 @@ namespace Aims.Areas.ModProject.Controllers
                         foreach (var item in projects)
                         {
 
-                            var logs = db.ActivityLogs.Where(a => a.ObjectName == controllerName && a.recordId == item.Id).OrderByDescending(a => a.activityTime).ToList();
+                            var logs = db.ActivityLogs.Where(a => a.ObjectName == controllerName && a.recordId == item.projectId).OrderByDescending(a => a.activityTime).ToList();
                             return View(logs);
 
 
@@ -233,7 +252,7 @@ namespace Aims.Areas.ModProject.Controllers
                   //  List<Project> projects = (from pr in db.Projects where pr.personId == personId select pr).ToList();
                     foreach (var item in projectAdmin)
                     {
-                        var logs = db.ActivityLogs.Where(a => a.ObjectName == controllerName && a.recordId == item.Id).OrderByDescending(a=>a.activityTime).ToList();
+                        var logs = db.ActivityLogs.Where(a => a.ObjectName == controllerName && a.recordId == item.projectId).OrderByDescending(a=>a.activityTime).ToList();
                         return View(logs);
                     }
                 }
@@ -242,7 +261,7 @@ namespace Aims.Areas.ModProject.Controllers
                     List<Project> projects1 = (from pr in db.ProjectUserGroups where pr.emailAddress == email select pr.Projects).ToList();
                     foreach (var item in projects1)
                     {
-                        var logs = db.ActivityLogs.Where(a => a.ObjectName == controllerName && a.recordId == item.Id).OrderByDescending(a => a.activityTime).ToList();
+                        var logs = db.ActivityLogs.Where(a => a.ObjectName == controllerName && a.recordId == item.projectId).OrderByDescending(a => a.activityTime).ToList();
                         return View(logs);
                     }
                 }
@@ -667,11 +686,11 @@ namespace Aims.Areas.ModProject.Controllers
             }
             if (superAdmin == true)
             {
-                ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle");
+                ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle");
             }
             else
             {
-                ViewBag.projectId = new SelectList(projects.Distinct(), "Id", "projectShortTitle");
+                ViewBag.projectId = new SelectList(projects.Distinct(), "projectId", "projectShortTitle");
             }
             List<ActivityLog> activityLogs = new List<ActivityLog>();
 
@@ -848,7 +867,7 @@ namespace Aims.Areas.ModProject.Controllers
         public JsonResult GetProjectsByCountry(Guid amrefOfficeId)
         {
             List<Project> projects = (from pi in db.ProjectImplementingOffices where pi.amrefOfficeId == amrefOfficeId select pi.Projects).ToList();
-            var projectData = projects.Select(p => new SelectListItem { Text = p.projectLongTitle.ToString(), Value = p.Id.ToString() });
+            var projectData = projects.Select(p => new SelectListItem { Text = p.projectLongTitle.ToString(), Value = p.projectId.ToString() });
 
             return Json(projectData, JsonRequestBehavior.AllowGet);
         }
@@ -905,14 +924,14 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    project.Id = Guid.NewGuid();
+                    project.projectId = Guid.NewGuid();
                     project.managerEmail = db.People.Find(project.personId).emailAddress;
                     project.projectState = true;
                     db.Projects.Add(project);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), project.Id);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), project.projectId);
                     TempData["SuccessMessage"] = "Success!! Project Added Successfully";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = project.Id });
+                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = project.projectId });
                 }
                
             }
@@ -958,7 +977,7 @@ namespace Aims.Areas.ModProject.Controllers
         {
             if (ModelState.IsValid)
             {
-                string exists = db.Projects.Where(p => p.projectShortTitle == project.projectShortTitle && p.Id!=project.Id).Select(p => p.projectShortTitle).FirstOrDefault();
+                string exists = db.Projects.Where(p => p.projectShortTitle == project.projectShortTitle && p.projectId!=project.projectId).Select(p => p.projectShortTitle).FirstOrDefault();
                 if (!String.IsNullOrEmpty(exists))
                 {
                     TempData["FailMessage"] = "Failed!! Project with title [" + exists + "] exists.";
@@ -972,9 +991,9 @@ namespace Aims.Areas.ModProject.Controllers
                     db.Entry(project).State = EntityState.Modified;
                     project.managerEmail = db.People.Find(project.personId).emailAddress;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), project.Id);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), project.projectId);
                     TempData["SuccessMessage"] = "Success!! Project Edited Successfully";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = project.Id });
+                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = project.projectId });
                 }
                 
             }

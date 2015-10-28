@@ -39,7 +39,7 @@ namespace Aims.Areas.ModProject.Controllers
 
         public ActionResult Create()
         {
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle");
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle");
             ViewBag.healthSystemBlockId = new SelectList(db.HealthSystemBlocks, "healthSystemBlockId", "healthSystemBlockName");
             return View();
         } 
@@ -59,11 +59,11 @@ namespace Aims.Areas.ModProject.Controllers
             //if (!String.IsNullOrEmpty(name1) && emp == null)
             //{
             //    projectheathsystemblock.healthSystemBlockId = db.HealthSystemBlocks.Where(h => h.healthSystemBlockName == name1).Select(h => h.healthSystemBlockId).FirstOrDefault();
-            //    string phs = db.ProjectHeathSystemBlocks.Where(ph => ph.healthSystemBlockId == projectheathsystemblock.healthSystemBlockId && ph.Id == projectheathsystemblock.Id).Select(ph => ph.HealthSystemBlock.healthSystemBlockName).FirstOrDefault();
+            //    string phs = db.ProjectHeathSystemBlocks.Where(ph => ph.healthSystemBlockId == projectheathsystemblock.healthSystemBlockId && ph.projectId == projectheathsystemblock.projectId).Select(ph => ph.HealthSystemBlock.healthSystemBlockName).FirstOrDefault();
             //    if (!String.IsNullOrEmpty(phs))
             //    {
             //        TempData["FailMessage"] = "Failed!! Project Health System Block with name [" + phs + "] Exists.";
-            //        return RedirectToAction("Edit", "ProjectDetail", new { Id = projectheathsystemblock.Id });
+            //        return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectheathsystemblock.projectId });
             //    }
             //    else
             //    {
@@ -72,18 +72,18 @@ namespace Aims.Areas.ModProject.Controllers
             //        db.SaveChanges();
             //        al.saveActivityLog(this.GetType().Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectheathsystemblock.projectHealthSystemBlockId);
             //        TempData["SuccessMessage"] = "Success!!  Project Health System Block Added Successfully";
-            //        return RedirectToAction("Edit", "ProjectDetail", new { Id = projectheathsystemblock.Id }); 
+            //        return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectheathsystemblock.projectId }); 
             //    }
             //}
             //if (!String.IsNullOrEmpty(name2) && emp == null)
             //{
             //    TempData["WarningMessage"] = "Health System Block [" + name2 + "] is unavailable.";
-            //    return RedirectToAction("Edit", "ProjectDetail", new { Id = projectheathsystemblock.Id });
+            //    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectheathsystemblock.projectId });
             //}
             //if (String.IsNullOrEmpty(name2) &&String.IsNullOrEmpty(name1)&& emp == null)
             //{
             //    TempData["WarningMessage"] = "Health System Block ["+hsbName+"] is not available in the database";
-            //    return RedirectToAction("Edit", "ProjectDetail", new { Id = projectheathsystemblock.Id });
+            //    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectheathsystemblock.projectId });
             //}
             if (ModelState.IsValid)
             {
@@ -99,7 +99,7 @@ namespace Aims.Areas.ModProject.Controllers
                 //if (!String.IsNullOrEmpty(activeHSB))
                 //{
                 //    TempData["WarningMessage"] = "Health System Block [" + activeHSB + "] is unavailable.";
-                //    return RedirectToAction("Edit", "ProjectDetail", new { Id = projectheathsystemblock.Id });
+                //    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectheathsystemblock.projectId });
                 //}
                 else
                 {
@@ -123,7 +123,7 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult Edit(Guid id)
         {
             ProjectHeathSystemBlock projectheathsystemblock = db.ProjectHeathSystemBlocks.Find(id);
-            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectheathsystemblock.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectheathsystemblock.projectId);
             ViewBag.healthSystemBlockId = new SelectList(db.HealthSystemBlocks, "healthSystemBlockId", "healthSystemBlockName", projectheathsystemblock.healthSystemBlockId);
             return View(projectheathsystemblock);
         }
