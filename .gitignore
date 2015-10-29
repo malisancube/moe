@@ -132,4 +132,5 @@ UpgradeLog*.XML
 /Aims/App_Data/*.mdf
 /Aims/App_Data/*.ldf
 
+Aims.Web/Web.config
 Web.config
