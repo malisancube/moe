@@ -105,7 +105,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.projectId, fy.fincancialYearId) == true)
+                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -123,7 +123,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.projectId, fy.fincancialYearId) == true)
+                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
                 {
                     if (!openProjects.Contains(item))
                     {

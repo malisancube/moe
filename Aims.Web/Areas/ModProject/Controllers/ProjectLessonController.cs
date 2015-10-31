@@ -61,12 +61,12 @@ namespace Aims.Areas.ModProject.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectlesson.projectLessonId);
                    // TempData["SuccessMessage"] = "Success!!  Project Lesson Added Successfully";
-                    //return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectlesson.projectId });
+                    //return RedirectToAction("Edit", "ProjectDetail", new { Id = projectlesson.Id });
                 }
 
             }
 
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectlesson.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectlesson.projectId);
             return View(projectlesson);
         }
 
@@ -94,8 +94,8 @@ namespace Aims.Areas.ModProject.Controllers
 
             }
 
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectlesson.projectId);
-           // return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectlesson.projectId });
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectlesson.projectId);
+           // return RedirectToAction("Edit", "ProjectDetail", new { Id = projectlesson.Id });
             return Json(result,"json");
         }
         //
@@ -136,7 +136,7 @@ namespace Aims.Areas.ModProject.Controllers
                 }
 
             }
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectlesson.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectlesson.projectId);
             return View(projectlesson);
         }
 

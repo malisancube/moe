@@ -44,7 +44,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
         {
             var pir = db.ProjectIndicatorReportTemplates.Find(projectIndicatorReportTemplateId);
             ViewBag.projectTitle = pir.Projects.projectLongTitle;
-            ViewBag.projectId = pir.Projects.projectId;
+            ViewBag.projectId = pir.Projects.Id;
             ViewBag.projectIndicatorReportTemplateId = projectIndicatorReportTemplateId;
             return View();
         } 
@@ -75,7 +75,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
             WeeklyTarget weeklytarget = db.WeeklyTargets.Find(id);
             var pir = db.ProjectIndicatorReportTemplates.Find(projectIndicatorReportTemplateId);
             ViewBag.projectTitle = pir.Projects.projectLongTitle;
-            ViewBag.projectId = pir.Projects.projectId;
+            ViewBag.projectId = pir.Projects.Id;
             ViewBag.projectIndicatorReportTemplateId = projectIndicatorReportTemplateId;
             return View(weeklytarget);
         }

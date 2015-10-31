@@ -27,11 +27,11 @@ namespace Aims.Areas.ModProject.Controllers
             pd.projectProfileReport = new ProjectProfileReport();
             pd.projectProfileReport = pd.projectProfileReport.checkProfileCompleteness(projectId);
             pd.project = pd.getProject(projectId);
-           // pd.projectStatuses = pd.getProjectStatusById(projectId);
+           // pd.projectStatuses = pd.getProjectStatusById(Id);
             pd.donors = pd.getDonorById(projectId);
             pd.implementingOffices = pd.getImplementingOfficeById(projectId);
             pd.locations = pd.getLocationById(projectId);
-          //  pd.projectAttributes = pd.getProjectAttributeById(projectId);
+          //  pd.projectAttributes = pd.getProjectAttributeById(Id);
             pd.healthSystemBlocks = pd.getHealthSystemBlocksById(projectId);
             pd.strategicDirections = pd.getStrategicDirectionById(projectId);
             pd.projectPartners = pd.getProjectPartnerById(projectId);
@@ -50,7 +50,7 @@ namespace Aims.Areas.ModProject.Controllers
             pd.projectAttributes = pd.getProjectAttributesById(projectId);
 
             ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName");
-           // bool authoriseEdit = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), "Edit", projectId);
+           // bool authoriseEdit = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), "Edit", Id);
             bool authoriseEdit= ViewBag.authoriseEdit = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),projectId);
             return View(pd);
         }
@@ -60,11 +60,11 @@ namespace Aims.Areas.ModProject.Controllers
 
             ProjectDetail pd = new ProjectDetail();
             pd.project = pd.getProject(projectId);
-            // pd.projectStatuses = pd.getProjectStatusById(projectId);
+            // pd.projectStatuses = pd.getProjectStatusById(Id);
             pd.donors = pd.getDonorById(projectId);
             pd.implementingOffices = pd.getImplementingOfficeById(projectId);
             pd.locations = pd.getLocationById(projectId);
-            //  pd.projectAttributes = pd.getProjectAttributeById(projectId);
+            //  pd.projectAttributes = pd.getProjectAttributeById(Id);
             pd.healthSystemBlocks = pd.getHealthSystemBlocksById(projectId);
             pd.strategicDirections = pd.getStrategicDirectionById(projectId);
             pd.projectPartners = pd.getProjectPartnerById(projectId);
@@ -83,7 +83,7 @@ namespace Aims.Areas.ModProject.Controllers
             pd.projectAttributes = pd.getProjectAttributesById(projectId);
 
             ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName");
-            // bool authoriseEdit = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), "Edit", projectId);
+            // bool authoriseEdit = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), "Edit", Id);
             bool authoriseEdit = ViewBag.authoriseEdit = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(), projectId);
             return new ViewAsPdf(pd);
         }
@@ -145,17 +145,17 @@ namespace Aims.Areas.ModProject.Controllers
                     db.SaveChanges();
                    // al.saveActivityLog(this.GetType().Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectlesson.projectLessonId);
                     result = "Success!!  Project Lesson Added Successfully";
-                    //return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectlesson.projectId });
+                    //return RedirectToAction("Edit", "ProjectDetail", new { Id = projectlesson.Id });
                     // return Json(TempData["SuccessMessage"],JsonRequestBehavior.AllowGet);
                 }
 
             }
 
-            //ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectlesson.projectId);
+            //ViewBag.Id = new SelectList(db.Projects, "Id", "projectTitle", projectlesson.Id);
             return Json(result, JsonRequestBehavior.AllowGet);
             //return Json(new
             //{
-            //    redirectUrl = Url.Action("Edit", "ProjectDetail", new { projectId=projectlesson.projectId}),result=result
+            //    redirectUrl = Url.Action("Edit", "ProjectDetail", new { Id=projectlesson.Id}),result=result
             //},JsonRequestBehavior.AllowGet);
         }
 
@@ -190,17 +190,17 @@ namespace Aims.Areas.ModProject.Controllers
 
         public ActionResult ProjectNarrative(Guid projectId)
         {
-            //   bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),projectId);
+            //   bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
             bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(), projectId);
             if (authorised == true)
             {
                 ProjectDetail pd = new ProjectDetail();
                 pd.project = pd.getProject(projectId);
-                //  pd.projectStatuses = pd.getProjectStatusById(projectId);
+                //  pd.projectStatuses = pd.getProjectStatusById(Id);
                 pd.donors = pd.getDonorById(projectId);
                 pd.implementingOffices = pd.getImplementingOfficeById(projectId);
                 pd.locations = pd.getLocationById(projectId);
-                //  pd.projectAttributes = pd.getProjectAttributeById(projectId);
+                //  pd.projectAttributes = pd.getProjectAttributeById(Id);
                 pd.healthSystemBlocks = pd.getHealthSystemBlocksById(projectId);
                 pd.strategicDirections = pd.getStrategicDirectionById(projectId);
                 pd.projectPartners = pd.getProjectPartnerById(projectId);
@@ -235,17 +235,17 @@ namespace Aims.Areas.ModProject.Controllers
 
         public ActionResult Edit(Guid projectId)
         {
-             //   bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),projectId);
+             //   bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
             bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(), projectId);
             if (authorised == true)
             {
                 ProjectDetail pd = new ProjectDetail();
                 pd.project = pd.getProject(projectId);
-                //  pd.projectStatuses = pd.getProjectStatusById(projectId);
+                //  pd.projectStatuses = pd.getProjectStatusById(Id);
                 pd.donors = pd.getDonorById(projectId);
                 pd.implementingOffices = pd.getImplementingOfficeById(projectId);
                 pd.locations = pd.getLocationById(projectId);
-                //  pd.projectAttributes = pd.getProjectAttributeById(projectId);
+                //  pd.projectAttributes = pd.getProjectAttributeById(Id);
                 pd.healthSystemBlocks = pd.getHealthSystemBlocksById(projectId);
                 pd.strategicDirections = pd.getStrategicDirectionById(projectId);
                 pd.projectPartners = pd.getProjectPartnerById(projectId);

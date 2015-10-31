@@ -97,7 +97,7 @@ namespace Aims.Areas.ModProject.Controllers
                 return RedirectToAction("Index", "ProjectDocument", new { projectId = projectdocument.projectId });
             }
 
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", projectdocument.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle", projectdocument.projectId);
             return View(projectdocument);
         }
         public FileResult DownLoad(Guid id)
@@ -175,7 +175,7 @@ namespace Aims.Areas.ModProject.Controllers
             {
                 return HttpNotFound();
             }
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", projectdocument.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle", projectdocument.projectId);
             return View(projectdocument);
         }
 
@@ -192,7 +192,7 @@ namespace Aims.Areas.ModProject.Controllers
                 db.SaveChanges();
                 return RedirectToAction("Index");
             }
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", projectdocument.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle", projectdocument.projectId);
             return View(projectdocument);
         }
 

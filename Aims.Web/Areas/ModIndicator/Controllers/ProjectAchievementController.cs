@@ -37,7 +37,7 @@ namespace Aims.Areas.ModIndicator.Controllers
 
         public ActionResult Create()
         {
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle");
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle");
             return View();
         } 
 
@@ -55,7 +55,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                 return RedirectToAction("Index", "ProjectDetail", new { projectId=projectachievement.projectId});  
             }
 
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectachievement.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectachievement.projectId);
             return View(projectachievement);
         }
         
@@ -65,7 +65,7 @@ namespace Aims.Areas.ModIndicator.Controllers
         public ActionResult Edit(Guid id)
         {
             ProjectAchievement projectachievement = db.ProjectAchievements.Find(id);
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectachievement.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectachievement.projectId);
             return View(projectachievement);
         }
 
@@ -81,7 +81,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                 db.SaveChanges();
                 return RedirectToAction("Index", "ProjectDetail", new { projectId = projectachievement.projectId });  
             }
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectTitle", projectachievement.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectachievement.projectId);
             return View(projectachievement);
         }
 

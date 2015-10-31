@@ -80,17 +80,17 @@
         { 
             <tr>
                 <td>@{counter += 1;}@counter</td>
-                <td>@Html.ActionLink(@item.projectShortTitle, "../../ModProject/ProjectDetail/Index", new { projectId=item.projectId},new { style = "color:blue" })</td>
+                <td>@Html.ActionLink(@item.projectShortTitle, "../../ModProject/ProjectDetail/Index", new { projectId=item.Id},new { style = "color:blue" })</td>
                 <td><a href="mailto:@item.managerEmail" style="color:blue"> @item.Persons.FullName</a></td>
                 @*<td><table>
-                    @foreach (var sd in Model.projectStrategicDirections(item.projectId).OrderBy(s => s.strategicDirectionName))
+                    @foreach (var sd in Model.projectStrategicDirections(item.Id).OrderBy(s => s.strategicDirectionName))
                     { 
                     <tr><td>@sd.strategicDirectionName</td></tr>
                     }</table>
                 </td>
                 <td>
                     <table>
-                        @foreach (var hsb in Model.projectHealthsystemBlocks(item.projectId).OrderBy(h => h.healthSystemBlockName))
+                        @foreach (var hsb in Model.projectHealthsystemBlocks(item.Id).OrderBy(h => h.healthSystemBlockName))
                         { 
                         <tr><td>@hsb.healthSystemBlockName</td></tr>
                         }
@@ -99,7 +99,7 @@
                 <td>
                     <table>
 
-                        @foreach (var office in Model.projectImplementingOffices(item.projectId).OrderBy(f => f.amrefOfficeName))
+                        @foreach (var office in Model.projectImplementingOffices(item.Id).OrderBy(f => f.amrefOfficeName))
                         { 
                         <tr>
                             <td>@office.amrefOfficeName</td>
@@ -113,7 +113,7 @@
                 <td>
 
                     <table><tr>
-                        @if(Model.projectHasQuarterlyData(item.projectId,Model.financialYear.fincancialYearId,1)==false)
+                        @if(Model.projectHasQuarterlyData(item.Id,Model.financialYear.fincancialYearId,1)==false)
                         {
                              <td style="background-color:red;color:antiquewhite">Q1
                             </td>
@@ -123,7 +123,7 @@
                             <td style="background-color:green;color:palegreen;font:bold">Q1</td>
                         }
 
-                        @if(Model.projectHasQuarterlyData(item.projectId,Model.financialYear.fincancialYearId,2)==false)
+                        @if(Model.projectHasQuarterlyData(item.Id,Model.financialYear.fincancialYearId,2)==false)
                         {
                              <td style="background-color:red;color:antiquewhite">Q2
                             </td>
@@ -133,7 +133,7 @@
                             <td style="background-color:green;color:palegreen;font:bold">Q2</td>
                         }
 
-                        @if(Model.projectHasQuarterlyData(item.projectId,Model.financialYear.fincancialYearId,3)==false)
+                        @if(Model.projectHasQuarterlyData(item.Id,Model.financialYear.fincancialYearId,3)==false)
                         {
                              <td style="background-color:red;color:antiquewhite">Q3
                             </td>
@@ -143,7 +143,7 @@
                             <td style="background-color:green;color:palegreen;font:bold">Q3</td>
                         }
 
-                        @if(Model.projectHasQuarterlyData(item.projectId,Model.financialYear.fincancialYearId,4)==false)
+                        @if(Model.projectHasQuarterlyData(item.Id,Model.financialYear.fincancialYearId,4)==false)
                         {
                              <td style="background-color:red;color:antiquewhite">Q4
                             </td>
@@ -155,30 +155,30 @@
                         
                     </tr>
                         </table>
-                    @Html.ActionLink("View Project Data", "../IndicatorMonthlyActual/Index", new {area="ModMonitoring", projectId=item.projectId , fincancialYearId=Model.financialYear.fincancialYearId},new { style = "color:blue",hideFocus="hideFocus" })
+                    @Html.ActionLink("View Project Data", "../IndicatorMonthlyActual/Index", new {area="ModMonitoring", projectId=item.Id , fincancialYearId=Model.financialYear.fincancialYearId},new { style = "color:blue",hideFocus="hideFocus" })
                 </td>
                 <td>
                     <table style="width:100%;align-items:center;">
                         <tr >
-                    @if(Model.projectProfileReport.projectProfilePercentageScore(item.projectId)<=25)
+                    @if(Model.projectProfileReport.projectProfilePercentageScore(item.Id)<=25)
                         {
-                        <td style="background-color:red;color:antiquewhite">@Model.projectProfileReport.projectProfilePercentageScore(item.projectId)%
+                        <td style="background-color:red;color:antiquewhite">@Model.projectProfileReport.projectProfilePercentageScore(item.Id)%
                             </td>
                         }
-                        else if (Model.projectProfileReport.projectProfilePercentageScore(item.projectId) > 25 && Model.projectProfileReport.projectProfilePercentageScore(item.projectId)<=75)
+                        else if (Model.projectProfileReport.projectProfilePercentageScore(item.Id) > 25 && Model.projectProfileReport.projectProfilePercentageScore(item.Id)<=75)
                         {
-                        <td style="background-color:orange;color:beige;">@Model.projectProfileReport.projectProfilePercentageScore(item.projectId)%
+                        <td style="background-color:orange;color:beige;">@Model.projectProfileReport.projectProfilePercentageScore(item.Id)%
                            </td>
                         }
-                         else if (Model.projectProfileReport.projectProfilePercentageScore(item.projectId) > 75 && Model.projectProfileReport.projectProfilePercentageScore(item.projectId)<=100)
+                         else if (Model.projectProfileReport.projectProfilePercentageScore(item.Id) > 75 && Model.projectProfileReport.projectProfilePercentageScore(item.Id)<=100)
                         {
-                        <td style="background-color:green;color:palegreen;font:bold">@Model.projectProfileReport.projectProfilePercentageScore(item.projectId)%
+                        <td style="background-color:green;color:palegreen;font:bold">@Model.projectProfileReport.projectProfilePercentageScore(item.Id)%
                                 
                         </td>
                         }
                     </tr>
                 </table>
-                    @Html.ActionLink("Details", "../../ModProject/ProjectDetail/Index", new { projectId=item.projectId},new { style = "color:blue" })
+                    @Html.ActionLink("Details", "../../ModProject/ProjectDetail/Index", new { projectId=item.Id},new { style = "color:blue" })
                         
                 </td>
             </tr>

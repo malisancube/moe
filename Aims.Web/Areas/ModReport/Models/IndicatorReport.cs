@@ -48,7 +48,7 @@ namespace Aims.Areas.ModReport.Models
                 foreach (var item in allcountryProjects)
                 {
                     List<Project> filterProjectsBySd = new List<Project>();
-                    filterProjectsBySd=(from ma in db.MonthlyActuals where ma.financialYearId.Equals(financialYearId)&&ma.IndicatorDisaggregators.indicatorId.Equals(indicatorId)&&ma.projectId.Equals(item.projectId) select ma.Projects).ToList();
+                    filterProjectsBySd=(from ma in db.MonthlyActuals where ma.financialYearId.Equals(financialYearId)&&ma.IndicatorDisaggregators.indicatorId.Equals(indicatorId)&&ma.projectId.Equals(item.Id) select ma.Projects).ToList();
                     foreach(var project in filterProjectsBySd)
                     {
                     if (!AllImplementingOfficeProjectsPerIndicator.Contains(project))
@@ -71,7 +71,7 @@ namespace Aims.Areas.ModReport.Models
             foreach (var item in allcountryProjects)
             {
                 List<Project> filterProjectsBySd = new List<Project>();
-                filterProjectsBySd = (from ma in db.MonthlyActuals where ma.financialYearId.Equals(financialYearId) && ma.IndicatorDisaggregators.indicatorId.Equals(indicatorId) && ma.projectId.Equals(item.projectId) select ma.Projects).ToList();
+                filterProjectsBySd = (from ma in db.MonthlyActuals where ma.financialYearId.Equals(financialYearId) && ma.IndicatorDisaggregators.indicatorId.Equals(indicatorId) && ma.projectId.Equals(item.Id) select ma.Projects).ToList();
                 foreach (var project in filterProjectsBySd)
                 {
                     if (!AllSupportingOfficeProjectsPerIndicator.Contains(project))
@@ -108,7 +108,7 @@ namespace Aims.Areas.ModReport.Models
             List<MonthlyActual> ma = new List<MonthlyActual>();
             foreach (var item in implOfficeProjects)
             {
-                indicatorPerformanceByImplementingOffice.AddRange((from m in db.MonthlyActuals where m.projectId.Equals(item.projectId) select m).ToList());
+                indicatorPerformanceByImplementingOffice.AddRange((from m in db.MonthlyActuals where m.projectId.Equals(item.Id) select m).ToList());
             
             }
 

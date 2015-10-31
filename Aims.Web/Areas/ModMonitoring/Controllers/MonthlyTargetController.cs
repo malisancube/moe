@@ -81,7 +81,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
                     mt.Indicators.Add(item.Indicators);
                 }
             }
-            //string pname = db.ProjectIndicatorReportTemplates.Where(p => p.projectId == projectId).Select(p => p.Projects.projectShortTitle).FirstOrDefault();
+            //string pname = db.ProjectIndicatorReportTemplates.Where(p => p.Id == Id).Select(p => p.Projects.projectShortTitle).FirstOrDefault();
 
 
             if (mt.Indicators.Count()<=0)
@@ -90,7 +90,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
                 ViewBag.noIndicatorTemplates = "There are no indicator templates selected.  Please adopt an indicator template";
             }
             ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName");
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle");
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle");
             return View(mt);
         }
 
@@ -117,7 +117,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
             }
 
             //ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName", monthlytarget.fincancialYearId);
-         // ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", monthlytarget.projectId);
+         // ViewBag.Id = new SelectList(db.Projects, "Id", "projectShortTitle", monthlytarget.Id);
             return View(monthlytarget);
         }
 
@@ -161,7 +161,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
                 return RedirectToAction("Index", "MonthlyTarget", new { projectId = projectId, fincancialYearId = fincancialYearId });
             }
             //ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName", monthlytarget.fincancialYearId);
-           // ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", monthlytarget.projectId);
+           // ViewBag.Id = new SelectList(db.Projects, "Id", "projectShortTitle", monthlytarget.Id);
             return View(monthlytarget);
         }
 

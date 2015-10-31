@@ -38,7 +38,7 @@ namespace Aims.Areas.ModProject.Controllers
 
         public ActionResult Create()
         {
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle");
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle");
             ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName");
             return View();
         } 
@@ -78,7 +78,7 @@ namespace Aims.Areas.ModProject.Controllers
                 
             }
 
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", projectannualbudget.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle", projectannualbudget.projectId);
             ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName", projectannualbudget.fincancialYearId);
             return View(projectannualbudget);
         }
@@ -89,7 +89,7 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult Edit(Guid id)
         {
             ProjectAnnualBudget projectannualbudget = db.ProjectAnnualBudgets.Find(id);
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", projectannualbudget.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle", projectannualbudget.projectId);
             ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName", projectannualbudget.fincancialYearId);
             return View(projectannualbudget);
         }
@@ -112,7 +112,7 @@ namespace Aims.Areas.ModProject.Controllers
                 
                  
             }
-            ViewBag.projectId = new SelectList(db.Projects, "projectId", "projectShortTitle", projectannualbudget.projectId);
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle", projectannualbudget.projectId);
             ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName", projectannualbudget.fincancialYearId);
             return View(projectannualbudget);
         }

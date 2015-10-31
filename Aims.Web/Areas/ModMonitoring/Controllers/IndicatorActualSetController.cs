@@ -17,7 +17,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
         {
             List<IndicatorActualSet> ias = new List<IndicatorActualSet>();
             IndicatorActualSet s=new IndicatorActualSet();
-           // ias = s.createIndicatorActualSet(projectId, financialYearId);
+           // ias = s.createIndicatorActualSet(Id, financialYearId);
             return View(ias);
         }
 

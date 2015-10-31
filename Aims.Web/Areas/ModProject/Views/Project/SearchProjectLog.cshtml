@@ -8,7 +8,7 @@
     $(document).ready(function () {
         //Dropdownlist Selectedchange event
         $("#amrefOfficeId").change(function () {
-            $("#projectId").empty();
+            $("#Id").empty();
             $.ajax({
                 type: 'POST',
                 url: '@Url.Action("../Project/GetProjectsByCountry")', // we are calling json method
@@ -22,7 +22,7 @@
                     // of Projects passed from the controller
  
                     $.each(projects, function (i, project) {
-                        $("#projectId").append('<option value="' + project.Value + '">' +
+                        $("#Id").append('<option value="' + project.Value + '">' +
 
                        project.Text + '</option>');
                    
@@ -49,7 +49,7 @@
         
               </td>
               <td style="width:60%">
-                  @Html.DropDownList("projectId", new SelectList(string.Empty, "Value", "Text"), "Please select a Project", new {  @class = "form-control",required="required",id="projectId" })
+                  @Html.DropDownList("Id", new SelectList(string.Empty, "Value", "Text"), "Please select a Project", new {  @class = "form-control",required="required",id="projectId" })
               </td>
               <td style="width:10%">
                   <input type="submit" value="View Log" style="width:100%"/>

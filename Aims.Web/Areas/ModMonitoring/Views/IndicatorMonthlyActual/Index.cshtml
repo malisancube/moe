@@ -19,16 +19,16 @@
 </div>
       }
       <p>
-          @*@Html.ActionLink("Edit Actual Data", "../IndicatorMonthlyActual/Edit", new { projectId = Model.projectId, fincancialYearId = Model.financialYearId }, new { style="color:blue"}) |
+          @*@Html.ActionLink("Edit Actual Data", "../IndicatorMonthlyActual/Edit", new { Id = Model.Id, fincancialYearId = Model.financialYearId }, new { style="color:blue"}) |
           *@@*@{
               AimsDataContext db = new AimsDataContext();
-              List<MonthlyTarget> mt = db.MonthlyTargets.Where(m => m.projectId.Equals(Model.projectId) && m.fincancialYearId.Equals(Model.financialYearId)).ToList();
+              List<MonthlyTarget> mt = db.MonthlyTargets.Where(m => m.Id.Equals(Model.Id) && m.fincancialYearId.Equals(Model.financialYearId)).ToList();
               if(mt.Count>0)
               {
-                  @Html.ActionLink("Edit Target Data", "../MonthlyTarget/Edit", new { projectId = ViewBag.projectId, fincancialYearId = ViewBag.fincancialYearId }, new { style="color:blue"})
+                  @Html.ActionLink("Edit Target Data", "../MonthlyTarget/Edit", new { Id = ViewBag.Id, fincancialYearId = ViewBag.fincancialYearId }, new { style="color:blue"})
               }else
               {
-                   @Html.ActionLink("Enter Target Data", "../MonthlyTarget/Create", new { projectId = ViewBag.projectId, fincancialYearId = ViewBag.fincancialYearId }, new { style="color:blue"})
+                   @Html.ActionLink("Enter Target Data", "../MonthlyTarget/Create", new { Id = ViewBag.Id, fincancialYearId = ViewBag.fincancialYearId }, new { style="color:blue"})
               }
             }*@
 
@@ -41,7 +41,7 @@
  {
         int i = 0;
         int count = 0;
-        @Html.Hidden("projectId",Model.projectId)
+        @Html.Hidden("Id",Model.projectId)
         @Html.Hidden("financialYearId",Model.financialYearId)
         foreach (var item in Model.Indicators)
         {

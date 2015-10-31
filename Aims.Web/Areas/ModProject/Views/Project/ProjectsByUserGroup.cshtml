@@ -43,7 +43,7 @@
 @foreach (var item in Model) {
     <tr>
         
-        <td style="width:35%">    @Html.ActionLink(@item.projectShortTitle, "../ProjectDetail/Index", new { projectId=item.projectId},new { style = "color:blue" })
+        <td style="width:35%">    @Html.ActionLink(@item.projectShortTitle, "../ProjectDetail/Index", new { projectId=item.Id},new { style = "color:blue" })
 </td>
         <td style="width:5%">
             @Html.DisplayFor(modelItem => item.costCentre)
@@ -67,10 +67,10 @@
             @Html.DisplayFor(modelItem => item.endDate)
         </td>
         <td style="width:15%">
-            @Html.ActionLink("Edit", "Edit", new { id=item.projectId },new { style = "color:blue" }) <label>|</label>
+            @Html.ActionLink("Edit", "Edit", new { id=item.Id },new { style = "color:blue" }) <label>|</label>
              
-         @Html.ActionLink("Enter Data", "../MonthlyActual/setTargets", new {area="ModMonitoring", projectId=item.projectId},new { style = "color:blue",hideFocus="hideFocus" }) |
-             @Html.ActionLink("View Project Indicators", "../ProjectIndicator/Index", new {area="ModIndicator", projectId=item.projectId},new { style = "color:blue",hideFocus="hideFocus" })
+         @Html.ActionLink("Enter Data", "../MonthlyActual/setTargets", new {area="ModMonitoring", projectId=item.Id},new { style = "color:blue",hideFocus="hideFocus" }) |
+             @Html.ActionLink("View Project Indicators", "../ProjectIndicator/Index", new {area="ModIndicator", projectId=item.Id},new { style = "color:blue",hideFocus="hideFocus" })
                </td>
     </tr>
 }

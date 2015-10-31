@@ -121,9 +121,9 @@ namespace Aims.Areas.ModMonitoring.ViewModel
     //   return disaggregatorValues;
     //    }
 
-    //public List<Indicator> getDataIndicatorsByProjectFinancialYear(Guid projectId, Guid financialYearId)
+    //public List<Indicator> getDataIndicatorsByProjectFinancialYear(Guid Id, Guid financialYearId)
     //{
-    //    monthlyActuals = db.MonthlyActuals.Where(m => m.financialYearId.Equals(financialYearId) && m.projectId.Equals(projectId)).ToList();
+    //    monthlyActuals = db.MonthlyActuals.Where(m => m.financialYearId.Equals(financialYearId) && m.Id.Equals(Id)).ToList();
     //    indicators = new List<Indicator>();
         
     //    foreach (var ma in monthlyActuals)
@@ -135,9 +135,9 @@ namespace Aims.Areas.ModMonitoring.ViewModel
     //    return indicators;
     //}
 
-    //public List<IndicatorDataSet> getIndicatorDataSetByProjectFinancialYear(Guid projectId, Guid financialYearId)
+    //public List<IndicatorDataSet> getIndicatorDataSetByProjectFinancialYear(Guid Id, Guid financialYearId)
     //{
-    //    indicators = getDataIndicatorsByProjectFinancialYear(projectId, financialYearId);
+    //    indicators = getDataIndicatorsByProjectFinancialYear(Id, financialYearId);
     //    foreach (var item in indicators)
     //    {
     //        indicatorDataSet = new List<IndicatorDataSet>();
@@ -149,9 +149,9 @@ namespace Aims.Areas.ModMonitoring.ViewModel
     // return indicatorDataSet;
     //}
 
-    //public Project getProjectById(Guid projectId)
+    //public Project getProjectById(Guid Id)
     //{
-    //    project = db.Projects.Find(projectId);
+    //    project = db.Projects.Find(Id);
 
     //    return project;
     //}
@@ -163,11 +163,11 @@ namespace Aims.Areas.ModMonitoring.ViewModel
     //    return financialYear;
     //}
 
-    //public List<Indicator> getIndicators(Guid projectId, Guid financialYearId)
+    //public List<Indicator> getIndicators(Guid Id, Guid financialYearId)
     //{
     //    indicators = new List<Indicator>();
 
-    //    List<MonthlyActual> ma = db.MonthlyActuals.Where(m => m.financialYearId.Equals(financialYearId) && m.projectId.Equals(projectId)).ToList();
+    //    List<MonthlyActual> ma = db.MonthlyActuals.Where(m => m.financialYearId.Equals(financialYearId) && m.Id.Equals(Id)).ToList();
 
     //    foreach (var item in ma)
     //    {

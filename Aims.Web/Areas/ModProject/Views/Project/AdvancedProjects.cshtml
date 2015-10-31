@@ -161,13 +161,13 @@
 @foreach (var item in Model) {
     <tr style="vertical-align:top">
         <td>
-            @Html.ActionLink(@item.projectShortTitle, "../ProjectDetail/Index", new { projectId=item.projectId},new { style = "color:blue" })
+            @Html.ActionLink(@item.projectShortTitle, "../ProjectDetail/Index", new { projectId=item.Id},new { style = "color:blue" })
 
         </td>
          <td style="width:7%">
           <table style="width:100%;border:hidden">
           @{
-    var sdirections = db.projectStrategicDirections.Where(p => p.projectId == item.projectId).ToList().OrderBy(s=>s.StrategicDirections.StrategicDirectionNumber);
+    var sdirections = db.projectStrategicDirections.Where(p => p.projectId == item.Id).ToList().OrderBy(s=>s.StrategicDirections.StrategicDirectionNumber);
     foreach (var sdirection in sdirections)
     {
        
@@ -190,7 +190,7 @@
           <table style="width:100%;border:hidden">
              
           @{
-    var offices = db.ProjectImplementingOffices.Where(p => p.projectId == item.projectId).ToList().OrderBy(a=>a.AmrefOffices.amrefOfficeName);
+    var offices = db.ProjectImplementingOffices.Where(p => p.projectId == item.Id).ToList().OrderBy(a=>a.AmrefOffices.amrefOfficeName);
     foreach(var office in offices)
     {
         <tr> @office.AmrefOffices.amrefOfficeName</tr>
@@ -223,11 +223,11 @@
              {
                  if (item.projectState == true)
                  {
-                 @Html.ActionLink("Deactivate", "Deactivate", new { projectId = item.projectId }, new { style = "color:red" })
+                 @Html.ActionLink("Deactivate", "Deactivate", new { projectId = item.Id }, new { style = "color:red" })
                  }
                  else
                  {
-                 @Html.ActionLink("Activate", "Activate", new { projectId = item.projectId }, new { style = "color:green" })
+                 @Html.ActionLink("Activate", "Activate", new { projectId = item.Id }, new { style = "color:green" })
                  }
              }
              else
