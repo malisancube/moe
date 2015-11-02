@@ -82,11 +82,11 @@ namespace Aims.Controllers
                 }
                 else
                 {
-                    person.personId = Guid.NewGuid();
+                    person.Id = Guid.NewGuid();
                     person.FullName = person.LastName + ", " + person.FirstMidName;
                     db.People.Add(person);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), person.personId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), person.Id);
                     return RedirectToAction("Index");
                 }
                 
@@ -128,7 +128,7 @@ namespace Aims.Controllers
         {
             if (ModelState.IsValid)
             {
-                string email = db.People.Where(p => p.emailAddress == person.emailAddress && p.personId!=person.personId).Select(p => p.emailAddress).FirstOrDefault();
+                string email = db.People.Where(p => p.emailAddress == person.emailAddress && p.Id!=person.Id).Select(p => p.emailAddress).FirstOrDefault();
                 if (!String.IsNullOrEmpty(email))
                 {
                     TempData["FailMessage"] = "Failed!! the email address [" + email + "] exists";
@@ -139,7 +139,7 @@ namespace Aims.Controllers
                     person.FullName = person.LastName + ", " + person.FirstMidName;
                     db.Entry(person).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), person.personId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), person.Id);
                     return RedirectToAction("Index");
                 }
                 

@@ -1,16 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Models
+﻿namespace Aims.Models
 {
-    public class Person
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using System.Linq;
+    using System.Web;
+
+    public class Person : IEntity
     {
         [Key]
-        public Guid personId { get; set; }
+        [Column("personId")]
+        public Guid Id { get; set; }
 
         [Required(ErrorMessage = "Last name is a mandatory field.")]
         [Display(Name = "Last Name")]

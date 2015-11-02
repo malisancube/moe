@@ -26,10 +26,10 @@ namespace AIMS.Areas.ModAdmin.Controllers
             if (usermanager.isUserCreated == false)
             {
                // Person person = usermanager.createPersonFromLogin(logInName);
-               // SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == person.personId).FirstOrDefault();
+               // SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.Id == person.Id).FirstOrDefault();
                 Guid personId = usermanager.getPersonIdFromUserName(logInName);
                 Simulator sim = db.Simulators.Where(s => s.adminId == personId && s.status == true).FirstOrDefault();
-               // CountryAdmin countryAdmin = db.CountryAdmins.Where(c => c.personId == personId).FirstOrDefault();
+               // CountryAdmin countryAdmin = db.CountryAdmins.Where(c => c.Id == Id).FirstOrDefault();
                 bool superAdmin;
                 bool hqAdmin;
                 bool indicatorManager;
@@ -60,7 +60,7 @@ namespace AIMS.Areas.ModAdmin.Controllers
                    propManager = usermanager.checkProposalManager(personId);
                    projectManager = usermanager.checkProjectUser(personId);
                 }
-              //  bool projectAdmin = usermanager.checkProjectUser(personId);
+              //  bool projectAdmin = usermanager.checkProjectUser(Id);
 
                 ViewBag.superAdmin = superAdmin;
                 ViewBag.hqAdmin = hqAdmin;

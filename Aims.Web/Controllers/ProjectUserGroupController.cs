@@ -43,11 +43,11 @@ namespace Aims.Controllers
 
             Person person = new Person();
              person = _projectSecurity.GetPersonfromLoginName(loginName);
-            countryAdmin = db.CountryAdmins.Where(c => c.personId.Equals(person.personId)).FirstOrDefault();
-            sa = db.SuperAdmins.Where(s => s.personId.Equals(person.personId)).FirstOrDefault();
-            ha = db.HQAdmins.Where(h => h.personId.Equals(person.personId)).FirstOrDefault();
+            countryAdmin = db.CountryAdmins.Where(c => c.personId.Equals(person.Id)).FirstOrDefault();
+            sa = db.SuperAdmins.Where(s => s.personId.Equals(person.Id)).FirstOrDefault();
+            ha = db.HQAdmins.Where(h => h.personId.Equals(person.Id)).FirstOrDefault();
             List<Project> projectAdmin = new List<Project>();
-            projectAdmin=db.Projects.Where(pp => pp.personId.Equals(person.personId)).ToList();
+            projectAdmin=db.Projects.Where(pp => pp.personId.Equals(person.Id)).ToList();
             
             
             
@@ -77,7 +77,7 @@ namespace Aims.Controllers
                 }
                 else if (projectAdmin != null)
                 {
-                    var requests = db.ProjectUserGroups.Where(p => p.Projects.personId == person.personId).ToList();
+                    var requests = db.ProjectUserGroups.Where(p => p.Projects.personId == person.Id).ToList();
                     ViewBag.approved = requests.Where(r => r.approved == true).Count();
                     ViewBag.notApproved = requests.Where(r => r.approved == false).Count();
                     return View(requests);
@@ -98,9 +98,9 @@ namespace Aims.Controllers
             pug.approved = true;
             db.Entry(pug).State = EntityState.Modified;
             db.SaveChanges();
-            if (usermanager.checkGuest(person.personId) == true)
+            if (usermanager.checkGuest(person.Id) == true)
             {
-                usermanager.deleteFromGuest(person.personId);
+                usermanager.deleteFromGuest(person.Id);
             }
             return RedirectToAction("Index");
         }

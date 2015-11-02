@@ -33,7 +33,7 @@ namespace Aims.ViewModel
 
             if (loginName == "")
             {
-                loggedPerson.personId = Guid.NewGuid();
+                loggedPerson.Id = Guid.NewGuid();
                 loggedPerson.emailAddress = "anonymous.user@amref.org";
                 loggedPerson.FirstMidName = "Anonymous";
                 loggedPerson.FullName = "Anonymous User";
@@ -44,7 +44,7 @@ namespace Aims.ViewModel
                 loggedPerson = db.People.Find(um.getPersonIdFromUserName(loginName));
             }
            
-            simulated = db.Simulators.Where(s => s.adminId.Equals(loggedPerson.personId) && s.status.Equals(true)).Select(s=>s.Persons).FirstOrDefault();
+            simulated = db.Simulators.Where(s => s.adminId.Equals(loggedPerson.Id) && s.status.Equals(true)).Select(s=>s.Persons).FirstOrDefault();
             
             if (simulated != null)
             {
@@ -70,7 +70,7 @@ namespace Aims.ViewModel
             Person p = GetPersonfromLoginName(LoginName);
             List<AmrefOffice> ao=new List<AmrefOffice>();
             List<Project> ps = new List<Project>();
-            ao = (from caa in db.CountryAdmins where caa.personId.Equals(p.personId) select caa.AmrefOffices).ToList();
+            ao = (from caa in db.CountryAdmins where caa.personId.Equals(p.Id) select caa.AmrefOffices).ToList();
 
             if (ao != null)
             {
@@ -103,7 +103,7 @@ namespace Aims.ViewModel
 
                     List<Project> project = new List<Project>();
                     project = (from io in db.ProjectUserGroups where io.emailAddress.Equals(p.emailAddress)&&io.approved==true select io.Projects).ToList();
-                    projectManagers = (from pm in db.Projects where pm.personId.Equals(p.personId) select pm).ToList();
+                    projectManagers = (from pm in db.Projects where pm.personId.Equals(p.Id) select pm).ToList();
                     if (projectManagers != null)
                     {
                         foreach (var m in projectManagers)
@@ -135,7 +135,7 @@ namespace Aims.ViewModel
             Person p = new Person();
             p=GetPersonfromLoginName(LoginName);
             SuperAdmin sa = new SuperAdmin();
-            sa = db.SuperAdmins.Where(s => s.personId.Equals(p.personId)).FirstOrDefault();
+            sa = db.SuperAdmins.Where(s => s.personId.Equals(p.Id)).FirstOrDefault();
             ProjectUserGroup pug = new ProjectUserGroup();
             pug=db.ProjectUserGroups.Where(psg => psg.emailAddress.Equals(p.emailAddress)).FirstOrDefault();
             Role role = new Role();
@@ -173,15 +173,15 @@ namespace Aims.ViewModel
             Project pj = new Project();
 
             HQAdmin ha = new HQAdmin();
-            ha = db.HQAdmins.Where(h => h.personId.Equals(p.personId)).FirstOrDefault();
+            ha = db.HQAdmins.Where(h => h.personId.Equals(p.Id)).FirstOrDefault();
             AmrefOffice amrefOffice = new AmrefOffice();
             Guid amrefOfficeId = new Guid();
             amrefOfficeId=(from o in db.ProjectImplementingOffices where o.projectId.Equals(projectId) select o.amrefOfficeId).FirstOrDefault();
             amrefOffice = db.AmrefOffices.Find(amrefOfficeId);
             CountryAdmin ca = new CountryAdmin();
-            ca = db.CountryAdmins.Where(c => c.amrefOfficeId.Equals(amrefOfficeId)&&c.personId.Equals(p.personId)).FirstOrDefault();
-            pj = db.Projects.Where(pp => pp.personId.Equals(p.personId) && pp.Id.Equals(projectId)).FirstOrDefault();
-            sa = db.SuperAdmins.Where(s => s.personId.Equals(p.personId)).FirstOrDefault();
+            ca = db.CountryAdmins.Where(c => c.amrefOfficeId.Equals(amrefOfficeId)&&c.personId.Equals(p.Id)).FirstOrDefault();
+            pj = db.Projects.Where(pp => pp.personId.Equals(p.Id) && pp.Id.Equals(projectId)).FirstOrDefault();
+            sa = db.SuperAdmins.Where(s => s.personId.Equals(p.Id)).FirstOrDefault();
             ProjectUserGroup pug = db.ProjectUserGroups.Where(psg => psg.emailAddress.Equals(p.emailAddress) && psg.projectId.Equals(projectId)).FirstOrDefault();
             Role role = new Role();
 
@@ -222,7 +222,7 @@ namespace Aims.ViewModel
             bool deleteRight=false;
             Person p = GetPersonfromLoginName(LoginName);
             SuperAdmin sa = new SuperAdmin();
-            sa = db.SuperAdmins.Where(s => s.personId.Equals(p.personId)).FirstOrDefault();
+            sa = db.SuperAdmins.Where(s => s.personId.Equals(p.Id)).FirstOrDefault();
             ProjectUserGroup pug = db.ProjectUserGroups.Where(psg => psg.emailAddress.Equals(p.emailAddress) && psg.projectId.Equals(projectId)).FirstOrDefault();
             Role role = new Role();
             
@@ -260,7 +260,7 @@ namespace Aims.ViewModel
            
             person= GetPersonfromLoginName(LoginName);
             project = db.Projects.Find(projectId);
-            sa = db.SuperAdmins.Where(u => u.personId.Equals(person.personId)).FirstOrDefault();
+            sa = db.SuperAdmins.Where(u => u.personId.Equals(person.Id)).FirstOrDefault();
             countryProjects = GetCountryAdminProjects(LoginName);
             userGroupProjects = GetProjectUserProjects(LoginName);
             allProjects.AddRange(countryProjects);

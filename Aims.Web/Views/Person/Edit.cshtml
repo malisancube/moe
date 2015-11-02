@@ -23,7 +23,7 @@
       }
     @using (Html.BeginForm("Edit","Person",FormMethod.Post)) {
     @Html.ValidationSummary(true)
-        @Html.HiddenFor(model=>model.personId)
+        @Html.HiddenFor(model=>model.Id)
           <table style="width:100%">
           <tr>
               <td style="width:15%">

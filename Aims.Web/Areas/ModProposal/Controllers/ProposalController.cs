@@ -127,7 +127,7 @@ namespace Aims.Areas.ModProposal.Controllers
             if (authorised)
             {
                 ViewBag.proposalStatusId = new SelectList(db.ProposalStatus.OrderBy(p => p.proposalStatusName), "proposalStatusId", "proposalStatusName");
-                ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName");
+                ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName");
                 ViewBag.fincancialYearId = new SelectList(db.FinancialYears.OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
                 return View();
             }
@@ -247,7 +247,7 @@ namespace Aims.Areas.ModProposal.Controllers
             if (authorised)
             {
                 ViewBag.proposalStatusId = new SelectList(db.ProposalStatus.OrderBy(p=>p.proposalStatusName), "proposalStatusId", "proposalStatusName");
-                ViewBag.personId = new SelectList(db.People.OrderBy(p=>p.emailAddress), "personId", "FullName");
+                ViewBag.personId = new SelectList(db.People.OrderBy(p=>p.emailAddress), "Id", "FullName");
                 ViewBag.fincancialYearId = new SelectList(db.FinancialYears.OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
                 return View();
             }
@@ -273,7 +273,7 @@ namespace Aims.Areas.ModProposal.Controllers
                 {
                     TempData["FailMessage"] = "Failed!! Proposal with title [" + exist + "] exists";
                     ViewBag.proposalStatusId = new SelectList(db.ProposalStatus.OrderBy(p => p.proposalStatusName), "proposalStatusId", "proposalStatusName");
-                    ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName");
+                    ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName");
                     return View("Create");
                 }
                 else
@@ -289,7 +289,7 @@ namespace Aims.Areas.ModProposal.Controllers
             }
 
             ViewBag.proposalStatusId = new SelectList(db.ProposalStatus, "proposalStatusId", "proposalStatusName", proposal.proposalStatusId);
-            ViewBag.personId = new SelectList(db.People, "personId", "LastName", proposal.personId);
+            ViewBag.personId = new SelectList(db.People, "Id", "LastName", proposal.personId);
             return View(proposal);
         }
 
@@ -307,7 +307,7 @@ namespace Aims.Areas.ModProposal.Controllers
              if (authorised)
              {
                  ViewBag.proposalStatusId = new SelectList(db.ProposalStatus.OrderBy(p => p.proposalStatusName), "proposalStatusId", "proposalStatusName", proposal.proposalStatusId);
-                 ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName", proposal.personId);
+                 ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", proposal.personId);
                  ViewBag.fincancialYearId = new SelectList(db.FinancialYears.OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName", proposal.fincancialYearId);
               
                  return View(proposal);
@@ -333,7 +333,7 @@ namespace Aims.Areas.ModProposal.Controllers
                 {
                     TempData["FailMessage"] = "Failed!! Proposal with title [" + exist + "] exists";
                     ViewBag.proposalStatusId = new SelectList(db.ProposalStatus.OrderBy(p => p.proposalStatusName), "proposalStatusId", "proposalStatusName",proposal.proposalStatusId);
-                    ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName",proposal.personId);
+                    ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName",proposal.personId);
                     return View("Create");
                 }
                 else
@@ -347,7 +347,7 @@ namespace Aims.Areas.ModProposal.Controllers
                 
             }
             ViewBag.proposalStatusId = new SelectList(db.ProposalStatus, "proposalStatusId", "proposalStatusName", proposal.proposalStatusId);
-            ViewBag.personId = new SelectList(db.People, "personId", "LastName", proposal.personId);
+            ViewBag.personId = new SelectList(db.People, "Id", "LastName", proposal.personId);
             return View(proposal);
         }
 

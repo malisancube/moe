@@ -436,7 +436,7 @@ namespace Aims.Areas.ModReport.Models
             {
                 Person p = new Person();
                 p = um.createPersonFromLogin(item.userIdentity);
-                if (p.personId.Equals(personId))
+                if (p.Id.Equals(personId))
                 {
                     IndividualActivityLog.Add(item);
                 }

@@ -79,9 +79,9 @@
             @Html.DisplayFor(modelItem => item.FullName)
         </td>
         <td>
-            @Html.ActionLink("Edit", "Edit", new { id = item.personId }, new { style="color:blue"}) |
-            @Html.ActionLink("Details", "Details", new { id=item.personId },new { style="color:blue"}) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.personId },new { style="color:blue"})
+            @Html.ActionLink("Edit", "Edit", new { id = item.Id }, new { style="color:blue"}) |
+            @Html.ActionLink("Details", "Details", new { id=item.Id },new { style="color:blue"}) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.Id },new { style="color:blue"})
         </td>
     </tr>
 }

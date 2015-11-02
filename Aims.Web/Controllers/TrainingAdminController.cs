@@ -57,7 +57,7 @@ namespace Aims.Controllers
             bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
             if (authorised == true)
             {
-                ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
+                ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName");
                 return View();
             }
             else
@@ -160,7 +160,7 @@ namespace Aims.Controllers
                     if (!String.IsNullOrEmpty(name))
                     {
                         TempData["FailMessage"] = "Failed!! This person [" + name + "] is already a Training Admin";
-                        ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
+                        ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName");
                         return View("Create");
                     }
                     else
@@ -181,7 +181,7 @@ namespace Aims.Controllers
                 
             }
 
-            ViewBag.personId = new SelectList(db.People, "personId", "LastName", trainingadmin.personId);
+            ViewBag.personId = new SelectList(db.People, "Id", "LastName", trainingadmin.personId);
             return View(trainingadmin);
         }
 
@@ -197,7 +197,7 @@ namespace Aims.Controllers
                 return HttpNotFound();
             } if (authorised == true)
             {
-                ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName", trainingadmin.personId);
+                ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "LastName", trainingadmin.personId);
                 return View(trainingadmin);
             }
             else
@@ -226,31 +226,31 @@ namespace Aims.Controllers
                 if (userSuperAdmin == true)
                 {
                     TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Super Administrator Admin. Kindly revoke the administrative priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName", trainingadmin.personId);
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "LastName", trainingadmin.personId);
                     return View("Edit");
                 }
                 else if (countrAdmin == true)
                 {
                     TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Country Manager. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName", trainingadmin.personId);
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "LastName", trainingadmin.personId);
                     return View("Edit");
                 }
                 else if (indicatorManager == true)
                 {
                     TempData["FailMessage"] = "Failed!! This person [" + p + "] is an Indicator Manager. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName", trainingadmin.personId);
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "LastName", trainingadmin.personId);
                     return View("Edit");
                 }
                 else if (hqAdmin == true)
                 {
                     TempData["FailMessage"] = "Failed!! This person [" + p + "] is a HQ Admin. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName", trainingadmin.personId);
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "LastName", trainingadmin.personId);
                     return View("Edit");
                 }
                 else if (managingUnitAdmin == true)
                 {
                     TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Course Admin. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName", trainingadmin.personId);
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "LastName", trainingadmin.personId);
                     return View("Edit");
                 }
 
@@ -260,7 +260,7 @@ namespace Aims.Controllers
                     if (!String.IsNullOrEmpty(name))
                     {
                         TempData["FailMessage"] = "Failed!! This person [" + name + "] is already a Training Admin";
-                        ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "LastName", trainingadmin.personId);
+                        ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "LastName", trainingadmin.personId);
                         return View("Edit");
                     }
                     else
@@ -278,7 +278,7 @@ namespace Aims.Controllers
                     
                 }
             }
-            ViewBag.personId = new SelectList(db.People, "personId", "LastName", trainingadmin.personId);
+            ViewBag.personId = new SelectList(db.People, "Id", "LastName", trainingadmin.personId);
             return View(trainingadmin);
         }
 
@@ -294,7 +294,7 @@ namespace Aims.Controllers
                 return HttpNotFound();
             } if (authorised == true)
             {
-                ViewBag.personId = new SelectList(db.People, "personId", "LastName", trainingadmin.personId);
+                ViewBag.personId = new SelectList(db.People, "Id", "LastName", trainingadmin.personId);
                 return View(trainingadmin);
             }
             else

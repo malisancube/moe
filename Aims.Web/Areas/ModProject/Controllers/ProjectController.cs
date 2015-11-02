@@ -74,8 +74,8 @@ namespace Aims.Areas.ModProject.Controllers
             person = _projectSecurity.GetPersonfromLoginName(HttpContext.User.Identity.Name.ToString());
 
           
-            ha = db.HQAdmins.Where(h => h.personId.Equals(person.personId)).FirstOrDefault();
-            sa = db.SuperAdmins.Where(s => s.personId.Equals(person.personId)).FirstOrDefault();
+            ha = db.HQAdmins.Where(h => h.personId.Equals(person.Id)).FirstOrDefault();
+            sa = db.SuperAdmins.Where(s => s.personId.Equals(person.Id)).FirstOrDefault();
             if (sa!= null||ha!=null)
             {
                 return RedirectToAction("allProjects");
@@ -266,7 +266,7 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else if (projectAdmin != null)
                 {
-                  //  List<Project> projects = (from pr in db.Projects where pr.personId == personId select pr).ToList();
+                  //  List<Project> projects = (from pr in db.Projects where pr.Id == Id select pr).ToList();
                     foreach (var item in projectAdmin)
                     {
                         var logs = db.ActivityLogs.Where(a => a.ObjectName == controllerName && a.recordId == item.Id).OrderByDescending(a=>a.activityTime).ToList();
@@ -911,7 +911,7 @@ namespace Aims.Areas.ModProject.Controllers
             {
                 ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p=>p.projectStatusName), "projectStatusId", "projectStatusName");
                 ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p=>p.recepientTypeName), "projectRecepientTypeId", "recepientTypeName");
-                ViewBag.personId = new SelectList(db.People.OrderBy(p=>p.emailAddress), "personId", "FullName");
+                ViewBag.personId = new SelectList(db.People.OrderBy(p=>p.emailAddress), "Id", "FullName");
                 return View();
             }
             else
@@ -936,7 +936,7 @@ namespace Aims.Areas.ModProject.Controllers
                     TempData["FailMessage"] = "Failed!! Project with title [" + exists + "] exists.";
                     ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p => p.projectStatusName), "projectStatusId", "projectStatusName");
                     ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p => p.recepientTypeName), "projectRecepientTypeId", "recepientTypeName");
-                    ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName");
+                    ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName");
                     return View("Create");
                 }
                 else
@@ -955,7 +955,7 @@ namespace Aims.Areas.ModProject.Controllers
 
             ViewBag.projectStatusId = new SelectList(db.ProjectStatus, "projectStatusId", "projectStatusName", project.projectStatusId);
             ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes, "projectRecepientTypeId", "recepientTypeName", project.projectRecepientTypeId);
-            ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName", project.personId);
+            ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", project.personId);
             return View(project);
         }
 
@@ -974,7 +974,7 @@ namespace Aims.Areas.ModProject.Controllers
             {
                 ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p=>p.projectStatusName), "projectStatusId", "projectStatusName", project.projectStatusId);
                 ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p=>p.recepientTypeName), "projectRecepientTypeId", "recepientTypeName", project.projectRecepientTypeId);
-                ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName", project.personId);
+                ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", project.personId);
                 return View(project);
             }
             else
@@ -1000,7 +1000,7 @@ namespace Aims.Areas.ModProject.Controllers
                     TempData["FailMessage"] = "Failed!! Project with title [" + exists + "] exists.";
                     ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p => p.projectStatusName), "projectStatusId", "projectStatusName", project.projectStatusId);
                     ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p => p.recepientTypeName), "projectRecepientTypeId", "recepientTypeName", project.projectRecepientTypeId);
-                    ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName", project.personId);
+                    ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", project.personId);
                     return View("Edit");
                 }
                 else
@@ -1016,7 +1016,7 @@ namespace Aims.Areas.ModProject.Controllers
             }
             ViewBag.projectStatusId = new SelectList(db.ProjectStatus, "projectStatusId", "projectStatusName", project.projectStatusId);
             ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes, "projectRecepientTypeId", "recepientTypeName", project.projectRecepientTypeId);
-            ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName", project.personId);
+            ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", project.personId);
             return View(project);
         }
 

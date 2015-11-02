@@ -51,13 +51,13 @@ namespace Aims.Controllers
             if (authorised == true)
             {
                // ViewBag.adminId = usermanager.getPersonIdFromUserName(loginName);
-                ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName");
+                ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName");
                 return View();
             }
             else
             {
                 TempData["UnAuthorised"] = "You are not Authorised to access this module";
-              //  ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName");
+              //  ViewBag.Id = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName");
                 return View();
             }
         
@@ -77,7 +77,7 @@ namespace Aims.Controllers
                 if (!String.IsNullOrEmpty(exist))
                 {
                     TempData["Failed"] = "This person[" + exist + "] already in Simulation";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName");
+                    ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName");
                     return View("Create");
                 }
                 else
@@ -153,7 +153,7 @@ namespace Aims.Controllers
             if (authorised == true)
             {
                 Simulator simulator = db.Simulators.Find(id);
-                ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName", simulator.personId);
+                ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", simulator.personId);
                 return View(simulator);
             }
             else
@@ -191,7 +191,7 @@ namespace Aims.Controllers
             if (authorised == true)
             {
                 Simulator simulator = db.Simulators.Find(id);
-                ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "personId", "FullName", simulator.personId);
+                ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", simulator.personId);
                 return View(simulator);
             }
             else

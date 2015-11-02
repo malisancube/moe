@@ -1,17 +1,17 @@
-﻿using Aims.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using Aims.Areas.ModProject.Models;
-using Aims.Areas.ModTraining.Models;
-using Aims.Areas.ModProposal.Models;
-using System.Data.Entity.Validation;
-using System.Diagnostics;
-//using System.Net.
-
-namespace Aims.ViewModel
+﻿namespace Aims.ViewModel
 {
+
+    using Aims.Models;
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Web;
+    using Aims.Areas.ModProject.Models;
+    using Aims.Areas.ModTraining.Models;
+    using Aims.Areas.ModProposal.Models;
+    using System.Data.Entity.Validation;
+    using System.Diagnostics;
+
     public class UserManager
     {
         AimsDataContext db = new AimsDataContext();
@@ -58,7 +58,7 @@ namespace Aims.ViewModel
                     fullName = firstName + " " + lastName;
                     emailAddress = username + "@amref.org";
                 }
-                person.personId=Guid.NewGuid();
+                person.Id=Guid.NewGuid();
                 person.LastName=lastName;
                 person.FirstMidName=firstName;
                 person.FullName=fullName;
@@ -72,7 +72,7 @@ namespace Aims.ViewModel
                 fullName = firstName + " " + lastName;
                 emailAddress = firstName + "." + lastName + "@amref.org";
 
-                person.personId = Guid.NewGuid();
+                person.Id = Guid.NewGuid();
                 person.LastName = lastName;
                 person.FirstMidName = firstName;
                 person.FullName = fullName;
@@ -88,7 +88,7 @@ namespace Aims.ViewModel
                 fullName = firstName + " " + lastName;
                 emailAddress = username + "@amref.org";
 
-                person.personId = Guid.NewGuid();
+                person.Id = Guid.NewGuid();
                 person.LastName = lastName;
                 person.FirstMidName = firstName;
                 person.FullName = fullName;
@@ -127,7 +127,7 @@ namespace Aims.ViewModel
            {
                db.People.Add(person);
                db.SaveChanges();
-               // addUserToGroup(person.personId);
+               // addUserToGroup(person.Id);
                // 
            }
 
@@ -181,7 +181,7 @@ namespace Aims.ViewModel
         if (userCreated.Equals(false))
         {
             createUser(person);
-            addUserToGroup(person.personId);
+            addUserToGroup(person.Id);
             //  requestUserRights(person.emailAddress);
             // checkUserGuest(LoginName);
 
@@ -379,9 +379,9 @@ namespace Aims.ViewModel
         bool authorised = new bool();
 
             
-            SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == person.personId).FirstOrDefault();
-            HQAdmin hqAdmin = db.HQAdmins.Where(hq => hq.personId == person.personId).FirstOrDefault();
-            CountryAdmin countryAdmin = db.CountryAdmins.Where(c => c.personId == person.personId).FirstOrDefault();
+            SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == person.Id).FirstOrDefault();
+            HQAdmin hqAdmin = db.HQAdmins.Where(hq => hq.personId == person.Id).FirstOrDefault();
+            CountryAdmin countryAdmin = db.CountryAdmins.Where(c => c.personId == person.Id).FirstOrDefault();
             Project pro = db.Projects.Where(p => p.personId == personId).FirstOrDefault();
             bool projectUser = this.projectUserExists(person.emailAddress, id);
             
@@ -482,7 +482,7 @@ namespace Aims.ViewModel
         //person=this.createPersonFromLogin(LoginName);
         person = this.getLoginPerson(LoginName);
        
-        SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == person.personId).FirstOrDefault();
+        SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == person.Id).FirstOrDefault();
         if (superAdmin != null)
         {
             return true;
@@ -498,9 +498,9 @@ namespace Aims.ViewModel
     {
         //person=this.createPersonFromLogin(LoginName);
         person = this.getLoginPerson(LoginName);
-        personId = db.People.Where(pp => pp.emailAddress.Equals(person.emailAddress)).Select(p => p.personId).FirstOrDefault();
-        SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == person.personId).FirstOrDefault();
-        HQAdmin hqAdmin = db.HQAdmins.Where(hq => hq.personId == person.personId).FirstOrDefault();
+        personId = db.People.Where(pp => pp.emailAddress.Equals(person.emailAddress)).Select(p => p.Id).FirstOrDefault();
+        SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == person.Id).FirstOrDefault();
+        HQAdmin hqAdmin = db.HQAdmins.Where(hq => hq.personId == person.Id).FirstOrDefault();
         if (hqAdmin !=null || superAdmin != null)
         {
             return true;
@@ -516,9 +516,9 @@ namespace Aims.ViewModel
     {
         //person=this.createPersonFromLogin(LoginName);
         person = this.getLoginPerson(LoginName);
-        personId = db.People.Where(pp => pp.emailAddress.Equals(person.emailAddress)).Select(p => p.personId).FirstOrDefault();
-        IndicatorManager indicatorManager = db.IndicatorManagers.Where(i => i.personId == person.personId).FirstOrDefault();
-        SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == person.personId).FirstOrDefault();
+        personId = db.People.Where(pp => pp.emailAddress.Equals(person.emailAddress)).Select(p => p.Id).FirstOrDefault();
+        IndicatorManager indicatorManager = db.IndicatorManagers.Where(i => i.personId == person.Id).FirstOrDefault();
+        SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == person.Id).FirstOrDefault();
         if (superAdmin != null || indicatorManager!=null)
         {
             return true;
@@ -533,11 +533,11 @@ namespace Aims.ViewModel
     {
         bool authorized=new bool();
         Person persn = this.getLoginPerson(LoginName);
-        SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == persn.personId).FirstOrDefault();
-        CountryAdmin countryAdmin = db.CountryAdmins.Where(c => c.personId == persn.personId).FirstOrDefault();
-        HQAdmin hqAdmin = db.HQAdmins.Where(hq => hq.personId == persn.personId).FirstOrDefault();
-        ProposalManager prom = db.ProposalManagers.Where(p => p.personId == persn.personId).FirstOrDefault();
-        List<Proposal> proadmin=db.Proposals.Where(p=>p.personId==persn.personId && p.proposalId==proposalId).ToList();
+        SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == persn.Id).FirstOrDefault();
+        CountryAdmin countryAdmin = db.CountryAdmins.Where(c => c.personId == persn.Id).FirstOrDefault();
+        HQAdmin hqAdmin = db.HQAdmins.Where(hq => hq.personId == persn.Id).FirstOrDefault();
+        ProposalManager prom = db.ProposalManagers.Where(p => p.personId == persn.Id).FirstOrDefault();
+        List<Proposal> proadmin=db.Proposals.Where(p=>p.personId==persn.Id && p.proposalId==proposalId).ToList();
         if (superAdmin != null || hqAdmin != null||prom!=null)
         {
             authorized = true;
@@ -584,10 +584,10 @@ namespace Aims.ViewModel
         Person persn = this.getLoginPerson(LoginName);
 
         bool authorized=new bool();
-        SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == persn.personId).FirstOrDefault();
-        CountryAdmin countryAdmin = db.CountryAdmins.Where(c => c.personId == persn.personId).FirstOrDefault();
-        HQAdmin hqAdmin = db.HQAdmins.Where(hq => hq.personId == persn.personId).FirstOrDefault();
-        List<Project> pro = db.Projects.Where(p => p.personId == persn.personId && p.Id==id).ToList();
+        SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == persn.Id).FirstOrDefault();
+        CountryAdmin countryAdmin = db.CountryAdmins.Where(c => c.personId == persn.Id).FirstOrDefault();
+        HQAdmin hqAdmin = db.HQAdmins.Where(hq => hq.personId == persn.Id).FirstOrDefault();
+        List<Project> pro = db.Projects.Where(p => p.personId == persn.Id && p.Id==id).ToList();
         List<Project> pug = pug = db.ProjectUserGroups.Where(p => p.emailAddress == persn.emailAddress && p.approved == true && p.projectId == id).Select(p=>p.Projects).ToList();
       
 
@@ -659,10 +659,10 @@ namespace Aims.ViewModel
     {
         bool authorized = new bool();
         Person persn = this.getLoginPerson(LoginName);
-        SuperAdmin superAdmin = db.SuperAdmins.Where(s=>s.personId==persn.personId).FirstOrDefault();
-        HQAdmin hqAdmin = db.HQAdmins.Where(h => h.personId == persn.personId).FirstOrDefault();
-        CountryAdmin countryAd = db.CountryAdmins.Where(c => c.personId == persn.personId).FirstOrDefault();
-        Project project = db.Projects.Where(p => p.personId == persn.personId).FirstOrDefault();
+        SuperAdmin superAdmin = db.SuperAdmins.Where(s=>s.personId==persn.Id).FirstOrDefault();
+        HQAdmin hqAdmin = db.HQAdmins.Where(h => h.personId == persn.Id).FirstOrDefault();
+        CountryAdmin countryAd = db.CountryAdmins.Where(c => c.personId == persn.Id).FirstOrDefault();
+        Project project = db.Projects.Where(p => p.personId == persn.Id).FirstOrDefault();
         Guid id = Guid.Parse("CD90CB38-B064-4233-8FA1-CE4B5924EAFE");
         ProjectUserGroup pug = db.ProjectUserGroups.Where(pu => pu.emailAddress == persn.emailAddress && pu.groupRoleId == id && pu.approved == true).FirstOrDefault();
         if (superAdmin != null || hqAdmin != null || countryAd != null || project != null || pug != null)
@@ -854,9 +854,9 @@ namespace Aims.ViewModel
         //person=this.createPersonFromLogin(LoginName);
         bool auth;
         Person persn = this.getLoginPerson(LoginName);
-        personId = db.People.Where(pp => pp.emailAddress.Equals(persn.emailAddress)).Select(p => p.personId).FirstOrDefault();
-        SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == persn.personId).FirstOrDefault();
-        TrainingAdmin ta = db.TrainingAdmins.Where(t => t.personId == persn.personId).FirstOrDefault();
+        personId = db.People.Where(pp => pp.emailAddress.Equals(persn.emailAddress)).Select(p => p.Id).FirstOrDefault();
+        SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == persn.Id).FirstOrDefault();
+        TrainingAdmin ta = db.TrainingAdmins.Where(t => t.personId == persn.Id).FirstOrDefault();
         if (superAdmin != null || ta != null)
         {
             auth = true;
@@ -872,9 +872,9 @@ namespace Aims.ViewModel
         bool authorised=new bool();
         Person persn = this.getLoginPerson(LoginName);
         personId = this.getPersonIdFromUserName(LoginName);
-        SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == persn.personId).FirstOrDefault();
-        TrainingAdmin ta = db.TrainingAdmins.Where(t => t.personId == persn.personId).FirstOrDefault();
-        ManagementUnitAdmin mua = db.ManagementUnitAdmins.Where(m => m.personId == persn.personId).FirstOrDefault();
+        SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.personId == persn.Id).FirstOrDefault();
+        TrainingAdmin ta = db.TrainingAdmins.Where(t => t.personId == persn.Id).FirstOrDefault();
+        ManagementUnitAdmin mua = db.ManagementUnitAdmins.Where(m => m.personId == persn.Id).FirstOrDefault();
         if (superAdmin != null || ta != null)
         {
             return true;
@@ -911,11 +911,11 @@ namespace Aims.ViewModel
         {
             //person=this.createPersonFromLogin(LoginName);
             person = this.getLoginPerson(LoginName);
-            personId = db.People.Where(pp => pp.emailAddress.Equals(person.emailAddress)).Select(p => p.personId).FirstOrDefault();
-            bool super = this.checkSuperAdmin(person.personId);
-            bool hq = this.checkHQAdmin(person.personId);
-            bool country = this.checkCountryAdmin(person.personId);
-            bool propAdmin = this.checkProposalManager(person.personId);
+            personId = db.People.Where(pp => pp.emailAddress.Equals(person.emailAddress)).Select(p => p.Id).FirstOrDefault();
+            bool super = this.checkSuperAdmin(person.Id);
+            bool hq = this.checkHQAdmin(person.Id);
+            bool country = this.checkCountryAdmin(person.Id);
+            bool propAdmin = this.checkProposalManager(person.Id);
             if (super == true || hq == true || country == true || propAdmin == true)
             {
                 return true;
@@ -929,10 +929,10 @@ namespace Aims.ViewModel
         public bool authorizeCreateProp(String LoginName)
         {
             person = this.getLoginPerson(LoginName);
-            SuperAdmin super = db.SuperAdmins.Where(s => s.personId == person.personId).FirstOrDefault();
-            HQAdmin hq = db.HQAdmins.Where(h => h.personId == person.personId).FirstOrDefault();
-            ProposalManager pm = db.ProposalManagers.Where(p => p.personId == person.personId).FirstOrDefault();
-            CountryAdmin ca = db.CountryAdmins.Where(c => c.personId == person.personId).FirstOrDefault();
+            SuperAdmin super = db.SuperAdmins.Where(s => s.personId == person.Id).FirstOrDefault();
+            HQAdmin hq = db.HQAdmins.Where(h => h.personId == person.Id).FirstOrDefault();
+            ProposalManager pm = db.ProposalManagers.Where(p => p.personId == person.Id).FirstOrDefault();
+            CountryAdmin ca = db.CountryAdmins.Where(c => c.personId == person.Id).FirstOrDefault();
             if (super!=null ||hq!=null ||pm != null||ca!=null)
             {
                 return true;

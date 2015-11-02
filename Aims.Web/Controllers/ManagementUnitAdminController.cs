@@ -57,7 +57,7 @@ namespace Aims.Controllers
             bool authorised = usermanager.authorizeTrainingAdmin(HttpContext.User.Identity.Name.ToString());
             if (authorised == true)
             {
-                ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
+                ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName");
                 ViewBag.managingUnitId = new SelectList(db.ManagingUnits.OrderBy(m=>m.managingUnitName), "managingUnitId", "managingUnitName");
                 return View();
             }
@@ -160,7 +160,7 @@ namespace Aims.Controllers
                     if (!String.IsNullOrEmpty(name))
                     {
                         TempData["FailMessage"] = "Failed!! This person [" + name + "] is already a Course Admin to this Department" + managementunitadmin.ManagingUnits.managingUnitName;
-                        ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName");
+                        ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName");
                         ViewBag.managingUnitId = new SelectList(db.ManagingUnits.OrderBy(m => m.managingUnitName), "managingUnitId", "managingUnitName");
                         return View("Create");
                     }
@@ -180,7 +180,7 @@ namespace Aims.Controllers
                 
             }
 
-            ViewBag.personId = new SelectList(db.People, "personId", "LastName", managementunitadmin.personId);
+            ViewBag.personId = new SelectList(db.People, "Id", "LastName", managementunitadmin.personId);
             return View(managementunitadmin);
         }
 
@@ -198,7 +198,7 @@ namespace Aims.Controllers
             }
             if (authorised == true)
             {
-                ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName",managementunitadmin.personId);
+                ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName",managementunitadmin.personId);
                 ViewBag.managingUnitId = new SelectList(db.ManagingUnits.OrderBy(m => m.managingUnitName), "managingUnitId", "managingUnitName",managementunitadmin.managingUnitId);
                 return View(managementunitadmin);
             }
@@ -228,35 +228,35 @@ namespace Aims.Controllers
                 if (userSuperAdmin == true)
                 {
                     TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Super Administrator Admin. Kindly revoke the administrative priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", managementunitadmin.personId);
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName", managementunitadmin.personId);
                     ViewBag.managingUnitId = new SelectList(db.ManagingUnits.OrderBy(m => m.managingUnitName), "managingUnitId", "managingUnitName", managementunitadmin.managingUnitId);
                     return View("Edit");
                 }
                 else if (countrAdmin == true)
                 {
                     TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Country Manager. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", managementunitadmin.personId);
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName", managementunitadmin.personId);
                     ViewBag.managingUnitId = new SelectList(db.ManagingUnits.OrderBy(m => m.managingUnitName), "managingUnitId", "managingUnitName", managementunitadmin.managingUnitId);
                     return View("Edit");
                 }
                 else if (indicatorManager == true)
                 {
                     TempData["FailMessage"] = "Failed!! This person [" + p + "] is an Indicator Manager. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", managementunitadmin.personId);
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName", managementunitadmin.personId);
                     ViewBag.managingUnitId = new SelectList(db.ManagingUnits.OrderBy(m => m.managingUnitName), "managingUnitId", "managingUnitName", managementunitadmin.managingUnitId);
                     return View("Edit");
                 }
                 else if (hqAdmin == true)
                 {
                     TempData["FailMessage"] = "Failed!! This person [" + p + "] is a HQ Admin. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", managementunitadmin.personId);
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName", managementunitadmin.personId);
                     ViewBag.managingUnitId = new SelectList(db.ManagingUnits.OrderBy(m => m.managingUnitName), "managingUnitId", "managingUnitName", managementunitadmin.managingUnitId);
                     return View("Edit");
                 }
                 else if (trainingAdmin == true)
                 {
                     TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Training Admin. Please revoke the priviledges first";
-                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", managementunitadmin.personId);
+                    ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName", managementunitadmin.personId);
                     ViewBag.managingUnitId = new SelectList(db.ManagingUnits.OrderBy(m => m.managingUnitName), "managingUnitId", "managingUnitName", managementunitadmin.managingUnitId);
                     return View("Edit");
                 }
@@ -267,7 +267,7 @@ namespace Aims.Controllers
                     if (!String.IsNullOrEmpty(name))
                     {
                         TempData["FailMessage"] = "Failed!! This person [" + name + "] is already a Course Admin to this department"+managementunitadmin.ManagingUnits.managingUnitName;
-                        ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", managementunitadmin.personId);
+                        ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName", managementunitadmin.personId);
                         ViewBag.managingUnitId = new SelectList(db.ManagingUnits.OrderBy(m => m.managingUnitName), "managingUnitId", "managingUnitName", managementunitadmin.managingUnitId);
                         return View("Edit");
                     }
@@ -285,7 +285,7 @@ namespace Aims.Controllers
                 }
                 
             }
-            ViewBag.personId = new SelectList(db.People, "personId", "LastName", managementunitadmin.personId);
+            ViewBag.personId = new SelectList(db.People, "Id", "LastName", managementunitadmin.personId);
             return View(managementunitadmin);
         }
 
@@ -303,7 +303,7 @@ namespace Aims.Controllers
             }
             if (authorised == true)
             {
-                ViewBag.personId = new SelectList(db.People, "personId", "LastName", managementunitadmin.personId);
+                ViewBag.personId = new SelectList(db.People, "Id", "LastName", managementunitadmin.personId);
                 return View(managementunitadmin);
             }
             else

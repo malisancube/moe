@@ -45,7 +45,7 @@ namespace Aims.Areas.ModFundraising.Models
         public Guid personId { get; set; }
         public Guid setPersonId()
         {
-            personId = db.People.Where(p => p.FullName == PersonName).First().personId;
+            personId = db.People.Where(p => p.FullName == PersonName).First().Id;
             return personId;
         }
         public virtual FriendOfAmref FriendsOfAmref { get; set; }
