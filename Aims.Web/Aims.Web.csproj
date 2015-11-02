@@ -2132,6 +2132,9 @@
     <Content Include="Areas\ModTraining\Views\UnitSubject\Edit.cshtml" />
     <Content Include="Areas\ModTraining\Views\UnitSubject\Index.cshtml" />
     <Content Include="Areas\ModTraining\Views\Web.config" />
+    <Content Include="Areas\ModProject\Views\Project\Profile.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\Results.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\Target.cshtml" />
     <None Include="Scripts\jquery-2.1.4.intellisense.js" />
     <Content Include="lib\TwitterBootstrapMVC5.dll" />
     <Content Include="Rotativa\wkhtmltopdf.exe" />
