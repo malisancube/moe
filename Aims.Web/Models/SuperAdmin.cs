@@ -4,7 +4,7 @@
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
 
-    public class SuperAdmin
+    public class SuperAdmin : IEntity
     {
         [Key]
         [Column("superAdminId")]

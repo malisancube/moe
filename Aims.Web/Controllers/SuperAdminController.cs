@@ -10,11 +10,22 @@ using Aims.ViewModel;
 using System.Reflection;
 namespace Aims.Controllers
 {
+    using System.Threading.Tasks;
+    using Core;
+
     public class SuperAdminController : Controller
     {
+        private readonly IEntityRepository<SuperAdmin> _superadminRepository;
         private AimsDataContext db = new AimsDataContext();
         private UserManager usermanager = new UserManager();
         private ActivityLog al = new ActivityLog();
+
+
+        public SuperAdminController(IEntityRepository<SuperAdmin> superadminRepository )
+        {
+            _superadminRepository = superadminRepository;
+        }
+
 
         //
         // GET: /SuperAdmin/
@@ -40,7 +51,7 @@ namespace Aims.Controllers
 
         public ActionResult Details(Guid id)
         {
-            SuperAdmin superadmin = db.SuperAdmins.Find(id);
+            var superadmin = _superadminRepository.GetById(id);
             if (superadmin == null)
             {
                 return HttpNotFound();
@@ -189,16 +200,16 @@ namespace Aims.Controllers
 
         public ActionResult Edit(Guid id)
         {
-            SuperAdmin superadmin = db.SuperAdmins.Find(id);
-            if (superadmin == null)
+            var superAdmin = _superadminRepository.GetById(id);
+            if (superAdmin == null)
             {
                 return HttpNotFound();
             }
             bool authorised = usermanager.authorizeSuperAdmin(HttpContext.User.Identity.Name.ToString());
             if (authorised == true)
             {
-                ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", superadmin.personId);
-                return View(superadmin);
+                ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "personId", "FullName", superAdmin.personId);
+                return View(superAdmin);
             }
             else
             {
@@ -287,8 +298,8 @@ namespace Aims.Controllers
 
         public ActionResult Delete(Guid id)
         {
-            SuperAdmin superadmin = db.SuperAdmins.Find(id);
-            if (superadmin == null)
+            var superAdmin = _superadminRepository.GetById(id);
+            if (superAdmin == null)
             {
                 return HttpNotFound();
             }
@@ -296,7 +307,7 @@ namespace Aims.Controllers
             if (authorised == true)
             {
                
-                return View(superadmin);
+                return View(superAdmin);
             }
             else
             {
@@ -309,12 +320,12 @@ namespace Aims.Controllers
         // POST: /SuperAdmin/Delete/5
 
         [HttpPost, ActionName("Delete")]
-        public ActionResult DeleteConfirmed(Guid id)
+        public async Task<ActionResult> DeleteConfirmed(Guid id)
         {
-            SuperAdmin superadmin = db.SuperAdmins.Find(id);
-            db.SuperAdmins.Remove(superadmin);
-            db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.Id);
+            var superAdmin = _superadminRepository.GetById(id);
+            _superadminRepository.Delete(superAdmin);
+            await _superadminRepository.SaveAsync();
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superAdmin.Id);
             return RedirectToAction("Index");
         }
 
