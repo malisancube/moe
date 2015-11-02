@@ -8,7 +8,10 @@ using Aims.Models;
 using Aims.Areas.ModReport.ViewModels;
 namespace Aims.Areas.ModProject.ViewModels
 {
-    public class ProjectList : ProjectSecurity
+    using Core;
+    using Web;
+
+    public class ProjectList : ProjectSecurity , IProjectList
     {
        public  List<ProjectStrategicDirection> projectStrategicDirections;
        public  List<ProjectImplementingOffice> projectImplementingOffices;
@@ -36,6 +39,11 @@ namespace Aims.Areas.ModProject.ViewModels
 
             return projectImplementingOffices;
         }
-    
+
+        public ProjectList(IEntityRepository<Project> projectRepository) : base(projectRepository)
+        {
+        }
     }
+
+
 }

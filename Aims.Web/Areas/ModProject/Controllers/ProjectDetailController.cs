@@ -13,14 +13,22 @@ using Aims.Areas.ModReport.ViewModels.Projects;
 
 namespace Aims.Areas.ModProject.Controllers
 {
+    using Web;
+
     public class ProjectDetailController : Controller
     {
         UserManager usermanager = new UserManager();
-        ProjectSecurity projectSecurity = new ProjectSecurity();
+        readonly IProjectSecurity _projectSecurity;
         //
         // GET: /ModProject/ProjectDetail/
 
         private AimsDataContext db = new AimsDataContext();
+
+        public ProjectDetailController(IProjectSecurity projectSecurity)
+        {
+            this._projectSecurity = projectSecurity;
+        }
+
         public ActionResult Index(Guid projectId)
         {
             ProjectDetail pd = new ProjectDetail();
@@ -51,7 +59,7 @@ namespace Aims.Areas.ModProject.Controllers
 
             ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName");
            // bool authoriseEdit = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), "Edit", Id);
-            bool authoriseEdit= ViewBag.authoriseEdit = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),projectId);
+            bool authoriseEdit= ViewBag.authoriseEdit = _projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),projectId);
             return View(pd);
         }
 
@@ -84,7 +92,7 @@ namespace Aims.Areas.ModProject.Controllers
 
             ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName");
             // bool authoriseEdit = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), "Edit", Id);
-            bool authoriseEdit = ViewBag.authoriseEdit = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(), projectId);
+            bool authoriseEdit = ViewBag.authoriseEdit = _projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(), projectId);
             return new ViewAsPdf(pd);
         }
 
@@ -191,7 +199,7 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult ProjectNarrative(Guid projectId)
         {
             //   bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
-            bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(), projectId);
+            bool authorised = _projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(), projectId);
             if (authorised == true)
             {
                 ProjectDetail pd = new ProjectDetail();
@@ -236,7 +244,7 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult Edit(Guid projectId)
         {
              //   bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
-            bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(), projectId);
+            bool authorised = _projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(), projectId);
             if (authorised == true)
             {
                 ProjectDetail pd = new ProjectDetail();

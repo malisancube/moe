@@ -1,5 +1,6 @@
 ﻿using Aims.Areas.ModAmrefOffice.Models;
 using Aims.Areas.ModProject.Models;
+using Aims.Core;
 using Aims.Models;
 using System;
 using System.Collections.Generic;
@@ -8,11 +9,21 @@ using System.Web;
 
 namespace Aims.ViewModel
 {
-    public class ProjectSecurity
+    using Web;
+
+    public class ProjectSecurity : IProjectSecurity
     {
         private AimsDataContext db = new AimsDataContext();
         private UserManager um = new UserManager();
         public List<Project> projects = new List<Project>();
+        private IEntityRepository<Project> _projectRepository;
+
+        public ProjectSecurity(IEntityRepository<Project> projectRepository)
+        {
+            this._projectRepository = projectRepository;
+        }
+
+
         public Person getPersonfromLoginName(String LoginName)
             {
                 

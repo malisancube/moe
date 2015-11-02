@@ -16,14 +16,22 @@ using System.Net.Mail;
 
 namespace Aims.Controllers
 {
+    using Web;
+
     public class ProjectUserGroupController : Controller
     {
         private AimsDataContext db = new AimsDataContext();
         private UserManager usermanager = new UserManager();
         private ActivityLog al = new ActivityLog();
-        private ProjectSecurity projectSecurity = new ProjectSecurity();
+        private readonly IProjectSecurity _projectSecurity;
         //
         // GET: /ProjectUserGroup/
+
+
+        public ProjectUserGroupController(IProjectSecurity projectSecurity)
+        {
+            this._projectSecurity = projectSecurity;
+        }
 
         public ActionResult Index()
         {
@@ -34,7 +42,7 @@ namespace Aims.Controllers
             HQAdmin ha = new HQAdmin();
 
             Person person = new Person();
-             person = projectSecurity.getPersonfromLoginName(loginName);
+             person = _projectSecurity.getPersonfromLoginName(loginName);
             countryAdmin = db.CountryAdmins.Where(c => c.personId.Equals(person.personId)).FirstOrDefault();
             sa = db.SuperAdmins.Where(s => s.personId.Equals(person.personId)).FirstOrDefault();
             ha = db.HQAdmins.Where(h => h.personId.Equals(person.personId)).FirstOrDefault();

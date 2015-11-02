@@ -16,12 +16,21 @@ using System.Web.Mvc;
 
 namespace Aims.Areas.ModMonitoring.Controllers
 {
+    using Web;
+
     public class IndicatorMonthlyActualController : Controller
     {
         private AimsDataContext db = new AimsDataContext();
         UserManager usermanager = new UserManager();
-        ProjectSecurity projectSecurity = new ProjectSecurity();
+        readonly IProjectSecurity _projectSecurity;
         ActivityLog al = new ActivityLog();
+
+
+        public IndicatorMonthlyActualController(IProjectSecurity projectSecurity)
+        {
+            this._projectSecurity = projectSecurity;
+        }
+
         //
         // GET: /ModMonitoring/MonthlyActual/
 
@@ -369,7 +378,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
         public ActionResult Update(Guid projectId, Guid fincancialYearId)
         {
          //      bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
-            bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),projectId);
+            bool authorised = _projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),projectId);
             if (authorised == true)
             {
                 IndicatorMonthlyActual ima = new IndicatorMonthlyActual();
@@ -492,13 +501,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
                     al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(),MethodBase.GetCurrentMethod().Name.ToString(),ma.monthlyActualId);
                    
                 }
-
-
-
             }
-
-           
-
 
             TempData["SuccessMessage"] = "Success!! Monthly Actuals Edited Successfully";
             return RedirectToAction("Index", "IndicatorMonthlyActual", new { projectId = projectId, fincancialYearId = financialYearId });

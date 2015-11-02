@@ -17,14 +17,32 @@ using Rotativa;
 
 namespace Aims.Areas.ModProject.Controllers
 {
+    using Core;
+    using Web;
+
     public class ProjectController : Controller
     {
+        private readonly IEntityRepository<Project> _projectRepository;
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         private UserManager usermanager = new UserManager();
         private ActivityLogManager alm = new ActivityLogManager();
-        private ProjectSecurity projectSecurity = new ProjectSecurity();
+        private readonly IProjectSecurity _projectSecurity;
+        private readonly IProjectList _projectList;
         const int pageSize=10;
+
+        public ProjectController(
+            IEntityRepository<Project> projectRepository, 
+            IProjectSecurity projectSecurity,
+            IProjectList projectList
+            )
+        {
+            _projectRepository = projectRepository;
+            _projectSecurity = projectSecurity;
+            _projectList = projectList;
+        }
+
+
         //
         // GET: /ModProject/Project/
 
@@ -53,7 +71,7 @@ namespace Aims.Areas.ModProject.Controllers
             HQAdmin ha = new HQAdmin();
 
            
-            person = projectSecurity.getPersonfromLoginName(HttpContext.User.Identity.Name.ToString());
+            person = _projectSecurity.getPersonfromLoginName(HttpContext.User.Identity.Name.ToString());
 
           
             ha = db.HQAdmins.Where(h => h.personId.Equals(person.personId)).FirstOrDefault();
@@ -64,12 +82,12 @@ namespace Aims.Areas.ModProject.Controllers
             
             }
                 
-            else if (projectSecurity.getCountryAdminProjects(HttpContext.User.Identity.Name.ToString()).Count()>0)
+            else if (_projectSecurity.getCountryAdminProjects(HttpContext.User.Identity.Name.ToString()).Count()>0)
             {
                 return RedirectToAction("CountryProjects", "Project");
             
             }
-            else if (projectSecurity.getProjectUserProjects(HttpContext.User.Identity.Name.ToString()).Count() > 0)
+            else if (_projectSecurity.getProjectUserProjects(HttpContext.User.Identity.Name.ToString()).Count() > 0)
             {
 
                 return RedirectToAction("ProjectsByUserGroup");
@@ -80,7 +98,7 @@ namespace Aims.Areas.ModProject.Controllers
                 return RedirectToAction("allProjects");
 
             }
-            return View(projectSecurity);
+            return View(_projectSecurity);
 
         }
 
@@ -116,7 +134,7 @@ namespace Aims.Areas.ModProject.Controllers
         {
             string LoginName = HttpContext.User.Identity.Name.ToString();
             List<Project> projects = new List<Project>();
-            projects = projectSecurity.getCountryAdminProjects(LoginName);
+            projects = _projectSecurity.getCountryAdminProjects(LoginName);
 
             return View(projects);
         }
@@ -125,23 +143,24 @@ namespace Aims.Areas.ModProject.Controllers
         {
             string LoginName = HttpContext.User.Identity.Name.ToString();
             List<Project> projects = new List<Project>();
-            projects = projectSecurity.getProjectUserProjects(LoginName);
+            projects = _projectSecurity.getProjectUserProjects(LoginName);
 
             return View(projects);
         }
 
         public ActionResult allProjects()
         {
-            ProjectList pl= new ProjectList();
-
+            //ProjectList pl= new ProjectList();
+            var pl = _projectList as ProjectList;
             return View(pl);
 
         }
 
         public ActionResult allProjectsPdf()
         {
-
-            ProjectList pl = new ProjectList();
+            // Todo : A better way need to be made here
+            //ProjectList pl = new ProjectList();
+            var pl = _projectList as ProjectList;
 
             //stream the file on browser
             return new ViewAsPdf(pl);
@@ -157,7 +176,6 @@ namespace Aims.Areas.ModProject.Controllers
 
         public ActionResult allProjectsExcel(String exportTo)
         {
-            ProjectList pl = new ProjectList();
             //object to get the file type to download
             object exportToFile = new StringBuilder(exportTo.ToUpper()).ToString();
 
@@ -180,9 +198,8 @@ namespace Aims.Areas.ModProject.Controllers
                 ViewBag.fileExtension = "doc";
                 ViewBag.contentType = "vnd.word";
             }
-
+            var pl = _projectList as ProjectList;
             return View(pl);
-
         }
 
         public ActionResult ProjectLogs()

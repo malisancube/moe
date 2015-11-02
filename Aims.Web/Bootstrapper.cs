@@ -4,11 +4,13 @@
 
     using System;
     using System.Data.Entity;
+    using Areas.ModProject.ViewModels;
     using Controllers;
     using Models;
     using Queues;
     using SimpleInjector;
     using SimpleInjector.Packaging;
+    using ViewModel;
 
     #endregion
 
@@ -16,6 +18,11 @@
     {
         public void RegisterServices(Container container)
         {
+            // Register more auxilliari intefaces
+            container.Register<IProjectSecurity, ProjectSecurity>(Lifestyle.Scoped);
+            container.Register<IProjectList, ProjectList>(Lifestyle.Scoped);
+            
+
             // Register main data context
             container.Register<DbContext, AimsDataContext>(Lifestyle.Singleton);
 
