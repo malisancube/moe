@@ -20,7 +20,7 @@ namespace Aims.Core
             ServiceProvider.Current = container;
 
             // Generic Entity repository
-            container.Register(typeof (IEntityRepository<>), typeof (EntityRepository<>));
+            container.Register(typeof (IEntityRepository<>), typeof (EntityRepository<>), Lifestyle.Singleton);
 
             // Currently use inmemory file storage. Later change to folder storage
             container.Register<IFileStorage>(() => new FolderFileStorage(@"\files"), Lifestyle.Singleton);

@@ -19,8 +19,8 @@
         public void RegisterServices(Container container)
         {
             // Register more auxilliari intefaces
-            container.Register<IProjectSecurity, ProjectSecurity>(Lifestyle.Scoped);
-            container.Register<IProjectList, ProjectList>(Lifestyle.Scoped);
+            container.Register<IProjectSecurity, ProjectSecurity>(Lifestyle.Singleton);
+            container.Register<IProjectList, ProjectList>(Lifestyle.Singleton);
             
 
             // Register main data context
