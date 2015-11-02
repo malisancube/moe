@@ -1,13 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Models
+﻿namespace Aims.Models
 {
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+
     public class SuperAdmin
     {
-        public Guid superAdminId { get; set; }
+        [Key]
+        [Column("superAdminId")]
+        public Guid Id { get; set; }
 
         public Guid personId { get; set; }
 

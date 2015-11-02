@@ -85,10 +85,10 @@ namespace Aims.Controllers
                 if (countrAdmin == true)
                 {
                     usermanager.deleteFromCountryAdmin(superadmin.personId);
-                    superadmin.superAdminId = Guid.NewGuid();
+                    superadmin.Id = Guid.NewGuid();
                     db.SuperAdmins.Add(superadmin);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.Id);
                     if (usermanager.checkGuest(superadmin.personId) == true)
                     {
                         usermanager.deleteFromGuest(superadmin.personId);
@@ -100,10 +100,10 @@ namespace Aims.Controllers
                 if (hqAdmin == true)
                 {
                     usermanager.deleteFromHQAdmin(superadmin.personId);
-                    superadmin.superAdminId = Guid.NewGuid();
+                    superadmin.Id = Guid.NewGuid();
                     db.SuperAdmins.Add(superadmin);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.Id);
                     if (usermanager.checkGuest(superadmin.personId) == true)
                     {
                         usermanager.deleteFromGuest(superadmin.personId);
@@ -114,10 +114,10 @@ namespace Aims.Controllers
                 else if (indicatorManager == true)
                 {
                     usermanager.deleteFromHQAdmin(superadmin.personId);
-                    superadmin.superAdminId = Guid.NewGuid();
+                    superadmin.Id = Guid.NewGuid();
                     db.SuperAdmins.Add(superadmin);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.Id);
                     if (usermanager.checkGuest(superadmin.personId) == true)
                     {
                         usermanager.deleteFromGuest(superadmin.personId);
@@ -128,10 +128,10 @@ namespace Aims.Controllers
                 else if (trainingAdmin == true)
                 {
                     usermanager.deleteFromTrainingAdmin(superadmin.personId);
-                    superadmin.superAdminId = Guid.NewGuid();
+                    superadmin.Id = Guid.NewGuid();
                     db.SuperAdmins.Add(superadmin);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.Id);
                     if (usermanager.checkGuest(superadmin.personId) == true)
                     {
                         usermanager.deleteFromGuest(superadmin.personId);
@@ -142,10 +142,10 @@ namespace Aims.Controllers
                 else if (managingUnitAdmin == true)
                 {
                     usermanager.deleteFromCourseManagement(superadmin.personId);
-                    superadmin.superAdminId = Guid.NewGuid();
+                    superadmin.Id = Guid.NewGuid();
                     db.SuperAdmins.Add(superadmin);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.Id);
                     if (usermanager.checkGuest(superadmin.personId) == true)
                     {
                         usermanager.deleteFromGuest(superadmin.personId);
@@ -165,10 +165,10 @@ namespace Aims.Controllers
                     }
                     else
                     {
-                        superadmin.superAdminId = Guid.NewGuid();
+                        superadmin.Id = Guid.NewGuid();
                         db.SuperAdmins.Add(superadmin);
                         db.SaveChanges();
-                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
+                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.Id);
                         if (usermanager.checkGuest(superadmin.personId) == true)
                         {
                             usermanager.deleteFromGuest(superadmin.personId);
@@ -256,7 +256,7 @@ namespace Aims.Controllers
 
                 else
                 {
-                    string name = db.SuperAdmins.Where(s => s.personId == superadmin.personId && s.superAdminId!=superadmin.superAdminId).Select(hq => hq.Persons.FullName).FirstOrDefault();
+                    string name = db.SuperAdmins.Where(s => s.personId == superadmin.personId && s.Id!=superadmin.Id).Select(hq => hq.Persons.FullName).FirstOrDefault();
                     if (!String.IsNullOrEmpty(name))
                     {
                         TempData["FailMessage"] = "Failed!! This person [" + name + "] is already a Super Admin";
@@ -267,7 +267,7 @@ namespace Aims.Controllers
                     {
                         db.Entry(superadmin).State = EntityState.Modified;
                         db.SaveChanges();
-                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
+                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.Id);
                         if (usermanager.checkGuest(superadmin.personId) == true)
                         {
                             usermanager.deleteFromGuest(superadmin.personId);
@@ -314,7 +314,7 @@ namespace Aims.Controllers
             SuperAdmin superadmin = db.SuperAdmins.Find(id);
             db.SuperAdmins.Remove(superadmin);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.superAdminId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), superadmin.Id);
             return RedirectToAction("Index");
         }
 
