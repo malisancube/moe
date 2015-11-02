@@ -89,7 +89,7 @@
         <td>@Html.DisplayFor(modelItem => item.endDate)</td>
          <td style="width:16%">
             <div class="col-sm-12">
-                @if(Model.checkProjectEditRight(User.Identity.Name.ToString(),item.Id)==true)
+                @if(Model.CheckProjectEditRight(User.Identity.Name.ToString(),item.Id)==true)
                 {
                     <div class="col-sm-6"><a href="Edit?id=@item.Id">
                      <img src="~/Content/images/edit.png" width="16" height="16" />

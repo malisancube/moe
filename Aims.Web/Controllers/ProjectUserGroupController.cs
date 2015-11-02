@@ -42,7 +42,7 @@ namespace Aims.Controllers
             HQAdmin ha = new HQAdmin();
 
             Person person = new Person();
-             person = _projectSecurity.getPersonfromLoginName(loginName);
+             person = _projectSecurity.GetPersonfromLoginName(loginName);
             countryAdmin = db.CountryAdmins.Where(c => c.personId.Equals(person.personId)).FirstOrDefault();
             sa = db.SuperAdmins.Where(s => s.personId.Equals(person.personId)).FirstOrDefault();
             ha = db.HQAdmins.Where(h => h.personId.Equals(person.personId)).FirstOrDefault();

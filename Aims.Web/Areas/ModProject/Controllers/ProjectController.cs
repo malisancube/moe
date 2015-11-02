@@ -71,7 +71,7 @@ namespace Aims.Areas.ModProject.Controllers
             HQAdmin ha = new HQAdmin();
 
            
-            person = _projectSecurity.getPersonfromLoginName(HttpContext.User.Identity.Name.ToString());
+            person = _projectSecurity.GetPersonfromLoginName(HttpContext.User.Identity.Name.ToString());
 
           
             ha = db.HQAdmins.Where(h => h.personId.Equals(person.personId)).FirstOrDefault();
@@ -82,12 +82,12 @@ namespace Aims.Areas.ModProject.Controllers
             
             }
                 
-            else if (_projectSecurity.getCountryAdminProjects(HttpContext.User.Identity.Name.ToString()).Count()>0)
+            else if (_projectSecurity.GetCountryAdminProjects(HttpContext.User.Identity.Name.ToString()).Count()>0)
             {
                 return RedirectToAction("CountryProjects", "Project");
             
             }
-            else if (_projectSecurity.getProjectUserProjects(HttpContext.User.Identity.Name.ToString()).Count() > 0)
+            else if (_projectSecurity.GetProjectUserProjects(HttpContext.User.Identity.Name.ToString()).Count() > 0)
             {
 
                 return RedirectToAction("ProjectsByUserGroup");
@@ -134,7 +134,7 @@ namespace Aims.Areas.ModProject.Controllers
         {
             string LoginName = HttpContext.User.Identity.Name.ToString();
             List<Project> projects = new List<Project>();
-            projects = _projectSecurity.getCountryAdminProjects(LoginName);
+            projects = _projectSecurity.GetCountryAdminProjects(LoginName);
 
             return View(projects);
         }
@@ -143,7 +143,7 @@ namespace Aims.Areas.ModProject.Controllers
         {
             string LoginName = HttpContext.User.Identity.Name.ToString();
             List<Project> projects = new List<Project>();
-            projects = _projectSecurity.getProjectUserProjects(LoginName);
+            projects = _projectSecurity.GetProjectUserProjects(LoginName);
 
             return View(projects);
         }

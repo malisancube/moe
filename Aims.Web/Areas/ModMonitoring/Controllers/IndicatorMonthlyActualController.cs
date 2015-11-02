@@ -378,7 +378,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
         public ActionResult Update(Guid projectId, Guid fincancialYearId)
         {
          //      bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
-            bool authorised = _projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),projectId);
+            bool authorised = _projectSecurity.CheckProjectEditRight(HttpContext.User.Identity.Name.ToString(),projectId);
             if (authorised == true)
             {
                 IndicatorMonthlyActual ima = new IndicatorMonthlyActual();

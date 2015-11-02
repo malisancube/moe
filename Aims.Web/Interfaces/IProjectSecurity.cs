@@ -1,19 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Aims.Web
+﻿namespace Aims.Web
 {
+    using System;
+    using System.Collections.Generic;
     using Areas.ModProject.Models;
     using Models;
 
     public interface IProjectSecurity
     {
-        bool checkProjectEditRight(string LoginName, Guid projectId);
-        Person getPersonfromLoginName(string LoginName);
-        List<Project> getCountryAdminProjects(string loginName);
-        List<Project> getProjectUserProjects(string loginName);
+        bool CheckProjectEditRight(string loginName, Guid projectId);
+        Person GetPersonfromLoginName(string loginName);
+        List<Project> GetCountryAdminProjects(string loginName);
+        List<Project> GetProjectUserProjects(string loginName);
     }
 }
