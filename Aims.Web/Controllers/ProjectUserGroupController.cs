@@ -23,14 +23,14 @@ namespace Aims.Controllers
         private AimsDataContext db = new AimsDataContext();
         private UserManager usermanager = new UserManager();
         private ActivityLog al = new ActivityLog();
-        private readonly IProjectSecurity _projectSecurity;
+        private readonly IProjectSecurityRepository _projectSecurityRepository;
         //
         // GET: /ProjectUserGroup/
 
 
-        public ProjectUserGroupController(IProjectSecurity projectSecurity)
+        public ProjectUserGroupController(IProjectSecurityRepository projectSecurityRepository)
         {
-            this._projectSecurity = projectSecurity;
+            this._projectSecurityRepository = projectSecurityRepository;
         }
 
         public ActionResult Index()
@@ -42,7 +42,7 @@ namespace Aims.Controllers
             HQAdmin ha = new HQAdmin();
 
             Person person = new Person();
-             person = _projectSecurity.GetPersonfromLoginName(loginName);
+             person = _projectSecurityRepository.GetPersonfromLoginName(loginName);
             countryAdmin = db.CountryAdmins.Where(c => c.personId.Equals(person.Id)).FirstOrDefault();
             sa = db.SuperAdmins.Where(s => s.personId.Equals(person.Id)).FirstOrDefault();
             ha = db.HQAdmins.Where(h => h.personId.Equals(person.Id)).FirstOrDefault();

@@ -27,18 +27,18 @@ namespace Aims.Areas.ModProject.Controllers
         private ActivityLog al = new ActivityLog();
         private UserManager usermanager = new UserManager();
         private ActivityLogManager alm = new ActivityLogManager();
-        private readonly IProjectSecurity _projectSecurity;
+        private readonly IProjectSecurityRepository _projectSecurityRepository;
         private readonly IProjectList _projectList;
         const int pageSize=10;
 
         public ProjectController(
             IEntityRepository<Project> projectRepository, 
-            IProjectSecurity projectSecurity,
+            IProjectSecurityRepository projectSecurityRepository,
             IProjectList projectList
             )
         {
             _projectRepository = projectRepository;
-            _projectSecurity = projectSecurity;
+            _projectSecurityRepository = projectSecurityRepository;
             _projectList = projectList;
         }
 
@@ -49,7 +49,7 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult Index()
         {
 
-            //bool authoriseCreate = projectSecurity.checkProjectCreateRight(HttpContext.User.Identity.Name.ToString());
+            //bool authoriseCreate = projectSecurityRepository.checkProjectCreateRight(HttpContext.User.Identity.Name.ToString());
            
             //if (authoriseCreate)
             //{
@@ -71,7 +71,7 @@ namespace Aims.Areas.ModProject.Controllers
             HQAdmin ha = new HQAdmin();
 
            
-            person = _projectSecurity.GetPersonfromLoginName(HttpContext.User.Identity.Name.ToString());
+            person = _projectSecurityRepository.GetPersonfromLoginName(HttpContext.User.Identity.Name.ToString());
 
           
             ha = db.HQAdmins.Where(h => h.personId.Equals(person.Id)).FirstOrDefault();
@@ -82,12 +82,12 @@ namespace Aims.Areas.ModProject.Controllers
             
             }
                 
-            else if (_projectSecurity.GetCountryAdminProjects(HttpContext.User.Identity.Name.ToString()).Count()>0)
+            else if (_projectSecurityRepository.GetCountryAdminProjects(HttpContext.User.Identity.Name.ToString()).Count()>0)
             {
                 return RedirectToAction("CountryProjects", "Project");
             
             }
-            else if (_projectSecurity.GetProjectUserProjects(HttpContext.User.Identity.Name.ToString()).Count() > 0)
+            else if (_projectSecurityRepository.GetProjectUserProjects(HttpContext.User.Identity.Name.ToString()).Count() > 0)
             {
 
                 return RedirectToAction("ProjectsByUserGroup");
@@ -98,7 +98,7 @@ namespace Aims.Areas.ModProject.Controllers
                 return RedirectToAction("allProjects");
 
             }
-            return View(_projectSecurity);
+            return View(_projectSecurityRepository);
 
         }
 
@@ -133,8 +133,7 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult CountryProjects()
         {
             string LoginName = HttpContext.User.Identity.Name.ToString();
-            List<Project> projects = new List<Project>();
-            projects = _projectSecurity.GetCountryAdminProjects(LoginName);
+            var projects = _projectSecurityRepository.GetCountryAdminProjects(LoginName);
 
             return View(projects);
         }
@@ -143,7 +142,7 @@ namespace Aims.Areas.ModProject.Controllers
         {
             string LoginName = HttpContext.User.Identity.Name.ToString();
             List<Project> projects = new List<Project>();
-            projects = _projectSecurity.GetProjectUserProjects(LoginName);
+            projects = _projectSecurityRepository.GetProjectUserProjects(LoginName);
 
             return View(projects);
         }

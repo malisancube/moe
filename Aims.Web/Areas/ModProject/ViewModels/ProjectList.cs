@@ -11,7 +11,7 @@ namespace Aims.Areas.ModProject.ViewModels
     using Core;
     using Web;
 
-    public class ProjectList : ProjectSecurity , IProjectList
+    public class ProjectList : ProjectSecurityRepository , IProjectList
     {
        public  List<ProjectStrategicDirection> projectStrategicDirections;
        public  List<ProjectImplementingOffice> projectImplementingOffices;

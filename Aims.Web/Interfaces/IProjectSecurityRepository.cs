@@ -5,7 +5,7 @@
     using Areas.ModProject.Models;
     using Models;
 
-    public interface IProjectSecurity
+    public interface IProjectSecurityRepository
     {
         bool CheckProjectEditRight(string loginName, Guid projectId);
         Person GetPersonfromLoginName(string loginName);

@@ -11,14 +11,14 @@ namespace Aims.ViewModel
 {
     using Web;
 
-    public class ProjectSecurity : IProjectSecurity
+    public class ProjectSecurityRepository : IProjectSecurityRepository
     {
         private AimsDataContext db = new AimsDataContext();
         private UserManager um = new UserManager();
         public List<Project> projects = new List<Project>();
         private IEntityRepository<Project> _projectRepository;
 
-        public ProjectSecurity(IEntityRepository<Project> projectRepository)
+        public ProjectSecurityRepository(IEntityRepository<Project> projectRepository)
         {
             this._projectRepository = projectRepository;
         }

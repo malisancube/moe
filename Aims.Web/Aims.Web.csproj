@@ -624,7 +624,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Interfaces\IProjectList.cs" />
-    <Compile Include="Interfaces\IProjectSecurity.cs" />
+    <Compile Include="Interfaces\IProjectSecurityRepository.cs" />
     <Compile Include="Migrations\201510260251190_InitialChange.cs" />
     <Compile Include="Migrations\201510260251190_InitialChange.Designer.cs">
       <DependentUpon>201510260251190_InitialChange.cs</DependentUpon>
@@ -656,7 +656,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
     <Compile Include="ViewModel\ActivityLogManager.cs" />
-    <Compile Include="ViewModel\ProjectSecurity.cs" />
+    <Compile Include="ViewModel\ProjectSecurityRepository.cs" />
     <Compile Include="ViewModel\UserManager.cs" />
   </ItemGroup>
   <ItemGroup>

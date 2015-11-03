@@ -22,13 +22,13 @@ namespace Aims.Areas.ModMonitoring.Controllers
     {
         private AimsDataContext db = new AimsDataContext();
         UserManager usermanager = new UserManager();
-        readonly IProjectSecurity _projectSecurity;
+        readonly IProjectSecurityRepository _projectSecurityRepository;
         ActivityLog al = new ActivityLog();
 
 
-        public IndicatorMonthlyActualController(IProjectSecurity projectSecurity)
+        public IndicatorMonthlyActualController(IProjectSecurityRepository projectSecurityRepository)
         {
-            this._projectSecurity = projectSecurity;
+            this._projectSecurityRepository = projectSecurityRepository;
         }
 
         //
@@ -377,8 +377,8 @@ namespace Aims.Areas.ModMonitoring.Controllers
 
         public ActionResult Update(Guid projectId, Guid fincancialYearId)
         {
-         //      bool authorised = projectSecurity.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
-            bool authorised = _projectSecurity.CheckProjectEditRight(HttpContext.User.Identity.Name.ToString(),projectId);
+         //      bool authorised = projectSecurityRepository.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
+            bool authorised = _projectSecurityRepository.CheckProjectEditRight(HttpContext.User.Identity.Name.ToString(),projectId);
             if (authorised == true)
             {
                 IndicatorMonthlyActual ima = new IndicatorMonthlyActual();

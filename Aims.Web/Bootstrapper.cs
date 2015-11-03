@@ -19,7 +19,7 @@
         public void RegisterServices(Container container)
         {
             // Register more auxilliari intefaces
-            container.Register<IProjectSecurity, ProjectSecurity>(Lifestyle.Singleton);
+            container.Register<IProjectSecurityRepository, ProjectSecurityRepository>(Lifestyle.Singleton);
             container.Register<IProjectList, ProjectList>(Lifestyle.Singleton);
             
 
