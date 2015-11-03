@@ -15,15 +15,15 @@
                       <div class="profile-widget profile-widget-info">
                           <div class="panel-body">
                             <div class="col-lg-4 col-sm-4 profile-widget-name">
-                              <h4>Happiness Oruko</h4>               
+                              <h4>@Model.LoggedOnUserFullName</h4>               
                               <div class="follow-ava">
                                   <img src="img/profile-widget-avatar.jpg" alt="">
                               </div>
-                              <h6>M&E Officer</h6>
+                              <h6>@Model.LoggedOnUserJobTitle</h6>
                             </div>
                             <div class="col-lg-8 col-sm-8 follow-info">
-                                <p>Welcome back Happiness, Please check your pending work.</p>
-                                <p>ke\happiness.oruko</p>
+                                <p>Welcome back @Model.LoggedOnUserFirstName, Please check your pending work.</p>
+                                <p>@Model.LoggedOnUserLoginName</p>
                                 <h6>
                                     <span><i class="icon_clock_alt"></i>@DateTime.Now.ToString("HH:mm")</span>
                                     <span><i class="icon_calendar"></i>@DateTime.Now.ToString("dd-MMM-yyyy")</span>
@@ -33,15 +33,15 @@
                             <div class="weather-category twt-category">
                                       <ul>
                                           <li class="active">
-                                              <h4>4</h4>
+                                              <h4>@Model.NumberOfPendingTasks</h4>
                                               <i class="icon_close_alt2"></i> Pending Tasks
                                           </li>
                                           <li>
-                                              <h4>4</h4>
+                                              <h4>@Model.NumberOfCompletedTasks</h4>
                                               <i class="icon_check_alt2"></i> Completed
                                           </li>
                                           <li>
-                                              <h4>8</h4>
+                                              <h4>@Model.TotalNumberOfTasks</h4>
                                               <i class="icon_plus_alt2"></i> Total Tasks
                                           </li>
                                       </ul>
