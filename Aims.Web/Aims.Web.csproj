@@ -624,8 +624,8 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Interfaces\IProjectListRepository.cs" />
-    <Compile Include="Interfaces\IProjectSecurityRepository.cs" />
+    <Compile Include="Repositories\Interfaces\IProjectListRepository.cs" />
+    <Compile Include="Repositories\Interfaces\IProjectSecurityRepository.cs" />
     <Compile Include="Migrations\201510260251190_InitialChange.cs" />
     <Compile Include="Migrations\201510260251190_InitialChange.Designer.cs">
       <DependentUpon>201510260251190_InitialChange.cs</DependentUpon>
