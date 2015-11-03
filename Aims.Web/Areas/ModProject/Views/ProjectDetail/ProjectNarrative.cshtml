@@ -668,7 +668,7 @@
                         @using (Html.BeginForm("Edit", "ProjectImplementingOffice", FormMethod.Post))
                         {
                         <td style="width:90%">
-                            <input type="hidden" name="projectImplementingOfficeId" value="@item.projectImplementingOfficeId" />
+                            <input type="hidden" name="Id" value="@item.Id" />
                             <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                            <input type="hidden" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Implementing Office" value="@item.AmrefOffices.amrefOfficeName"/>
                            <input type="hidden" class="amrefOfficeId" name="amrefOfficeId" value="@item.amrefOfficeId"/>
@@ -678,7 +678,7 @@
                             <!-- <button type="submit" class="btnEdit"></button> -->
                         </td>
                         <td style="width:5%">
-                            @Html.ActionLink("Delete", "../ProjectImplementingOffice/Delete", new { id = item.projectImplementingOfficeId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Implementing Office" })
+                            @Html.ActionLink("Delete", "../ProjectImplementingOffice/Delete", new { id = item.Id }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Implementing Office" })
                         </td>
                         }
                     </tr>

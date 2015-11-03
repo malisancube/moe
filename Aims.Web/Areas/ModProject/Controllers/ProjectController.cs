@@ -509,7 +509,7 @@ namespace Aims.Areas.ModProject.Controllers
             List<ProjectImplementingOffice> pio = db.ProjectImplementingOffices.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pio)
             {
-                var pioLog = db.ActivityLogs.Where(a => a.recordId == item.projectImplementingOfficeId).ToList();
+                var pioLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in pioLog)
                 {
                     activityLogs.Add(ac);
@@ -720,7 +720,7 @@ namespace Aims.Areas.ModProject.Controllers
             List<ProjectImplementingOffice> pio = db.ProjectImplementingOffices.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pio)
             {
-                var pioLog = db.ActivityLogs.Where(a => a.recordId == item.projectImplementingOfficeId).ToList();
+                var pioLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in pioLog)
                 {
                     activityLogs.Add(ac);
