@@ -1,24 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Entity;
-using System.Data.Entity.Validation;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Aims.Areas.ModProject.Models;
-using Aims.Models;
-using Aims.ViewModel;
-using System.Reflection;
-using Aims.Areas.ModProject.ViewModels;
-using System.Text;
-using Rotativa;
-
-
-namespace Aims.Areas.ModProject.Controllers
+﻿namespace Aims.Areas.ModProject.Controllers
 {
     using Core;
     using Web;
+    using System;
+    using System.Collections.Generic;
+    using System.Data;
+    using System.Data.Entity;
+    using System.Data.Entity.Validation;
+    using System.Linq;
+    using System.Web;
+    using System.Web.Mvc;
+    using Aims.Areas.ModProject.Models;
+    using Aims.Models;
+    using Aims.ViewModel;
+    using System.Reflection;
+    using Aims.Areas.ModProject.ViewModels;
+    using System.Text;
+    using System.Threading.Tasks;
+    using Rotativa;
 
     public class ProjectController : Controller
     {
@@ -99,7 +98,7 @@ namespace Aims.Areas.ModProject.Controllers
                 return RedirectToAction("allProjects");
 
             }
-            return View(_projectSecurityRepository);
+            return View();
 
         }
 
@@ -149,10 +148,11 @@ namespace Aims.Areas.ModProject.Controllers
             return View(projects);
         }
 
-        public ActionResult allProjects()
+        public async Task<ActionResult> allProjects()
         {
-            //ProjectListRepository pl= new ProjectListRepository();
-            var pl = _projectListRepository as ProjectListRepository;
+            var pl = await _projectRepository
+                .GetAll()
+                .ToListAsync();
             return View(pl);
 
         }

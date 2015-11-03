@@ -1,4 +1,4 @@
-﻿@model Aims.Areas.ModProject.ViewModels.ProjectListRepository
+﻿@model List<Aims.Areas.ModProject.Models.Project>
 
 @{
     ViewBag.Title = "allProjects";
@@ -47,7 +47,7 @@
        </tr>
     </thead>
     
-    @foreach (var item in Model.GetProjects().OrderBy(p=>p.projectLongTitle))
+    @foreach (var item in Model.OrderBy(p=>p.projectLongTitle))
     { 
     <tr style="vertical-align:top">
         <td style="width:45%">    @Html.ActionLink(@item.projectShortTitle, "../ProjectDetail/Index", new { projectId=item.Id},new { style = "color:blue" })
