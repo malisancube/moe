@@ -30,7 +30,7 @@ namespace Aims.Areas.ModProject.Controllers
         private UserManager usermanager = new UserManager();
         private ActivityLogManager alm = new ActivityLogManager();
         private readonly IProjectSecurityRepository _projectSecurityRepository;
-        private readonly IProjectList _projectList;
+        private readonly IProjectListRepository _projectListRepository;
         const int pageSize=10;
 
         public ProjectController(
@@ -38,14 +38,14 @@ namespace Aims.Areas.ModProject.Controllers
             IEntityRepository<SuperAdmin> superAdminRepository, 
             IEntityRepository<HQAdmin> hqAdminRepository, 
             IProjectSecurityRepository projectSecurityRepository,
-            IProjectList projectList
+            IProjectListRepository projectListRepository
             )
         {
             _projectRepository = projectRepository;
             _superAdminRepository = superAdminRepository;
             _hqAdminRepository = hqAdminRepository;
             _projectSecurityRepository = projectSecurityRepository;
-            _projectList = projectList;
+            _projectListRepository = projectListRepository;
         }
 
 
@@ -150,8 +150,8 @@ namespace Aims.Areas.ModProject.Controllers
 
         public ActionResult allProjects()
         {
-            //ProjectList pl= new ProjectList();
-            var pl = _projectList as ProjectList;
+            //ProjectListRepository pl= new ProjectListRepository();
+            var pl = _projectListRepository as ProjectListRepository;
             return View(pl);
 
         }
@@ -159,8 +159,8 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult allProjectsPdf()
         {
             // Todo : A better way need to be made here
-            //ProjectList pl = new ProjectList();
-            var pl = _projectList as ProjectList;
+            //ProjectListRepository pl = new ProjectListRepository();
+            var pl = _projectListRepository as ProjectListRepository;
 
             //stream the file on browser
             return new ViewAsPdf(pl);
@@ -198,7 +198,7 @@ namespace Aims.Areas.ModProject.Controllers
                 ViewBag.fileExtension = "doc";
                 ViewBag.contentType = "vnd.word";
             }
-            var pl = _projectList as ProjectList;
+            var pl = _projectListRepository as ProjectListRepository;
             return View(pl);
         }
 
@@ -428,7 +428,7 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 //else
                 //{
-                //    projectList = db.Projects.ToList();
+                //    ProjectListRepository = db.Projects.ToList();
                 //}
 
             

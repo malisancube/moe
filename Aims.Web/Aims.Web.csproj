@@ -416,7 +416,7 @@
     <Compile Include="Areas\ModProject\Models\ProjectSupportOffice.cs" />
     <Compile Include="Areas\ModProject\ModProjectAreaRegistration.cs" />
     <Compile Include="Areas\ModProject\ViewModels\ProjectDetail.cs" />
-    <Compile Include="Areas\ModProject\ViewModels\ProjectList.cs" />
+    <Compile Include="Areas\ModProject\ViewModels\ProjectListRepository.cs" />
     <Compile Include="Areas\ModProposal\Controllers\HomeController.cs" />
     <Compile Include="Areas\ModProposal\Controllers\ProposalController.cs" />
     <Compile Include="Areas\ModProposal\Controllers\ProposalDetailController.cs" />
@@ -623,7 +623,7 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Interfaces\IProjectList.cs" />
+    <Compile Include="Interfaces\IProjectListRepository.cs" />
     <Compile Include="Interfaces\IProjectSecurityRepository.cs" />
     <Compile Include="Migrations\201510260251190_InitialChange.cs" />
     <Compile Include="Migrations\201510260251190_InitialChange.Designer.cs">

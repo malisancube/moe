@@ -1,4 +1,4 @@
-﻿@model Aims.Areas.ModProject.ViewModels.ProjectList
+﻿@model Aims.Areas.ModProject.ViewModels.ProjectListRepository
 
 @{
     ViewBag.Title = "allProjectsPdf";
@@ -40,7 +40,7 @@ table td {
             <th>Start</th>
             <th>End</th>       
        </tr>
-    @foreach (var item in Model.getProjects().OrderBy(p=>p.projectLongTitle))
+    @foreach (var item in Model.GetProjects().OrderBy(p=>p.projectLongTitle))
     {
         i++;
         if (i % 2 == 0)
@@ -55,7 +55,7 @@ table td {
         <td style="width:45%">@Html.ActionLink(@item.projectShortTitle, null, null,new { style = "color:blue" })</td>
         <td style="width:10%">
           <table style="width:100%;border:hidden">
-                  @foreach (var sd in Model.getStrategicProjectDirection(item.Id).OrderBy(d=>d.StrategicDirections.StrategicDirectionNumber))
+                  @foreach (var sd in Model.GetStrategicProjectDirection(item.Id).OrderBy(d=>d.StrategicDirections.StrategicDirectionNumber))
             { 
             <tr style="width:100%">
             <td style="border:hidden;width:100%;">
@@ -70,7 +70,7 @@ table td {
 
         <td style="width:7%">
           <table style="width:100%;border:hidden">
-              @foreach (var io in Model.getProjectImplementingOffice(item.Id))
+              @foreach (var io in Model.GetProjectImplementingOffice(item.Id))
                 { <tr style="border-color:white">
                     <td style="border-color:white">
                         

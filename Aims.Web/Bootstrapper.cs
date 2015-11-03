@@ -20,7 +20,7 @@
         {
             // Register more auxilliari intefaces
             container.Register<IProjectSecurityRepository, ProjectSecurityRepository>(Lifestyle.Singleton);
-            container.Register<IProjectList, ProjectList>(Lifestyle.Singleton);
+            container.Register<IProjectListRepository, ProjectListRepository>(Lifestyle.Singleton);
             
 
             // Register main data context

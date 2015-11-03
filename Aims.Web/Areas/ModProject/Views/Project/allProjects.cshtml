@@ -1,4 +1,4 @@
-﻿@model Aims.Areas.ModProject.ViewModels.ProjectList
+﻿@model Aims.Areas.ModProject.ViewModels.ProjectListRepository
 
 @{
     ViewBag.Title = "allProjects";
@@ -47,14 +47,14 @@
        </tr>
     </thead>
     
-    @foreach (var item in Model.getProjects().OrderBy(p=>p.projectLongTitle))
+    @foreach (var item in Model.GetProjects().OrderBy(p=>p.projectLongTitle))
     { 
     <tr style="vertical-align:top">
         <td style="width:45%">    @Html.ActionLink(@item.projectShortTitle, "../ProjectDetail/Index", new { projectId=item.Id},new { style = "color:blue" })
 </td>
         <td style="width:10%">
           <table style="width:100%;border:hidden">
-                  @foreach (var sd in Model.getStrategicProjectDirection(item.Id).OrderBy(d=>d.StrategicDirections.StrategicDirectionNumber))
+                  @foreach (var sd in Model.GetStrategicProjectDirection(item.Id).OrderBy(d=>d.StrategicDirections.StrategicDirectionNumber))
             { 
                 <tr style="width:100%">
             <td style="border-left-color:white;border-right-color:white;width:100%;"> 
@@ -71,7 +71,7 @@
 
         <td style="width:7%">
           <table style="width:100%;border:hidden">
-              @foreach (var io in Model.getProjectImplementingOffice(item.Id))
+              @foreach (var io in Model.GetProjectImplementingOffice(item.Id))
                 { <tr style="border-color:white">
                     <td style="border-color:white">
                         
