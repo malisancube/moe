@@ -79,10 +79,10 @@ namespace Aims.Controllers
                 if (userSuperAdmin == true)
                 {
                     usermanager.deleteFromSuperAdmin(hqadmin.personId);
-                    hqadmin.hQAdminId = Guid.NewGuid();
+                    hqadmin.Id = Guid.NewGuid();
                     db.HQAdmins.Add(hqadmin);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.hQAdminId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.Id);
                     if (usermanager.checkGuest(hqadmin.personId) == true)
                     {
                         usermanager.deleteFromGuest(hqadmin.personId);
@@ -93,10 +93,10 @@ namespace Aims.Controllers
                 else if (countrAdmin == true)
                 {
                     usermanager.deleteFromCountryAdmin(hqadmin.personId);
-                    hqadmin.hQAdminId = Guid.NewGuid();
+                    hqadmin.Id = Guid.NewGuid();
                     db.HQAdmins.Add(hqadmin);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.hQAdminId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.Id);
                     if (usermanager.checkGuest(hqadmin.personId) == true)
                     {
                         usermanager.deleteFromGuest(hqadmin.personId);
@@ -107,10 +107,10 @@ namespace Aims.Controllers
                 else if (indicatorManager == true)
                 {
                     usermanager.deleteFromIndicatorManager(hqadmin.personId);
-                    hqadmin.hQAdminId = Guid.NewGuid();
+                    hqadmin.Id = Guid.NewGuid();
                     db.HQAdmins.Add(hqadmin);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.hQAdminId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.Id);
                     if (usermanager.checkGuest(hqadmin.personId) == true)
                     {
                         usermanager.deleteFromGuest(hqadmin.personId);
@@ -121,10 +121,10 @@ namespace Aims.Controllers
                 else if (trainingAdmin == true)
                 {
                     usermanager.deleteFromTrainingAdmin(hqadmin.personId);
-                    hqadmin.hQAdminId = Guid.NewGuid();
+                    hqadmin.Id = Guid.NewGuid();
                     db.HQAdmins.Add(hqadmin);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.hQAdminId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.Id);
                     if (usermanager.checkGuest(hqadmin.personId) == true)
                     {
                         usermanager.deleteFromGuest(hqadmin.personId);
@@ -135,10 +135,10 @@ namespace Aims.Controllers
                 else if (managingUnitAdmin == true)
                 {
                     usermanager.deleteFromCourseManagement(hqadmin.personId);
-                    hqadmin.hQAdminId = Guid.NewGuid();
+                    hqadmin.Id = Guid.NewGuid();
                     db.HQAdmins.Add(hqadmin);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.hQAdminId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.Id);
                     if (usermanager.checkGuest(hqadmin.personId) == true)
                     {
                         usermanager.deleteFromGuest(hqadmin.personId);
@@ -158,10 +158,10 @@ namespace Aims.Controllers
                     }
                     else
                     {
-                        hqadmin.hQAdminId = Guid.NewGuid();
+                        hqadmin.Id = Guid.NewGuid();
                         db.HQAdmins.Add(hqadmin);
                         db.SaveChanges();
-                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.hQAdminId);
+                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.Id);
                         if (usermanager.checkGuest(hqadmin.personId) == true)
                         {
                             usermanager.deleteFromGuest(hqadmin.personId);
@@ -251,7 +251,7 @@ namespace Aims.Controllers
 
                 else
                 {
-                    string name = db.HQAdmins.Where(hq => hq.personId == hqadmin.personId && hq.hQAdminId != hqadmin.hQAdminId).Select(hq => hq.Persons.FullName).FirstOrDefault();
+                    string name = db.HQAdmins.Where(hq => hq.personId == hqadmin.personId && hq.Id != hqadmin.Id).Select(hq => hq.Persons.FullName).FirstOrDefault();
                     if (!String.IsNullOrEmpty(name))
                     {
                         TempData["FailMessage"] = "Failed!! This person is already a HQ Admin";
@@ -262,7 +262,7 @@ namespace Aims.Controllers
                     {
                         db.Entry(hqadmin).State = EntityState.Modified;
                         db.SaveChanges();
-                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.hQAdminId);
+                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.Id);
                         if (usermanager.checkGuest(hqadmin.personId) == true)
                         {
                             usermanager.deleteFromGuest(hqadmin.personId);
@@ -310,7 +310,7 @@ namespace Aims.Controllers
             HQAdmin hqadmin = db.HQAdmins.Find(id);
             db.HQAdmins.Remove(hqadmin);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.hQAdminId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), hqadmin.Id);
             return RedirectToAction("Index");
         }
     }

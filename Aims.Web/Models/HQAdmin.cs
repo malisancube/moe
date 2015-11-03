@@ -1,17 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Models
+﻿namespace Aims.Models
 {
-    public class HQAdmin
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+
+    public class HQAdmin : IEntity
     {
         [Key]
-        public Guid hQAdminId { get; set; }
+        [Column("hQAdminId")]
+        public Guid Id { get; set; }
 
-        [Display(Name="Person Name")]
+        [Display(Name = "Person Name")]
         public Guid personId { get; set; }
 
         public virtual Person Persons { get; set; }

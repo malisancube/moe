@@ -23,6 +23,8 @@ namespace Aims.Areas.ModProject.Controllers
     public class ProjectController : Controller
     {
         private readonly IEntityRepository<Project> _projectRepository;
+        private readonly IEntityRepository<SuperAdmin> _superAdminRepository;
+        private readonly IEntityRepository<HQAdmin> _hqAdminRepository;
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         private UserManager usermanager = new UserManager();
@@ -33,11 +35,15 @@ namespace Aims.Areas.ModProject.Controllers
 
         public ProjectController(
             IEntityRepository<Project> projectRepository, 
+            IEntityRepository<SuperAdmin> superAdminRepository, 
+            IEntityRepository<HQAdmin> hqAdminRepository, 
             IProjectSecurityRepository projectSecurityRepository,
             IProjectList projectList
             )
         {
             _projectRepository = projectRepository;
+            _superAdminRepository = superAdminRepository;
+            _hqAdminRepository = hqAdminRepository;
             _projectSecurityRepository = projectSecurityRepository;
             _projectList = projectList;
         }
@@ -66,16 +72,11 @@ namespace Aims.Areas.ModProject.Controllers
             //        ViewBag.authoriseEdit = authoriseEdit;
             //    }
             //}
-            Person person = new Person();
-            SuperAdmin sa = new SuperAdmin();
-            HQAdmin ha = new HQAdmin();
 
-           
-            person = _projectSecurityRepository.GetPersonfromLoginName(HttpContext.User.Identity.Name.ToString());
+            var person = _projectSecurityRepository.GetPersonfromLoginName(HttpContext.User.Identity.Name.ToString());
+            var ha = _hqAdminRepository.GetById(person.Id);
+            var sa = _superAdminRepository.GetById(person.Id);
 
-          
-            ha = db.HQAdmins.Where(h => h.personId.Equals(person.Id)).FirstOrDefault();
-            sa = db.SuperAdmins.Where(s => s.personId.Equals(person.Id)).FirstOrDefault();
             if (sa!= null||ha!=null)
             {
                 return RedirectToAction("allProjects");
