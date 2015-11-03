@@ -415,6 +415,7 @@
     <Compile Include="Areas\ModProject\Models\ProjectSubRecepient.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectSupportOffice.cs" />
     <Compile Include="Areas\ModProject\ModProjectAreaRegistration.cs" />
+    <Compile Include="Areas\ModProject\ViewModels\ProjectDashBoardViewModel.cs" />
     <Compile Include="Areas\ModProject\ViewModels\ProjectDetail.cs" />
     <Compile Include="Areas\ModProject\ViewModels\ProjectListRepository.cs" />
     <Compile Include="Areas\ModProposal\Controllers\HomeController.cs" />

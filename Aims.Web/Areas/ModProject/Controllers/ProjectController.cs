@@ -106,8 +106,9 @@ namespace Aims.Areas.ModProject.Controllers
 
         public ActionResult Dashboard() 
         {
-
-            return View();
+            var dashboard = new ProjectDashBoardViewModel();
+            dashboard.Reload();
+            return View(dashboard);
         }
 
 
