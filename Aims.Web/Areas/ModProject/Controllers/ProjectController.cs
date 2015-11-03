@@ -139,12 +139,10 @@
             return View(projects);
         }
 
-        public ActionResult ProjectsByUserGroup()
+        public async Task<ActionResult> ProjectsByUserGroup()
         {
             string LoginName = HttpContext.User.Identity.Name.ToString();
-            List<Project> projects = new List<Project>();
-            projects = _projectSecurityRepository.GetProjectUserProjects(LoginName);
-
+            var projects = _projectSecurityRepository.GetProjectUserProjects(LoginName);
             return View(projects);
         }
 

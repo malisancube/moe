@@ -1,35 +1,32 @@
-﻿using Aims.Areas.ModAmrefOffice.Models;
-using Aims.Areas.ModProject.Models;
-using Aims.Core;
-using Aims.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
-namespace Aims.ViewModel
+﻿namespace Aims.ViewModel
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using Areas.ModAmrefOffice.Models;
+    using Areas.ModProject.Models;
+    using Core;
+    using Models;
     using Web;
 
     public class ProjectSecurityRepository : IProjectSecurityRepository
     {
-        private AimsDataContext db = new AimsDataContext();
-        private UserManager um = new UserManager();
+        private readonly AimsDataContext db = new AimsDataContext();
+        private readonly UserManager um = new UserManager();
         public List<Project> projects = new List<Project>();
         private IEntityRepository<Project> _projectRepository;
 
         public ProjectSecurityRepository(IEntityRepository<Project> projectRepository)
         {
-            this._projectRepository = projectRepository;
+            _projectRepository = projectRepository;
         }
 
 
         public Person GetPersonfromLoginName(String loginName)
-            {
-                
-            Person loggedPerson = new Person();
-            Person simulated = new Person();
-            Person person = new Person();
+        {
+            var loggedPerson = new Person();
+            var simulated = new Person();
+            var person = new Person();
 
             if (loginName == "")
             {
@@ -43,9 +40,12 @@ namespace Aims.ViewModel
             {
                 loggedPerson = db.People.Find(um.getPersonIdFromUserName(loginName));
             }
-           
-            simulated = db.Simulators.Where(s => s.adminId.Equals(loggedPerson.Id) && s.status.Equals(true)).Select(s=>s.Persons).FirstOrDefault();
-            
+
+            simulated =
+                db.Simulators.Where(s => s.adminId.Equals(loggedPerson.Id) && s.status.Equals(true))
+                    .Select(s => s.Persons)
+                    .FirstOrDefault();
+
             if (simulated != null)
             {
                 person = simulated;
@@ -54,39 +54,33 @@ namespace Aims.ViewModel
             {
                 if (loginName.Equals("Oliver"))
                 {
-                    person = db.People.Where(p => p.emailAddress.Equals("oliver.mwalo@Amref.org")).FirstOrDefault();
+                    person = db.People.FirstOrDefault(p => p.emailAddress.Equals("oliver.mwalo@Amref.org"));
                 }
                 else
-                person = loggedPerson;
+                    person = loggedPerson;
             }
             return person;
-        
         }
 
-       
 
         public List<Project> GetCountryAdminProjects(String LoginName)
         {
-            Person p = GetPersonfromLoginName(LoginName);
-            List<AmrefOffice> ao=new List<AmrefOffice>();
-            List<Project> ps = new List<Project>();
+            var p = GetPersonfromLoginName(LoginName);
+            var ao = new List<AmrefOffice>();
+            var ps = new List<Project>();
             ao = (from caa in db.CountryAdmins where caa.personId.Equals(p.Id) select caa.AmrefOffices).ToList();
 
-            if (ao != null)
+            foreach (var item in ao)
             {
-                foreach (var item in ao)
+                var project =
+                    (from io in db.ProjectImplementingOffices
+                        where io.amrefOfficeId.Equals(item.amrefOfficeId)
+                        select io.Projects).ToList();
+                foreach (var pt in project)
                 {
-                    List<Project> project = new List<Project>();
-                    project=(from io in db.ProjectImplementingOffices where io.amrefOfficeId.Equals(item.amrefOfficeId) select io.Projects).ToList();
-                    if (project != null)
+                    if (!ps.Contains(pt))
                     {
-                        foreach (var pt in project)
-                        {
-                            if (!ps.Contains(pt))
-                            {
-                                ps.Add(pt);
-                            }
-                        }
+                        ps.Add(pt);
                     }
                 }
             }
@@ -96,96 +90,85 @@ namespace Aims.ViewModel
 
         public List<Project> GetProjectUserProjects(String LoginName)
         {
-            Person p = GetPersonfromLoginName(LoginName);
-            List<ProjectUserGroup> pug = new List<ProjectUserGroup>();
-            List<Project> ps = new List<Project>();
-            List<Project> projectManagers = new List<Project>();
+            var p = GetPersonfromLoginName(LoginName);
+            var pug = new List<ProjectUserGroup>();
+            var ps = new List<Project>();
 
-                    List<Project> project = new List<Project>();
-                    project = (from io in db.ProjectUserGroups where io.emailAddress.Equals(p.emailAddress)&&io.approved==true select io.Projects).ToList();
-                    projectManagers = (from pm in db.Projects where pm.personId.Equals(p.Id) select pm).ToList();
-                    if (projectManagers != null)
-                    {
-                        foreach (var m in projectManagers)
-                        {
-                            if (!ps.Contains(m))
-                            {
-                                ps.Add(m);
-                            }
-                        }
-                    }
-            if (project != null)
-                    {
-                        foreach (var pt in project)
-                        {
-                            if (!ps.Contains(pt))
-                            {
-                                ps.Add(pt);
-                            }
-                        }
-                    }
-                
-
+            var project =
+                (from io in db.ProjectUserGroups
+                    where io.emailAddress.Equals(p.emailAddress) && io.approved
+                    select io.Projects).ToList();
+            var projectManagers = (from pm in db.Projects where pm.personId.Equals(p.Id) select pm).ToList();
+            foreach (var m in projectManagers)
+            {
+                if (!ps.Contains(m))
+                {
+                    ps.Add(m);
+                }
+            }
+            foreach (var pt in project.Where(pt => !ps.Contains(pt)))
+            {
+                ps.Add(pt);
+            }
             return ps;
         }
 
-        public bool checkProjectCreateRight(String LoginName)
+        public bool CheckProjectCreateRight(String LoginName)
         {
-            bool createRight=false;
-            Person p = new Person();
-            p=GetPersonfromLoginName(LoginName);
-            SuperAdmin sa = new SuperAdmin();
-            sa = db.SuperAdmins.Where(s => s.personId.Equals(p.Id)).FirstOrDefault();
-            ProjectUserGroup pug = new ProjectUserGroup();
-            pug=db.ProjectUserGroups.Where(psg => psg.emailAddress.Equals(p.emailAddress)).FirstOrDefault();
-            Role role = new Role();
+            var createRight = false;
+            var p = new Person();
+            p = GetPersonfromLoginName(LoginName);
+            var sa = new SuperAdmin();
+            sa = db.SuperAdmins.FirstOrDefault(s => s.personId.Equals(p.Id));
+            var pug = new ProjectUserGroup();
+            pug = db.ProjectUserGroups.FirstOrDefault(psg => psg.emailAddress.Equals(p.emailAddress));
+            var role = new Role();
             if (sa != null)
             {
                 createRight = true;
             }
-            else 
-                if (pug != null)
+            else if (pug != null)
             {
-                Guid r = new Guid();
-                r = (from g in db.ProjectUserGroups where g.projectUserGroupId.Equals(pug.projectUserGroupId)&&g.approved.Equals(true) select g.GroupRoles.roleId).FirstOrDefault();
+                var r = new Guid();
+                r = (from g in db.ProjectUserGroups
+                    where g.projectUserGroupId.Equals(pug.projectUserGroupId) && g.approved.Equals(true)
+                    select g.GroupRoles.roleId).FirstOrDefault();
                 role = db.Roles.Find(r);
 
                 role = db.Roles.Find(r);
-               
-                if (role.createRight == true)
-                {
-                    createRight = true;
-                }
-                else
-                {
-                    createRight = false;
-                }
+
+                createRight = role.createRight;
             }
             return createRight;
         }
 
         public bool CheckProjectEditRight(String loginName, Guid projectId)
         {
-            bool editRight=false;
-            Person p = GetPersonfromLoginName(loginName);
-            SuperAdmin sa = new SuperAdmin();
-            Person projectManager = new Person();
-            Project pj = new Project();
+            var editRight = false;
+            var p = GetPersonfromLoginName(loginName);
+            var sa = new SuperAdmin();
+            var projectManager = new Person();
+            var pj = new Project();
 
-            HQAdmin ha = new HQAdmin();
-            ha = db.HQAdmins.Where(h => h.personId.Equals(p.Id)).FirstOrDefault();
-            AmrefOffice amrefOffice = new AmrefOffice();
-            Guid amrefOfficeId = new Guid();
-            amrefOfficeId=(from o in db.ProjectImplementingOffices where o.projectId.Equals(projectId) select o.amrefOfficeId).FirstOrDefault();
+            var ha = new HQAdmin();
+            ha = db.HQAdmins.FirstOrDefault(h => h.personId.Equals(p.Id));
+            var amrefOffice = new AmrefOffice();
+            var amrefOfficeId = new Guid();
+            amrefOfficeId =
+                (from o in db.ProjectImplementingOffices where o.projectId.Equals(projectId) select o.amrefOfficeId)
+                    .FirstOrDefault();
             amrefOffice = db.AmrefOffices.Find(amrefOfficeId);
-            CountryAdmin ca = new CountryAdmin();
-            ca = db.CountryAdmins.Where(c => c.amrefOfficeId.Equals(amrefOfficeId)&&c.personId.Equals(p.Id)).FirstOrDefault();
-            pj = db.Projects.Where(pp => pp.personId.Equals(p.Id) && pp.Id.Equals(projectId)).FirstOrDefault();
-            sa = db.SuperAdmins.Where(s => s.personId.Equals(p.Id)).FirstOrDefault();
-            ProjectUserGroup pug = db.ProjectUserGroups.Where(psg => psg.emailAddress.Equals(p.emailAddress) && psg.projectId.Equals(projectId)).FirstOrDefault();
-            Role role = new Role();
+            var ca = new CountryAdmin();
+            ca =
+                db.CountryAdmins
+                    .FirstOrDefault(c => c.amrefOfficeId.Equals(amrefOfficeId) && c.personId.Equals(p.Id));
+            pj = db.Projects.FirstOrDefault(pp => pp.personId.Equals(p.Id) && pp.Id.Equals(projectId));
+            sa = db.SuperAdmins.FirstOrDefault(s => s.personId.Equals(p.Id));
+            var pug =
+                db.ProjectUserGroups.FirstOrDefault(psg => psg.emailAddress.Equals(p.emailAddress) && psg.projectId.Equals(projectId));
+            var role = new Role();
 
-            if (sa != null||pj != null)
+            if (sa != null || pj != null)
             {
                 editRight = true;
             }
@@ -199,68 +182,59 @@ namespace Aims.ViewModel
             }
             else if (pug != null)
             {
-                Guid r = new Guid();
-                r = (from g in db.ProjectUserGroups where g.projectUserGroupId.Equals(pug.projectUserGroupId) && g.approved.Equals(true) select g.GroupRoles.roleId).FirstOrDefault();
+                var r = new Guid();
+                r = (from g in db.ProjectUserGroups
+                    where g.projectUserGroupId.Equals(pug.projectUserGroupId) && g.approved.Equals(true)
+                    select g.GroupRoles.roleId).FirstOrDefault();
                 role = db.Roles.Find(r);
 
                 role = db.Roles.Find(r);
                 //role = pug.GroupRoles.Roles.Where(r=>r.editRight.Equals(true)).FirstOrDefault();
-                if (role != null)
-                {
-                    editRight = true;
-                }
-                else
-                {
-                    editRight = false;
-                }
+                editRight = role != null;
             }
             return editRight;
         }
 
-        public bool checkProjectDeleteRight(String LoginName, Guid projectId)
+        public bool CheckProjectDeleteRight(String LoginName, Guid projectId)
         {
-            bool deleteRight=false;
-            Person p = GetPersonfromLoginName(LoginName);
-            SuperAdmin sa = new SuperAdmin();
-            sa = db.SuperAdmins.Where(s => s.personId.Equals(p.Id)).FirstOrDefault();
-            ProjectUserGroup pug = db.ProjectUserGroups.Where(psg => psg.emailAddress.Equals(p.emailAddress) && psg.projectId.Equals(projectId)).FirstOrDefault();
-            Role role = new Role();
-            
-            if(pug!=null)
+            var deleteRight = false;
+            var p = GetPersonfromLoginName(LoginName);
+            var sa = new SuperAdmin();
+            sa = db.SuperAdmins.FirstOrDefault(s => s.personId.Equals(p.Id));
+            var pug =
+                db.ProjectUserGroups.FirstOrDefault(psg => psg.emailAddress.Equals(p.emailAddress) && psg.projectId.Equals(projectId));
+            var role = new Role();
+
+            if (pug != null)
             {
-                Guid r = new Guid();
-                r = (from g in db.ProjectUserGroups where g.projectUserGroupId.Equals(pug.projectUserGroupId) && g.approved.Equals(true) select g.GroupRoles.roleId).FirstOrDefault();
+                var r = new Guid();
+                r = (from g in db.ProjectUserGroups
+                    where g.projectUserGroupId.Equals(pug.projectUserGroupId) && g.approved.Equals(true)
+                    select g.GroupRoles.roleId).FirstOrDefault();
                 role = db.Roles.Find(r);
 
                 role = db.Roles.Find(r);
-                if (role.deleteRight == true)
-            {
-                deleteRight = true;
-            }
-            else
-            {
-                deleteRight = false;
-            }
+                deleteRight = role.deleteRight;
             }
             return deleteRight;
         }
 
-        public bool authorizeProjectUserGroup(String LoginName, String actionType, Guid projectId)
+        public bool AuthorizeProjectUserGroup(String LoginName, String actionType, Guid projectId)
         {
-            bool response=false;
-            Person person=new Person();
-            Project project = new Project();
-            SuperAdmin sa = new SuperAdmin();
-            CountryAdmin ca = new CountryAdmin();
-            HQAdmin ha = new HQAdmin();
+            var response = false;
+            var person = new Person();
+            var project = new Project();
+            var sa = new SuperAdmin();
+            var ca = new CountryAdmin();
+            var ha = new HQAdmin();
 
-            List<Project> countryProjects=new List<Project>();
-            List<Project> userGroupProjects=new List<Project>();
-            List<Project> allProjects = new List<Project>();
-           
-            person= GetPersonfromLoginName(LoginName);
+            var countryProjects = new List<Project>();
+            var userGroupProjects = new List<Project>();
+            var allProjects = new List<Project>();
+
+            person = GetPersonfromLoginName(LoginName);
             project = db.Projects.Find(projectId);
-            sa = db.SuperAdmins.Where(u => u.personId.Equals(person.Id)).FirstOrDefault();
+            sa = db.SuperAdmins.FirstOrDefault(u => u.personId.Equals(person.Id));
             countryProjects = GetCountryAdminProjects(LoginName);
             userGroupProjects = GetProjectUserProjects(LoginName);
             allProjects.AddRange(countryProjects);
@@ -275,20 +249,18 @@ namespace Aims.ViewModel
             {
                 if (actionType.Equals("Create"))
                 {
-                    response = checkProjectCreateRight(LoginName);
+                    response = CheckProjectCreateRight(LoginName);
                 }
                 else if (actionType.Equals("Edit"))
                 {
-                    response = CheckProjectEditRight(LoginName, projectId);             
+                    response = CheckProjectEditRight(LoginName, projectId);
                 }
                 else if (actionType.Equals("Delete"))
                 {
-                    response = checkProjectDeleteRight(LoginName, projectId);
+                    response = CheckProjectDeleteRight(LoginName, projectId);
                 }
             }
             return response;
-
         }
-
     }
 }
