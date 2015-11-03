@@ -15,6 +15,7 @@ namespace Aims.Areas.ModProject.ViewModels
     public class ProjectListRepository : ProjectSecurityRepository , IProjectListRepository
     {
         private readonly IEntityRepository<Project> _projectRepository;
+        private readonly IEntityRepository<ProjectStrategicDirection> _projectStrategicDirectionRepository;
         public  List<ProjectStrategicDirection> projectStrategicDirections;
        public  List<ProjectImplementingOffice> projectImplementingOffices;
      
@@ -22,9 +23,11 @@ namespace Aims.Areas.ModProject.ViewModels
         public ReportUtils reportUtil = new ReportUtils();
 
 
-        public ProjectListRepository(IEntityRepository<Project> projectRepository) : base(projectRepository)
+        public ProjectListRepository(IEntityRepository<Project> projectRepository,
+            IEntityRepository<ProjectStrategicDirection> projectStrategicDirectionRepository) : base(projectRepository)
         {
             _projectRepository = projectRepository;
+            _projectStrategicDirectionRepository = projectStrategicDirectionRepository;
         }
 
         public List<Project> GetProjects()
@@ -35,10 +38,8 @@ namespace Aims.Areas.ModProject.ViewModels
 
         public List<ProjectStrategicDirection> GetStrategicProjectDirection(Guid projectId)
         {
-            projectStrategicDirections = new List<ProjectStrategicDirection>();
-            projectStrategicDirections = db.projectStrategicDirections.Where(s => s.projectId.Equals(projectId)).ToList();
+            projectStrategicDirections = _projectStrategicDirectionRepository.FindBy(s => s.projectId == projectId).ToList();
             return projectStrategicDirections;
-        
         }
 
         public List<ProjectImplementingOffice> GetProjectImplementingOffice(Guid projectId)

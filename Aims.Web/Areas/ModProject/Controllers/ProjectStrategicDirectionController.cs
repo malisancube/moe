@@ -74,10 +74,10 @@ namespace Aims.Areas.ModProject.Controllers
 
                 else
                 {
-                    projectstrategicdirection.projectStrategicDirectionId = Guid.NewGuid();
+                    projectstrategicdirection.Id = Guid.NewGuid();
                     db.projectStrategicDirections.Add(projectstrategicdirection);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectstrategicdirection.projectStrategicDirectionId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectstrategicdirection.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Strategic Direction Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectstrategicdirection.projectId });
                 }
@@ -114,8 +114,8 @@ namespace Aims.Areas.ModProject.Controllers
             if ((!String.IsNullOrEmpty(name1) || !String.IsNullOrEmpty(name2)) && emp == null)
             {
                 projectstrategicdirection.strategicDirectionId = db.StrategicDirections.Where(sd => sd.strategicDirectionName == name1 || sd.StrategicDirectionNumber == name2).Select(sd => sd.strategicDirectionId).FirstOrDefault();
-                string projectSD = db.projectStrategicDirections.Where(psd => psd.strategicDirectionId == projectstrategicdirection.strategicDirectionId && psd.projectStrategicDirectionId != projectstrategicdirection.projectStrategicDirectionId && psd.projectId == projectstrategicdirection.projectId).Select(psd => psd.StrategicDirections.strategicDirectionName).FirstOrDefault();
-                string noChanges = db.projectStrategicDirections.Where(psd => psd.strategicDirectionId == projectstrategicdirection.strategicDirectionId && psd.projectStrategicDirectionId == projectstrategicdirection.projectStrategicDirectionId && psd.projectId == projectstrategicdirection.projectId).Select(psd => psd.StrategicDirections.strategicDirectionName).FirstOrDefault();
+                string projectSD = db.projectStrategicDirections.Where(psd => psd.strategicDirectionId == projectstrategicdirection.strategicDirectionId && psd.Id != projectstrategicdirection.Id && psd.projectId == projectstrategicdirection.projectId).Select(psd => psd.StrategicDirections.strategicDirectionName).FirstOrDefault();
+                string noChanges = db.projectStrategicDirections.Where(psd => psd.strategicDirectionId == projectstrategicdirection.strategicDirectionId && psd.Id == projectstrategicdirection.Id && psd.projectId == projectstrategicdirection.projectId).Select(psd => psd.StrategicDirections.strategicDirectionName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(projectSD))
                 {
                     TempData["FailMessage"] = "Failed!! Project Strategic Direction with name [" + projectSD + "] Exists";
@@ -130,7 +130,7 @@ namespace Aims.Areas.ModProject.Controllers
                 {
                     db.Entry(projectstrategicdirection).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectstrategicdirection.projectStrategicDirectionId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectstrategicdirection.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Strategic Direction Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectstrategicdirection.projectId });
                 }
@@ -148,8 +148,8 @@ namespace Aims.Areas.ModProject.Controllers
             if (emp!=null)
             {
                
-                string projectSD = db.projectStrategicDirections.Where(psd => psd.strategicDirectionId == projectstrategicdirection.strategicDirectionId && psd.projectStrategicDirectionId!=projectstrategicdirection.projectStrategicDirectionId && psd.projectId==projectstrategicdirection.projectId).Select(psd => psd.StrategicDirections.strategicDirectionName).FirstOrDefault();
-                string noChanges = db.projectStrategicDirections.Where(psd => psd.strategicDirectionId == projectstrategicdirection.strategicDirectionId && psd.projectStrategicDirectionId==projectstrategicdirection.projectStrategicDirectionId && psd.projectId==projectstrategicdirection.projectId).Select(psd => psd.StrategicDirections.strategicDirectionName).FirstOrDefault();
+                string projectSD = db.projectStrategicDirections.Where(psd => psd.strategicDirectionId == projectstrategicdirection.strategicDirectionId && psd.Id!=projectstrategicdirection.Id && psd.projectId==projectstrategicdirection.projectId).Select(psd => psd.StrategicDirections.strategicDirectionName).FirstOrDefault();
+                string noChanges = db.projectStrategicDirections.Where(psd => psd.strategicDirectionId == projectstrategicdirection.strategicDirectionId && psd.Id==projectstrategicdirection.Id && psd.projectId==projectstrategicdirection.projectId).Select(psd => psd.StrategicDirections.strategicDirectionName).FirstOrDefault();
                 string activeSD = db.StrategicDirections.Where(sd => sd.strategicDirectionId == projectstrategicdirection.strategicDirectionId && sd.strategicDirectionStatus == false).Select(sd => sd.strategicDirectionName).FirstOrDefault();
                 
                 if (!String.IsNullOrEmpty(projectSD))
@@ -172,7 +172,7 @@ namespace Aims.Areas.ModProject.Controllers
                     
                     db.Entry(projectstrategicdirection).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectstrategicdirection.projectStrategicDirectionId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectstrategicdirection.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Strategic Direction Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectstrategicdirection.projectId });
                 }
@@ -200,7 +200,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectStrategicDirection projectstrategicdirection = db.projectStrategicDirections.Find(id);
             db.projectStrategicDirections.Remove(projectstrategicdirection);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectstrategicdirection.projectStrategicDirectionId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectstrategicdirection.Id);
             TempData["SuccessMessage"] = "Success!!  Project Strategic Direction Deleted Successfully";
             return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectstrategicdirection.projectId });
         }

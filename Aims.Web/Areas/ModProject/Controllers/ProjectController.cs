@@ -545,7 +545,7 @@ namespace Aims.Areas.ModProject.Controllers
             List<ProjectStrategicDirection> psd = db.projectStrategicDirections.Where(p => p.projectId == projectId).ToList();
             foreach (var item in psd)
             {
-                var psdLog = db.ActivityLogs.Where(a => a.recordId == item.projectStrategicDirectionId).ToList();
+                var psdLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in psdLog)
                 {
                     activityLogs.Add(ac);
@@ -756,7 +756,7 @@ namespace Aims.Areas.ModProject.Controllers
             List<ProjectStrategicDirection> psd = db.projectStrategicDirections.Where(p => p.projectId == projectId).ToList();
             foreach (var item in psd)
             {
-                var psdLog = db.ActivityLogs.Where(a => a.recordId == item.projectStrategicDirectionId).ToList();
+                var psdLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in psdLog)
                 {
                     activityLogs.Add(ac);

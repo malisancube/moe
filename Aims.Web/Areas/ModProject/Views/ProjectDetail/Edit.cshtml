@@ -936,7 +936,7 @@
                         @using (Html.BeginForm("Edit", "ProjectStrategicDirection", FormMethod.Post))
                         {
                         <td style="width:90%">
-                            <input type="hidden" name="projectStrategicDirectionId" value="@item.projectStrategicDirectionId" />
+                            <input type="hidden" name="Id" value="@item.Id" />
                             <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                            <input type="hidden" style="width:100%;border-radius:4px;height:34px" class="sdName" name="sdName" required="required" placeholder="Strategic Directions" value="@item.StrategicDirections.strategicDirectionName"/>
                            <input type="hidden" name="strategicDirectionId" class="strategicDirectionId" value="@item.strategicDirectionId"/>
@@ -946,7 +946,7 @@
                           <!-- <button type="submit" class="btnEdit"></button> -->
                         </td>
                         <td style="width:5%">
-                            @Html.ActionLink("Delete", "../ProjectStrategicDirection/Delete", new { id = item.projectStrategicDirectionId }, new { @class = "openDialog", data_dialog_id = "delDialog", data_dialog_title = "Delete Strategic Direction" })
+                            @Html.ActionLink("Delete", "../ProjectStrategicDirection/Delete", new { id = item.Id }, new { @class = "openDialog", data_dialog_id = "delDialog", data_dialog_title = "Delete Strategic Direction" })
                         </td>
                         }
                     </tr>
