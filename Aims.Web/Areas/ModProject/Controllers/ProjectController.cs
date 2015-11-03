@@ -78,7 +78,7 @@
 
             if (sa!= null||ha!=null)
             {
-                return RedirectToAction("allProjects");
+                return RedirectToAction("AllProjects");
             
             }
                 
@@ -95,7 +95,7 @@
             }
             else 
             {
-                return RedirectToAction("allProjects");
+                return RedirectToAction("AllProjects");
 
             }
             return View();
@@ -141,12 +141,12 @@
 
         public async Task<ActionResult> ProjectsByUserGroup()
         {
-            string LoginName = HttpContext.User.Identity.Name.ToString();
-            var projects = _projectSecurityRepository.GetProjectUserProjects(LoginName);
+            var loginName = HttpContext.User.Identity.Name;
+            var projects = _projectSecurityRepository.GetProjectUserProjects(loginName);
             return View(projects);
         }
 
-        public async Task<ActionResult> allProjects()
+        public async Task<ActionResult> AllProjects()
         {
             var pl = await _projectRepository
                 .GetAll()
