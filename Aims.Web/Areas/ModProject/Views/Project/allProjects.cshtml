@@ -1,4 +1,4 @@
-﻿@model List<Aims.Areas.ModProject.Models.Project>
+﻿@model System.Collections.Generic.List<Aims.Areas.ModProject.Models.Project>
 
 @{
     ViewBag.Title = "allProjects";
@@ -47,14 +47,14 @@
        </tr>
     </thead>
     
-    @foreach (var item in Model.OrderBy(p=>p.projectLongTitle))
+    @foreach (var item in Model.OrderBy(p=> p.projectLongTitle))
     { 
     <tr style="vertical-align:top">
         <td style="width:45%">    @Html.ActionLink(@item.projectShortTitle, "../ProjectDetail/Index", new { projectId=item.Id},new { style = "color:blue" })
 </td>
         <td style="width:10%">
           <table style="width:100%;border:hidden">
-                  @foreach (var sd in Model.GetStrategicProjectDirection(item.Id).OrderBy(d=>d.StrategicDirections.StrategicDirectionNumber))
+            @*@foreach (var sd in Model..OrderBy(d=> d.StrategicDirection.StrategicDirectionNumber))
             { 
                 <tr style="width:100%">
             <td style="border-left-color:white;border-right-color:white;width:100%;"> 
@@ -63,7 +63,7 @@
                       </label></span>
             </td>
             </tr>
-            }
+            }*@
             </table>
             </td>
          <td style="width:5%">
@@ -71,14 +71,14 @@
 
         <td style="width:7%">
           <table style="width:100%;border:hidden">
-              @foreach (var io in Model.GetProjectImplementingOffice(item.Id))
+              @*@foreach (var io in Model.GetProjectImplementingOffice(item.Id))
                 { <tr style="border-color:white">
                     <td style="border-color:white">
                         
                         <span><label class="label label-danger"> @Html.ActionLink(@io.AmrefOffices.amrefOfficeName,"../../ModReport/CountryofficeProgrammeReport/currentOpenProjects",new {financialyearId=Model.reportUtil.getCurrentFinancialYear().fincancialYearId,officeId=io.amrefOfficeId}, new { style = "color:white" })</label></span>
                     </td>
                   </tr>
-                }
+                }*@
                    </table>
         </td>
           <td style="width:12%">
@@ -89,7 +89,7 @@
         <td>@Html.DisplayFor(modelItem => item.endDate)</td>
          <td style="width:16%">
             <div class="col-sm-12">
-                @if(Model.CheckProjectEditRight(User.Identity.Name.ToString(),item.Id)==true)
+                @*@if(Model.CheckProjectEditRight(User.Identity.Name.ToString(),item.Id)==true)
                 {
                     <div class="col-sm-6"><a href="Edit?id=@item.Id">
                      <img src="~/Content/images/edit.png" width="16" height="16" />
@@ -99,7 +99,7 @@
                     </a></div>
                     
        
-                }
+                }*@
            </div>
         </td>
     </tr>

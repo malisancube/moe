@@ -73,8 +73,12 @@ namespace Aims.Areas.ModProject.Models
         public bool projectState { get; set; }
       
         public virtual ProjectStatus projectStatuses { get; set; }
+
         public virtual ProjectRecepientType projectRecepientTypes { get; set; }
+
         public virtual Person Persons { get; set; }
+
+        public ICollection<ProjectStrategicDirection> ProjectStrategicDirections { get; set; }
     }
 
 }

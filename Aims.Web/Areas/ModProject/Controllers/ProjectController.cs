@@ -150,6 +150,7 @@
         {
             var pl = await _projectRepository
                 .GetAll()
+                .Include(i => i.ProjectStrategicDirections)
                 .ToListAsync();
             return View(pl);
 
