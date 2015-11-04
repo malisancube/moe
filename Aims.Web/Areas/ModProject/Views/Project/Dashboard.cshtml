@@ -65,7 +65,7 @@
                                   <i class="icon_globe"></i>
                               </div>
                               <div class="value">
-                                  <h1>80%</h1>
+                                  <h1>@Model.ProfileCompletion%</h1>
                                   <p>Profile</p>
                               </div>
                           </section>
@@ -76,7 +76,7 @@
                                   <i class="icon_tags_alt"></i>
                               </div>
                               <div class="value">
-                                  <h1>40%</h1>
+                                  <h1>@Model.TargetSettingCompletion%</h1>
                                   <p>Target Setting</p>
                               </div>
                           </section>
@@ -87,7 +87,7 @@
                                   <i class="icon_cart_alt"></i>
                               </div>
                               <div class="value">
-                                  <h1>75%</h1>
+                                  <h1>@Model.ProgrammaticCompletion%</h1>
                                   <p>Programmatic</p>
                               </div>
                           </section>
@@ -98,7 +98,7 @@
                                   <i class="icon_currency"></i>
                               </div>
                               <div class="value">
-                                  <h1>60 %</h1>
+                                  <h1>@Model.FinancialCompletion %</h1>
                                   <p>Financial</p>
                               </div>
                           </section>
@@ -112,31 +112,31 @@
                                       <ul class="summary-list">
                                           <li>
                                               <a href="javascript:;">
-                                                  <input class="knob" data-readonly="true" data-width="80" data-height="80" data-displayPrevious=true  data-thickness=".1" value="20" data-fgColor="#007AFF" data-bgColor="#F7F7F7">
+                                                  <input class="knob" data-readonly="true" data-width="80" data-height="80" data-displayPrevious=true  data-thickness=".1" value="@Model.EvaluationsCompletion" data-fgColor="#007AFF" data-bgColor="#F7F7F7">
                                                   <p><i class="icon_currency"></i> Evaluations</p>
                                               </a>
                                           </li>
                                           <li>
                                               <a href="javascript:;">
-                                                  <input class="knob" data-readonly="true" data-width="80" data-height="80" data-displayPrevious=true  data-thickness=".1" value="80" data-fgColor="#1b801d" data-bgColor="#F7F7F7">
+                                                  <input class="knob" data-readonly="true" data-width="80" data-height="80" data-displayPrevious=true  data-thickness=".1" value="@Model.QualityOfServiceCompletion" data-fgColor="#1b801d" data-bgColor="#F7F7F7">
                                                   <p><i class="icon_cart_alt"></i> Quality of Service</p>
                                               </a>
                                           </li>
                                           <li>
                                               <a href="javascript:;">
-                                                  <input class="knob" data-readonly="true" data-width="80" data-height="80" data-displayPrevious=true  data-thickness=".1" value="40" data-fgColor="#FF2D55" data-bgColor="#F7F7F7">
+                                                  <input class="knob" data-readonly="true" data-width="80" data-height="80" data-displayPrevious=true  data-thickness=".1" value="@Model.ComplianceCompletion" data-fgColor="#FF2D55" data-bgColor="#F7F7F7">
                                                   <p><i class="icon_easel"></i> Compliance</p>
                                               </a>
                                           </li>
                                           <li>
                                               <a href="javascript:;">
-                                                  <input class="knob" data-readonly="true" data-width="80" data-height="80" data-displayPrevious=true  data-thickness=".1" value="95" data-fgColor="#34AADC" data-bgColor="#F7F7F7">
+                                                  <input class="knob" data-readonly="true" data-width="80" data-height="80" data-displayPrevious=true  data-thickness=".1" value="@Model.TaskCompletion" data-fgColor="#34AADC" data-bgColor="#F7F7F7">
                                                   <p><i class="icon_datareport"></i> Task Completion</p>
                                               </a>
                                           </li>
                                           <li>
                                               <a href="javascript:;">
-                                                  <input class="knob" data-readonly="true" data-width="80" data-height="80" data-displayPrevious=true  data-thickness=".1" value="65" data-fgColor="#007AFF" data-bgColor="#F7F7F7">
+                                                  <input class="knob" data-readonly="true" data-width="80" data-height="80" data-displayPrevious=true  data-thickness=".1" value="@Model.PublicationsCompletion" data-fgColor="#007AFF" data-bgColor="#F7F7F7">
                                                   <p><i class="icon_search"></i> Publications</p>
                                               </a>
                                           </li>
@@ -167,65 +167,25 @@
                                     <th>Task  Score</th>
                                 </tr>
                             </thead>
-                              <tbody>
-                              <tr>
-                                  <td>
-                                    <span class="profile-ava">
-                                        <img alt="" class="simple" src="img/avatar1_small.jpg">
-                                    </span>
-                                  </td>
-                                  <td>
-                                      <p class="profile-name">Anne Gitimu</p>
-                                      <p class="profile-occupation">Project Manager</p>
-                                  </td>
-                                  <td>
-                                      <span class="badge bg-success">75%</span>
-                                  </td>
-                              </tr>
-                              <tr>
-                                  <td>
-                                    <span class="profile-ava">
-                                        <img alt="" class="simple" src="img/avatar-mini.jpg">
-                                    </span>
-                                  </td>
-                                  <td>
-                                      <p class="profile-name">Happiness Oruko</p>
-                                      <p class="profile-occupation">M&E Officer</p>
-                                  </td>
-                                  <td>
-                                      <span class="badge bg-warning">58%</span>
-                                  </td>                                  
-                              </tr>
-                              <tr>
-                                  <td>
-                                    <span class="profile-ava">
-                                        <img alt="" class="simple" src="img/avatar-mini2.jpg">
-                                    </span>
-                                  </td>
-                                  <td>
-                                      <p class="profile-name">Evalin Karijo</p>
-                                      <p class="profile-occupation">Project Officer</p>
-                                  </td>
-                                  <td>
-                                      <span class="badge bg-info">67%</span>
-                                  </td>
-                              </tr>
-                              <tr>
-                                  <td>
-                                    <span class="profile-ava">
-                                        <img alt="" class="simple" src="img/avatar-mini3.jpg">
-                                    </span>
-                                  </td>
-                                  <td>
-                                      <p class="profile-name">Bennie Gilliam</p>
-                                      <p class="profile-occupation">Project Assistant</p>
-                                  </td>
-                                  <td>
-                                      <span class="badge bg-danger">30%</span>
-                                  </td>
-                              </tr>
-                        
-                              </tbody>
+                            <tbody>
+                            @foreach (var team in Model.ProjectTeams)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="profile-ava">
+                                            <img alt="" class="simple" src="@team.Photo">
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <p class="profile-name">@team.Member</p>
+                                        <p class="profile-occupation">@team.Role</p>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-success">@team.TaskScore%</span>
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
                           </table>
                       </section>
                       <!--Project Team end-->
@@ -242,7 +202,7 @@
                               <div class="col-lg-4">
                                 <span class="profile-ava pull-right">
                                         <img alt="" class="simple" src="img/avatar1_small.jpg">
-                                        Happiness Oruko
+                                        @Model.LoggedOnUserFullName
                                 </span>                                
                               </div>
                             </div>
@@ -257,48 +217,22 @@
                                   </tr>
                               </thead>
                               <tbody>
-                              <tr class="selected">
-                                  <td>Develop Mid Term Evaluation tools</td>
-                                  
-                                  <td>
-                                     Happiness Oruko
-                                  </td>
-                                  <td>
-                                      10-0ct-2015
-                                  </td>
-                                  <td>
-                                    <span class="badge bg-success">75%</span>
-                                  </td>
-                              </tr>
 
-                                   <tr>
-                                  <td>Prepare Donor Report for 2014/2015 FY</td>
-                                  
-                                  <td>
-                                    Evalin Karijo
-                                  </td>
-                                  <td>
-                                      10-Nov-2015
-                                  </td>
-                                  <td>
-                                    <span class="badge bg-warning">55%</span>
-                                  </td>
-                              </tr>
-
-                                   <tr>
-                                  <td>Submit Kibra MNCH Proposal</td>
-                                  
-                                  <td>
-                                    Bennie Gilliam
-                                  </td>
-                                  <td>
-                                      31-0ct-2015
-                                  </td>
-                                  <td>
-                                    <span class="badge bg-danger">35%</span>
-                                  </td>
-                              </tr>
-                            
+                               @foreach (var activity in Model.ProjectActivities)
+                               {
+                                <tr class="@(activity.Selected ? "selected":"")">
+                                    <td>@activity.TaskName</td>
+                                    <td>
+                                        @activity.PersonResponsible
+                                    </td>
+                                    <td>
+                                        @activity.DueDate
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-success">@activity.CompletionPercent%</span>
+                                    </td>
+                                </tr>
+                               }
                               </tbody>
                           </table>
                       </section>
