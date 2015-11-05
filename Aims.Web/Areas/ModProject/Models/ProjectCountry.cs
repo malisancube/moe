@@ -1,21 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-using Aims.Areas.ModLocation.Models;
-using Aims.Models;
-using System.ComponentModel.DataAnnotations.Schema;
-namespace Aims.Areas.ModProject.Models
+﻿namespace Aims.Areas.ModProject.Models
 {
-    public class ProjectCountry
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using Aims.Models;
+    using ModLocation.Models;
+
+    public class ProjectCountry : IEntity
     {
         private AimsDataContext db = new AimsDataContext();
-        [DatabaseGenerated(DatabaseGeneratedOption.None)]
-        public Guid projectCountryId { get; set; }
 
-        [Display(Name="Project")]
-        [Required(ErrorMessage="Project is a mandatory field")]
+        [Column("projectCountryId")]
+        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        public Guid Id { get; set; }
+
+        [Display(Name = "Project")]
+        [Required(ErrorMessage = "Project is a mandatory field")]
         public Guid projectId { get; set; }
 
         [Display(Name = "Country")]

@@ -1,18 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-using Aims.Areas.ModBusinessPlan.Models;
-
-namespace Aims.Areas.ModProject.Models
+﻿namespace Aims.Areas.ModProject.Models
 {
-    public class ProjectAnnualBudget
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using Aims.Models;
+    using ModBusinessPlan.Models;
+
+    public class ProjectAnnualBudget : IEntity
     {
         [Key]
-        public Guid projectAnnualBudgetId { get; set; }
+        [Column("projectAnnualBudgetId")]
+        public Guid Id { get; set; }
 
-        [Display(Name="Project Title")]
+        [Display(Name = "Project Title")]
         [Required(ErrorMessage = "Project Title is required")]
         public Guid projectId { get; set; }
 
@@ -21,7 +21,6 @@ namespace Aims.Areas.ModProject.Models
         public Guid fincancialYearId { get; set; }
 
         [Display(Name = "Currency Type")]
-       
         public String currencyType { get; set; }
 
         [Display(Name = "Amount(USD)")]

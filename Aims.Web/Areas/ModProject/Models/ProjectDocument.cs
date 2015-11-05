@@ -1,18 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-//using Aims.Areas.DocumentStorage.Models;
+﻿ //using Aims.Areas.DocumentStorage.Models;
 
 namespace Aims.Areas.ModProject.Models
 {
-    public class ProjectDocument
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using Aims.Models;
+
+    public class ProjectDocument : IEntity
     {
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [Key]
-        public Guid projectDocumentId { get; set; }
+        [Column("projectDocumentId")]
+        public Guid Id { get; set; }
 
         [Display(Name = "Project Document Name")]
         [Required(ErrorMessage = "Project Document Name is a mandatory field")]
@@ -38,7 +38,7 @@ namespace Aims.Areas.ModProject.Models
         public Guid categoryId { get; set; }
 
         public bool requireAuthorisation { get; set; }
-        
+
         public virtual Category Categories { get; set; }
         public virtual Project Projects { get; set; }
     }

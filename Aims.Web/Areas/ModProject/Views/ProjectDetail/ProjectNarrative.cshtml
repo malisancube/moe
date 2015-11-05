@@ -441,7 +441,7 @@
                                         <button type="submit" class="btnEdit"></button>
                                    </td>
                          <td style="width:5%">
-                            @Html.ActionLink("Delete", "../ProjectAnnualBudget/Delete", new { id = item.projectAnnualBudgetId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Annual Budget" })
+                            @Html.ActionLink("Delete", "../ProjectAnnualBudget/Delete", new { id = item.Id }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Annual Budget" })
                         </td>
                               
                         
@@ -990,7 +990,7 @@
                                   @using (Html.BeginForm("Edit", "ProjectCountry", FormMethod.Post))
                                   {
                                       <td style="width:90%">
-                                          <input type="hidden" name="projectCountryId" value="@item.projectCountryId" />
+                                          <input type="hidden" name="Id" value="@item.Id" />
                                           <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                                           <input type="hidden" class="countryName" name="countryName" style="width:100%;border-radius:4px;height:30px" placeholder=" Project Countries" required="required" value="@item.Countrys.countryName" />
                                           <input type="hidden" name="countryId" value="@item.countryId"/>
@@ -1000,7 +1000,7 @@
                                            <!-- <button type="submit" class="btnEdit"></button> -->
                                       </td>
                                       <td style="width:5%">
-                                          @Html.ActionLink("Delete", "../ProjectCountry/Delete", new { id = item.projectCountryId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Country" })
+                                          @Html.ActionLink("Delete", "../ProjectCountry/Delete", new { id = item.Id }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Country" })
                                       </td>
                                   }
                               </tr>
@@ -1402,7 +1402,7 @@
                          @using (Html.BeginForm("Edit", "ProjectAchievement", FormMethod.Post))
                          {
                              <td style="width:24%">
-                            <input type="hidden" name="projectAchievementId" value="@item.projectAchievementId" />
+                            <input type="hidden" name="Id" value="@item.Id" />
                             <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                               <textarea rows="1"  style="width:100%;" name="achievementTitle" class="form-control" required="required" placeholder="Achievement Title">@item.achievementTitle</textarea>    
                              </td>
@@ -1416,7 +1416,7 @@
                          }
                         
                         <td style="width:3%">
-                            @Html.ActionLink("Delete", "../ProjectAchievement/Delete", new { id = item.projectAchievementId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Achievement" })
+                            @Html.ActionLink("Delete", "../ProjectAchievement/Delete", new { id = item.Id }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Achievement" })
                         </td>
                     </tr>
                 }
@@ -1486,7 +1486,7 @@
                         @using (Html.BeginForm("Edit", "ProjectChallenge", FormMethod.Post))
                         {
                              <td style="width:24%">
-                            <input type="hidden" name="projectChallengeId" value="@item.projectChallengeId" />
+                            <input type="hidden" name="Id" value="@item.Id" />
                             <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                             <textarea rows="1"  style="width:100%;" name="challengeTitle" class="form-control" required="required" placeholder="Challenge title">@item.challengeTitle</textarea>
                              </td>
@@ -1500,7 +1500,7 @@
                         }
                         
                         <td style="width:3%">
-                            @Html.ActionLink("Delete", "../ProjectChallenge/Delete", new { id = item.projectChallengeId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Challenge" })
+                            @Html.ActionLink("Delete", "../ProjectChallenge/Delete", new { id = item.Id }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Challenge" })
                         </td>
                        
                     </tr>
@@ -1821,7 +1821,7 @@
                         @using (Html.BeginForm("Edit", "ProjectAttribute", FormMethod.Post))
                         {
                        <td style="width:50%">
-                            <input type="hidden" name="projectAttributeId" value="@item.projectAttributeId" />
+                            <input type="hidden" name="Id" value="@item.Id" />
                             <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                            
                            <input type="hidden" name="projectAttributeTypeId" value="@item.projectAttributeTypeId"/>
@@ -1834,7 +1834,7 @@
                                 <button type="submit" class="btnEdit"></button> 
                             </td>
                          <td style="width:5%">
-                            @Html.ActionLink("Delete", "../ProjectAttribute/Delete", new { id = item.projectAttributeId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Attribute" })
+                            @Html.ActionLink("Delete", "../ProjectAttribute/Delete", new { id = item.Id }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Attribute" })
                         </td>
                         }
                     </tr>

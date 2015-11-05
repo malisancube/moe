@@ -59,10 +59,10 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectachievement.projectAchievementId = Guid.NewGuid();
+                    projectachievement.Id = Guid.NewGuid();
                     db.ProjectAchievements.Add(projectachievement);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectachievement.projectAchievementId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectachievement.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Achievement Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectachievement.projectId });  
                 }
@@ -91,8 +91,8 @@ namespace Aims.Areas.ModProject.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.ProjectAchievements.Where(p => p.achievementTitle == projectachievement.achievementTitle && p.achievementDescription == projectachievement.achievementDescription && p.projectAchievementId != projectachievement.projectAchievementId && p.projectId == projectachievement.projectId).Select(p => p.achievementDescription).FirstOrDefault();
-                string name1 = db.ProjectAchievements.Where(p => p.achievementTitle == projectachievement.achievementTitle && p.achievementDescription == projectachievement.achievementDescription && p.projectAchievementId == projectachievement.projectAchievementId && p.projectId == projectachievement.projectId).Select(p => p.achievementDescription).FirstOrDefault();
+                string name = db.ProjectAchievements.Where(p => p.achievementTitle == projectachievement.achievementTitle && p.achievementDescription == projectachievement.achievementDescription && p.Id != projectachievement.Id && p.projectId == projectachievement.projectId).Select(p => p.achievementDescription).FirstOrDefault();
+                string name1 = db.ProjectAchievements.Where(p => p.achievementTitle == projectachievement.achievementTitle && p.achievementDescription == projectachievement.achievementDescription && p.Id == projectachievement.Id && p.projectId == projectachievement.projectId).Select(p => p.achievementDescription).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Project Achievement with Name [" + name + "] Exists.";
@@ -107,7 +107,7 @@ namespace Aims.Areas.ModProject.Controllers
                 {
                     db.Entry(projectachievement).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectachievement.projectAchievementId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectachievement.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Achievement Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectachievement.projectId });
                 }
@@ -135,7 +135,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectAchievement projectachievement = db.ProjectAchievements.Find(id);
             db.ProjectAchievements.Remove(projectachievement);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectachievement.projectAchievementId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectachievement.Id);
             TempData["SuccessMessage"] = "Success!!  Project Achievement Deleted Successfully";
             return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectachievement.projectId }); 
         }

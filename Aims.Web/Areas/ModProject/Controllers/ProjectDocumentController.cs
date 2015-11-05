@@ -83,11 +83,11 @@ namespace Aims.Areas.ModProject.Controllers
         {
             if (ModelState.IsValid)
             {
-                projectdocument.projectDocumentId = Guid.NewGuid();
+                projectdocument.Id = Guid.NewGuid();
                 if (file != null && file.ContentLength > 0)
                 {
                     var fileName = Path.GetFileName(file.FileName);
-                    var path = Path.Combine(Server.MapPath("~/App_Data/uploads/projects/"), projectdocument.projectDocumentId.ToString());
+                    var path = Path.Combine(Server.MapPath("~/App_Data/uploads/projects/"), projectdocument.Id.ToString());
                     file.SaveAs(path);
                     projectdocument.fileName = fileName;
 

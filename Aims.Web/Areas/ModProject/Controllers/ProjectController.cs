@@ -536,7 +536,7 @@
             List<ProjectCountry> pc = db.ProjectCountries.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pc)
             {
-                var pcLog = db.ActivityLogs.Where(a => a.recordId == item.projectCountryId).ToList();
+                var pcLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in pcLog)
                 {
                     activityLogs.Add(ac);
@@ -635,7 +635,7 @@
             List<ProjectAchievement> pa = db.ProjectAchievements.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pa)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectAchievementId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -644,7 +644,7 @@
             List<ProjectAnnualBudget> pab = db.ProjectAnnualBudgets.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pab)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectAnnualBudgetId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -653,7 +653,7 @@
             List<ProjectAttribute> pat = db.ProjectAttributes.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pat)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectAttributeId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -747,7 +747,7 @@
             List<ProjectCountry> pc = db.ProjectCountries.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pc)
             {
-                var pcLog = db.ActivityLogs.Where(a => a.recordId == item.projectCountryId).ToList();
+                var pcLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in pcLog)
                 {
                     activityLogs.Add(ac);
@@ -846,7 +846,7 @@
             List<ProjectAchievement> pa = db.ProjectAchievements.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pa)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectAchievementId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -855,7 +855,7 @@
             List<ProjectAnnualBudget> pab = db.ProjectAnnualBudgets.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pab)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectAnnualBudgetId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -864,7 +864,7 @@
             List<ProjectAttribute> pat = db.ProjectAttributes.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pat)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectAttributeId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
