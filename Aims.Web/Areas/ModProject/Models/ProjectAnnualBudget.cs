@@ -29,6 +29,7 @@ namespace Aims.Areas.ModProject.Models
         public float amount { get; set; }
 
         public virtual Project Projects { get; set; }
+
         public virtual FinancialYear FinancialYears { get; set; }
     }
 }

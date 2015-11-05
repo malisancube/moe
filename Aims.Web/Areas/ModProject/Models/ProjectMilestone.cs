@@ -34,6 +34,7 @@ namespace Aims.Areas.ModProject.Models
         public Guid projectPartnerId { get; set; }
 
         public virtual ProjectMember ProjectMembers { get; set; }
+
         public virtual ProjectPartner ProjectPartners { get; set; }
     }
 }

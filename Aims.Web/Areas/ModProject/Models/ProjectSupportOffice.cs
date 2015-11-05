@@ -15,9 +15,11 @@ namespace Aims.Areas.ModProject.Models
         public Guid projectSupportOfficeId { get; set; }
 
         public Guid projectId { get; set; }
+
         public Guid amrefOfficeId { get; set; }
        
         public virtual AmrefOffice AmrefOffices { get; set; }
+
         public virtual Project Projects { get; set; }
     }
 }

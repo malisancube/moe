@@ -28,6 +28,7 @@ namespace Aims.Areas.ModProject.Models
         public Guid donorId { get; set; }
 
         public virtual Donor Donors{ get; set; }
+
         public virtual Project Project { get; set; }
     }
 }

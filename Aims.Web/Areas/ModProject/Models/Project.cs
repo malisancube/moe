@@ -78,7 +78,51 @@ namespace Aims.Areas.ModProject.Models
 
         public virtual Person Persons { get; set; }
 
-        public ICollection<ProjectStrategicDirection> ProjectStrategicDirections { get; set; }
+        public virtual ICollection<ProjectStrategicDirection> ProjectStrategicDirections { get; set; }
+
+        public virtual ICollection<ProjectLocation> ProjectLocations { get; set; }
+
+        public virtual ICollection<ProjectImplementingOffice> ProjectImplementingOffices { get; set; }
+
+        public virtual ICollection<ProjectDonor> ProjectDonors { get; set; }
+
+        public virtual ICollection<ProjectActivity> ProjectActivities { get; set; }
+
+        public virtual ICollection<ProjectAchievement> ProjectAchievements { get; set; }
+
+        public virtual ICollection<ProjectAnnualBudget> ProjectAnnualBudgets { get; set; }
+
+        public virtual ICollection<ProjectAttribute> ProjectAttributes { get; set; }
+
+        public virtual ICollection<ProjectChallenge> ProjectChallenges { get; set; }
+
+        public virtual ICollection<ProjectCountry> ProjectCountries { get; set; }
+
+        public virtual ICollection<ProjectDocument> ProjectDocuments { get; set; }
+
+        public virtual ICollection<ProjectHeathSystemBlock> ProjectHeathSystemBlocks { get; set; }
+
+        public virtual ICollection<ProjectInnovation> ProjectInnovations { get; set; }
+
+        public virtual ICollection<ProjectLesson> ProjectLessons { get; set; }
+
+        public virtual ICollection<ProjectMember> ProjectMembers { get; set; }
+
+        public virtual ICollection<ProjectMilestone> ProjectMilestones { get; set; }
+
+        public virtual ICollection<ProjectObjective> ProjectObjectives { get; set; }
+
+        public virtual ICollection<ProjectOutcome> ProjectOutcomes { get; set; }
+
+        public virtual ICollection<ProjectOutput> ProjectOutputs { get; set; }
+
+        public virtual ICollection<ProjectPartner> ProjectPartners { get; set; }
+
+        public virtual ICollection<ProjectResearchQuestion> ProjectResearchQuestions { get; set; }
+
+        public virtual ICollection<ProjectSubRecepient> ProjectSubRecepients { get; set; }
+
+        public virtual  ICollection<ProjectSupportOffice> ProjectSupportOffices { get; set; }
     }
 
 }

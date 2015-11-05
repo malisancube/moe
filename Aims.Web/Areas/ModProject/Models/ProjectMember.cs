@@ -30,7 +30,9 @@ namespace Aims.Areas.ModProject.Models
         public bool active { get; set; }
 
         public virtual Project Projects { get; set; }
+
         public virtual Person People { get; set; }
+
         public virtual UserRole UserRole { get; set; }
     }
 

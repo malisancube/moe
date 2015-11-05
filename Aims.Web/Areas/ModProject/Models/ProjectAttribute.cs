@@ -24,6 +24,7 @@ namespace Aims.Areas.ModProject.Models
         public String attributeValue { get; set; }
 
         public virtual Project Projects { get; set; }
+
         public virtual ProjectAttributeType ProjectAttributeTypes { get; set; }
     }
 }

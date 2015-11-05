@@ -22,6 +22,7 @@ namespace Aims.Areas.ModProject.Models
         public Guid locationId { get; set; }
 
         public virtual Location Locations { get; set; }
+
         public virtual Project Project { get; set; }
     }
 }

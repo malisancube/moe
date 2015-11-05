@@ -12,7 +12,6 @@
         [Column("projectImplementingOfficeId")]
         public Guid Id { get; set; }
 
-
         [Display(Name = "Project Name")]
         [Required(ErrorMessage = "Project Name is a mandatory field")]
         public Guid projectId { get; set; }
@@ -22,6 +21,7 @@
         public Guid amrefOfficeId { get; set; }
 
         public virtual Project Projects { get; set; }
+
         public virtual AmrefOffice AmrefOffices { get; set; }
     }
 }

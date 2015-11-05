@@ -23,6 +23,7 @@ namespace Aims.Areas.ModProject.Models
         public Guid countryId { get; set; }
 
         public virtual Project Projects { get; set; }
+
         public virtual Country Countrys { get; set; }
     }
 }
