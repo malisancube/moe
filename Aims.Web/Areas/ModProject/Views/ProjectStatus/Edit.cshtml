@@ -34,7 +34,7 @@ else
                   <strong>Project Status Name</strong>
               </td>
               <td style="width:85%">
-                  @Html.HiddenFor(model=>model.projectStatusId)
+                  @Html.HiddenFor(model=>model.Id)
                   <input type="text" name="projectStatusName" style="width:100%" class="form-control" placeholder="Project Status Name" required="required" value="@Html.DisplayFor(model=>model.projectStatusName)"/>
               </td>
           </tr>

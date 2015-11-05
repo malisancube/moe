@@ -518,7 +518,7 @@
             List<ProjectSupportOffice> pso = db.ProjectSupportOffices.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pso)
             {
-                var psoLog = db.ActivityLogs.Where(a => a.recordId == item.projectSupportOfficeId).ToList();
+                var psoLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in psoLog)
                 {
                     activityLogs.Add(ac);
@@ -527,7 +527,7 @@
             List<ProjectLocation> pl = db.ProjectLocations.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pl)
             {
-                var plLog = db.ActivityLogs.Where(a => a.recordId == item.projectLocationId).ToList();
+                var plLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in plLog)
                 {
                     activityLogs.Add(ac);
@@ -554,7 +554,7 @@
             List<ProjectHeathSystemBlock> phsb = db.ProjectHeathSystemBlocks.Where(p => p.projectId == projectId).ToList();
             foreach (var item in phsb)
             {
-                var phsbLog = db.ActivityLogs.Where(a => a.recordId == item.projectHealthSystemBlockId).ToList();
+                var phsbLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in phsbLog)
                 {
                     activityLogs.Add(ac);
@@ -563,7 +563,7 @@
             List<ProjectObjective> po = db.ProjectObjectives.Where(p => p.projectId == projectId).ToList();
             foreach (var item in po)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectObjectiveId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -572,7 +572,7 @@
             List<ProjectOutput> poutput = db.ProjectOutputs.Where(p => p.projectId == projectId).ToList();
             foreach (var item in poutput)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectOutputId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -581,7 +581,7 @@
             List<ProjectOutcome> poutcome = db.ProjectOutcomes.Where(p => p.projectId == projectId).ToList();
             foreach (var item in poutcome)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectOutcomeId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -590,7 +590,7 @@
             List<ProjectLesson> plesson = db.ProjectLessons.Where(p => p.projectId == projectId).ToList();
             foreach (var item in plesson)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectLessonId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -599,7 +599,7 @@
             List<ProjectInnovation> pinn = db.ProjectInnovations.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pinn)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectInnovationId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -608,7 +608,7 @@
             List<ProjectResearchQuestion> psr = db.ProjectResearchQuestions.Where(p => p.projectId == projectId).ToList();
             foreach (var item in psr)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectResearchQuestionId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -617,7 +617,7 @@
             List<ProjectDonor> pd = db.ProjectDonors.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pd)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectDonorId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -626,7 +626,7 @@
             List<ProjectPartner> pp = db.ProjectPartners.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pp)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectPartnerId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -729,7 +729,7 @@
             List<ProjectSupportOffice> pso = db.ProjectSupportOffices.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pso)
             {
-                var psoLog = db.ActivityLogs.Where(a => a.recordId == item.projectSupportOfficeId).ToList();
+                var psoLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in psoLog)
                 {
                     activityLogs.Add(ac);
@@ -738,7 +738,7 @@
             List<ProjectLocation> pl = db.ProjectLocations.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pl)
             {
-                var plLog = db.ActivityLogs.Where(a => a.recordId == item.projectLocationId).ToList();
+                var plLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in plLog)
                 {
                     activityLogs.Add(ac);
@@ -765,7 +765,7 @@
             List<ProjectHeathSystemBlock> phsb = db.ProjectHeathSystemBlocks.Where(p => p.projectId == projectId).ToList();
             foreach (var item in phsb)
             {
-                var phsbLog = db.ActivityLogs.Where(a => a.recordId == item.projectHealthSystemBlockId).ToList();
+                var phsbLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in phsbLog)
                 {
                     activityLogs.Add(ac);
@@ -774,7 +774,7 @@
             List<ProjectObjective> po = db.ProjectObjectives.Where(p => p.projectId == projectId).ToList();
             foreach (var item in po)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectObjectiveId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -783,7 +783,7 @@
             List<ProjectOutput> poutput = db.ProjectOutputs.Where(p => p.projectId == projectId).ToList();
             foreach (var item in poutput)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectOutputId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -792,7 +792,7 @@
             List<ProjectOutcome> poutcome = db.ProjectOutcomes.Where(p => p.projectId == projectId).ToList();
             foreach (var item in poutcome)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectOutcomeId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -801,7 +801,7 @@
             List<ProjectLesson> plesson = db.ProjectLessons.Where(p => p.projectId == projectId).ToList();
             foreach (var item in plesson)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectLessonId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -810,7 +810,7 @@
             List<ProjectInnovation> pinn = db.ProjectInnovations.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pinn)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectInnovationId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -819,7 +819,7 @@
             List<ProjectResearchQuestion> psr = db.ProjectResearchQuestions.Where(p => p.projectId == projectId).ToList();
             foreach (var item in psr)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectResearchQuestionId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -828,7 +828,7 @@
             List<ProjectDonor> pd = db.ProjectDonors.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pd)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectDonorId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -837,7 +837,7 @@
             List<ProjectPartner> pp = db.ProjectPartners.Where(p => p.projectId == projectId).ToList();
             foreach (var item in pp)
             {
-                var poLog = db.ActivityLogs.Where(a => a.recordId == item.projectPartnerId).ToList();
+                var poLog = db.ActivityLogs.Where(a => a.recordId == item.Id).ToList();
                 foreach (var ac in poLog)
                 {
                     activityLogs.Add(ac);
@@ -909,8 +909,8 @@
             bool authorised = usermanager.authorizeCreateProject(HttpContext.User.Identity.Name.ToString());
             if (authorised == true)
             {
-                ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p=>p.projectStatusName), "projectStatusId", "projectStatusName");
-                ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p=>p.recepientTypeName), "projectRecepientTypeId", "recepientTypeName");
+                ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p=>p.projectStatusName), "Id", "projectStatusName");
+                ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p=>p.recepientTypeName), "Id", "recepientTypeName");
                 ViewBag.personId = new SelectList(db.People.OrderBy(p=>p.emailAddress), "Id", "FullName");
                 return View();
             }
@@ -934,8 +934,8 @@
                 if (!String.IsNullOrEmpty(exists))
                 {
                     TempData["FailMessage"] = "Failed!! Project with title [" + exists + "] exists.";
-                    ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p => p.projectStatusName), "projectStatusId", "projectStatusName");
-                    ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p => p.recepientTypeName), "projectRecepientTypeId", "recepientTypeName");
+                    ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p => p.projectStatusName), "Id", "projectStatusName");
+                    ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p => p.recepientTypeName), "Id", "recepientTypeName");
                     ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName");
                     return View("Create");
                 }
@@ -953,8 +953,8 @@
                
             }
 
-            ViewBag.projectStatusId = new SelectList(db.ProjectStatus, "projectStatusId", "projectStatusName", project.projectStatusId);
-            ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes, "projectRecepientTypeId", "recepientTypeName", project.projectRecepientTypeId);
+            ViewBag.projectStatusId = new SelectList(db.ProjectStatus, "Id", "projectStatusName", project.projectStatusId);
+            ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes, "Id", "recepientTypeName", project.projectRecepientTypeId);
             ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", project.personId);
             return View(project);
         }
@@ -972,8 +972,8 @@
             bool authorised = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(),id);
             if (authorised == true)
             {
-                ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p=>p.projectStatusName), "projectStatusId", "projectStatusName", project.projectStatusId);
-                ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p=>p.recepientTypeName), "projectRecepientTypeId", "recepientTypeName", project.projectRecepientTypeId);
+                ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p=>p.projectStatusName), "Id", "projectStatusName", project.projectStatusId);
+                ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p=>p.recepientTypeName), "Id", "recepientTypeName", project.projectRecepientTypeId);
                 ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", project.personId);
                 return View(project);
             }
@@ -998,8 +998,8 @@
                 if (!String.IsNullOrEmpty(exists))
                 {
                     TempData["FailMessage"] = "Failed!! Project with title [" + exists + "] exists.";
-                    ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p => p.projectStatusName), "projectStatusId", "projectStatusName", project.projectStatusId);
-                    ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p => p.recepientTypeName), "projectRecepientTypeId", "recepientTypeName", project.projectRecepientTypeId);
+                    ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p => p.projectStatusName), "Id", "projectStatusName", project.projectStatusId);
+                    ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p => p.recepientTypeName), "Id", "recepientTypeName", project.projectRecepientTypeId);
                     ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", project.personId);
                     return View("Edit");
                 }
@@ -1014,8 +1014,8 @@
                 }
                 
             }
-            ViewBag.projectStatusId = new SelectList(db.ProjectStatus, "projectStatusId", "projectStatusName", project.projectStatusId);
-            ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes, "projectRecepientTypeId", "recepientTypeName", project.projectRecepientTypeId);
+            ViewBag.projectStatusId = new SelectList(db.ProjectStatus, "Id", "projectStatusName", project.projectStatusId);
+            ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes, "Id", "recepientTypeName", project.projectRecepientTypeId);
             ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", project.personId);
             return View(project);
         }

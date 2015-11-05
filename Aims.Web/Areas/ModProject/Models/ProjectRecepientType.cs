@@ -1,21 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-namespace Aims.Areas.ModProject.Models
+﻿namespace Aims.Areas.ModProject.Models
 {
-    public class ProjectRecepientType
-    {   
-        [DatabaseGenerated(DatabaseGeneratedOption.None)]
-        public Guid projectRecepientTypeId { get; set; }
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using Aims.Models;
 
-        [Display(Name="Recepient type Name")]
-        [Required(ErrorMessage="Recepient type name is a mandatory field")]
+    public class ProjectRecepientType : IEntity
+    {
+        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        [Column("projectRecepientTypeId")]
+        public Guid Id { get; set; }
+
+        [Display(Name = "Recepient type Name")]
+        [Required(ErrorMessage = "Recepient type name is a mandatory field")]
         public String recepientTypeName { get; set; }
 
-        [Display(Name="Status")]
+        [Display(Name = "Status")]
         public bool projectRecepientTypeStatus { get; set; }
     }
 }

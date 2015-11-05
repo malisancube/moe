@@ -1,15 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Areas.ModProject.Models
+﻿namespace Aims.Areas.ModProject.Models
 {
-    public class ProjectInnovation
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using Aims.Models;
+
+    public class ProjectInnovation : IEntity
     {
         [Key]
-        public Guid projectInnovationId { get; set; }
+        [Column("projectInnovationId")]
+        public Guid Id { get; set; }
 
         [Display(Name = "Project Name")]
         [Required(ErrorMessage = "Project Title is required")]

@@ -58,10 +58,10 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectpartner.projectPartnerId = Guid.NewGuid();
+                    projectpartner.Id = Guid.NewGuid();
                     db.ProjectPartners.Add(projectpartner);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectpartner.projectPartnerId);
+                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectpartner.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Partner Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectpartner.projectId }); 
                 }
@@ -91,8 +91,8 @@ namespace Aims.Areas.ModProject.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.ProjectPartners.Where(pp => pp.partnerName == projectpartner.partnerName && pp.projectPartnerId!=projectpartner.projectPartnerId && pp.projectId==projectpartner.projectId).Select(pp => pp.partnerName).FirstOrDefault();
-                string noChanges = db.ProjectPartners.Where(pp => pp.partnerName == projectpartner.partnerName && pp.projectPartnerId==projectpartner.projectPartnerId && pp.projectId==projectpartner.projectId).Select(pp => pp.partnerName).FirstOrDefault();
+                string name = db.ProjectPartners.Where(pp => pp.partnerName == projectpartner.partnerName && pp.Id!=projectpartner.Id && pp.projectId==projectpartner.projectId).Select(pp => pp.partnerName).FirstOrDefault();
+                string noChanges = db.ProjectPartners.Where(pp => pp.partnerName == projectpartner.partnerName && pp.Id==projectpartner.Id && pp.projectId==projectpartner.projectId).Select(pp => pp.partnerName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Project Partner with name [" + name + "] Exists";
@@ -107,7 +107,7 @@ namespace Aims.Areas.ModProject.Controllers
                 {
                     db.Entry(projectpartner).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectpartner.projectPartnerId);
+                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectpartner.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Partner Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectpartner.projectId });
                 }
@@ -135,7 +135,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectPartner projectpartner = db.ProjectPartners.Find(id);
             db.ProjectPartners.Remove(projectpartner);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectpartner.projectPartnerId);
+            al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectpartner.Id);
             TempData["SuccessMessage"] = "Success!!  Project Partner Deleted Successfully";
             return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectpartner.projectId });  
         }

@@ -95,7 +95,7 @@
                 <b>STATUS: </b>
             </td>
             <td style="width:40%;border:hidden">
-                 @Html.DropDownList("projectStatusId", (SelectList)ViewBag.projectStatusId, "Select Project Status", new { @class = "form-control", required = "required" })
+                 @Html.DropDownList("Id", (SelectList)ViewBag.projectStatusId, "Select Project Status", new { @class = "form-control", required = "required" })
             @Html.ValidationMessageFor(model => model.projectStatusId)
            
                
@@ -104,7 +104,7 @@
                 <b>RECIPIENT TYPE: </b>
             </td>
             <td style="width:39%;border:hidden">
-                @Html.DropDownList("projectRecepientTypeId", (SelectList)ViewBag.projectRecepientTypeId, "Select Recipient Type", new { @class = "form-control", required = "required" })
+                @Html.DropDownList("Id", (SelectList)ViewBag.projectRecepientTypeId, "Select Recipient Type", new { @class = "form-control", required = "required" })
             @Html.ValidationMessageFor(model => model.projectRecepientTypeId)
             
             </td>

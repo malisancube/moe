@@ -67,10 +67,10 @@ namespace Aims.Areas.ModProject.Controllers
             //    }
             //    else
             //    {
-            //        projectheathsystemblock.projectHealthSystemBlockId = Guid.NewGuid();
+            //        projectheathsystemblock.Id = Guid.NewGuid();
             //        db.ProjectHeathSystemBlocks.Add(projectheathsystemblock);
             //        db.SaveChanges();
-            //        al.saveActivityLog(this.GetType().Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectheathsystemblock.projectHealthSystemBlockId);
+            //        al.saveActivityLog(this.GetType().Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectheathsystemblock.Id);
             //        TempData["SuccessMessage"] = "Success!!  Project Health System Block Added Successfully";
             //        return RedirectToAction("Edit", "ProjectDetail", new { Id = projectheathsystemblock.Id }); 
             //    }
@@ -103,10 +103,10 @@ namespace Aims.Areas.ModProject.Controllers
                 //}
                 else
                 {
-                    projectheathsystemblock.projectHealthSystemBlockId = Guid.NewGuid();
+                    projectheathsystemblock.Id = Guid.NewGuid();
                     db.ProjectHeathSystemBlocks.Add(projectheathsystemblock);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectheathsystemblock.projectHealthSystemBlockId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectheathsystemblock.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Health System Block Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectheathsystemblock.projectId }); 
                 }
@@ -141,8 +141,8 @@ namespace Aims.Areas.ModProject.Controllers
             if (!String.IsNullOrEmpty(name1) && emp == null)
             {
                 projectheathsystemblock.healthSystemBlockId = db.HealthSystemBlocks.Where(h => h.healthSystemBlockName == name1).Select(h => h.healthSystemBlockId).FirstOrDefault();
-                string projectHSB = db.ProjectHeathSystemBlocks.Where(ph => ph.healthSystemBlockId == projectheathsystemblock.healthSystemBlockId && ph.projectHealthSystemBlockId == projectheathsystemblock.projectHealthSystemBlockId && ph.projectId == projectheathsystemblock.projectId).Select(ph => ph.HealthSystemBlock.healthSystemBlockName).FirstOrDefault();
-                string projectHSB1 = db.ProjectHeathSystemBlocks.Where(ph => ph.healthSystemBlockId == projectheathsystemblock.healthSystemBlockId && ph.projectHealthSystemBlockId != projectheathsystemblock.projectHealthSystemBlockId && ph.projectId == projectheathsystemblock.projectId).Select(ph => ph.HealthSystemBlock.healthSystemBlockName).FirstOrDefault();
+                string projectHSB = db.ProjectHeathSystemBlocks.Where(ph => ph.healthSystemBlockId == projectheathsystemblock.healthSystemBlockId && ph.Id == projectheathsystemblock.Id && ph.projectId == projectheathsystemblock.projectId).Select(ph => ph.HealthSystemBlock.healthSystemBlockName).FirstOrDefault();
+                string projectHSB1 = db.ProjectHeathSystemBlocks.Where(ph => ph.healthSystemBlockId == projectheathsystemblock.healthSystemBlockId && ph.Id != projectheathsystemblock.Id && ph.projectId == projectheathsystemblock.projectId).Select(ph => ph.HealthSystemBlock.healthSystemBlockName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(projectHSB))
                 {
                     TempData["WarningMessage"] = "No Changes made to Project Health System Block";
@@ -167,8 +167,8 @@ namespace Aims.Areas.ModProject.Controllers
             if (emp!=null)
             {
                
-                string projectHSB = db.ProjectHeathSystemBlocks.Where(ph => ph.healthSystemBlockId == projectheathsystemblock.healthSystemBlockId && ph.projectHealthSystemBlockId!=projectheathsystemblock.projectHealthSystemBlockId && ph.projectId==projectheathsystemblock.projectId).Select(ph => ph.HealthSystemBlock.healthSystemBlockName).FirstOrDefault();
-                string projectHSB1 = db.ProjectHeathSystemBlocks.Where(ph => ph.healthSystemBlockId == projectheathsystemblock.healthSystemBlockId && ph.projectHealthSystemBlockId == projectheathsystemblock.projectHealthSystemBlockId && ph.projectId==projectheathsystemblock.projectId).Select(ph => ph.HealthSystemBlock.healthSystemBlockName).FirstOrDefault();
+                string projectHSB = db.ProjectHeathSystemBlocks.Where(ph => ph.healthSystemBlockId == projectheathsystemblock.healthSystemBlockId && ph.Id!=projectheathsystemblock.Id && ph.projectId==projectheathsystemblock.projectId).Select(ph => ph.HealthSystemBlock.healthSystemBlockName).FirstOrDefault();
+                string projectHSB1 = db.ProjectHeathSystemBlocks.Where(ph => ph.healthSystemBlockId == projectheathsystemblock.healthSystemBlockId && ph.Id == projectheathsystemblock.Id && ph.projectId==projectheathsystemblock.projectId).Select(ph => ph.HealthSystemBlock.healthSystemBlockName).FirstOrDefault();
                 string activeHSB = db.HealthSystemBlocks.Where(h => h.healthSystemBlockId == projectheathsystemblock.healthSystemBlockId && h.healthSystemBlockStatus == false).Select(h => h.healthSystemBlockName).FirstOrDefault();
                 
                 if (!String.IsNullOrEmpty(projectHSB))
@@ -191,7 +191,7 @@ namespace Aims.Areas.ModProject.Controllers
                    
                     db.Entry(projectheathsystemblock).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectheathsystemblock.projectHealthSystemBlockId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectheathsystemblock.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Health System Block Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectheathsystemblock.projectId }); 
                 }
@@ -219,7 +219,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectHeathSystemBlock projectheathsystemblock = db.ProjectHeathSystemBlocks.Find(id);
             db.ProjectHeathSystemBlocks.Remove(projectheathsystemblock);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectheathsystemblock.projectHealthSystemBlockId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectheathsystemblock.Id);
             TempData["SuccessMessage"] = "Success!!  Project Health System Block Deleted Successfully";
             return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectheathsystemblock.projectId }); 
         }

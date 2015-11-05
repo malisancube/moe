@@ -59,10 +59,10 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectoutput.projectOutputId = Guid.NewGuid();
+                    projectoutput.Id = Guid.NewGuid();
                     db.ProjectOutputs.Add(projectoutput);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectoutput.projectOutputId);
+                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectoutput.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Output Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectoutput.projectId });
                 }
@@ -91,8 +91,8 @@ namespace Aims.Areas.ModProject.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.ProjectOutputs.Where(po => po.outputTitle == projectoutput.outputTitle && po.outputDescription == projectoutput.outputDescription && po.projectOutputId != projectoutput.projectOutputId && po.projectId == projectoutput.projectId).Select(po => po.outputDescription).FirstOrDefault();
-                string noChanges = db.ProjectOutputs.Where(po => po.outputTitle == projectoutput.outputTitle && po.outputDescription == projectoutput.outputDescription && po.projectOutputId == projectoutput.projectOutputId && po.projectId == projectoutput.projectId).Select(po => po.outputDescription).FirstOrDefault();
+                string name = db.ProjectOutputs.Where(po => po.outputTitle == projectoutput.outputTitle && po.outputDescription == projectoutput.outputDescription && po.Id != projectoutput.Id && po.projectId == projectoutput.projectId).Select(po => po.outputDescription).FirstOrDefault();
+                string noChanges = db.ProjectOutputs.Where(po => po.outputTitle == projectoutput.outputTitle && po.outputDescription == projectoutput.outputDescription && po.Id == projectoutput.Id && po.projectId == projectoutput.projectId).Select(po => po.outputDescription).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Project Output with name [" + name + "] Exists";
@@ -107,7 +107,7 @@ namespace Aims.Areas.ModProject.Controllers
                 {
                     db.Entry(projectoutput).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectoutput.projectOutputId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectoutput.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Output Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectoutput.projectId });
                 }
@@ -135,7 +135,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectOutput projectoutput = db.ProjectOutputs.Find(id);
             db.ProjectOutputs.Remove(projectoutput);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectoutput.projectOutputId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectoutput.Id);
             TempData["SuccessMessage"] = "Success!!  Project Output Deleted Successfully";
             return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectoutput.projectId });
         }

@@ -1022,7 +1022,7 @@
             <tbody>
                 @foreach (var item in Model.donors)
                 {
-                    <tr id="@item.projectDonorId">
+                    <tr id="@item.Id">
                         <td>
                             @item.Donors.donorName
                         </td>
@@ -1133,7 +1133,7 @@
             <tbody>
                 @foreach (var item in Model.supportOffices)
                 {
-                    <tr id="@item.projectSupportOfficeId">
+                    <tr id="@item.Id">
                         <td>
                             @item.AmrefOffices.amrefOfficeName
                         </td>

@@ -56,10 +56,10 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectlesson.projectLessonId = Guid.NewGuid();
+                    projectlesson.Id = Guid.NewGuid();
                     db.ProjectLessons.Add(projectlesson);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectlesson.projectLessonId);
+                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectlesson.Id);
                    // TempData["SuccessMessage"] = "Success!!  Project Lesson Added Successfully";
                     //return RedirectToAction("Edit", "ProjectDetail", new { Id = projectlesson.Id });
                 }
@@ -84,10 +84,10 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectlesson.projectLessonId = Guid.NewGuid();
+                    projectlesson.Id = Guid.NewGuid();
                     db.ProjectLessons.Add(projectlesson);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectlesson.projectLessonId);
+                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectlesson.Id);
                     result = "Success!!  Project Lesson Added Successfully";
                     // return Json(TempData["SuccessMessage"],JsonRequestBehavior.AllowGet);
                 }
@@ -114,8 +114,8 @@ namespace Aims.Areas.ModProject.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.ProjectLessons.Where(p => p.projectLessonName == projectlesson.projectLessonName && p.projectLessonId != projectlesson.projectLessonId && p.projectId == projectlesson.projectId).Select(p => p.projectLessonName).FirstOrDefault();
-                string name1 = db.ProjectLessons.Where(p => p.projectLessonName == projectlesson.projectLessonName && p.projectLessonId == projectlesson.projectLessonId && p.projectId == projectlesson.projectId).Select(p => p.projectLessonName).FirstOrDefault();
+                string name = db.ProjectLessons.Where(p => p.projectLessonName == projectlesson.projectLessonName && p.Id != projectlesson.Id && p.projectId == projectlesson.projectId).Select(p => p.projectLessonName).FirstOrDefault();
+                string name1 = db.ProjectLessons.Where(p => p.projectLessonName == projectlesson.projectLessonName && p.Id == projectlesson.Id && p.projectId == projectlesson.projectId).Select(p => p.projectLessonName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Project Lesson with Name [" + name + "] Exists.";
@@ -130,7 +130,7 @@ namespace Aims.Areas.ModProject.Controllers
                 {
                     db.Entry(projectlesson).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectlesson.projectLessonId);
+                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectlesson.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Lesson Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectlesson.projectId });
                 }
@@ -158,7 +158,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectLesson projectlesson = db.ProjectLessons.Find(id);
             db.ProjectLessons.Remove(projectlesson);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectlesson.projectLessonId);
+            al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectlesson.Id);
             TempData["SuccessMessage"] = "Success!!  Project Lesson Deleted Successfully";
             return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectlesson.projectId }); 
         }

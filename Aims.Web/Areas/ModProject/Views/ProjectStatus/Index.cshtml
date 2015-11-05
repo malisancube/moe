@@ -49,15 +49,15 @@
         <td>
               @if (ViewBag.authorised == true)
               {
-                   @Html.ActionLink("Edit", "Edit", new { id = item.projectStatusId }, new { style="color:blue"}) <label>|</label>
+                   @Html.ActionLink("Edit", "Edit", new { id = item.Id }, new { style="color:blue"}) <label>|</label>
 
             if (item.statusActive == true)
             {
-                 @Html.ActionLink("Deactivate", "Deactivate", new { projectStatusId = item.projectStatusId }, new { style = "color:red" })
+                 @Html.ActionLink("Deactivate", "Deactivate", new { projectStatusId = item.Id }, new { style = "color:red" })
             }
             else
             {
-                 @Html.ActionLink("Activate", "Activate", new { projectStatusId = item.projectStatusId }, new { style = "color:green" })
+                 @Html.ActionLink("Activate", "Activate", new { projectStatusId = item.Id }, new { style = "color:green" })
             } 
               }
            

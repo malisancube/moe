@@ -9,11 +9,12 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Aims.Areas.ModProject.Models
 {
-    public class ProjectLocation
+    public class ProjectLocation : IEntity
     {
         private AimsDataContext db = new AimsDataContext();
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
-        public Guid projectLocationId { get; set; }
+        [Column("projectLocationId")]
+        public Guid Id { get; set; }
 
         public Guid projectId { get; set; }
 

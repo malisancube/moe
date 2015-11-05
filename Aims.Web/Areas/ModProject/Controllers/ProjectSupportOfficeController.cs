@@ -65,11 +65,11 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectsupportoffice.projectSupportOfficeId = Guid.NewGuid();
+                    projectsupportoffice.Id = Guid.NewGuid();
 
                     db.ProjectSupportOffices.Add(projectsupportoffice);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectsupportoffice.projectSupportOfficeId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectsupportoffice.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Implementing Office Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectsupportoffice.projectId });
                 }
@@ -103,11 +103,11 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectsupportoffice.projectSupportOfficeId = Guid.NewGuid();
+                    projectsupportoffice.Id = Guid.NewGuid();
 
                     db.ProjectSupportOffices.Add(projectsupportoffice);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectsupportoffice.projectSupportOfficeId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectsupportoffice.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Implementing Office Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectsupportoffice.projectId });
                 }
@@ -140,8 +140,8 @@ namespace Aims.Areas.ModProject.Controllers
             if (!String.IsNullOrEmpty(name1) && emp == null)
             {
                 projectsupportoffice.amrefOfficeId = db.AmrefOffices.Where(a => a.amrefOfficeName == name1).Select(a => a.amrefOfficeId).FirstOrDefault();
-                string projectOffice = db.ProjectSupportOffices.Where(pa => pa.amrefOfficeId == projectsupportoffice.amrefOfficeId && pa.projectSupportOfficeId != projectsupportoffice.projectSupportOfficeId && pa.projectId == projectsupportoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
-                string noChanges = db.ProjectSupportOffices.Where(pa => pa.amrefOfficeId == projectsupportoffice.amrefOfficeId && pa.projectSupportOfficeId == projectsupportoffice.projectSupportOfficeId && pa.projectId == projectsupportoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
+                string projectOffice = db.ProjectSupportOffices.Where(pa => pa.amrefOfficeId == projectsupportoffice.amrefOfficeId && pa.Id != projectsupportoffice.Id && pa.projectId == projectsupportoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
+                string noChanges = db.ProjectSupportOffices.Where(pa => pa.amrefOfficeId == projectsupportoffice.amrefOfficeId && pa.Id == projectsupportoffice.Id && pa.projectId == projectsupportoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(projectOffice))
                 {
                     TempData["FailMessage"] = "Failed!! Project Implementing Office with name [" + projectOffice + "] Exists";
@@ -156,7 +156,7 @@ namespace Aims.Areas.ModProject.Controllers
                 {
                     db.Entry(projectsupportoffice).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectsupportoffice.projectSupportOfficeId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectsupportoffice.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Implementing Office Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectsupportoffice.projectId });
                 }
@@ -175,8 +175,8 @@ namespace Aims.Areas.ModProject.Controllers
             if (emp != null)
             {
 
-                string projectOffice = db.ProjectSupportOffices.Where(pa => pa.amrefOfficeId == projectsupportoffice.amrefOfficeId && pa.projectSupportOfficeId != projectsupportoffice.projectSupportOfficeId && pa.projectId == projectsupportoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
-                string noChanges = db.ProjectSupportOffices.Where(pa => pa.amrefOfficeId == projectsupportoffice.amrefOfficeId && pa.projectSupportOfficeId == projectsupportoffice.projectSupportOfficeId && pa.projectId == projectsupportoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
+                string projectOffice = db.ProjectSupportOffices.Where(pa => pa.amrefOfficeId == projectsupportoffice.amrefOfficeId && pa.Id != projectsupportoffice.Id && pa.projectId == projectsupportoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
+                string noChanges = db.ProjectSupportOffices.Where(pa => pa.amrefOfficeId == projectsupportoffice.amrefOfficeId && pa.Id == projectsupportoffice.Id && pa.projectId == projectsupportoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
                 string activeOffice = db.AmrefOffices.Where(a => a.amrefOfficeId == projectsupportoffice.amrefOfficeId && a.amrefOfficeStatus == false).Select(a => a.amrefOfficeName).FirstOrDefault();
 
                 if (!String.IsNullOrEmpty(projectOffice))
@@ -199,7 +199,7 @@ namespace Aims.Areas.ModProject.Controllers
 
                     db.Entry(projectsupportoffice).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectsupportoffice.projectSupportOfficeId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectsupportoffice.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Implementing Office Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectsupportoffice.projectId });
                 }
@@ -227,7 +227,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectSupportOffice projectsupportoffice = db.ProjectSupportOffices.Find(id);
             db.ProjectSupportOffices.Remove(projectsupportoffice);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectsupportoffice.projectSupportOfficeId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectsupportoffice.Id);
             TempData["SuccessMessage"] = "Success!!  Project Support Office Deleted Successfully";
             return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectsupportoffice.projectId }); 
         }
