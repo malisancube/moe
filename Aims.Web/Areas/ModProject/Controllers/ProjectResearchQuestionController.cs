@@ -58,10 +58,10 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectresearchquestion.projectResearchQuestionId = Guid.NewGuid();
+                    projectresearchquestion.Id = Guid.NewGuid();
                     db.ProjectResearchQuestions.Add(projectresearchquestion);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectresearchquestion.projectResearchQuestionId);
+                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectresearchquestion.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Research Question Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectresearchquestion.projectId });
                 }
@@ -90,8 +90,8 @@ namespace Aims.Areas.ModProject.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.ProjectResearchQuestions.Where(pr => pr.researchQuestionTitle == projectresearchquestion.researchQuestionTitle && pr.researchQuestionDescription == projectresearchquestion.researchQuestionDescription && pr.projectResearchQuestionId != projectresearchquestion.projectResearchQuestionId && pr.projectId == projectresearchquestion.projectId).Select(pr => pr.researchQuestionDescription).FirstOrDefault();
-                string noChanges = db.ProjectResearchQuestions.Where(pr => pr.researchQuestionTitle == projectresearchquestion.researchQuestionTitle && pr.researchQuestionDescription == projectresearchquestion.researchQuestionDescription && pr.projectResearchQuestionId == projectresearchquestion.projectResearchQuestionId && pr.projectId == projectresearchquestion.projectId).Select(pr => pr.researchQuestionDescription).FirstOrDefault();
+                string name = db.ProjectResearchQuestions.Where(pr => pr.researchQuestionTitle == projectresearchquestion.researchQuestionTitle && pr.researchQuestionDescription == projectresearchquestion.researchQuestionDescription && pr.Id != projectresearchquestion.Id && pr.projectId == projectresearchquestion.projectId).Select(pr => pr.researchQuestionDescription).FirstOrDefault();
+                string noChanges = db.ProjectResearchQuestions.Where(pr => pr.researchQuestionTitle == projectresearchquestion.researchQuestionTitle && pr.researchQuestionDescription == projectresearchquestion.researchQuestionDescription && pr.Id == projectresearchquestion.Id && pr.projectId == projectresearchquestion.projectId).Select(pr => pr.researchQuestionDescription).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Project Research Question with name [" + name + "] Exists";
@@ -106,7 +106,7 @@ namespace Aims.Areas.ModProject.Controllers
                 {
                     db.Entry(projectresearchquestion).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectresearchquestion.projectResearchQuestionId);
+                    al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectresearchquestion.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Research Question Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectresearchquestion.projectId });
                 }
@@ -134,7 +134,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectResearchQuestion projectresearchquestion = db.ProjectResearchQuestions.Find(id);
             db.ProjectResearchQuestions.Remove(projectresearchquestion);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectresearchquestion.projectResearchQuestionId);
+            al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectresearchquestion.Id);
             TempData["SuccessMessage"] = "Success!!  Project Research Question Deleted Successfully";
             return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectresearchquestion.projectId });
         }

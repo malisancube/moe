@@ -49,7 +49,7 @@ namespace Aims.Areas.ModIndicator.Controllers
         {
             if (ModelState.IsValid)
             {
-                projectachievement.projectAchievementId = Guid.NewGuid();
+                projectachievement.Id = Guid.NewGuid();
                 db.ProjectAchievements.Add(projectachievement);
                 db.SaveChanges();
                 return RedirectToAction("Index", "ProjectDetail", new { projectId=projectachievement.projectId});  

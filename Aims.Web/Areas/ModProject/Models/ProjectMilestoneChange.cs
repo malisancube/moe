@@ -1,14 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-
-namespace Aims.Areas.ModProject.Models
+﻿namespace Aims.Areas.ModProject.Models
 {
-    public class ProjectMilestoneChange
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using Aims.Models;
+
+    public class ProjectMilestoneChange : IEntity
     {
-        public Guid projectMilestoneChangeId { get; set; }
+        [Column("projectMilestoneChangeId")]
+        public Guid Id { get; set; }
 
         [Display(Name = "Milestone Statement")]
         [Required(ErrorMessage = "Milestone Statement is a mandatory field")]

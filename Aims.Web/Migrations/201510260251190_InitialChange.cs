@@ -2545,8 +2545,8 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.AnnualActuals", "AnnualTargetId", "dbo.AnnualTargets");
             DropForeignKey("dbo.AnnualTargets", "projectIndicatorReportTemplateId", "dbo.ProjectIndicatorReportTemplates");
             DropForeignKey("dbo.ProjectIndicatorReportTemplates", "Id", "dbo.Projects");
-            DropForeignKey("dbo.Projects", "projectStatusId", "dbo.ProjectStatus");
-            DropForeignKey("dbo.Projects", "projectRecepientTypeId", "dbo.ProjectRecepientTypes");
+            DropForeignKey("dbo.Projects", "Id", "dbo.ProjectStatus");
+            DropForeignKey("dbo.Projects", "Id", "dbo.ProjectRecepientTypes");
             DropForeignKey("dbo.Projects", "Id", "dbo.People");
             DropForeignKey("dbo.ProjectIndicatorReportTemplates", "indicatorReportTemplateId", "dbo.IndicatorReportTemplates");
             DropForeignKey("dbo.AnnualTargets", "fincancialYearId", "dbo.FinancialYears");
@@ -2750,8 +2750,8 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.BusinessPlanFocusAreas", new[] { "focusAreaId" });
             DropIndex("dbo.BusinessPlanFocusAreas", new[] { "businessPlanId" });
             DropIndex("dbo.Projects", new[] { "Id" });
-            DropIndex("dbo.Projects", new[] { "projectRecepientTypeId" });
-            DropIndex("dbo.Projects", new[] { "projectStatusId" });
+            DropIndex("dbo.Projects", new[] { "Id" });
+            DropIndex("dbo.Projects", new[] { "Id" });
             DropIndex("dbo.ProjectIndicatorReportTemplates", new[] { "indicatorReportTemplateId" });
             DropIndex("dbo.ProjectIndicatorReportTemplates", new[] { "Id" });
             DropIndex("dbo.AnnualTargets", new[] { "fincancialYearId" });

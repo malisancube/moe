@@ -86,10 +86,10 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectrecepienttype.projectRecepientTypeId = Guid.NewGuid();
+                    projectrecepienttype.Id = Guid.NewGuid();
                     db.ProjectRecepientTypes.Add(projectrecepienttype);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectrecepienttype.projectRecepientTypeId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectrecepienttype.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Recipient Type Added Successfully";
                     return RedirectToAction("Index"); 
                 }
@@ -149,7 +149,7 @@ namespace Aims.Areas.ModProject.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.ProjectRecepientTypes.Where(pr => pr.recepientTypeName == projectrecepienttype.recepientTypeName && pr.projectRecepientTypeId!=projectrecepienttype.projectRecepientTypeId).Select(pr => pr.recepientTypeName).FirstOrDefault();
+                string name = db.ProjectRecepientTypes.Where(pr => pr.recepientTypeName == projectrecepienttype.recepientTypeName && pr.Id!=projectrecepienttype.Id).Select(pr => pr.recepientTypeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Project Partner with name [" + name + "] Exists";
@@ -159,7 +159,7 @@ namespace Aims.Areas.ModProject.Controllers
                 {
                     db.Entry(projectrecepienttype).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectrecepienttype.projectRecepientTypeId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectrecepienttype.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Recipient Type Updated Successfully";
                     return RedirectToAction("Index");
                 }
@@ -186,7 +186,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectRecepientType projectrecepienttype = db.ProjectRecepientTypes.Find(id);
             db.ProjectRecepientTypes.Remove(projectrecepienttype);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectrecepienttype.projectRecepientTypeId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectrecepienttype.Id);
             TempData["SuccessMessage"] = "Success!!  Project Recipient Type Deleted Successfully";
             return RedirectToAction("Index");
         }

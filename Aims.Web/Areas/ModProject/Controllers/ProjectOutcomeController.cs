@@ -59,10 +59,10 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectoutcome.projectOutcomeId = Guid.NewGuid();
+                    projectoutcome.Id = Guid.NewGuid();
                     db.ProjectOutcomes.Add(projectoutcome);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectoutcome.projectOutcomeId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectoutcome.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Outcome Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectoutcome.projectId });
                 }
@@ -91,8 +91,8 @@ namespace Aims.Areas.ModProject.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.ProjectOutcomes.Where(po => po.outcomeTitle == projectoutcome.outcomeTitle && po.outcomeDescription == projectoutcome.outcomeDescription && po.projectOutcomeId != projectoutcome.projectOutcomeId && po.projectId == projectoutcome.projectId).Select(po => po.outcomeDescription).FirstOrDefault();
-                string noChanges = db.ProjectOutcomes.Where(po => po.outcomeTitle == projectoutcome.outcomeTitle && po.outcomeDescription == projectoutcome.outcomeDescription && po.projectOutcomeId == projectoutcome.projectOutcomeId && po.projectId == projectoutcome.projectId).Select(po => po.outcomeDescription).FirstOrDefault();
+                string name = db.ProjectOutcomes.Where(po => po.outcomeTitle == projectoutcome.outcomeTitle && po.outcomeDescription == projectoutcome.outcomeDescription && po.Id != projectoutcome.Id && po.projectId == projectoutcome.projectId).Select(po => po.outcomeDescription).FirstOrDefault();
+                string noChanges = db.ProjectOutcomes.Where(po => po.outcomeTitle == projectoutcome.outcomeTitle && po.outcomeDescription == projectoutcome.outcomeDescription && po.Id == projectoutcome.Id && po.projectId == projectoutcome.projectId).Select(po => po.outcomeDescription).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Project Outcome with name [" + name + "] Exists";
@@ -107,7 +107,7 @@ namespace Aims.Areas.ModProject.Controllers
                 {
                     db.Entry(projectoutcome).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectoutcome.projectOutcomeId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectoutcome.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Outcome Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectoutcome.projectId });
                 }
@@ -135,7 +135,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectOutcome projectoutcome = db.ProjectOutcomes.Find(id);
             db.ProjectOutcomes.Remove(projectoutcome);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectoutcome.projectOutcomeId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectoutcome.Id);
             TempData["SuccessMessage"] = "Success!!  Project Outcome Deleted Successfully";
             return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectoutcome.projectId });
         }

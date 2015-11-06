@@ -1,15 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Areas.ModProject.Models
+﻿namespace Aims.Areas.ModProject.Models
 {
-    public class ProjectAttribute
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using Aims.Models;
+
+    public class ProjectAttribute : IEntity
     {
         [Key]
-        public Guid projectAttributeId { get; set; }
+        [Column("projectAttributeId")]
+        public Guid Id { get; set; }
 
         [Display(Name = "Project Name")]
         [Required(ErrorMessage = "Project Name is a mandatory field")]
@@ -24,6 +24,7 @@ namespace Aims.Areas.ModProject.Models
         public String attributeValue { get; set; }
 
         public virtual Project Projects { get; set; }
+
         public virtual ProjectAttributeType ProjectAttributeTypes { get; set; }
     }
 }

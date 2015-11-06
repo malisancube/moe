@@ -67,11 +67,11 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectannualbudget.projectAnnualBudgetId = Guid.NewGuid();
+                    projectannualbudget.Id = Guid.NewGuid();
                     projectannualbudget.currencyType = db.Projects.Find(projectannualbudget.projectId).currencyType;
                     db.ProjectAnnualBudgets.Add(projectannualbudget);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectannualbudget.projectAnnualBudgetId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectannualbudget.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Annual Budget Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectannualbudget.projectId });
                 }
@@ -106,7 +106,7 @@ namespace Aims.Areas.ModProject.Controllers
            
                     db.Entry(projectannualbudget).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectannualbudget.projectAnnualBudgetId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectannualbudget.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Annual Budget Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectannualbudget.projectId }); 
                 
@@ -135,7 +135,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectAnnualBudget projectannualbudget = db.ProjectAnnualBudgets.Find(id);
             db.ProjectAnnualBudgets.Remove(projectannualbudget);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectannualbudget.projectAnnualBudgetId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectannualbudget.Id);
             return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectannualbudget.projectId });  
         }
 

@@ -72,11 +72,11 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectdonor.projectDonorId = Guid.NewGuid();
+                    projectdonor.Id = Guid.NewGuid();
 
                     db.ProjectDonors.Add(projectdonor);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectdonor.projectDonorId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectdonor.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Donor Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectdonor.projectId }); 
                 }
@@ -109,11 +109,11 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectdonor.projectDonorId = Guid.NewGuid();
+                    projectdonor.Id = Guid.NewGuid();
                     
                     db.ProjectDonors.Add(projectdonor);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectdonor.projectDonorId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectdonor.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Donor Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectdonor.projectId });  
                 }
@@ -154,11 +154,11 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectdonor.projectDonorId = Guid.NewGuid();
+                    projectdonor.Id = Guid.NewGuid();
 
                     db.ProjectDonors.Add(projectdonor);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectdonor.projectDonorId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectdonor.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Donor Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectdonor.projectId });
                 }
@@ -191,11 +191,11 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectdonor.projectDonorId = Guid.NewGuid();
+                    projectdonor.Id = Guid.NewGuid();
 
                     db.ProjectDonors.Add(projectdonor);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectdonor.projectDonorId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectdonor.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Donor Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectdonor.projectId });
                 }
@@ -222,7 +222,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectDonor projectdonor = db.ProjectDonors.Find(id);
             db.ProjectDonors.Remove(projectdonor);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectdonor.projectDonorId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectdonor.Id);
             TempData["SuccessMessage"] = "Success!!  Project Donor Deleted Successfully";
             return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectdonor.projectId });  
         }

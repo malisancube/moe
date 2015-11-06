@@ -64,7 +64,7 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectattribute.projectAttributeId = Guid.NewGuid();
+                    projectattribute.Id = Guid.NewGuid();
                     db.ProjectAttributes.Add(projectattribute);
                     db.SaveChanges();
                     TempData["SuccessMessage"] = "Success!! Project Attribute Added Successfully.";

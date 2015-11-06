@@ -148,10 +148,10 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectlesson.projectLessonId = Guid.NewGuid();
+                    projectlesson.Id = Guid.NewGuid();
                     db.ProjectLessons.Add(projectlesson);
                     db.SaveChanges();
-                   // al.saveActivityLog(this.GetType().Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectlesson.projectLessonId);
+                   // al.saveActivityLog(this.GetType().Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectlesson.Id);
                     result = "Success!!  Project Lesson Added Successfully";
                     //return RedirectToAction("Edit", "ProjectDetail", new { Id = projectlesson.Id });
                     // return Json(TempData["SuccessMessage"],JsonRequestBehavior.AllowGet);

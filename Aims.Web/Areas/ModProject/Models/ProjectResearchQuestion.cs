@@ -1,15 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Areas.ModProject.Models
+﻿namespace Aims.Areas.ModProject.Models
 {
-    public class ProjectResearchQuestion
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using Aims.Models;
+
+    public class ProjectResearchQuestion : IEntity
     {
         [Key]
-        public Guid projectResearchQuestionId { get; set; }
+        [Column("projectResearchQuestionId")]
+        public Guid Id { get; set; }
 
         [Display(Name = "Project Name")]
         [Required(ErrorMessage = "Project Title is required")]
@@ -22,6 +22,5 @@ namespace Aims.Areas.ModProject.Models
         public String researchQuestionDescription { get; set; }
 
         public virtual Project Projects { get; set; }
-        
     }
 }

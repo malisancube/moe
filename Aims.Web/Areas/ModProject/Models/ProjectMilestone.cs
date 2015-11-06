@@ -1,14 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-
-namespace Aims.Areas.ModProject.Models
+﻿namespace Aims.Areas.ModProject.Models
 {
-    public class ProjectMilestone
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using Aims.Models;
+
+    public class ProjectMilestone : IEntity
     {
-        public Guid projectMilestoneId { get; set; }
+        [Column("projectMilestoneId")]
+        public Guid Id { get; set; }
 
         [Display(Name = "Project Title")]
         [Required(ErrorMessage = "Project title is a mandatory field")]
@@ -34,6 +34,7 @@ namespace Aims.Areas.ModProject.Models
         public Guid projectPartnerId { get; set; }
 
         public virtual ProjectMember ProjectMembers { get; set; }
+
         public virtual ProjectPartner ProjectPartners { get; set; }
     }
 }

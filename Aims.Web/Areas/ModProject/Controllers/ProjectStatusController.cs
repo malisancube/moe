@@ -71,10 +71,10 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectstatus.projectStatusId = Guid.NewGuid();
+                    projectstatus.Id = Guid.NewGuid();
                     db.ProjectStatus.Add(projectstatus);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectstatus.projectStatusId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectstatus.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Status Added Successfully";
                     return RedirectToAction("Index"); 
                 }
@@ -112,7 +112,7 @@ namespace Aims.Areas.ModProject.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.ProjectStatus.Where(p => p.projectStatusName == projectstatus.projectStatusName && p.projectStatusId!=projectstatus.projectStatusId).Select(p => p.projectStatusName).FirstOrDefault();
+                string name = db.ProjectStatus.Where(p => p.projectStatusName == projectstatus.projectStatusName && p.Id!=projectstatus.Id).Select(p => p.projectStatusName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Project Status with name [" + name + "] Exists";
@@ -122,7 +122,7 @@ namespace Aims.Areas.ModProject.Controllers
                 {
                     db.Entry(projectstatus).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectstatus.projectStatusId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectstatus.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Status Updated Successfully";
                     return RedirectToAction("Index"); 
                 }

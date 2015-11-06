@@ -59,10 +59,10 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectinnovation.projectInnovationId = Guid.NewGuid();
+                    projectinnovation.Id = Guid.NewGuid();
                     db.ProjectInnovations.Add(projectinnovation);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectinnovation.projectInnovationId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectinnovation.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Innovation Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectinnovation.projectId });  
                 }
@@ -91,8 +91,8 @@ namespace Aims.Areas.ModProject.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.ProjectInnovations.Where(pi => pi.innovationTitle == projectinnovation.innovationTitle && pi.innovationDescription == projectinnovation.innovationDescription && pi.projectInnovationId != projectinnovation.projectInnovationId && pi.projectId == projectinnovation.projectId).Select(pi => pi.innovationDescription).FirstOrDefault();
-                string noChanges = db.ProjectInnovations.Where(pi => pi.innovationTitle == projectinnovation.innovationTitle && pi.innovationDescription == projectinnovation.innovationDescription && pi.projectInnovationId == projectinnovation.projectInnovationId && pi.projectId == projectinnovation.projectId).Select(pi => pi.innovationDescription).FirstOrDefault();
+                string name = db.ProjectInnovations.Where(pi => pi.innovationTitle == projectinnovation.innovationTitle && pi.innovationDescription == projectinnovation.innovationDescription && pi.Id != projectinnovation.Id && pi.projectId == projectinnovation.projectId).Select(pi => pi.innovationDescription).FirstOrDefault();
+                string noChanges = db.ProjectInnovations.Where(pi => pi.innovationTitle == projectinnovation.innovationTitle && pi.innovationDescription == projectinnovation.innovationDescription && pi.Id == projectinnovation.Id && pi.projectId == projectinnovation.projectId).Select(pi => pi.innovationDescription).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Project Innovation with name [" + name + "] Exists";
@@ -107,7 +107,7 @@ namespace Aims.Areas.ModProject.Controllers
                 {
                     db.Entry(projectinnovation).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectinnovation.projectInnovationId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectinnovation.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Innovation Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectinnovation.projectId });  
                 }
@@ -135,7 +135,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectInnovation projectinnovation = db.ProjectInnovations.Find(id);
             db.ProjectInnovations.Remove(projectinnovation);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectinnovation.projectInnovationId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectinnovation.Id);
             TempData["SuccessMessage"] = "Success!!  Project Innovation Deleted Successfully";
             return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectinnovation.projectId });  
         }

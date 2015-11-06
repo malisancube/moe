@@ -66,10 +66,10 @@ namespace Aims.Areas.ModProject.Controllers
               
                 else
                 {
-                    projectcountry.projectCountryId = Guid.NewGuid();
+                    projectcountry.Id = Guid.NewGuid();
                     db.ProjectCountries.Add(projectcountry);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectcountry.projectCountryId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectcountry.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Country Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectcountry.projectId });
                 }
@@ -109,11 +109,11 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectcountry.projectCountryId = Guid.NewGuid();
+                    projectcountry.Id = Guid.NewGuid();
                    
                     db.ProjectCountries.Add(projectcountry);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectcountry.projectCountryId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectcountry.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Country Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectcountry.projectId }); 
                 }
@@ -149,8 +149,8 @@ namespace Aims.Areas.ModProject.Controllers
             if (!String.IsNullOrEmpty(name) && emp == null)
             {
                 projectcountry.countryId = db.Countries.Where(c => c.countryName == name).Select(c => c.countryId).FirstOrDefault();
-                string pc = db.ProjectCountries.Where(p => p.countryId == projectcountry.countryId&&p.projectId==projectcountry.projectId&&p.projectCountryId!=projectcountry.projectCountryId).Select(p => p.Countrys.countryName).FirstOrDefault();
-                string pc1 = db.ProjectCountries.Where(p => p.countryId == projectcountry.countryId && p.projectId == projectcountry.projectId && p.projectCountryId == projectcountry.projectCountryId).Select(p => p.Countrys.countryName).FirstOrDefault();
+                string pc = db.ProjectCountries.Where(p => p.countryId == projectcountry.countryId&&p.projectId==projectcountry.projectId&&p.Id!=projectcountry.Id).Select(p => p.Countrys.countryName).FirstOrDefault();
+                string pc1 = db.ProjectCountries.Where(p => p.countryId == projectcountry.countryId && p.projectId == projectcountry.projectId && p.Id == projectcountry.Id).Select(p => p.Countrys.countryName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(pc))
                 {
                     TempData["FailMessage"] = "Failed!! Project Country with name[" + pc + "] Exists";
@@ -165,7 +165,7 @@ namespace Aims.Areas.ModProject.Controllers
                 {
                     db.Entry(projectcountry).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectcountry.projectCountryId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectcountry.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Country Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectcountry.projectId });
                 }
@@ -189,8 +189,8 @@ namespace Aims.Areas.ModProject.Controllers
                 //string countryName = db.Countries.Where(c => c.countryId == projectcountry.countryId).Select(c => c.countryName).FirstOrDefault();
                 //string projectCountry = db.ProjectCountries.Where(pc => pc.countryId == projectcountry.countryId).Select(pc => pc.Countrys.countryName).FirstOrDefault();
                 string activeCountry = db.Countries.Where(c => c.countryId == projectcountry.countryId && c.countryActive == false).Select(c => c.countryName).FirstOrDefault();
-                string pc = db.ProjectCountries.Where(p => p.countryId == projectcountry.countryId && p.projectId == projectcountry.projectId && p.projectCountryId != projectcountry.projectCountryId).Select(p => p.Countrys.countryName).FirstOrDefault();
-                string pc1 = db.ProjectCountries.Where(p => p.countryId == projectcountry.countryId && p.projectId == projectcountry.projectId && p.projectCountryId == projectcountry.projectCountryId).Select(p => p.Countrys.countryName).FirstOrDefault();
+                string pc = db.ProjectCountries.Where(p => p.countryId == projectcountry.countryId && p.projectId == projectcountry.projectId && p.Id != projectcountry.Id).Select(p => p.Countrys.countryName).FirstOrDefault();
+                string pc1 = db.ProjectCountries.Where(p => p.countryId == projectcountry.countryId && p.projectId == projectcountry.projectId && p.Id == projectcountry.Id).Select(p => p.Countrys.countryName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(pc))
                 {
                     TempData["FailMessage"] = "Failed!! Project Country with name[" + pc + "] Exists";
@@ -210,7 +210,7 @@ namespace Aims.Areas.ModProject.Controllers
                 {
                     db.Entry(projectcountry).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectcountry.projectCountryId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectcountry.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Country Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectcountry.projectId });
                 }
@@ -241,7 +241,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectCountry projectcountry = db.ProjectCountries.Find(id);
             db.ProjectCountries.Remove(projectcountry);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectcountry.projectCountryId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectcountry.Id);
             TempData["SuccessMessage"] = "Success!!  Project Country Deleted Successfully";
             return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectcountry.projectId }); 
         }

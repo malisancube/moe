@@ -61,10 +61,10 @@ namespace Aims.Areas.ModProject.Controllers
                 }
                 else
                 {
-                    projectchallenge.projectChallengeId = Guid.NewGuid();
+                    projectchallenge.Id = Guid.NewGuid();
                     db.ProjectChallenges.Add(projectchallenge);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectchallenge.projectChallengeId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectchallenge.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Challenge Added Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectchallenge.projectId });
                 }
@@ -93,8 +93,8 @@ namespace Aims.Areas.ModProject.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.ProjectChallenges.Where(p => p.challengeTitle == projectchallenge.challengeTitle && p.challengeDescription == projectchallenge.challengeDescription && p.projectChallengeId != projectchallenge.projectChallengeId && p.projectId == projectchallenge.projectId).Select(p => p.challengeDescription).FirstOrDefault();
-                string name1 = db.ProjectChallenges.Where(p => p.challengeTitle == projectchallenge.challengeTitle && p.challengeDescription == projectchallenge.challengeDescription && p.projectChallengeId == projectchallenge.projectChallengeId && p.projectId == projectchallenge.projectId).Select(p => p.challengeDescription).FirstOrDefault();
+                string name = db.ProjectChallenges.Where(p => p.challengeTitle == projectchallenge.challengeTitle && p.challengeDescription == projectchallenge.challengeDescription && p.Id != projectchallenge.Id && p.projectId == projectchallenge.projectId).Select(p => p.challengeDescription).FirstOrDefault();
+                string name1 = db.ProjectChallenges.Where(p => p.challengeTitle == projectchallenge.challengeTitle && p.challengeDescription == projectchallenge.challengeDescription && p.Id == projectchallenge.Id && p.projectId == projectchallenge.projectId).Select(p => p.challengeDescription).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Project Challenge with Name [" + name + "] Exists.";
@@ -109,7 +109,7 @@ namespace Aims.Areas.ModProject.Controllers
                 {
                     db.Entry(projectchallenge).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectchallenge.projectChallengeId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectchallenge.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Challenge Updated Successfully";
                     return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectchallenge.projectId });
                 }
@@ -137,7 +137,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectChallenge projectchallenge = db.ProjectChallenges.Find(id);
             db.ProjectChallenges.Remove(projectchallenge);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectchallenge.projectChallengeId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectchallenge.Id);
             TempData["SuccessMessage"] = "Success!!  Project Challenge Deleted Successfully";
             return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectchallenge.projectId });
         }
