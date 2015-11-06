@@ -241,6 +241,13 @@ namespace Aims.Web.Controllers
             return View(pr);
         }
 
+
+        public ActionResult Landing()
+        {
+
+            return View();
+        }
+
         public JsonResult GetProjectsByCountry(Guid amrefOfficeId)
         {
             List<Project> projects = (from pi in db.ProjectImplementingOffices where pi.amrefOfficeId == amrefOfficeId select pi.Projects).ToList();

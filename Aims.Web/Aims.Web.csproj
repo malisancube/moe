@@ -2394,6 +2394,8 @@
     <Content Include="Views\TrainingAdmin\Edit.cshtml" />
     <Content Include="Views\TrainingAdmin\Index.cshtml" />
     <Content Include="Views\Empty\Index.cshtml" />
+    <Content Include="Views\Shared\_LandingLayout.cshtml" />
+    <Content Include="Views\Home\Landing.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

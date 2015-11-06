@@ -258,7 +258,7 @@ table tr th {
 }
 
 /*sidebar navigation*/
-
+bar
 #sidebar {
     width: 180px;
     height: 100%;
@@ -623,6 +623,17 @@ ul.top-menu > li > a:hover, ul.top-menu > li > a:focus {
     margin-top: 1px;    
 }
 
+
+.navbar-form .form-search{
+    width: 1000px;
+    height: 50px;
+    background: white url('../img/icons/search-line-icon.png') no-repeat 3px;
+    padding-left: 24px;
+    margin-top: 1px;    
+    border-radius:10px;
+    font-size:x-large;
+
+}
 @media screen and (-webkit-min-device-pixel-ratio:0) {
     /* Safari and Chrome */
     .dropdown-menu.extended  {
