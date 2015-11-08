@@ -25,7 +25,11 @@
           selectedColor: '#D21034',
           enableZoom: true,
           showTooltip: true,
-			
+
+          onRegionClick: function (event, code, region) {
+              
+              window.location.href = '@Url.Content("~/Home/PageSelect?id=")'+code;
+          },
 
           values: sample_data,
           scaleColors: ['#C8EEFF', '#006491'],
@@ -46,8 +50,7 @@
         jQuery('#vmap').vectorMap('set', 'colors', { gb: '#D21034' });
         jQuery('#vmap').vectorMap('set', 'colors', { au: '#D21034' });
         jQuery('#vmap').vectorMap('set', 'colors', { de: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { us: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { us: '#D21034' });
+        jQuery('#vmap').vectorMap('set', 'colors', { sd: '#D21034' });
 
 
 
@@ -72,12 +75,9 @@
         <!--  search form end -->
     </div>
 
-<section class="panel-content">
     <div class="value">
-        <section class="panel">
             
-            <div id="vmap" style="width: 90%; height: 400px;"></div>
+            <div id="vmap" style="width: 950px; height: 550px;"></div>
 
-        </section>
+        
     </div>
-</section>
