@@ -27,8 +27,32 @@
           showTooltip: true,
 
           onRegionClick: function (event, code, region) {
-              
-              window.location.href = '@Url.Content("~/Home/PageSelect?id=")'+code;
+              switch (code) {
+                  case "ke":
+                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+                      break;
+                  case "ug":
+                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+
+                      break;
+                  case "tz":
+                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+                      break;
+                  case "mw":
+                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+                      break;
+                  case "za":
+                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+
+                      break;
+                  case "et":
+                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+                      break;
+                  case "sn":
+                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+                      break;
+              }
+          
           },
 
           values: sample_data,
@@ -65,16 +89,12 @@
     <div class="value" >
         <!--  search form start -->
 
-        <ul class="row">
-            <li>
                 <form class="navbar-form">
                     <input class="form-search" placeholder="Search..." type="text" />
                 </form>
-            </li>
-        </ul>
         <!--  search form end -->
     </div>
-
+<hr />
     <div class="value">
             
             <div id="vmap" style="width: 950px; height: 550px;"></div>

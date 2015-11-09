@@ -248,6 +248,38 @@ namespace Aims.Web.Controllers
             return View();
         }
 
+        public ActionResult CountryOfficeDashboard()
+        {
+            
+
+
+            return View();
+        }
+
+        public ActionResult PageSelect(String id)
+
+        {
+            switch (id)
+            {
+                case "sd":
+                    break;
+                case "us":
+                    break;
+                case "nl":
+                    break;
+                case "de":
+                    break;
+                case "ca":
+                    break;
+                case "au":
+                    break;
+                case "gb":
+                    break;
+                    
+            }
+            return View();
+        }
+
         public JsonResult GetProjectsByCountry(Guid amrefOfficeId)
         {
             List<Project> projects = (from pi in db.ProjectImplementingOffices where pi.amrefOfficeId == amrefOfficeId select pi.Projects).ToList();

@@ -7,7 +7,7 @@ using System.Web.Mvc;
 namespace Aims.Web.Controllers
 {
     using System.Threading.Tasks;
-    using Areas.ModProject.Models;
+    using Aims.Areas.ModProject.Models;
     using Core;
     using Core.Mail;
     using Core.Mail.Models;
