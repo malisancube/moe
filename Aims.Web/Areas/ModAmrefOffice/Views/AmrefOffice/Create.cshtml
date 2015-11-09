@@ -39,7 +39,7 @@
                 <strong>Amref Office Type</strong>
             </td>
             <td style="width:85%">
-                 @Html.DropDownList("amrefOfficeTypeId", (SelectList)ViewBag.amrefOfficeTypeId, "Select Office Type", new { @class="form-control",required="required"})
+                 @Html.DropDownList("Id", (SelectList)ViewBag.amrefOfficeTypeId, "Select Office Type", new { @class="form-control",required="required"})
             @Html.ValidationMessageFor(model => model.amrefOfficeTypeId)
             </td>
         </tr>

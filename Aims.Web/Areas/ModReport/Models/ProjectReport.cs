@@ -102,7 +102,7 @@ namespace Aims.Areas.ModReport.Models
             foreach (var item in amrefOffices)
             {
                 List<Project> p = new List<Project>();
-                p = (from pr in db.ProjectImplementingOffices where pr.amrefOfficeId.Equals(item.amrefOfficeId) select pr.Projects).ToList();
+                p = (from pr in db.ProjectImplementingOffices where pr.amrefOfficeId.Equals(item.Id) select pr.Projects).ToList();
                 foreach (var proj in p)
                 {
                     if (!projects.Contains(proj))

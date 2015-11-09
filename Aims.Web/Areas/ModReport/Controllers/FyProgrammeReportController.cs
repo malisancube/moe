@@ -21,7 +21,7 @@ namespace Aims.Areas.ModReport.Controllers
             FyProgrammeReport pr = new FyProgrammeReport();
 
             pr.financialYear = db.FinancialYears.Find(financialYearId);
-            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o=>o.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o=>o.amrefOfficeName), "Id", "amrefOfficeName");
             ViewBag.fincancialYearId = new SelectList(pr.allFinancialYears().OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
             return View(pr);
         }
@@ -31,7 +31,7 @@ namespace Aims.Areas.ModReport.Controllers
             FyProgrammeReport pr = new FyProgrammeReport();
 
             pr.financialYear = db.FinancialYears.Find(financialYearId);
-            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "Id", "amrefOfficeName");
             ViewBag.fincancialYearId = new SelectList(pr.allFinancialYears().OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
             return new ViewAsPdf(pr);
         }
@@ -50,7 +50,7 @@ namespace Aims.Areas.ModReport.Controllers
             FyProgrammeReport pr = new FyProgrammeReport();
 
             pr.financialYear = db.FinancialYears.Find(financialYearId);
-            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "Id", "amrefOfficeName");
             ViewBag.fincancialYearId = new SelectList(pr.allFinancialYears().OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
 
             //object to get the file type to download

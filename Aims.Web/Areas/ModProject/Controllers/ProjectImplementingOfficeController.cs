@@ -39,7 +39,7 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult Create()
         {
             ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle");
-            ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices, "amrefOfficeId", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices, "Id", "amrefOfficeName");
             return View();
         } 
 
@@ -55,7 +55,7 @@ namespace Aims.Areas.ModProject.Controllers
 
             if (!String.IsNullOrEmpty(name1) && emp == null)
             {
-                projectimplementingoffice.amrefOfficeId = db.AmrefOffices.Where(a => a.amrefOfficeName == name1).Select(a => a.amrefOfficeId).FirstOrDefault();
+                projectimplementingoffice.amrefOfficeId = db.AmrefOffices.Where(a => a.amrefOfficeName == name1).Select(a => a.Id).FirstOrDefault();
                 string office = db.ProjectImplementingOffices.Where(p => p.amrefOfficeId == projectimplementingoffice.amrefOfficeId&&p.projectId==projectimplementingoffice.projectId).Select(p => p.AmrefOffices.amrefOfficeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(office))
                 {
@@ -88,7 +88,7 @@ namespace Aims.Areas.ModProject.Controllers
             {
                
                 string projectOffice = db.ProjectImplementingOffices.Where(pa => pa.amrefOfficeId == projectimplementingoffice.amrefOfficeId && pa.projectId==projectimplementingoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
-                string activeOffice = db.AmrefOffices.Where(a => a.amrefOfficeId == projectimplementingoffice.amrefOfficeId && a.amrefOfficeStatus == false).Select(a => a.amrefOfficeName).FirstOrDefault();
+                string activeOffice = db.AmrefOffices.Where(a => a.Id == projectimplementingoffice.amrefOfficeId && a.amrefOfficeStatus == false).Select(a => a.amrefOfficeName).FirstOrDefault();
                 
                 if (!String.IsNullOrEmpty(projectOffice))
                 {
@@ -124,7 +124,7 @@ namespace Aims.Areas.ModProject.Controllers
         {
             ProjectImplementingOffice projectimplementingoffice = db.ProjectImplementingOffices.Find(id);
             ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectimplementingoffice.projectId);
-            ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices, "amrefOfficeId", "amrefOfficeName", projectimplementingoffice.amrefOfficeId);
+            ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices, "Id", "amrefOfficeName", projectimplementingoffice.amrefOfficeId);
             return View(projectimplementingoffice);
         }
 
@@ -140,7 +140,7 @@ namespace Aims.Areas.ModProject.Controllers
 
             if (!String.IsNullOrEmpty(name1) && emp == null)
             {
-                projectimplementingoffice.amrefOfficeId = db.AmrefOffices.Where(a => a.amrefOfficeName == name1).Select(a => a.amrefOfficeId).FirstOrDefault();
+                projectimplementingoffice.amrefOfficeId = db.AmrefOffices.Where(a => a.amrefOfficeName == name1).Select(a => a.Id).FirstOrDefault();
                 string projectOffice = db.ProjectImplementingOffices.Where(pa => pa.amrefOfficeId == projectimplementingoffice.amrefOfficeId && pa.Id != projectimplementingoffice.Id && pa.projectId == projectimplementingoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
                 string noChanges = db.ProjectImplementingOffices.Where(pa => pa.amrefOfficeId == projectimplementingoffice.amrefOfficeId && pa.Id == projectimplementingoffice.Id && pa.projectId == projectimplementingoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(projectOffice))
@@ -178,7 +178,7 @@ namespace Aims.Areas.ModProject.Controllers
                
                 string projectOffice = db.ProjectImplementingOffices.Where(pa => pa.amrefOfficeId == projectimplementingoffice.amrefOfficeId && pa.Id!=projectimplementingoffice.Id && pa.projectId==projectimplementingoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
                 string noChanges = db.ProjectImplementingOffices.Where(pa => pa.amrefOfficeId == projectimplementingoffice.amrefOfficeId && pa.Id==projectimplementingoffice.Id && pa.projectId==projectimplementingoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
-                string activeOffice = db.AmrefOffices.Where(a => a.amrefOfficeId == projectimplementingoffice.amrefOfficeId && a.amrefOfficeStatus == false).Select(a => a.amrefOfficeName).FirstOrDefault();
+                string activeOffice = db.AmrefOffices.Where(a => a.Id == projectimplementingoffice.amrefOfficeId && a.amrefOfficeStatus == false).Select(a => a.amrefOfficeName).FirstOrDefault();
                 
                 if (!String.IsNullOrEmpty(projectOffice))
                 {

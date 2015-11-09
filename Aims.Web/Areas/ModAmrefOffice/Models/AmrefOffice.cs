@@ -1,17 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using Aims.Areas.ModLocation.Models;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-
-namespace Aims.Areas.ModAmrefOffice.Models
+﻿namespace Aims.Areas.ModAmrefOffice.Models
 {
-    public class AmrefOffice
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using Aims.Models;
+    using ModLocation.Models;
+
+    public class AmrefOffice : IEntity
     {
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
-        public Guid amrefOfficeId { get; set; }
+        public Guid Id { get; set; }
 
         [Display(Name = "Name of Amref Office")]
         [Required(ErrorMessage = "Name of AMREF office is a mandatory field")]
@@ -26,9 +24,9 @@ namespace Aims.Areas.ModAmrefOffice.Models
         public Guid countryId { get; set; }
 
         [Display(Name = "Two-letter Country Code(ISO 3166-2 approved)")]
-        public Guid countryCode {get;set;}
+        public Guid countryCode { get; set; }
 
-        [Display(Name="Office Status(Check if active)")]
+        [Display(Name = "Office Status(Check if active)")]
         public bool amrefOfficeStatus { get; set; }
 
         public virtual Country Country { get; set; }

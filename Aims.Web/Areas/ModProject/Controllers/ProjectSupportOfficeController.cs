@@ -40,7 +40,7 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult Create()
         {
             ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle");
-            ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices, "amrefOfficeId", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices, "Id", "amrefOfficeName");
             return View();
         } 
 
@@ -56,7 +56,7 @@ namespace Aims.Areas.ModProject.Controllers
 
             if (!String.IsNullOrEmpty(name1) && emp == null)
             {
-                projectsupportoffice.amrefOfficeId = db.AmrefOffices.Where(a => a.amrefOfficeName == name1).Select(a => a.amrefOfficeId).FirstOrDefault();
+                projectsupportoffice.amrefOfficeId = db.AmrefOffices.Where(a => a.amrefOfficeName == name1).Select(a => a.Id).FirstOrDefault();
                 string office = db.ProjectSupportOffices.Where(p => p.amrefOfficeId == projectsupportoffice.amrefOfficeId&&p.projectId==projectsupportoffice.projectId).Select(p => p.AmrefOffices.amrefOfficeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(office))
                 {
@@ -89,7 +89,7 @@ namespace Aims.Areas.ModProject.Controllers
             {
 
                 string projectOffice = db.ProjectSupportOffices.Where(pa => pa.amrefOfficeId == projectsupportoffice.amrefOfficeId && pa.projectId == projectsupportoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
-                string activeOffice = db.AmrefOffices.Where(a => a.amrefOfficeId == projectsupportoffice.amrefOfficeId && a.amrefOfficeStatus == false).Select(a => a.amrefOfficeName).FirstOrDefault();
+                string activeOffice = db.AmrefOffices.Where(a => a.Id == projectsupportoffice.amrefOfficeId && a.amrefOfficeStatus == false).Select(a => a.amrefOfficeName).FirstOrDefault();
 
                 if (!String.IsNullOrEmpty(projectOffice))
                 {
@@ -139,7 +139,7 @@ namespace Aims.Areas.ModProject.Controllers
 
             if (!String.IsNullOrEmpty(name1) && emp == null)
             {
-                projectsupportoffice.amrefOfficeId = db.AmrefOffices.Where(a => a.amrefOfficeName == name1).Select(a => a.amrefOfficeId).FirstOrDefault();
+                projectsupportoffice.amrefOfficeId = db.AmrefOffices.Where(a => a.amrefOfficeName == name1).Select(a => a.Id).FirstOrDefault();
                 string projectOffice = db.ProjectSupportOffices.Where(pa => pa.amrefOfficeId == projectsupportoffice.amrefOfficeId && pa.Id != projectsupportoffice.Id && pa.projectId == projectsupportoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
                 string noChanges = db.ProjectSupportOffices.Where(pa => pa.amrefOfficeId == projectsupportoffice.amrefOfficeId && pa.Id == projectsupportoffice.Id && pa.projectId == projectsupportoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(projectOffice))
@@ -177,7 +177,7 @@ namespace Aims.Areas.ModProject.Controllers
 
                 string projectOffice = db.ProjectSupportOffices.Where(pa => pa.amrefOfficeId == projectsupportoffice.amrefOfficeId && pa.Id != projectsupportoffice.Id && pa.projectId == projectsupportoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
                 string noChanges = db.ProjectSupportOffices.Where(pa => pa.amrefOfficeId == projectsupportoffice.amrefOfficeId && pa.Id == projectsupportoffice.Id && pa.projectId == projectsupportoffice.projectId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
-                string activeOffice = db.AmrefOffices.Where(a => a.amrefOfficeId == projectsupportoffice.amrefOfficeId && a.amrefOfficeStatus == false).Select(a => a.amrefOfficeName).FirstOrDefault();
+                string activeOffice = db.AmrefOffices.Where(a => a.Id == projectsupportoffice.amrefOfficeId && a.amrefOfficeStatus == false).Select(a => a.amrefOfficeName).FirstOrDefault();
 
                 if (!String.IsNullOrEmpty(projectOffice))
                 {

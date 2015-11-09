@@ -8,12 +8,10 @@ using System.Web;
 
 namespace Aims.Web.Areas.ModAmrefOffice.Models
 {
-    public class Theme
+    public class Theme : IEntity
     {
-       
-
         [Column("themeId")]
-        public Guid id { get; set; }
+        public Guid Id { get; set; }
 
         [Display(Name="Theme")]
         [Required(ErrorMessage ="Name of the theme is a mandatory field")]

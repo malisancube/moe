@@ -120,7 +120,7 @@
 //                allProposals = db.Proposals.Where(p => p.financialYearId.Equals(financialYearId)).ToList();
 
 //                c.itemName = item.amrefOfficeName;
-//                c.itemNumber = (from s in db.ProposalImplementingOffices where s.amrefOfficeId.Equals(item.amrefOfficeId) && s.Proposal.ProposalStatuses.proposalStatusName.Equals("SUCCESSFUL") select s.Proposal).Count();
+//                c.itemNumber = (from s in db.ProposalImplementingOffices where s.Id.Equals(item.Id) && s.Proposal.ProposalStatuses.proposalStatusName.Equals("SUCCESSFUL") select s.Proposal).Count();
 //                ic.Add(c);
 //            }
 //            return ic;
@@ -154,8 +154,8 @@
 //                allProposals = db.Proposals.Where(p => p.financialYearId.Equals(financialYearId)).ToList();
 
 //                c.itemName = item.amrefOfficeName;
-//                c.itemNumber = (from n in db.ProposalSubmittingOffices where n.amrefOfficeId.Equals(item.amrefOfficeId) select n).Count();
-//                c.statusNumber = (from s in db.ProposalSubmittingOffices where s.amrefOfficeId.Equals(item.amrefOfficeId) && s.Proposals.ProposalStatuses.proposalStatusName.Equals("SUCCESSFUL") select s.Proposals).Count();
+//                c.itemNumber = (from n in db.ProposalSubmittingOffices where n.Id.Equals(item.Id) select n).Count();
+//                c.statusNumber = (from s in db.ProposalSubmittingOffices where s.Id.Equals(item.Id) && s.Proposals.ProposalStatuses.proposalStatusName.Equals("SUCCESSFUL") select s.Proposals).Count();
 //                ic.Add(c);
 //            }
 //            return ic;
@@ -189,8 +189,8 @@
 //                allProposals = db.Proposals.Where(p => p.financialYearId.Equals(financialYearId)).ToList();
 
 //                c.itemName = item.amrefOfficeName;
-//                c.itemNumber = (from s in db.ProposalSupportOffices where s.amrefOfficeId.Equals(item.amrefOfficeId) select s).Count();
-//                c.statusNumber = (from s in db.ProposalSupportOffices where s.amrefOfficeId.Equals(item.amrefOfficeId) && s.Proposals.ProposalStatuses.proposalStatusName.Equals("SUCCESSFUL") select s.Proposals).Count();
+//                c.itemNumber = (from s in db.ProposalSupportOffices where s.Id.Equals(item.Id) select s).Count();
+//                c.statusNumber = (from s in db.ProposalSupportOffices where s.Id.Equals(item.Id) && s.Proposals.ProposalStatuses.proposalStatusName.Equals("SUCCESSFUL") select s.Proposals).Count();
 //                ic.Add(c);
 //            }
 //            return ic;
@@ -259,7 +259,7 @@
 //                allProposals = db.Proposals.Where(p => p.financialYearId.Equals(financialYearId)).ToList();
 
 //                c.itemName = item.amrefOfficeName;
-//                c.itemNumber = (from s in db.ProposalImplementingOffices where s.amrefOfficeId.Equals(item.amrefOfficeId) && s.Proposal.ProposalStatuses.proposalStatusName.Equals("SUCCESSFUL") select s.Proposal).Count();
+//                c.itemNumber = (from s in db.ProposalImplementingOffices where s.Id.Equals(item.Id) && s.Proposal.ProposalStatuses.proposalStatusName.Equals("SUCCESSFUL") select s.Proposal).Count();
 //                ic.Add(c);
 //            }
 //            var xOffices = pio.Select(i => i.amrefOfficeName).ToArray();
@@ -353,7 +353,7 @@
 //                allProposals = db.Proposals.Where(p => p.financialYearId.Equals(financialYearId)).ToList();
 
 //                c.itemName = item.amrefOfficeName;
-//                c.itemNumber = (from s in db.ProposalSubmittingOffices where s.amrefOfficeId.Equals(item.amrefOfficeId) && s.Proposals.ProposalStatuses.proposalStatusName.Equals("SUCCESSFUL") select s.Proposals).Count();
+//                c.itemNumber = (from s in db.ProposalSubmittingOffices where s.Id.Equals(item.Id) && s.Proposals.ProposalStatuses.proposalStatusName.Equals("SUCCESSFUL") select s.Proposals).Count();
 //                c.statusNumber = allProposals.Where(p => p.ProposalStatuses.proposalStatusName.Equals("SUCCESSFUL")).Count();
 //                ic.Add(c);
 //            }
@@ -401,7 +401,7 @@
 //                allProposals = db.Proposals.Where(p => p.financialYearId.Equals(financialYearId)).ToList();
 
 //                c.itemName = item.amrefOfficeName;
-//                c.itemNumber = (from s in db.ProposalSupportOffices where s.amrefOfficeId.Equals(item.amrefOfficeId) && s.Proposals.ProposalStatuses.proposalStatusName.Equals("SUCCESSFUL") select s.Proposals).Count();
+//                c.itemNumber = (from s in db.ProposalSupportOffices where s.Id.Equals(item.Id) && s.Proposals.ProposalStatuses.proposalStatusName.Equals("SUCCESSFUL") select s.Proposals).Count();
 //                ic.Add(c);
 //            }
 //            var xOffices = pso.Select(i => i.amrefOfficeName).ToArray();

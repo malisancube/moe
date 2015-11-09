@@ -172,7 +172,7 @@
             },
             minLength: 3,
             select: function (event, ui) {
-                var inp = $('.amrefOfficeId');
+                var inp = $('.Id');
                 var index = inp.index(".officeName");
                 $(inp[index + 1]).val(ui.item.amrefOfficeId);
             }
@@ -524,7 +524,7 @@
                                             <td style="width:95%">
                                                 <input type="hidden" name="proposalId" value="@Html.DisplayFor(modelItem=>Model.proposal.proposalId)" />
                                                <input type="text" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Submitting Office"/>
-                                               <input type="hidden" class="amrefOfficeId" name="amrefOfficeId" />
+                                               <input type="hidden" class="amrefOfficeId" name="Id" />
                                             </td>
                                             <td style="width:5%">
                                                 <button type="submit" class="btnAdd"></button>
@@ -563,7 +563,7 @@
                                                         <input type="hidden" name="proposalSubmittingOfficeId" value="@item.proposalSubmittingOfficeId" />
                                                         <input type="hidden" name="proposalId" value="@Html.DisplayFor(modelItem => Model.proposal.proposalId)" />
                                                        <input type="hidden" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Submitting Office" value="@item.AmrefOffices.amrefOfficeName"/>
-                                                       <input type="hidden" class="amrefOfficeId" name="amrefOfficeId" value="@item.AmrefOffices.amrefOfficeId"/>
+                                                       <input type="hidden" class="amrefOfficeId" name="Id" value="@item.AmrefOffices.Id"/>
                                                         @item.AmrefOffices.amrefOfficeName
                                                     </td>
                                                      <td style="width:5%">
@@ -605,7 +605,7 @@
                                                 <input type="hidden" name="proposalId" value="@Html.DisplayFor(modelItem=>Model.proposal.proposalId)" />
                                                 
                                             <input type="text" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Implementing Office"/>
-                                                       <input type="hidden" class="amrefOfficeId" name="amrefOfficeId"/>
+                                                       <input type="hidden" class="amrefOfficeId" name="Id"/>
                                             </td>
                                             <td style="width:5%">
                                                 <button type="submit" class="btnAdd"></button>
@@ -646,7 +646,7 @@
                                                         <input type="hidden" name="proposalImplementingOfficeId" value="@item.proposalImplementingOfficeId" />
                                                         <input type="hidden" name="proposalId" value="@Html.DisplayFor(modelItem => Model.proposal.proposalId)" />
                                                        <input type="hidden" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Implementing Office" value="@item.AmrefOffices.amrefOfficeName"/>
-                                                       <input type="hidden" class="amrefOfficeId" name="amrefOfficeId" value="@item.AmrefOffices.amrefOfficeId"/>
+                                                       <input type="hidden" class="amrefOfficeId" name="Id" value="@item.AmrefOffices.Id"/>
                                                         @item.AmrefOffices.amrefOfficeName
                                                     </td>
                                                     <td style="width:5%">
@@ -687,7 +687,7 @@
                                         <td style="width:95%">
                                             <input type="hidden" name="proposalId" value="@Html.DisplayFor(modelItem => Model.proposal.proposalId)" />
                                            <input type="text" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Supporting Office"/>
-                                                       <input type="hidden" class="amrefOfficeId" name="amrefOfficeId"/>
+                                                       <input type="hidden" class="amrefOfficeId" name="Id"/>
                                              </td>
                                         <td style="width:5%">
                                             <button type="submit" class="btnAdd"></button>
@@ -725,7 +725,7 @@
                                                     <input type="hidden" name="proposalSupportOfficeId" value="@item.proposalSupportOfficeId" />
                                                     <input type="hidden" name="proposalId" value="@Html.DisplayFor(modelItem => Model.proposal.proposalId)" />
                                                    <input type="hidden" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Implementing Office" value="@item.AmrefOffices.amrefOfficeName"/>
-                                                   <input type="hidden" class="amrefOfficeId" name="amrefOfficeId" value="@item.AmrefOffices.amrefOfficeId"/>
+                                                   <input type="hidden" class="amrefOfficeId" name="Id" value="@item.AmrefOffices.Id"/>
                                                     @item.AmrefOffices.amrefOfficeName
                                                 </td>
                                                 <td style="width:5%">

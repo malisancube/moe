@@ -67,8 +67,8 @@ namespace Aims.Areas.ModReport.Controllers
           {
               ItemCount i = new ItemCount();
               i.itemName = item.amrefOfficeName;
-              i.itemNumber = (from a in db.ProjectImplementingOffices where a.amrefOfficeId.Equals(item.amrefOfficeId) select a).Count();
-              i.statusNumber = (from s in db.ProjectImplementingOffices where s.amrefOfficeId.Equals(item.amrefOfficeId) && s.Projects.projectStatuses.projectStatusName.Equals("Active") select s.Projects).Count();
+              i.itemNumber = (from a in db.ProjectImplementingOffices where a.amrefOfficeId.Equals(item.Id) select a).Count();
+              i.statusNumber = (from s in db.ProjectImplementingOffices where s.amrefOfficeId.Equals(item.Id) && s.Projects.projectStatuses.projectStatusName.Equals("Active") select s.Projects).Count();
 
               ic.Add(i);
 
@@ -116,8 +116,8 @@ namespace Aims.Areas.ModReport.Controllers
           {
               ItemCount i = new ItemCount();
               i.itemName = item.amrefOfficeName;
-              i.itemNumber = (from a in db.ProjectSupportOffices where a.amrefOfficeId.Equals(item.amrefOfficeId) select a).Count();
-              i.statusNumber = (from s in db.ProjectSupportOffices where s.amrefOfficeId.Equals(item.amrefOfficeId) && s.Projects.projectStatuses.projectStatusName.Equals("Active") select s.Projects).Count();
+              i.itemNumber = (from a in db.ProjectSupportOffices where a.amrefOfficeId.Equals(item.Id) select a).Count();
+              i.statusNumber = (from s in db.ProjectSupportOffices where s.amrefOfficeId.Equals(item.Id) && s.Projects.projectStatuses.projectStatusName.Equals("Active") select s.Projects).Count();
               ic.Add(i);
 
           }
@@ -237,8 +237,8 @@ namespace Aims.Areas.ModReport.Controllers
             {
                 ItemCount i = new ItemCount();
                 i.itemName = item.amrefOfficeName;
-                i.itemNumber = (from a in db.ProjectImplementingOffices where a.amrefOfficeId.Equals(item.amrefOfficeId) select a).Count();
-                i.statusNumber = (from s in db.ProjectImplementingOffices where s.amrefOfficeId.Equals(item.amrefOfficeId) && s.Projects.projectStatuses.projectStatusName.Equals("Active") select s.Projects).Count();
+                i.itemNumber = (from a in db.ProjectImplementingOffices where a.amrefOfficeId.Equals(item.Id) select a).Count();
+                i.statusNumber = (from s in db.ProjectImplementingOffices where s.amrefOfficeId.Equals(item.Id) && s.Projects.projectStatuses.projectStatusName.Equals("Active") select s.Projects).Count();
 
                 ic.Add(i);
 
@@ -273,7 +273,7 @@ namespace Aims.Areas.ModReport.Controllers
           foreach (var item in amrefOffices)
           {
               Project p = new Project();
-              p = (from a in db.ProjectSupportOffices where a.amrefOfficeId.Equals(item.amrefOfficeId) select a.Projects).FirstOrDefault();
+              p = (from a in db.ProjectSupportOffices where a.amrefOfficeId.Equals(item.Id) select a.Projects).FirstOrDefault();
 
               if (!projects.Contains(p))
               {
@@ -282,7 +282,7 @@ namespace Aims.Areas.ModReport.Controllers
 
               ItemCount i = new ItemCount();
               i.itemName = item.amrefOfficeName;
-              i.itemNumber = (from a in db.ProjectSupportOffices where a.amrefOfficeId.Equals(item.amrefOfficeId) select a).Count();
+              i.itemNumber = (from a in db.ProjectSupportOffices where a.amrefOfficeId.Equals(item.Id) select a).Count();
               ic.Add(i);
 
           }

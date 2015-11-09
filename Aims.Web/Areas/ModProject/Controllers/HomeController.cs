@@ -31,8 +31,8 @@ namespace Aims.Areas.ModProject.Controllers
             //        ProjectCounter p = new ProjectCounter();
             //        p.objecProperty = item.amrefOfficeName;
             //        p.currency = c;
-            //        p.propertyCount = db.ProjectSupportOffices.Where(s => s.amrefOfficeId.Equals(item.amrefOfficeId)).Count();
-            //        List<Double> pso = db.ProjectSupportOffices.Where(s => s.AmrefOffices.amrefOfficeId.Equals(item.amrefOfficeId)).Select(s => s.Projects.totalBudget).ToList();
+            //        p.propertyCount = db.ProjectSupportOffices.Where(s => s.Id.Equals(item.Id)).Count();
+            //        List<Double> pso = db.ProjectSupportOffices.Where(s => s.AmrefOffices.Id.Equals(item.Id)).Select(s => s.Projects.totalBudget).ToList();
             //        p.budget = pso.Sum();
             //        projectBySupportOffice.Add(p);
             //    }

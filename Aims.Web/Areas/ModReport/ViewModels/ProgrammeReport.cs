@@ -591,7 +591,7 @@ namespace Aims.Areas.ModReport.ViewModels
                 ItemCount ic = new ItemCount();
 
                 ic.itemName = item.amrefOfficeName;
-                ic.itemNumber = projectImplementingOffice.Where(i => i.amrefOfficeId.Equals(item.amrefOfficeId)).Count();
+                ic.itemNumber = projectImplementingOffice.Where(i => i.amrefOfficeId.Equals(item.Id)).Count();
 
                 CountryOfficeProjectCount.Add(ic);
             }
@@ -622,7 +622,7 @@ namespace Aims.Areas.ModReport.ViewModels
                 ItemCount ic = new ItemCount();
 
                 ic.itemName = item.amrefOfficeName;
-                ic.itemNumber = projectSupportOffice.Where(i => i.amrefOfficeId.Equals(item.amrefOfficeId)).Count();
+                ic.itemNumber = projectSupportOffice.Where(i => i.amrefOfficeId.Equals(item.Id)).Count();
 
                 CountryOfficeProjectCount.Add(ic);
             }

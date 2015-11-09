@@ -2407,9 +2407,9 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.ProposalUserGroups", "proposalId", "dbo.Proposals");
             DropForeignKey("dbo.ProposalUserGroups", "groupRoleId", "dbo.GroupRoles");
             DropForeignKey("dbo.ProposalSupportOffices", "proposalId", "dbo.Proposals");
-            DropForeignKey("dbo.ProposalSupportOffices", "amrefOfficeId", "dbo.AmrefOffices");
+            DropForeignKey("dbo.ProposalSupportOffices", "Id", "dbo.AmrefOffices");
             DropForeignKey("dbo.ProposalSubmittingOffices", "proposalId", "dbo.Proposals");
-            DropForeignKey("dbo.ProposalSubmittingOffices", "amrefOfficeId", "dbo.AmrefOffices");
+            DropForeignKey("dbo.ProposalSubmittingOffices", "Id", "dbo.AmrefOffices");
             DropForeignKey("dbo.ProposalSubmissions", "proposalSubmissionTypeId", "dbo.ProposalSubmissionTypes");
             DropForeignKey("dbo.ProposalSubmissions", "proposalId", "dbo.Proposals");
             DropForeignKey("dbo.ProposalStrategicDirections", "strategicDirectionId", "dbo.StrategicDirections");
@@ -2419,7 +2419,7 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.ProposalLocations", "proposalId", "dbo.Proposals");
             DropForeignKey("dbo.ProposalLocations", "locationId", "dbo.Locations");
             DropForeignKey("dbo.ProposalImplementingOffices", "proposalId", "dbo.Proposals");
-            DropForeignKey("dbo.ProposalImplementingOffices", "amrefOfficeId", "dbo.AmrefOffices");
+            DropForeignKey("dbo.ProposalImplementingOffices", "Id", "dbo.AmrefOffices");
             DropForeignKey("dbo.ProposalFeedbacks", "proposalId", "dbo.Proposals");
             DropForeignKey("dbo.ProposalDonors", "proposalId", "dbo.Proposals");
             DropForeignKey("dbo.Proposals", "proposalStatusId", "dbo.ProposalStatus");
@@ -2429,7 +2429,7 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.ProjectUserGroups", "Id", "dbo.Projects");
             DropForeignKey("dbo.ProjectUserGroups", "groupRoleId", "dbo.GroupRoles");
             DropForeignKey("dbo.ProjectSupportOffices", "Id", "dbo.Projects");
-            DropForeignKey("dbo.ProjectSupportOffices", "amrefOfficeId", "dbo.AmrefOffices");
+            DropForeignKey("dbo.ProjectSupportOffices", "Id", "dbo.AmrefOffices");
             DropForeignKey("dbo.ProjectStrategicDirections", "strategicDirectionId", "dbo.StrategicDirections");
             DropForeignKey("dbo.ProjectStrategicDirections", "Id", "dbo.Projects");
             DropForeignKey("dbo.ProjectResearchQuestions", "Id", "dbo.Projects");
@@ -2446,7 +2446,7 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.ProjectIndicators", "indicatorId", "dbo.Indicators");
             DropForeignKey("dbo.ProjectIndicators", "aggregatorId", "dbo.Aggregators");
             DropForeignKey("dbo.ProjectImplementingOffices", "Id", "dbo.Projects");
-            DropForeignKey("dbo.ProjectImplementingOffices", "amrefOfficeId", "dbo.AmrefOffices");
+            DropForeignKey("dbo.ProjectImplementingOffices", "Id", "dbo.AmrefOffices");
             DropForeignKey("dbo.ProjectHeathSystemBlocks", "Id", "dbo.Projects");
             DropForeignKey("dbo.ProjectHeathSystemBlocks", "healthSystemBlockId", "dbo.HealthSystemBlocks");
             DropForeignKey("dbo.ProjectDonors", "Id", "dbo.Projects");
@@ -2528,7 +2528,7 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.Courses", "courseTypeId", "dbo.CourseTypes");
             DropForeignKey("dbo.CourseAttributes", "courseAttributeTypeId", "dbo.CourseAttributeTypes");
             DropForeignKey("dbo.CountryAdmins", "Id", "dbo.People");
-            DropForeignKey("dbo.CountryAdmins", "amrefOfficeId", "dbo.AmrefOffices");
+            DropForeignKey("dbo.CountryAdmins", "Id", "dbo.AmrefOffices");
             DropForeignKey("dbo.BusinessPlanObjectives", "objectiveId", "dbo.Objectives");
             DropForeignKey("dbo.Objectives", "focusAreaId", "dbo.FocusAreas");
             DropForeignKey("dbo.BusinessPlanObjectives", "businessPlanId", "dbo.BusinessPlans");
@@ -2552,7 +2552,7 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.AnnualTargets", "fincancialYearId", "dbo.FinancialYears");
             DropForeignKey("dbo.AmrefOffices", "countryId", "dbo.Countries");
             DropForeignKey("dbo.Countries", "countryStatusId", "dbo.CountryStatus");
-            DropForeignKey("dbo.AmrefOffices", "amrefOfficeTypeId", "dbo.AmrefOfficeTypes");
+            DropForeignKey("dbo.AmrefOffices", "Id", "dbo.AmrefOfficeTypes");
             DropForeignKey("dbo.AggregatorDisaggregators", "disaggregatorId", "dbo.Disaggregators");
             DropForeignKey("dbo.AggregatorDisaggregators", "aggregatorId", "dbo.Aggregators");
             DropForeignKey("dbo.Disaggregators", "Aggregator_aggregatorId", "dbo.Aggregators");
@@ -2616,9 +2616,9 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.QuarterlyActuals", new[] { "quarterlyTargetId" });
             DropIndex("dbo.ProposalUserGroups", new[] { "groupRoleId" });
             DropIndex("dbo.ProposalUserGroups", new[] { "proposalId" });
-            DropIndex("dbo.ProposalSupportOffices", new[] { "amrefOfficeId" });
+            DropIndex("dbo.ProposalSupportOffices", new[] { "Id" });
             DropIndex("dbo.ProposalSupportOffices", new[] { "proposalId" });
-            DropIndex("dbo.ProposalSubmittingOffices", new[] { "amrefOfficeId" });
+            DropIndex("dbo.ProposalSubmittingOffices", new[] { "Id" });
             DropIndex("dbo.ProposalSubmittingOffices", new[] { "proposalId" });
             DropIndex("dbo.ProposalSubmissions", new[] { "proposalSubmissionTypeId" });
             DropIndex("dbo.ProposalSubmissions", new[] { "proposalId" });
@@ -2628,7 +2628,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.ProposalManagers", new[] { "Id" });
             DropIndex("dbo.ProposalLocations", new[] { "locationId" });
             DropIndex("dbo.ProposalLocations", new[] { "proposalId" });
-            DropIndex("dbo.ProposalImplementingOffices", new[] { "amrefOfficeId" });
+            DropIndex("dbo.ProposalImplementingOffices", new[] { "Id" });
             DropIndex("dbo.ProposalImplementingOffices", new[] { "proposalId" });
             DropIndex("dbo.ProposalFeedbacks", new[] { "proposalId" });
             DropIndex("dbo.Proposals", new[] { "fincancialYearId" });
@@ -2638,7 +2638,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.ProposalDonors", new[] { "proposalId" });
             DropIndex("dbo.ProjectUserGroups", new[] { "groupRoleId" });
             DropIndex("dbo.ProjectUserGroups", new[] { "Id" });
-            DropIndex("dbo.ProjectSupportOffices", new[] { "amrefOfficeId" });
+            DropIndex("dbo.ProjectSupportOffices", new[] { "Id" });
             DropIndex("dbo.ProjectSupportOffices", new[] { "Id" });
             DropIndex("dbo.ProjectStrategicDirections", new[] { "strategicDirectionId" });
             DropIndex("dbo.ProjectStrategicDirections", new[] { "Id" });
@@ -2655,7 +2655,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.ProjectIndicators", new[] { "Id" });
             DropIndex("dbo.ProjectIndicators", new[] { "indicatorTypeId" });
             DropIndex("dbo.ProjectIndicators", new[] { "indicatorId" });
-            DropIndex("dbo.ProjectImplementingOffices", new[] { "amrefOfficeId" });
+            DropIndex("dbo.ProjectImplementingOffices", new[] { "Id" });
             DropIndex("dbo.ProjectImplementingOffices", new[] { "Id" });
             DropIndex("dbo.ProjectHeathSystemBlocks", new[] { "healthSystemBlockId" });
             DropIndex("dbo.ProjectHeathSystemBlocks", new[] { "Id" });
@@ -2735,7 +2735,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.Courses", new[] { "courseTypeId" });
             DropIndex("dbo.CourseAttributes", new[] { "courseAttributeTypeId" });
             DropIndex("dbo.CourseAttributes", new[] { "courseId" });
-            DropIndex("dbo.CountryAdmins", new[] { "amrefOfficeId" });
+            DropIndex("dbo.CountryAdmins", new[] { "Id" });
             DropIndex("dbo.CountryAdmins", new[] { "Id" });
             DropIndex("dbo.Objectives", new[] { "focusAreaId" });
             DropIndex("dbo.BusinessPlanObjectives", new[] { "objectiveId" });
@@ -2760,7 +2760,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.AnnualActuals", new[] { "AnnualTargetId" });
             DropIndex("dbo.Countries", new[] { "countryStatusId" });
             DropIndex("dbo.AmrefOffices", new[] { "countryId" });
-            DropIndex("dbo.AmrefOffices", new[] { "amrefOfficeTypeId" });
+            DropIndex("dbo.AmrefOffices", new[] { "Id" });
             DropIndex("dbo.Disaggregators", new[] { "Aggregator_aggregatorId" });
             DropIndex("dbo.AggregatorDisaggregators", new[] { "disaggregatorId" });
             DropIndex("dbo.AggregatorDisaggregators", new[] { "aggregatorId" });

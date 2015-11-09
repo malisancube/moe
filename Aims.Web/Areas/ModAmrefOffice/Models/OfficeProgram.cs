@@ -1,18 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.ComponentModel.DataAnnotations;
-
-
-namespace Aims.Areas.ModAmrefOffice.Models
+﻿namespace Aims.Areas.ModAmrefOffice.Models
 {
-    public class OfficeProgram
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using Aims.Models;
+
+    public class OfficeProgram : IEntity
     {
-        public Guid officeProgramId { get; set; }
-        
-        [Display(Name="Amref Office")]
-        [Required(ErrorMessage="Amref Office is a mandatory Field")]
+        public Guid Id { get; set; }
+
+        [Display(Name = "Amref Office")]
+        [Required(ErrorMessage = "Amref Office is a mandatory Field")]
         public Guid amrefOfficeId { get; set; }
 
 
@@ -22,7 +19,7 @@ namespace Aims.Areas.ModAmrefOffice.Models
 
         [Display(Name = "Is the program Active?")]
         public bool status { get; set; }
-       
+
         public virtual AmrefOffice AmrefOffices { get; set; }
     }
 }

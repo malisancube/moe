@@ -53,7 +53,7 @@ table td {
             </tr>
         </thead>
         @{int counter=0;}
-        @foreach (var item in Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).OrderBy(f=>f.projectShortTitle) )
+        @foreach (var item in Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).OrderBy(f=>f.projectShortTitle) )
         { 
             <tr>
                 <td>@{counter += 1;}@counter</td>

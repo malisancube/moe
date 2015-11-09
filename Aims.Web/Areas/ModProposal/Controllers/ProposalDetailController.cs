@@ -176,7 +176,7 @@ namespace Aims.Areas.ModProposal.Controllers
         }
         public JsonResult LoadOffices(string term)
         {
-            var officelist = (from office in db.AmrefOffices where office.amrefOfficeName.ToLower().Contains(term.ToLower()) && office.amrefOfficeStatus == true select new { officeNamme = office.amrefOfficeName, amrefOfficeId = office.amrefOfficeId }).ToList();
+            var officelist = (from office in db.AmrefOffices where office.amrefOfficeName.ToLower().Contains(term.ToLower()) && office.amrefOfficeStatus == true select new { officeNamme = office.amrefOfficeName, amrefOfficeId = office.Id }).ToList();
             return Json(officelist, JsonRequestBehavior.AllowGet);
         }
         public JsonResult LoadLocations(string term)

@@ -71,10 +71,10 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
                 }
                 else
                 {
-                    amrefofficetype.amrefOfficeTypeId = Guid.NewGuid();
+                    amrefofficetype.Id = Guid.NewGuid();
                     db.AmrefOfficeTypes.Add(amrefofficetype);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefofficetype.amrefOfficeTypeId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefofficetype.Id);
                     TempData["SuccessMessage"] = "Success!! Amref Office Type Added Successfully";
                     return RedirectToAction("Index");  
                 }
@@ -146,7 +146,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         {
             if (ModelState.IsValid)
             {
-                string officeTypeName = db.AmrefOfficeTypes.Where(a => a.AmrefOfficeTypeName == amrefofficetype.AmrefOfficeTypeName && a.amrefOfficeTypeId!=amrefofficetype.amrefOfficeTypeId).Select(a => a.AmrefOfficeTypeName).FirstOrDefault();
+                string officeTypeName = db.AmrefOfficeTypes.Where(a => a.AmrefOfficeTypeName == amrefofficetype.AmrefOfficeTypeName && a.Id!=amrefofficetype.Id).Select(a => a.AmrefOfficeTypeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(officeTypeName))
                 {
                     TempData["FailMessage"] = "Failed!! Amref Office Type with Name [" + officeTypeName + "] Exists.";
@@ -156,7 +156,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
                 {
                     db.Entry(amrefofficetype).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefofficetype.amrefOfficeTypeId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefofficetype.Id);
                     TempData["SuccessMessage"] = "Success!! Amref Office Type Updated Successfully";
                     return RedirectToAction("Index");
                 }
@@ -194,7 +194,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
                 AmrefOfficeType amrefofficetype = db.AmrefOfficeTypes.Find(id);
                 db.AmrefOfficeTypes.Remove(amrefofficetype);
                 db.SaveChanges();
-                al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefofficetype.amrefOfficeTypeId);
+                al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefofficetype.Id);
                // TempData["SuccessMessage"] = "Success!! Amref Office Type Deleted Successfully";
                 return Content(Boolean.TrueString);
             }

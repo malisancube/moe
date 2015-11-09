@@ -72,12 +72,12 @@
         <td>
             @if (ViewBag.authorised == true)
             {
-                @Html.ActionLink("Edit", "Edit", new { id=item.amrefOfficeId },new { style="color:blue"}) <label>|</label>
+                @Html.ActionLink("Edit", "Edit", new { id=item.Id },new { style="color:blue"}) <label>|</label>
              if(item.amrefOfficeStatus==true)
             {
-                 @Html.ActionLink("Deactivate", "Deactivate", new { amrefOfficeId=item.amrefOfficeId },new { style="color:red"})
+                 @Html.ActionLink("Deactivate", "Deactivate", new { amrefOfficeId=item.Id },new { style="color:red"})
             }else{
-                 @Html.ActionLink("Activate", "Activate", new { amrefOfficeId=item.amrefOfficeId },new { style="color:green"})
+                 @Html.ActionLink("Activate", "Activate", new { amrefOfficeId=item.Id },new { style="color:green"})
             } 
             }
             

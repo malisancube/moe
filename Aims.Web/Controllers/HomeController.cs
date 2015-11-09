@@ -51,7 +51,7 @@ namespace Aims.Web.Controllers
                     ViewBag.fullNames = person.FullName;
                     ViewBag.emailAddress = person.emailAddress;
                     ViewBag.userGroupId = new SelectList(db.UserGroup, "userGroupId", "groupName");
-                    ViewBag.amrefOfficeId = new SelectList(db.ProjectImplementingOffices.Select(p => p.AmrefOffices).Where(a => a.amrefOfficeStatus == true).OrderBy(a => a.amrefOfficeName).Distinct(), "amrefOfficeId", "amrefOfficeName");
+                    ViewBag.amrefOfficeId = new SelectList(db.ProjectImplementingOffices.Select(p => p.AmrefOffices).Where(a => a.amrefOfficeStatus == true).OrderBy(a => a.amrefOfficeName).Distinct(), "Id", "amrefOfficeName");
             
                     ViewBag.projects = db.Projects.ToList();
                     ViewBag.Message = "You are a guest";
@@ -296,7 +296,7 @@ namespace Aims.Web.Controllers
         public JsonResult GetAmrefOffices()
         {
             var offices = db.AmrefOffices.ToList();
-            var officeData = offices.Select(office => new SelectListItem { Text = office.amrefOfficeName.ToString(), Value = office.amrefOfficeId.ToString() });
+            var officeData = offices.Select(office => new SelectListItem { Text = office.amrefOfficeName.ToString(), Value = office.Id.ToString() });
             return Json(officeData, JsonRequestBehavior.AllowGet);
         }
         public ActionResult About()

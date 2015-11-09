@@ -5,10 +5,10 @@
     Layout = "~/Areas/ModReport/Views/Shared/_ModReportLayout.cshtml";
 }
 
-<h2>Open Projects in @Model.amrefOffice.amrefOfficeName in the @Model.financialYear.financialYearName Financial Year (@Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).Count()) |
-    <a href="CurrentOpenProjectsPDF?financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.amrefOfficeId" target="_blank"><img class="responsive-image" src="~/Content/images/pdf.png" width="32" height="32" /></a> |
-    <a href="CurrentOpenProjectsDownload?financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.amrefOfficeId&exportTo=CSV"><img class="responsive-image" src="~/Content/images/excel.png" width="32" height="32" /></a> |
-    <a href="CurrentOpenProjectsDownload?financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.amrefOfficeId&exportTo=DOC"><img class="responsive-image" src="~/Content/images/word.png" width="32" height="32" /></a>
+<h2>Open Projects in @Model.amrefOffice.amrefOfficeName in the @Model.financialYear.financialYearName Financial Year (@Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).Count()) |
+    <a href="CurrentOpenProjectsPDF?financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.Id" target="_blank"><img class="responsive-image" src="~/Content/images/pdf.png" width="32" height="32" /></a> |
+    <a href="CurrentOpenProjectsDownload?financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.Id&exportTo=CSV"><img class="responsive-image" src="~/Content/images/excel.png" width="32" height="32" /></a> |
+    <a href="CurrentOpenProjectsDownload?financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.Id&exportTo=DOC"><img class="responsive-image" src="~/Content/images/word.png" width="32" height="32" /></a>
 </h2>
 <div>
 
@@ -28,7 +28,7 @@
             </tr>
         </thead>
         @{int counter=0;}
-        @foreach (var item in Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).OrderBy(f=>f.projectShortTitle) )
+        @foreach (var item in Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).OrderBy(f=>f.projectShortTitle) )
         { 
             <tr>
                 <td>@{counter += 1;}@counter</td>

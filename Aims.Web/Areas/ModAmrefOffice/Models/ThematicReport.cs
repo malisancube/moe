@@ -9,11 +9,11 @@ using System.Web;
 
 namespace Aims.Web.Areas.ModAmrefOffice.Models
 {
-    public class ThematicReport
+    public class ThematicReport : IEntity
     {
         [Key]
         [Column("thematicReportId")]
-        public Guid id { get; set; }
+        public Guid Id { get; set; }
 
         [Display(Name ="Department")]
         [Required(ErrorMessage ="Department is a mandatory field")]

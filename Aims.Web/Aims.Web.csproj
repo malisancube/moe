@@ -180,7 +180,12 @@
     <Compile Include="Areas\ModAmrefOffice\ModAmrefOfficeAreaRegistration.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\AmrefOffice.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\AmrefOfficeType.cs" />
+    <Compile Include="Areas\ModAmrefOffice\Models\Department.cs" />
+    <Compile Include="Areas\ModAmrefOffice\Models\DepartmentThemeIndicator.cs" />
+    <Compile Include="Areas\ModAmrefOffice\Models\OfficeDepartment.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\OfficeProgram.cs" />
+    <Compile Include="Areas\ModAmrefOffice\Models\ThematicReport.cs" />
+    <Compile Include="Areas\ModAmrefOffice\Models\Theme.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanController.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanDetailController.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanFocusAreaController.cs" />
@@ -2421,6 +2426,7 @@
     <Content Include="Views\Empty\Index.cshtml" />
     <Content Include="Views\Shared\_LandingLayout.cshtml" />
     <Content Include="Views\Home\Landing.cshtml" />
+    <Content Include="Views\Home\CountryOfficeDashboard.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

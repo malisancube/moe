@@ -33,7 +33,7 @@ table td {
 }
 </style>
 <div class="panel-body" style="font-size:small">
-<h2>Project in @Model.amrefOffice.amrefOfficeName Under @Model.healthSystemBlock.healthSystemBlockName in @Model.financialYear.financialYearName FY (@Model.ListopenProjectsByHsb(Model.healthSystemBlock.healthSystemBlockId, Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).Count())</h2>
+<h2>Project in @Model.amrefOffice.amrefOfficeName Under @Model.healthSystemBlock.healthSystemBlockName in @Model.financialYear.financialYearName FY (@Model.ListopenProjectsByHsb(Model.healthSystemBlock.healthSystemBlockId, Model.financialYear.fincancialYearId,Model.amrefOffice.Id).Count())</h2>
     <table>
         <thead>
             <tr>
@@ -50,7 +50,7 @@ table td {
             </tr>
         </thead>
         @{int counter=0;}
-        @foreach (var item in Model.ListopenProjectsByHsb(Model.healthSystemBlock.healthSystemBlockId,Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).Distinct().OrderBy(p => p.projectShortTitle))
+        @foreach (var item in Model.ListopenProjectsByHsb(Model.healthSystemBlock.healthSystemBlockId,Model.financialYear.fincancialYearId,Model.amrefOffice.Id).Distinct().OrderBy(p => p.projectShortTitle))
         { 
             <tr>
                 <td>@{counter += 1;}@counter</td>

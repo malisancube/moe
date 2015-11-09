@@ -1,23 +1,18 @@
-﻿using Aims.Models;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Web.Areas.ModAmrefOffice.Models
+﻿namespace Aims.Web.Areas.ModAmrefOffice.Models
 {
-    public class Department
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using Aims.Models;
+
+    public class Department : IEntity
     {
         [Key]
         [Column("departmentId")]
-        public Guid id { get; set; }
+        public Guid Id { get; set; }
 
-        [Display(Name="Name of department")]
-        [Required(ErrorMessage ="Name of the department is a mandatory field")]
-        public String  departmentName { get; set; }
-
-       
+        [Display(Name = "Name of department")]
+        [Required(ErrorMessage = "Name of the department is a mandatory field")]
+        public String DepartmentName { get; set; }
     }
 }

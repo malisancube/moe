@@ -40,7 +40,7 @@ table td {
                 <th>End Date</th>
             </tr>
         @{int counter=0;}
-        @foreach (var item in Model.ListopenProjectsBySdandHsb(Model.strategicDirection.strategicDirectionId, Model.healthSystemBlock.healthSystemBlockId,Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).Distinct().OrderBy(p=>p.projectShortTitle))
+        @foreach (var item in Model.ListopenProjectsBySdandHsb(Model.strategicDirection.strategicDirectionId, Model.healthSystemBlock.healthSystemBlockId,Model.financialYear.fincancialYearId,Model.amrefOffice.Id).Distinct().OrderBy(p=>p.projectShortTitle))
         { 
             <tr>
                 <td>@{counter += 1;}@counter</td>

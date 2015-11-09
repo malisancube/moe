@@ -4,10 +4,10 @@
     Layout = "~/Areas/ModReport/Views/Shared/_ModReportLayout.cshtml";
 }
 
-<h2>Projects in @Model.amrefOffice.amrefOfficeName under @Model.strategicDirection.strategicDirectionName and @Model.healthSystemBlock.healthSystemBlockName in the @Model.financialYear.financialYearName FY (@Model.ListopenProjectsBySdandHsb(Model.strategicDirection.strategicDirectionId, Model.healthSystemBlock.healthSystemBlockId,Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).Distinct().Count())
-    <a href="projectsPerSdAndHsBPdf?strategicDirectionId=@Model.strategicDirection.strategicDirectionId&healthSystemBlockId=@Model.healthSystemBlock.healthSystemBlockId&financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.amrefOfficeId" target="_blank"><img class="responsive-image" src="~/Content/images/pdf.png" width="32" height="32" /></a> |
-    <a href="projectsPerSdAndHsBDownload?strategicDirectionId=@Model.strategicDirection.strategicDirectionId&healthSystemBlockId=@Model.healthSystemBlock.healthSystemBlockId&financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.amrefOfficeId&exportTo=CSV"><img class="responsive-image" src="~/Content/images/excel.png" width="32" height="32" /></a> |
-    <a href="projectsPerSdAndHsBDownload?strategicDirectionId=@Model.strategicDirection.strategicDirectionId&healthSystemBlockId=@Model.healthSystemBlock.healthSystemBlockId&financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.amrefOfficeId&exportTo=DOC"><img class="responsive-image" src="~/Content/images/word.png" width="32" height="32" /></a>
+<h2>Projects in @Model.amrefOffice.amrefOfficeName under @Model.strategicDirection.strategicDirectionName and @Model.healthSystemBlock.healthSystemBlockName in the @Model.financialYear.financialYearName FY (@Model.ListopenProjectsBySdandHsb(Model.strategicDirection.strategicDirectionId, Model.healthSystemBlock.healthSystemBlockId,Model.financialYear.fincancialYearId,Model.amrefOffice.Id).Distinct().Count())
+    <a href="projectsPerSdAndHsBPdf?strategicDirectionId=@Model.strategicDirection.strategicDirectionId&healthSystemBlockId=@Model.healthSystemBlock.healthSystemBlockId&financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.Id" target="_blank"><img class="responsive-image" src="~/Content/images/pdf.png" width="32" height="32" /></a> |
+    <a href="projectsPerSdAndHsBDownload?strategicDirectionId=@Model.strategicDirection.strategicDirectionId&healthSystemBlockId=@Model.healthSystemBlock.healthSystemBlockId&financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.Id&exportTo=CSV"><img class="responsive-image" src="~/Content/images/excel.png" width="32" height="32" /></a> |
+    <a href="projectsPerSdAndHsBDownload?strategicDirectionId=@Model.strategicDirection.strategicDirectionId&healthSystemBlockId=@Model.healthSystemBlock.healthSystemBlockId&financialYearId=@Model.financialYear.fincancialYearId&officeId=@Model.amrefOffice.Id&exportTo=DOC"><img class="responsive-image" src="~/Content/images/word.png" width="32" height="32" /></a>
 </h2>
 <div>
 
@@ -27,7 +27,7 @@
             </tr>
         </thead>
         @{int counter=0;}
-        @foreach (var item in Model.ListopenProjectsBySdandHsb(Model.strategicDirection.strategicDirectionId, Model.healthSystemBlock.healthSystemBlockId,Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).Distinct().OrderBy(p=>p.projectShortTitle))
+        @foreach (var item in Model.ListopenProjectsBySdandHsb(Model.strategicDirection.strategicDirectionId, Model.healthSystemBlock.healthSystemBlockId,Model.financialYear.fincancialYearId,Model.amrefOffice.Id).Distinct().OrderBy(p=>p.projectShortTitle))
         { 
             <tr>
                 <td>@{counter += 1;}@counter</td>

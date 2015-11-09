@@ -12,13 +12,13 @@
 <script type="text/javascript">
     $(document).ready(function () {
         //Dropdownlist Selectedchange event
-        $("#amrefOfficeId").change(function () {
+        $("#Id").change(function () {
             $("#projectTable").empty();
             $.ajax({
                 type: 'POST',
                 url: '@Url.Action("../Home/GetProjectsByCountry")', // we are calling json method
                 dataType: 'json',
-                data: { amrefOfficeId: $("#amrefOfficeId").val() }, 
+                data: { amrefOfficeId: $("#Id").val() }, 
                // here we are get value of selected country and passing same value
                  // as inputto json method Get Projects.
  

@@ -24,7 +24,7 @@ namespace Aims.Areas.ModReport.Controllers
             cpr.amrefOffice=db.AmrefOffices.Find(officeId);
             cpr.financialYear = new FinancialYear();
             cpr.financialYear = db.FinancialYears.Find(financialYearId);
-            ViewBag.amrefOfficeId = new SelectList(cpr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(cpr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "Id", "amrefOfficeName");
             return View(cpr);
         }
 
@@ -36,7 +36,7 @@ namespace Aims.Areas.ModReport.Controllers
             cpr.amrefOffice = db.AmrefOffices.Find(officeId);
             cpr.financialYear = new FinancialYear();
             cpr.financialYear = db.FinancialYears.Find(financialYearId);
-            ViewBag.amrefOfficeId = new SelectList(cpr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(cpr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "Id", "amrefOfficeName");
             return new ViewAsPdf(cpr);
         }
 
@@ -50,7 +50,7 @@ namespace Aims.Areas.ModReport.Controllers
             cpr.amrefOffice = db.AmrefOffices.Find(officeId);
             cpr.financialYear = new FinancialYear();
             cpr.financialYear = db.FinancialYears.Find(financialYearId);
-            ViewBag.amrefOfficeId = new SelectList(cpr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(cpr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "Id", "amrefOfficeName");
             
             //object to get the file type to download
             object exportToFile = new StringBuilder(exportTo.ToUpper()).ToString();
@@ -103,7 +103,7 @@ namespace Aims.Areas.ModReport.Controllers
             cpr.amrefOffice = db.AmrefOffices.Find(officeId);
             cpr.financialYear = new FinancialYear();
             cpr.financialYear = db.FinancialYears.Find(financialYearId);
-            ViewBag.amrefOfficeId = new SelectList(cpr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(cpr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "Id", "amrefOfficeName");
 
 
             cpr.financialYear = db.FinancialYears.Find(financialYearId);
@@ -119,7 +119,7 @@ namespace Aims.Areas.ModReport.Controllers
             cpr.amrefOffice = db.AmrefOffices.Find(officeId);
             cpr.financialYear = new FinancialYear();
             cpr.financialYear = db.FinancialYears.Find(financialYearId);
-            ViewBag.amrefOfficeId = new SelectList(cpr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(cpr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "Id", "amrefOfficeName");
             string excelname = "Country HPC Report for " + cpr.amrefOffice.amrefOfficeName + " for " + cpr.financialYear.financialYearName + " FY";
             //Response.AddHeader("Content-Type", "application/vnd.ms-excel");
             Response.ContentType = "application/vnd.ms-excel";
@@ -463,7 +463,7 @@ namespace Aims.Areas.ModReport.Controllers
 
             FyProgrammeReport pr = new FyProgrammeReport();
 
-            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "Id", "amrefOfficeName");
             ViewBag.fincancialYearId = new SelectList(pr.allFinancialYears().OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
             return View(pr);
         }

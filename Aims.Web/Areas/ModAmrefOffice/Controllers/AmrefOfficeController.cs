@@ -47,7 +47,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             if (authorised == true)
             {
                 ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c => c.countryName), "countryId", "countryName");
-                ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true).OrderBy(a => a.AmrefOfficeTypeName), "amrefOfficeTypeId", "AmrefOfficeTypeName");
+                ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true).OrderBy(a => a.AmrefOfficeTypeName), "Id", "AmrefOfficeTypeName");
 
             }
             else
@@ -67,21 +67,21 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         {
             if (ModelState.IsValid)
             {
-                string officeName = db.AmrefOffices.Where(a => a.amrefOfficeName == amrefoffice.amrefOfficeName && a.amrefOfficeId!=amrefoffice.amrefOfficeId).Select(a => a.amrefOfficeName).FirstOrDefault();
+                string officeName = db.AmrefOffices.Where(a => a.amrefOfficeName == amrefoffice.amrefOfficeName && a.Id!=amrefoffice.Id).Select(a => a.amrefOfficeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(officeName))
                 {
                     TempData["FailMessage"] = "Failed!! Amref Office with Name [" + officeName + "] Exists.";
                     ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c => c.countryName), "countryId", "countryName");
-                    ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true).OrderBy(a => a.AmrefOfficeTypeName), "amrefOfficeTypeId", "AmrefOfficeTypeName");
+                    ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true).OrderBy(a => a.AmrefOfficeTypeName), "Id", "AmrefOfficeTypeName");
             
                     return View("Create");
                 }
                 else
                 {
-                    amrefoffice.amrefOfficeId = Guid.NewGuid();
+                    amrefoffice.Id = Guid.NewGuid();
                     db.AmrefOffices.Add(amrefoffice);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefoffice.amrefOfficeId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefoffice.Id);
                     TempData["SuccessMessage"] = "Success!! Amref Office Added Successfully";
                     return RedirectToAction("Index");  
                 }
@@ -89,7 +89,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             }
 
             ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c => c.countryName), "countryId", "countryName");
-            ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true).OrderBy(a => a.AmrefOfficeTypeName), "amrefOfficeTypeId", "AmrefOfficeTypeName");
+            ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true).OrderBy(a => a.AmrefOfficeTypeName), "Id", "AmrefOfficeTypeName");
             
             return View(amrefoffice);
         }
@@ -104,7 +104,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             {
                 AmrefOffice amrefoffice = db.AmrefOffices.Find(id);
                 ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true), "countryId", "countryName", amrefoffice.countryId);
-                ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true), "amrefOfficeTypeId", "AmrefOfficeTypeName", amrefoffice.amrefOfficeTypeId);
+                ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true), "Id", "AmrefOfficeTypeName", amrefoffice.amrefOfficeTypeId);
                 return View(amrefoffice);
             }
             else
@@ -124,26 +124,26 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             if (ModelState.IsValid)
             {
 
-                string officeName = db.AmrefOffices.Where(a => a.amrefOfficeName == amrefoffice.amrefOfficeName && a.amrefOfficeId!=amrefoffice.amrefOfficeId).Select(a => a.amrefOfficeName).FirstOrDefault();
+                string officeName = db.AmrefOffices.Where(a => a.amrefOfficeName == amrefoffice.amrefOfficeName && a.Id!=amrefoffice.Id).Select(a => a.amrefOfficeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(officeName))
                 {
                     TempData["FailMessage"] = "Failed!! Amref Office with Name [" + officeName + "] Exists.";
                     ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true), "countryId", "countryName", amrefoffice.countryId);
-                    ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true), "amrefOfficeTypeId", "AmrefOfficeTypeName", amrefoffice.amrefOfficeTypeId);
+                    ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true), "Id", "AmrefOfficeTypeName", amrefoffice.amrefOfficeTypeId);
                     return View("Edit");
                 }
                 else
                 {
                     db.Entry(amrefoffice).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefoffice.amrefOfficeId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefoffice.Id);
                     TempData["SuccessMessage"] = "Success!! Amref Office Updated Successfully";
                     return RedirectToAction("Index");
                 }
                
             }
             ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true), "countryId", "countryName", amrefoffice.countryId);
-            ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true), "amrefOfficeTypeId", "AmrefOfficeTypeName", amrefoffice.amrefOfficeTypeId);
+            ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true), "Id", "AmrefOfficeTypeName", amrefoffice.amrefOfficeTypeId);
             return View(amrefoffice);
         }
         public ActionResult Deactivate(Guid amrefOfficeId)
@@ -209,7 +209,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             AmrefOffice amrefoffice = db.AmrefOffices.Find(id);
             db.AmrefOffices.Remove(amrefoffice);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefoffice.amrefOfficeId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefoffice.Id);
             TempData["SuccessMessage"] = "Success!! Amref Office Deleted Successfully";
             return RedirectToAction("Index");
         }

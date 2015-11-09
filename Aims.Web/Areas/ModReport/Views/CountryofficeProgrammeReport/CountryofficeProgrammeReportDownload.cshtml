@@ -39,18 +39,18 @@ table td {
 <div class="panel-body" style="font-size:small">
 <table  border="1">
     <tr><th></th>
-        <th>Current Year(@Model.CurrentOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemName) </th>
-        <th>Previous Year(@Model.PreviousOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemName)</th>
-        <th>Budget in (@Model.CurrentOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemName) FY</th>
-        <th>Budget in (@Model.PreviousOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemName) FY</th>
+        <th>Current Year(@Model.CurrentOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemName) </th>
+        <th>Previous Year(@Model.PreviousOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemName)</th>
+        <th>Budget in (@Model.CurrentOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemName) FY</th>
+        <th>Budget in (@Model.PreviousOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemName) FY</th>
     </tr>
     
     <tr style="text-align:center;">
-     <td>Total Active Projects</td> <td>@Model.CurrentOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemNumber.ToString()</td>
-        <td>@Model.PreviousOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemNumber.ToString()</td>
+     <td>Total Active Projects</td> <td>@Model.CurrentOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemNumber.ToString()</td>
+        <td>@Model.PreviousOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemNumber.ToString()</td>
     <td rowspan="3">
         <table>
-            @foreach (var item in Model.projectBudgetPerFinancialYear(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).budget)
+            @foreach (var item in Model.projectBudgetPerFinancialYear(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).budget)
             { 
             <tr>
                 <td>@item.currencyType</td>
@@ -61,7 +61,7 @@ table td {
     </td>
         <td rowspan="3">
         <table>
-            @foreach (var item in Model.projectBudgetPerFinancialYear(Model.getPreviousFinancialYear(Model.financialYear.fincancialYearId).fincancialYearId,Model.amrefOffice.amrefOfficeId).budget)
+            @foreach (var item in Model.projectBudgetPerFinancialYear(Model.getPreviousFinancialYear(Model.financialYear.fincancialYearId).fincancialYearId,Model.amrefOffice.Id).budget)
             { 
             <tr>
                 <td>@item.currencyType</td>
@@ -73,14 +73,14 @@ table td {
     </tr>
     <tr style="text-align:center;">
         <td style="text-align:right">Projects Started</td>
-        <td>@Model.projectStartedInCurrentFy(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemNumber.ToString()</td>
-        <td>@Model.projectStartedInPreviousFy(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemNumber.ToString()</td>
+        <td>@Model.projectStartedInCurrentFy(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemNumber.ToString()</td>
+        <td>@Model.projectStartedInPreviousFy(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemNumber.ToString()</td>
         
     </tr>
     <tr style="text-align:center">
         <td>Projects Ended</td>
-        <td>@Model.projectEndedInCurrentFy(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemNumber.ToString()</td>
-        <td>@Model.projectEndedInPreviousFy(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemNumber.ToString()</td>
+        <td>@Model.projectEndedInCurrentFy(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemNumber.ToString()</td>
+        <td>@Model.projectEndedInPreviousFy(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemNumber.ToString()</td>
     
     </tr>
 </table>
@@ -124,13 +124,13 @@ table td {
         @foreach (var hsb in Model.allHealthSystemBlocks().OrderBy(h=>h.healthSystemBlockName))
         { 
         <td style="text-align:center">
-            @Model.ListopenProjectsBySdandHsb(item.strategicDirectionId,hsb.healthSystemBlockId,Model.financialYear.fincancialYearId, Model.amrefOffice.amrefOfficeId).Distinct().Count().ToString()
+            @Model.ListopenProjectsBySdandHsb(item.strategicDirectionId,hsb.healthSystemBlockId,Model.financialYear.fincancialYearId, Model.amrefOffice.Id).Distinct().Count().ToString()
           </td>
-            <td style="text-align:center;font-weight:200;">@Model.getPercentage(Model.ListopenProjectsBySdandHsb(item.strategicDirectionId, hsb.healthSystemBlockId,Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).Distinct().Count(), Model.OpenProjectsInSD(item.strategicDirectionId,Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemNumber) %</td>
+            <td style="text-align:center;font-weight:200;">@Model.getPercentage(Model.ListopenProjectsBySdandHsb(item.strategicDirectionId, hsb.healthSystemBlockId,Model.financialYear.fincancialYearId,Model.amrefOffice.Id).Distinct().Count(), Model.OpenProjectsInSD(item.strategicDirectionId,Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemNumber) %</td>
         }
-        <td style="width:5%;">@Model.OpenProjectsInSD(item.strategicDirectionId,Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemNumber</td>
+        <td style="width:5%;">@Model.OpenProjectsInSD(item.strategicDirectionId,Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemNumber</td>
         <td style="width:5%;font-weight:200;">
-         @Model.getPercentage(Model.OpenProjectsInSD(item.strategicDirectionId,Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemNumber,@Model.CurrentOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemNumber) %
+         @Model.getPercentage(Model.OpenProjectsInSD(item.strategicDirectionId,Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemNumber,@Model.CurrentOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemNumber) %
         </td>
     </tr>
     }
@@ -138,9 +138,9 @@ table td {
          <th style="text-align:right">Total</th>
          @foreach (var item in Model.allHealthSystemBlocks().OrderBy(h => h.healthSystemBlockName))
          { 
-            <th style="text-align:center">@Model.openProjectsInHsb(item.healthSystemBlockId,Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemNumber</th><th></th>
+            <th style="text-align:center">@Model.openProjectsInHsb(item.healthSystemBlockId,Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemNumber</th><th></th>
          }
-         <th>@Model.CurrentOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).itemNumber</th>
+         <th>@Model.CurrentOpenProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).itemNumber</th>
          <th>100%</th>
      </tr>   
 </table>
@@ -158,14 +158,14 @@ table td {
         <td>@item.indicatorName</td>
         <td>
             <table  border="1"><tr>
-        @foreach (var dis in Model.globalIndicatorValues(item.indicatorId,Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).OrderBy(d=>d.itemName))
+        @foreach (var dis in Model.globalIndicatorValues(item.indicatorId,Model.financialYear.fincancialYearId,Model.amrefOffice.Id).OrderBy(d=>d.itemName))
         {
             
                 <td>@dis.itemName</td>
                
         }</tr>
                 <tr>
-        @foreach (var dis in Model.globalIndicatorValues(item.indicatorId,Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).OrderBy(d => d.itemName))
+        @foreach (var dis in Model.globalIndicatorValues(item.indicatorId,Model.financialYear.fincancialYearId,Model.amrefOffice.Id).OrderBy(d => d.itemName))
         {
             
                 <td>@dis.itemNumber</td>

@@ -27,7 +27,7 @@ table td {
 }
 </style>
 <div class="panel-body" style="font-size:small">
-<h2>Projects Started In @Model.amrefOffice.amrefOfficeName for @Model.financialYear.financialYearName (@Model.projectStartedInFinancialYear(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).Count()) FY </h2>
+<h2>Projects Started In @Model.amrefOffice.amrefOfficeName for @Model.financialYear.financialYearName (@Model.projectStartedInFinancialYear(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).Count()) FY </h2>
 <table>
             <tr>
                 <th>Count</th>
@@ -42,7 +42,7 @@ table td {
                 <th>End Date</th>
             </tr>
         @{int counter=0;}
-        @foreach (var item in Model.projectStartedInFinancialYear(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).Distinct().OrderBy(p => p.projectShortTitle))
+        @foreach (var item in Model.projectStartedInFinancialYear(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).Distinct().OrderBy(p => p.projectShortTitle))
         { 
             <tr>
                 <td>@{counter += 1;}@counter</td>

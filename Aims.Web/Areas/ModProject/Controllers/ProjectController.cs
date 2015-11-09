@@ -505,17 +505,17 @@
             }
             if (superAdmin == true)
             {
-                ViewBag.amrefOfficeId = new SelectList(db.ProjectImplementingOffices.Select(p => p.AmrefOffices).Where(a => a.amrefOfficeStatus == true).OrderBy(a => a.amrefOfficeName).Distinct(), "amrefOfficeId", "amrefOfficeName");
+                ViewBag.amrefOfficeId = new SelectList(db.ProjectImplementingOffices.Select(p => p.AmrefOffices).Where(a => a.amrefOfficeStatus == true).OrderBy(a => a.amrefOfficeName).Distinct(), "Id", "amrefOfficeName");
 
             }
             else if (countryAdmin == true)
             {
-                ViewBag.amrefOfficeId = new SelectList(db.ProjectImplementingOffices.Select(p => p.AmrefOffices).Where(a => a.amrefOfficeStatus == true && a.amrefOfficeId == officeId).OrderBy(a => a.amrefOfficeName).Distinct(), "amrefOfficeId", "amrefOfficeName");
+                ViewBag.amrefOfficeId = new SelectList(db.ProjectImplementingOffices.Select(p => p.AmrefOffices).Where(a => a.amrefOfficeStatus == true && a.Id == officeId).OrderBy(a => a.amrefOfficeName).Distinct(), "Id", "amrefOfficeName");
 
             }
             else
             {
-                ViewBag.amrefOfficeId = ViewBag.amrefOfficeId = new SelectList(db.ProjectImplementingOffices.Select(p => p.AmrefOffices).Where(a => a.amrefOfficeStatus == true && a.amrefOfficeId == officeId).OrderBy(a => a.amrefOfficeName).Distinct(), "amrefOfficeId", "amrefOfficeName");
+                ViewBag.amrefOfficeId = ViewBag.amrefOfficeId = new SelectList(db.ProjectImplementingOffices.Select(p => p.AmrefOffices).Where(a => a.amrefOfficeStatus == true && a.Id == officeId).OrderBy(a => a.amrefOfficeName).Distinct(), "Id", "amrefOfficeName");
 
             }
             List<ActivityLog> activityLogs = new List<ActivityLog>();

@@ -7,13 +7,13 @@
 <script type="text/javascript">
     $(document).ready(function () {
         //Dropdownlist Selectedchange event
-        $("#amrefOfficeId").change(function () {
+        $("#Id").change(function () {
             $("#Id").empty();
             $.ajax({
                 type: 'POST',
                 url: '@Url.Action("../Project/GetProjectsByCountry")', // we are calling json method
                 dataType: 'json',
-                data: { amrefOfficeId: $("#amrefOfficeId").val() }, 
+                data: { amrefOfficeId: $("#Id").val() }, 
                // here we are get value of selected country and passing same value
                  // as inputto json method Get Projects.
  
@@ -45,7 +45,7 @@
          <table style="width:100%">
           <tr>
               <td style="width:30%">
-                   @Html.DropDownList("amrefOfficeId", (SelectList)ViewBag.amrefOfficeId, "Select Amref Office", new { @class="form-control",required="required",id="amrefOfficeId"})
+                   @Html.DropDownList("Id", (SelectList)ViewBag.amrefOfficeId, "Select Amref Office", new { @class="form-control",required="required",id="amrefOfficeId"})
         
               </td>
               <td style="width:60%">

@@ -5,7 +5,7 @@
     Layout = "~/Areas/ModReport/Views/Shared/_ModReportLayout.cshtml";
 }
 
-<h2>Open Projects in @Model.amrefOffice.amrefOfficeName in the @Model.financialYear.financialYearName Financial Year (@Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).Count())</h2>
+<h2>Open Projects in @Model.amrefOffice.amrefOfficeName in the @Model.financialYear.financialYearName Financial Year (@Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).Count())</h2>
 
 
 <div>
@@ -28,7 +28,7 @@
                     <th>@item.financialYearName</th>
                 } 
                 else{
-            <td>@Html.ActionLink(@item.financialYearName,"../CountryofficeProgrammeReport/DataCompliance",new {financialYearId=item.fincancialYearId, officeId=Model.amrefOffice.amrefOfficeId}, new { style="color:blue"})</td>
+            <td>@Html.ActionLink(@item.financialYearName,"../CountryofficeProgrammeReport/DataCompliance",new {financialYearId=item.fincancialYearId, officeId=Model.amrefOffice.Id}, new { style="color:blue"})</td>
             }
             }
         </tr>
@@ -40,7 +40,7 @@
     {
      @Html.ValidationSummary(true)
      <td style="width:70%;border:hidden">
-                 @Html.DropDownList("amrefOfficeId",null, new { @class="form-control",required="required"})
+                 @Html.DropDownList("Id",null, new { @class="form-control",required="required"})
     </td>
         <td>@Html.Hidden("fincancialYearId",Model.financialYear.fincancialYearId)</td>
         <td style="border:hidden"> <button type="submit" class="btn btn-default">Change</button></td>
@@ -76,7 +76,7 @@
             </tr>
         </thead>
         @{int counter=0;}
-        @foreach (var item in Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.amrefOfficeId).OrderBy(f=>f.projectShortTitle) )
+        @foreach (var item in Model.openProjects(Model.financialYear.fincancialYearId,Model.amrefOffice.Id).OrderBy(f=>f.projectShortTitle) )
         { 
             <tr>
                 <td>@{counter += 1;}@counter</td>

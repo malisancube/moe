@@ -23,7 +23,7 @@ namespace Aims.Areas.ModReport.Controllers
         public ActionResult GeneralHpcReport()
         {
             ProgrammeReport pr = new ProgrammeReport();
-            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "Id", "amrefOfficeName");
             ViewBag.fincancialYearId = new SelectList(pr.allFinancialYears().OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
            
             return View(pr);
@@ -32,7 +32,7 @@ namespace Aims.Areas.ModReport.Controllers
         public ActionResult GeneralHpcReportPdf()
         {
             ProgrammeReport pr = new ProgrammeReport();
-            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "Id", "amrefOfficeName");
             ViewBag.fincancialYearId = new SelectList(pr.allFinancialYears().OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
 
             return new ViewAsPdf(pr);
@@ -76,7 +76,7 @@ namespace Aims.Areas.ModReport.Controllers
             ViewBag.filename = excelname;
 
             ProgrammeReport pr = new ProgrammeReport();
-            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(pr.getAllAmrefOffices().OrderBy(o => o.amrefOfficeName), "Id", "amrefOfficeName");
             ViewBag.fincancialYearId = new SelectList(pr.allFinancialYears().OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
 
             return View(pr);

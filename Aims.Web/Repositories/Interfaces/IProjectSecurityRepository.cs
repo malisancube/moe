@@ -2,7 +2,7 @@
 {
     using System;
     using System.Collections.Generic;
-    using Areas.ModProject.Models;
+    using Aims.Areas.ModProject.Models;
     using Models;
 
     public interface IProjectSecurityRepository

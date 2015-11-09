@@ -132,8 +132,8 @@ namespace Aims.Controllers
             ViewBag.fullName = person.FullName;
             ViewBag.emailAddress = emailAddress;
             ViewBag.userGroupId = new SelectList(db.UserGroup.OrderBy(p=>p.groupName), "userGroupId", "groupName");
-          //  ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.Where(c => c.amrefOfficeStatus == true).OrderBy(a=>a.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
-            ViewBag.amrefOfficeId = new SelectList(db.ProjectImplementingOffices.Select(p => p.AmrefOffices).Where(a => a.amrefOfficeStatus == true).OrderBy(a => a.amrefOfficeName).Distinct(), "amrefOfficeId", "amrefOfficeName");
+          //  ViewBag.Id = new SelectList(db.AmrefOffices.Where(c => c.amrefOfficeStatus == true).OrderBy(a=>a.amrefOfficeName), "Id", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(db.ProjectImplementingOffices.Select(p => p.AmrefOffices).Where(a => a.amrefOfficeStatus == true).OrderBy(a => a.amrefOfficeName).Distinct(), "Id", "amrefOfficeName");
             
             return View();
         }
@@ -147,7 +147,7 @@ namespace Aims.Controllers
         public JsonResult GetAmrefOffices()
         {
             var offices = db.AmrefOffices.ToList();
-            var officeData = offices.Select(office => new SelectListItem { Text = office.amrefOfficeName.ToString(), Value = office.amrefOfficeId.ToString() });
+            var officeData = offices.Select(office => new SelectListItem { Text = office.amrefOfficeName.ToString(), Value = office.Id.ToString() });
             return Json(officeData, JsonRequestBehavior.AllowGet);
         }
         //
@@ -201,7 +201,7 @@ namespace Aims.Controllers
             }
             ViewBag.emailAddress = emailAddress;
             ViewBag.userGroupId = new SelectList(db.UserGroup, "userGroupId", "groupName");
-            ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.Where(c => c.amrefOfficeStatus == true), "amrefOfficeId", "amrefOfficeName");
+            ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.Where(c => c.amrefOfficeStatus == true), "Id", "amrefOfficeName");
             return View();
         }
         [HttpPost]

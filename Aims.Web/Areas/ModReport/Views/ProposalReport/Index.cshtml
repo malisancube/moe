@@ -80,7 +80,7 @@
                     <td>@so.amrefOfficeName</td>
                     @foreach (var st in Model.getAllProposalStatuses().OrderBy(t => t.proposalStatusName))
                     { 
-                    <td>@Model.CountProposalsByImplementingOffices(Model.financialYear.fincancialYearId,st.proposalStatusId,so.amrefOfficeId).itemNumber</td>
+                    <td>@Model.CountProposalsByImplementingOffices(Model.financialYear.fincancialYearId,st.proposalStatusId,so.Id).itemNumber</td>
                     }
                 </tr>
                 }
@@ -102,7 +102,7 @@
                     <td>@so.amrefOfficeName</td>
                     @foreach (var st in Model.getAllProposalStatuses().OrderBy(t => t.proposalStatusName))
                     { 
-                    <td>@Model.CountProposalsBySupportingOffices(Model.financialYear.fincancialYearId,st.proposalStatusId,so.amrefOfficeId).itemNumber</td>
+                    <td>@Model.CountProposalsBySupportingOffices(Model.financialYear.fincancialYearId,st.proposalStatusId,so.Id).itemNumber</td>
                     }
                 </tr>
                 }
@@ -126,7 +126,7 @@
                     <td>@so.amrefOfficeName</td>
                     @foreach (var st in Model.getAllProposalStatuses().OrderBy(t => t.proposalStatusName))
                     { 
-                    <td>@Model.CountProposalsBySubmittingOffices(Model.financialYear.fincancialYearId,st.proposalStatusId,so.amrefOfficeId).itemNumber</td>
+                    <td>@Model.CountProposalsBySubmittingOffices(Model.financialYear.fincancialYearId,st.proposalStatusId,so.Id).itemNumber</td>
                     }
                 </tr>
                 }

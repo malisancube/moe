@@ -4,7 +4,7 @@
 
     using System;
     using System.Data.Entity;
-    using Areas.ModProject.ViewModels;
+    using Aims.Areas.ModProject.ViewModels;
     using Controllers;
     using Models;
     using Queues;

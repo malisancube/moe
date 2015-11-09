@@ -52,13 +52,13 @@ namespace Aims.Controllers
             if (authorised == true)
             {
                 ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName");
-                ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a=>a.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
+                ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a=>a.amrefOfficeName), "Id", "amrefOfficeName");
                 return View();
             }
             else
             {
                 TempData["UnAuthorised"] = "You are not Authorised to access this module";
-               // ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices, "amrefOfficeId", "amrefOfficeName");
+               // ViewBag.Id = new SelectList(db.AmrefOffices, "Id", "amrefOfficeName");
                 return View();
             }
         }
@@ -157,7 +157,7 @@ namespace Aims.Controllers
                     {
                         TempData["FailMessage"] = "Failed!! This person[" + name + "] is already a Country Admin";
                         ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName");
-                        ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a => a.amrefOfficeName), "amrefOfficeId", "amrefOfficeName");
+                        ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a => a.amrefOfficeName), "Id", "amrefOfficeName");
                         return View("Create");
                     }
                     else
@@ -197,7 +197,7 @@ namespace Aims.Controllers
             if (authorised == true)
             {
                 ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName",countryadmin.personId);
-                ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a => a.amrefOfficeName), "amrefOfficeId", "amrefOfficeName",countryadmin.amrefOfficeId);
+                ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a => a.amrefOfficeName), "Id", "amrefOfficeName",countryadmin.amrefOfficeId);
                 return View(countryadmin);
             }
             else
@@ -228,35 +228,35 @@ namespace Aims.Controllers
                 {
                     TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Super Administrator Admin. Kindly revoke the administrative priviledges first";
                     ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName", countryadmin.personId);
-                    ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a => a.amrefOfficeName), "amrefOfficeId", "amrefOfficeName", countryadmin.amrefOfficeId);
+                    ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a => a.amrefOfficeName), "Id", "amrefOfficeName", countryadmin.amrefOfficeId);
                     return View("Edit");
                 }
                 else if (hqAdmin == true)
                 {
                     TempData["FailMessage"] = "Failed!! This person [" + p + "] is a HQ Admin. Please revoke the priviledges first";
                     ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName", countryadmin.personId);
-                    ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a => a.amrefOfficeName), "amrefOfficeId", "amrefOfficeName", countryadmin.amrefOfficeId);
+                    ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a => a.amrefOfficeName), "Id", "amrefOfficeName", countryadmin.amrefOfficeId);
                     return View("Edit");
                 }
                 else if (indicatorManager == true)
                 {
                     TempData["FailMessage"] = "Failed!! This person [" + p + "] is an Indicator Manager. Please revoke the priviledges first";
                     ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName", countryadmin.personId);
-                    ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a => a.amrefOfficeName), "amrefOfficeId", "amrefOfficeName", countryadmin.amrefOfficeId);
+                    ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a => a.amrefOfficeName), "Id", "amrefOfficeName", countryadmin.amrefOfficeId);
                     return View("Edit");
                 }
                 else if (trainingAdmin == true)
                 {
                     TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Training Admin. Please revoke the priviledges first";
                     ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName", countryadmin.personId);
-                    ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a => a.amrefOfficeName), "amrefOfficeId", "amrefOfficeName", countryadmin.amrefOfficeId);
+                    ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a => a.amrefOfficeName), "Id", "amrefOfficeName", countryadmin.amrefOfficeId);
                     return View("Edit");
                 }
                 else if (managingUnitAdmin == true)
                 {
                     TempData["FailMessage"] = "Failed!! This person [" + p + "] is a Course Admin. Please revoke the priviledges first";
                     ViewBag.personId = new SelectList(db.People, "Id", "FullName", countryadmin.personId);
-                    ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices, "amrefOfficeId", "amrefOfficeName", countryadmin.amrefOfficeId);
+                    ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices, "Id", "amrefOfficeName", countryadmin.amrefOfficeId);
                     return View("Edit");
                 }
 
@@ -267,7 +267,7 @@ namespace Aims.Controllers
                     {
                         TempData["FailMessage"] = "Failed!! This person is already a Country Admin";
                         ViewBag.personId = new SelectList(db.People.OrderBy(pr => pr.emailAddress), "Id", "FullName", countryadmin.personId);
-                        ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a => a.amrefOfficeName), "amrefOfficeId", "amrefOfficeName", countryadmin.amrefOfficeId);
+                        ViewBag.amrefOfficeId = new SelectList(db.AmrefOffices.OrderBy(a => a.amrefOfficeName), "Id", "amrefOfficeName", countryadmin.amrefOfficeId);
                         return View("Edit");
                     }
                     else

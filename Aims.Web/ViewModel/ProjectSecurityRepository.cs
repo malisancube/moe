@@ -74,7 +74,7 @@
             {
                 var project =
                     (from io in db.ProjectImplementingOffices
-                        where io.amrefOfficeId.Equals(item.amrefOfficeId)
+                        where io.amrefOfficeId.Equals(item.Id)
                         select io.Projects).ToList();
                 foreach (var pt in project)
                 {

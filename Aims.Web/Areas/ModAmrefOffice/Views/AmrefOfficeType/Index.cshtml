@@ -47,14 +47,14 @@
         <td>
             @if (ViewBag.authorised == true)
             {
-                 @Html.ActionLink("Edit |", "Edit", new { id=item.amrefOfficeTypeId },new { style = "color:blue" }) 
+                 @Html.ActionLink("Edit |", "Edit", new { id=item.Id },new { style = "color:blue" }) 
              if (item.officeTypeStatus == true)
              {
-                 @Html.ActionLink(" Deactivate", "Deactivate", new { amrefOfficeTypeId = item.amrefOfficeTypeId }, new { style = "color:red" })
+                 @Html.ActionLink(" Deactivate", "Deactivate", new { amrefOfficeTypeId = item.Id }, new { style = "color:red" })
              }
              else
              {
-                 @Html.ActionLink(" Activate", "Activate", new { amrefOfficeTypeId = item.amrefOfficeTypeId }, new { style = "color:green" })
+                 @Html.ActionLink(" Activate", "Activate", new { amrefOfficeTypeId = item.Id }, new { style = "color:green" })
              } 
             }
            

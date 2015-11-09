@@ -360,7 +360,7 @@ namespace Aims.Areas.ModReport.Models
             {
                 List<ItemScore> countryProfileScore = new List<ItemScore>();
                 ItemScore sc= new ItemScore();
-                countryProfileScore = getCountryProjectProfileScore(item.amrefOfficeId);
+                countryProfileScore = getCountryProjectProfileScore(item.Id);
                 sc.itemName = item.amrefOfficeName;
                 sc.score = (int)countryProfileScore.Average(c=>c.score);
                 countryProjectAggregate.Add(sc);
@@ -387,7 +387,7 @@ namespace Aims.Areas.ModReport.Models
             {
                 List<ItemScore> countryProfileScore = new List<ItemScore>();
                 ItemScore sc = new ItemScore();
-                countryProfileScore = getCountryProjectProfileScore(item.amrefOfficeId);
+                countryProfileScore = getCountryProjectProfileScore(item.Id);
                 sc.itemName = item.amrefOfficeName;
                 sc.score = (int)countryProfileScore.Average(c => c.score);
                 supportingCountryProjectAggregate.Add(sc);
