@@ -18,6 +18,7 @@
     using Areas.ModProposal.Models;
     using Areas.ModRAWB.Models;
     using Areas.ModTraining.Models;
+    using Web.Areas.ModAmrefOffice.Models;
 
     public class AimsDataContext : DbContext
     {
@@ -33,6 +34,16 @@
         public DbSet<ProjectAttribute> ProjectAttributes { get; set; }
         public DbSet<ProjectLesson> ProjectLessons { get; set; }
         public DbSet<Course> Courses { get; set; }
+
+        public DbSet<Theme> Themes { get; set; }
+
+        public DbSet<DepartmentThemeIndicator> DepartmentThemeIndicators { get; set; }
+        
+        public DbSet<Department> Departments { get; set; }
+
+        public DbSet<OfficeDepartment> OfficeDepartments { get; set; }
+
+        public DbSet<ThematicReport> ThematicReport { get; set; }
         public DbSet<Simulator> Simulators { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<SuperAdmin> SuperAdmins { get; set; }

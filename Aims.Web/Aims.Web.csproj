@@ -290,8 +290,6 @@
     <Compile Include="Areas\ModIndicator\Models\ProjectProgramIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\StrategicDirectionIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\StrategicDirectionObjectiveIndicator.cs" />
-    <Compile Include="Areas\ModIndicator\Models\ThematicIndicator.cs" />
-    <Compile Include="Areas\ModIndicator\Models\Theme.cs" />
     <Compile Include="Areas\ModIndicator\ModIndicatorAreaRegistration.cs" />
     <Compile Include="Areas\ModIndicator\ViewModel\IndicatorDetail.cs" />
     <Compile Include="Areas\ModIndicator\ViewModel\ProjectIndicatorDetail.cs" />
