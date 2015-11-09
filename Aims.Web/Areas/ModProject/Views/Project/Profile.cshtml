@@ -1,4 +1,6 @@
-﻿@{
+﻿@model Aims.Areas.ModProject.ViewModels.ProjectProfileViewModel
+
+@{
     ViewBag.Title = "Profile";
     Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
 }
@@ -85,19 +87,7 @@
                               <div class="tab-content">
                                   <div id="basic-info" class="tab-pane active">
                                  Basic info
-                                         
-                                      
-                                      
-                                      
-                                      
-                                      
-                                      
-                                      
-                                      
-                                      
-                                      
-                                      
-                                           
+       
                                   </div>
                                   <!-- profile -->
                                   <div id="partners" class="tab-pane">
@@ -109,31 +99,21 @@
                           </header>
                           <table class="table">
                               <thead>
-                              <tr>
-                                  <th>#</th>
-                                  <th>Partner's Name</th>
-                                  <th>Type of Partner</th>
-                                  
-                              </tr>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Partner's Name</th>
+                                    <th>Type of Partner</th>
+                                </tr>
                               </thead>
                               <tbody>
-                              <tr>
-                                  <td>1</td>
-                                  <td>Ministry of Health, Makueni County</td>
-                                  <td>Local Government</td>
-                                 
-                              </tr>
-                              <tr>
-                                  <td>2</td>
-                                  <td>Barclays Bank of Kenya</td>
-                                  <td>Corporate</td>
-                                 
-                              </tr>
-                              <tr>
-                                  <td>3</td>
-                                  <td>Equity Bank</td>
-                                  <td>Corporate</td>
-                              </tr>
+                              @foreach (var partner in Model.Partners)
+                              {
+                                  <tr>
+                                      <td>1</td>
+                                      <td>@partner.Name</td>
+                                      <td>@partner.Type</td>
+                                  </tr>
+                              }
                               </tbody>
                           </table>
                       </section>
@@ -141,7 +121,7 @@
 
 
 
-                                        <div class="col-sm-6">
+                   <div class="col-sm-6">
                       <section class="panel">
                           <header class="panel-heading">
                               Co-Recepients
@@ -156,24 +136,15 @@
                               </tr>
                               </thead>
                               <tbody>
-                              <tr>
-                                  <td>1</td>
-                                  <td>Liverpool VCT</td>
-                                  <td>Sub-recepient</td>
-                                  <td>3000 GBP</td>
-                              </tr>
-                              <tr>
-                                  <td>2</td>
-                                  <td>Bidii Community-based organisation </td>
-                                  <td>Sub-recepient</td>
-                                  <td>4000 GBP</td>
-                              </tr>
-                              <tr>
-                                  <td>3</td>
-                                  <td>MSH</td>
-                                  <td>Sub-recepient</td>
-                                  <td>10 000 GBP</td>
-                              </tr>
+                              @foreach (var recepient in Model.CoRecepients)
+                              {
+                                  <tr>
+                                      <td>1</td>
+                                      <td>@recepient.Name</td>
+                                      <td>@recepient.Type</td>
+                                      <td>@recepient.AmountReceived</td>
+                                  </tr>
+                              }
                               </tbody>
                           </table>
                       </section>
@@ -181,7 +152,7 @@
 
 
 
-                                        <div class="col-sm-6">
+                 <div class="col-sm-6">
                       <section class="panel">
                           <header class="panel-heading">
                               Beneficiary Countries
@@ -195,12 +166,14 @@
                               </tr>
                               </thead>
                               <tbody>
-                              <tr>
-                                  <td>1</td>
-                                  <td>Kenya</td>
-                                  
-                              </tr>
-                           
+                              @foreach (var country in Model.Countries)
+                              {
+                                  <tr>
+                                      <td>1</td>
+                                      <td>@country.Name</td>
+
+                                  </tr>
+                              }
                               </tbody>
                           </table>
                       </section>
@@ -208,7 +181,7 @@
 
 
 
-                                    <div class="col-sm-6">
+                  <div class="col-sm-6">
                       <section class="panel">
                           <header class="panel-heading">
                               Project Locations 
@@ -223,24 +196,14 @@
                               </tr>
                               </thead>
                               <tbody>
-                              <tr>
-                                  <td>1</td>
-                                  <td>Makueni Sub-County</td>
-                                  <td>local</td>
-                                  
-                              </tr>
-                              <tr>
-                                  <td>2</td>
-                                  <td>Mbooni Sub-County</td>
-                                  <td>local</td>
-                               
-                              </tr>
-                              <tr>
-                                  <td>3</td>
-                                  <td>Kaiti Sub-County</td>
-                                  <td>local</td>
-                               
-                              </tr>
+                              @foreach (var location in Model.Locations)
+                              {
+                                  <tr>
+                                      <td>1</td>
+                                      <td>@location.Name</td>
+                                      <td>@location.Type</td>
+                                  </tr>
+                              }
                               </tbody>
                           </table>
                       </section>
@@ -265,13 +228,14 @@ a
                               </tr>
                               </thead>
                               <tbody>
-                              <tr>
-                                  <td>1</td>
-                                  <td>Kenya Country office</td>
-                                  <td>Country Office</td>
-                                 
-                              </tr>
-                              
+                                @foreach (var office in Model.ImplementingOffices)
+                                {
+                                    <tr>
+                                        <td>1</td>
+                                        <td>@office.Name</td>
+                                        <td>@office.Type</td>
+                                    </tr>
+                                }
                           </table>
                       </section>
                   </div>
@@ -292,13 +256,14 @@ a
                               </tr>
                               </thead>
                               <tbody>
-                              <tr>
-                                  <td>1</td>
-                                  <td>Amref UK</td>
-                                  <td>E/NA Office</td>
-                                 
-                              </tr>
-                              
+                                @foreach (var office in Model.SupportingOffices)
+                                {
+                                    <tr>
+                                        <td>1</td>
+                                        <td>@office.Name</td>
+                                        <td>@office.Type</td>
+                                    </tr>
+                                }
                           </table>
                       </section>
                   </div>

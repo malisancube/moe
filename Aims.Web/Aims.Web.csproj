@@ -418,6 +418,7 @@
     <Compile Include="Areas\ModProject\ViewModels\ProjectDashBoardViewModel.cs" />
     <Compile Include="Areas\ModProject\ViewModels\ProjectDetail.cs" />
     <Compile Include="Areas\ModProject\ViewModels\ProjectListRepository.cs" />
+    <Compile Include="Areas\ModProject\ViewModels\ProjectProfileViewModel.cs" />
     <Compile Include="Areas\ModProposal\Controllers\HomeController.cs" />
     <Compile Include="Areas\ModProposal\Controllers\ProposalController.cs" />
     <Compile Include="Areas\ModProposal\Controllers\ProposalDetailController.cs" />

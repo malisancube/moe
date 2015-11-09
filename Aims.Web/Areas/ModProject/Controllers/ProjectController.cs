@@ -30,6 +30,10 @@
         private ActivityLogManager alm = new ActivityLogManager();
         private readonly IProjectSecurityRepository _projectSecurityRepository;
         private readonly IProjectListRepository _projectListRepository;
+        private readonly IEntityRepository<ProjectLocation> _projectLocationRepository;
+        private readonly IEntityRepository<ProjectPartner> _projectPartnerRepository;
+        private readonly IEntityRepository<ProjectCoRecepient> _projectCoRecepientRepository;
+        private readonly IEntityRepository<ProjectCountry> _projectCountryRepository;
         const int pageSize=10;
 
         public ProjectController(
@@ -37,7 +41,12 @@
             IEntityRepository<SuperAdmin> superAdminRepository, 
             IEntityRepository<HQAdmin> hqAdminRepository, 
             IProjectSecurityRepository projectSecurityRepository,
-            IProjectListRepository projectListRepository
+            IProjectListRepository projectListRepository,
+
+            IEntityRepository<ProjectLocation> projectLocationRepository,
+            IEntityRepository<ProjectPartner> projectPartnerRepository,
+            IEntityRepository<ProjectCoRecepient> projectCoRecepientRepository,
+            IEntityRepository<ProjectCountry> projectCountryRepository
             )
         {
             _projectRepository = projectRepository;
@@ -45,6 +54,11 @@
             _hqAdminRepository = hqAdminRepository;
             _projectSecurityRepository = projectSecurityRepository;
             _projectListRepository = projectListRepository;
+
+            _projectLocationRepository = projectLocationRepository;
+            _projectPartnerRepository = projectPartnerRepository;
+            _projectCoRecepientRepository = projectCoRecepientRepository;
+            _projectCountryRepository = projectCountryRepository;
         }
 
 
@@ -111,10 +125,16 @@
         }
 
 
-        public ActionResult Profile() 
+        public async Task<ActionResult> Profile()
         {
+            var id = Guid.Parse("8E96669C-395F-4928-B348-43FA57BB9398");
+            var profile = new ProjectProfileViewModel();
+            profile.Locations = await _projectLocationRepository.FindBy(p => p.projectId == profile.ProjectId)
+                .Select(p => new LocationViewModel {Name = p.Locations.locationName})                            
+                .ToListAsync();
 
-            return View();
+
+            return View(profile);
         }
 
         public ActionResult Target()
