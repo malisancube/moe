@@ -7,6 +7,7 @@
 
     public class ProjectSubRecepient : IEntity
     {
+        [Key]
         [Column("projectSubRecepientId")]
         public Guid Id { get; set; }
 
@@ -30,6 +31,7 @@
 
     public class ProjectCoRecepient : IEntity
     {
+        [Key]
         public Guid Id { get; set; }
 
         public string Name { get; set; }

@@ -17,6 +17,7 @@ namespace Aims.Areas.ModProject.ViewModels
             SupportingOffices = new List<SupportingOfficeViewModel>();
         }
 
+
         public Guid ProjectId { get; set; }
 
         public IList<ProjectPartnerViewModel> Partners { get; set; }

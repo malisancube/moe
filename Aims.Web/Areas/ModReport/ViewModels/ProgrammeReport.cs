@@ -568,8 +568,7 @@ namespace Aims.Areas.ModReport.ViewModels
             List<AmrefOffice> countryOffices = new List<AmrefOffice>();
             List<Project> projects = new List<Project>();
             List<ProjectImplementingOffice> projectImplementingOffice = new List<ProjectImplementingOffice>();
-            countryOffices = (from c in db.ProjectImplementingOffices select c.AmrefOffices).Distinct().ToList();
-            countryOffices.Distinct();
+            countryOffices = (from c in db.ProjectImplementingOffices select c.AmrefOffices).ToList();
             CountryOfficeProjectCount = new List<ItemCount>();
             projects = getOpenProjectsInCurrentFinancialYear();
 

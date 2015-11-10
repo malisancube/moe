@@ -628,6 +628,22 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511091447586_AddedNewRequestedEntities.cs" />
+    <Compile Include="Migrations\201511091447586_AddedNewRequestedEntities.Designer.cs">
+      <DependentUpon>201511091447586_AddedNewRequestedEntities.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511091918274_AddedColumns.cs" />
+    <Compile Include="Migrations\201511091918274_AddedColumns.Designer.cs">
+      <DependentUpon>201511091918274_AddedColumns.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511091932255_MoreColumns.cs" />
+    <Compile Include="Migrations\201511091932255_MoreColumns.Designer.cs">
+      <DependentUpon>201511091932255_MoreColumns.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511092029442_MoreColumns2.cs" />
+    <Compile Include="Migrations\201511092029442_MoreColumns2.Designer.cs">
+      <DependentUpon>201511092029442_MoreColumns2.cs</DependentUpon>
+    </Compile>
     <Compile Include="Repositories\Interfaces\IProjectListRepository.cs" />
     <Compile Include="Repositories\Interfaces\IProjectSecurityRepository.cs" />
     <Compile Include="Migrations\201510260251190_InitialChange.cs" />
@@ -2458,6 +2474,18 @@
   <ItemGroup>
     <EmbeddedResource Include="Migrations\201510260251190_InitialChange.resx">
       <DependentUpon>201510260251190_InitialChange.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511091447586_AddedNewRequestedEntities.resx">
+      <DependentUpon>201511091447586_AddedNewRequestedEntities.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511091918274_AddedColumns.resx">
+      <DependentUpon>201511091918274_AddedColumns.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511091932255_MoreColumns.resx">
+      <DependentUpon>201511091932255_MoreColumns.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511092029442_MoreColumns2.resx">
+      <DependentUpon>201511092029442_MoreColumns2.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
