@@ -18,6 +18,7 @@
     using System.Text;
     using System.Threading.Tasks;
     using Rotativa;
+    using Web.Areas.ModProject.ViewModels;
 
     public class ProjectController : Controller
     {
@@ -185,9 +186,10 @@
 
         public ActionResult Results() 
         {
+            var results = new ProjectResultsViewModel();
 
 
-            return View();
+            return View(results);
         }
 
       
