@@ -451,6 +451,7 @@
     <Compile Include="Areas\ModProposal\Models\ProposalSubmittingOffice.cs" />
     <Compile Include="Areas\ModProposal\Models\ProposalSupportOffice.cs" />
     <Compile Include="Areas\ModProposal\ModProposalAreaRegistration.cs" />
+    <Compile Include="Areas\ModProposal\ViewModels\ProposalDashBoardViewModel.cs" />
     <Compile Include="Areas\ModProposal\ViewModels\ProposalDetail.cs" />
     <Compile Include="Areas\ModRAWBS\Controllers\AccountCategoryCodeController.cs" />
     <Compile Include="Areas\ModRAWBS\Controllers\AccountCategoryCodeTypeController.cs" />
@@ -645,6 +646,10 @@
     <Compile Include="Migrations\201511092029442_MoreColumns2.cs" />
     <Compile Include="Migrations\201511092029442_MoreColumns2.Designer.cs">
       <DependentUpon>201511092029442_MoreColumns2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511101256204_Migration3.cs" />
+    <Compile Include="Migrations\201511101256204_Migration3.Designer.cs">
+      <DependentUpon>201511101256204_Migration3.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\ViewModels\UserProfileViewModel.cs" />
     <Compile Include="Repositories\Interfaces\IProjectListRepository.cs" />
@@ -2492,6 +2497,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511092029442_MoreColumns2.resx">
       <DependentUpon>201511092029442_MoreColumns2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511101256204_Migration3.resx">
+      <DependentUpon>201511101256204_Migration3.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
