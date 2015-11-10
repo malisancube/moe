@@ -248,6 +248,14 @@ namespace Aims.Web.Controllers
             return View();
         }
 
+
+        public ActionResult GlobalSummary()
+        {
+
+
+            return View();
+        }
+
         public ActionResult CountryOfficeDashboard()
         {
             

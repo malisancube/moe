@@ -9,6 +9,7 @@
     public class AmrefOffice : IEntity
     {
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        [Column("amrefOfficeId")]
         public Guid Id { get; set; }
 
         [Display(Name = "Name of Amref Office")]

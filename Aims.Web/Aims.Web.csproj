@@ -2425,6 +2425,9 @@
     <Content Include="Views\Shared\_LandingLayout.cshtml" />
     <Content Include="Views\Home\Landing.cshtml" />
     <Content Include="Views\Home\CountryOfficeDashboard.cshtml" />
+    <Content Include="Views\Home\GlobalSummary.cshtml" />
+    <Content Include="Views\Shared\_GlobalBusinessPlanLayout.cshtml" />
+    <Content Include="Views\Shared\_ProposalLayoutPage.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
