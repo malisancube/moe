@@ -38,7 +38,7 @@
         public DbSet<Theme> Themes { get; set; }
 
         public DbSet<DepartmentThemeIndicator> DepartmentThemeIndicators { get; set; }
-        
+
         public DbSet<Department> Departments { get; set; }
 
         public DbSet<OfficeDepartment> OfficeDepartments { get; set; }
@@ -80,7 +80,9 @@
         }
 
         public DbSet<ProjectUserGroup> ProjectUserGroups { get; set; }
+
         public DbSet<Project> Projects { get; set; }
+
         public DbSet<ProjectStatus> ProjectStatus { get; set; }
 
 
@@ -168,6 +170,8 @@
         public DbSet<ProjectStrategicDirection> projectStrategicDirections { get; set; }
 
         public DbSet<ProjectSupportOffice> ProjectSupportOffices { get; set; }
+
+        public DbSet<ProjectCoRecepient> ProjectCoRecepients { get; set; }
 
         public DbSet<ProjectOutput> ProjectOutputs { get; set; }
 

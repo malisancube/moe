@@ -1,4 +1,6 @@
-﻿@{
+﻿@model Aims.Web.Areas.ModProject.ViewModels.ProjectResultsViewModel
+
+@{
     ViewBag.Title = "Results";
     Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
 }
@@ -92,71 +94,39 @@
                                  <th><i class="icon_calendar"></i> Dec</th>
                                  <th><i class="icon_calendar"></i> Jan</th>
                                  <th><i class="icon_calendar"></i> Feb</th>
-                                  <th><i class="icon_calendar"></i> Mar</th>
-<th><i class="icon_calendar"></i> Apr</th>
-<th><i class="icon_calendar"></i> May</th>
-<th><i class="icon_calendar"></i> Jun</th>
-<th><i class="icon_calendar"></i> Jul</th>
-<th><i class="icon_calendar"></i> Aug</th>
-<th><i class="icon_calendar"></i> Sep</th>
-
-
+                                 <th><i class="icon_calendar"></i> Mar</th>
+                                 <th><i class="icon_calendar"></i> Apr</th>
+                                 <th><i class="icon_calendar"></i> May</th>
+                                 <th><i class="icon_calendar"></i> Jun</th>
+                                 <th><i class="icon_calendar"></i> Jul</th>
+                                 <th><i class="icon_calendar"></i> Aug</th>
+                                 <th><i class="icon_calendar"></i> Sep</th>
                               </tr>
-                                   
-                               <tr style="grid-column-span:13">
-                                   <th class="bg-danger">Number of People Trained</th>
-                               </tr>
-                                <tr>
-                                 <td> Male </td>
-                                 <td> 145</td>
-                                 <td> </td>
-                                 <td> </td>
-                                 <td> </td>
-                                 <td> </td>
-                                  <td> </td>
-<td> 34</td>
-<td>  </td>
-<td>  </td>
-<td>  </td>
-<td> </td>
-<td>  </td>
 
-
-                              </tr>
-                                        
-                                  <tr>
-                                 <td> Female </td>
-                                 <td> </td>
-                                 <td> 600</td>
-                                 <td> </td>
-                                 <td>344 </td>
-                                 <td> </td>
-                                  <td> </td>
-<td> 34</td>
-<td>  </td>
-<td>33  </td>
-<td>  </td>
-<td> </td>
-<td>  </td>
-
-
-                              </tr>
-                                                      
-                                                 
+                           <tr style="grid-column-span: 13">
+                               <th class="bg-danger">Number of People Trained</th>
+                           </tr>
+                                @foreach (var trained in Model.PeopleTrained)
+                                {
+                                    <tr>
+                                        <td>@trained.IndicatorName</td>
+                                        <td>@trained.Oct</td>
+                                        <td>@trained.Nov</td>
+                                        <td>@trained.Dec</td>
+                                        <td>@trained.Jan</td>
+                                        <td>@trained.Feb</td>
+                                        <td>@trained.Mar</td>
+                                        <td>@trained.Apr</td>
+                                        <td>@trained.May</td>
+                                        <td>@trained.Jun</td>
+                                        <td>@trained.Jul</td>
+                                        <td>@trained.Aug</td>
+                                        <td>@trained.Sep</td>
+                                    </tr>
+                                }
                            </tbody>
                         </table>
                     
-                                      
-                                      
-                                      
-                                      
-                                      
-                                      
-                                      
-                                      
-                                      
-                                      
-                                      
                                            
                                   </div>
                                   <!-- profile -->
@@ -178,39 +148,29 @@
                               </tr>
                               </thead>
                               <tbody>
-                              <tr>
-                                  <td>1</td>
-                                  <td>65 HWs trained on BEMOC- Basic Emergency Obstetric Care </td>
-                                  <td>65 Health workers trained on basic Emergency Obstetric Care</td>
-                                  <td>August</td>
-                                 
-                              </tr>
-                              <tr>
-                                  <td>2</td>
-                                  <td>Renovated 13 Health Facilities with MNCH equipment</td>
-                                  <td>13 Health facilities renovated to improve MNCH Services</td>
-                                 <td>May</td>
-                              </tr>
-                              <tr>
-                                  <td>3</td>
-                                  <td>12 SCOs trained to promote MNCH</td>
-                                  <td>12 Community based organisations trained to promote maternal and child health</td>
-                                  <td>July</td>
-                              </tr>
+                              @foreach (var output in Model.Outputs)
+                              {
+                                <tr>
+                                    <td>1</td>
+                                    <td>@output.Statement</td>
+                                    <td>@output.Description</td>
+                                    <td>@output.Month</td>
+                                </tr>
+                              }
                               </tbody>
                           </table>
                       </section>
                   </div>
 
 
-
-                                        <div class="col-sm-6">
+                    <div class="col-sm-6">
                       <section class="panel">
                           <header class="panel-heading">
                               Outcomes
                           </header>
                           <table class="table">
                               <thead>
+                              
                               <tr>
                                   <th>#</th>
                                   <th>Outcome Statement</th>
@@ -219,25 +179,15 @@
                               </tr>
                               </thead>
                               <tbody>
-                              <tr>
-                                  <td>1</td>
-                                  <td>65 HWs trained on BEMOC- Basic Emergency Obstetric Care </td>
-                                  <td>-</td>
-                                  <td>August</td>
-                                 
-                              </tr>
-                              <tr>
-                                  <td>2</td>
-                                  <td>Renovated 13 Health Facilities with MNCH equipment</td>
-                                  <td>-</td>
-                                 <td>May</td>
-                              </tr>
-                              <tr>
-                                  <td>3</td>
-                                  <td>12 SCOs trained to promote MNCH</td>
-                                  <td>-</td>
-                                  <td>July</td>
-                              </tr>
+                              @foreach (var outcome in Model.Outcomes)
+                              {
+                                  <tr>
+                                      <td>1</td>
+                                      <td>@outcome.Outcome</td>
+                                      <td>@outcome.Description</td>
+                                      <td>@outcome.Month</td>
+                                  </tr>
+                              }
                               </tbody>
                           </table>
                       </section>
@@ -245,7 +195,7 @@
 
 
 
-                                        <div class="col-sm-6">
+                    <div class="col-sm-6">
                       <section class="panel">
                           <header class="panel-heading">
                              Achievements
@@ -260,12 +210,14 @@
                               </tr>
                               </thead>
                               <tbody>
-                              <tr>
-                                  <td>1</td>
-                                  <td>Project M&E Plan and Learning Framework developed</td>
-                                  <td>April</td>
-                              </tr>
-                           
+                              @foreach (var achievement in Model.Achievements)
+                              {
+                                <tr>
+                                    <td>1</td>
+                                    <td>@achievement.Achievement</td>
+                                    <td>@achievement.Month</td>
+                                </tr>
+                              }
                               </tbody>
                           </table>
                       </section>
@@ -273,7 +225,7 @@
 
 
 
-                                    <div class="col-sm-6">
+                  <div class="col-sm-6">
                       <section class="panel">
                           <header class="panel-heading">
                               Challenges
@@ -288,20 +240,21 @@
                               </tr>
                               </thead>
                               <tbody>
-                              <tr>
-                                  <td>1</td>
-                                  <td>There was limited number of trained TOTs to facilitate the CHC trainings in the implementation districts; however, additional TOTs were sourced from other districts in Makueni.</td>
-                                  <td>December</td>
-                                  
-                              </tr>
-                           
+                              @foreach (var challenge in Model.Challenges)
+                              {
+                                  <tr>
+                                      <td>1</td>
+                                      <td>@challenge.Challenge.</td>
+                                      <td>@challenge.Month</td>
+                                  </tr>
+                              }
                               </tbody>
                           </table>
                       </section>
                   </div>
 
                                       
-                                    <div class="col-sm-6">
+                   <div class="col-sm-6">
                       <section class="panel">
                           <header class="panel-heading">
                               Innovations
@@ -316,19 +269,20 @@
                               </tr>
                               </thead>
                               <tbody>
-                              <tr>
-                                  <td>1</td>
-                                  <td>evelopment of the Project BCC toolkit, as this will be used by the CSO's for advocacy of Maternal, Newborn and CHild Health Interventions in Makueni County </td>
-                                  <td>February</td>
-                                  
-                              </tr>
-                              
+                              @foreach (var innovation in Model.Innovations)
+                              {
+                                  <tr>
+                                      <td>1</td>
+                                      <td>@innovation.Innovation</td>
+                                      <td>@innovation.Month</td>
+                                  </tr>
+                              }
                               </tbody>
                           </table>
                       </section>
                   </div>
 
-                                         <div class="col-sm-6">
+                  <div class="col-sm-6">
                       <section class="panel">
                           <header class="panel-heading">
                               Lessons
@@ -339,24 +293,24 @@
                                   <th>#</th>
                                   <th>Lesson</th>
                                   <th>Month</th>
-                                 
                               </tr>
                               </thead>
                               <tbody>
-                              <tr>
-                                  <td>1</td>
-                                  <td>CHC trainings across the project sites, was a great success due to the collective support and experience from the DHMT, facilitators as well as willing participants.</td>
-                                  <td>April</td>
-                                  
-                              </tr>
-                           
+                              @foreach (var lesson in Model.Lessons)
+                              {
+                                  <tr>
+                                      <td>1</td>
+                                      <td>@lesson.Lesson.</td>
+                                      <td>@lesson.Month</td>
+                                  </tr>
+                              }
                               </tbody>
                           </table>
                       </section>
                   </div>
 
 
-                                         <div class="col-sm-6">
+                  <div class="col-sm-6">
                       <section class="panel">
                           <header class="panel-heading">
                               Best Practices
@@ -371,24 +325,14 @@
                               </tr>
                               </thead>
                               <tbody>
-                              <tr>
-                                  <td>1</td>
-                                  <td>Makueni Sub-County</td>
-                                  <td>local</td>
-                                  
-                              </tr>
-                              <tr>
-                                  <td>2</td>
-                                  <td>Mbooni Sub-County</td>
-                                  <td>local</td>
-                               
-                              </tr>
-                              <tr>
-                                  <td>3</td>
-                                  <td>Kaiti Sub-County</td>
-                                  <td>local</td>
-                               
-                              </tr>
+                              @foreach (var bestPractice in Model.BestPractices)
+                              {
+                                  <tr>
+                                      <td>1</td>
+                                      <td>@bestPractice.BestPractice</td>
+                                      <td>@bestPractice.Month</td>
+                                  </tr>
+                              }
                               </tbody>
                           </table>
                       </section>
@@ -413,13 +357,14 @@
                               </tr>
                               </thead>
                               <tbody>
-                              <tr>
-                                  <td>1</td>
-                                  <td>Kenya Country office</td>
-                                  <td>Country Office</td>
-                                 
-                              </tr>
-                              
+                                @foreach (var qos in Model.QualityOfServices)
+                                {
+                                    <tr>
+                                        <td>1</td>
+                                        <td>@qos.Name</td>
+                                        <td>@qos.TypeOfOffice</td>
+                                    </tr>
+                                }
                           </table>
                       </section>
                   </div>
@@ -440,13 +385,14 @@
                               </tr>
                               </thead>
                               <tbody>
-                              <tr>
-                                  <td>1</td>
-                                  <td>Amref UK</td>
-                                  <td>E/NA Office</td>
-                                 
-                              </tr>
-                              
+                                @foreach (var compliance in Model.ComplianceIndicators)
+                                {
+                                    <tr>
+                                        <td>1</td>
+                                        <td>@compliance.Name</td>
+                                        <td>@compliance.TypeOfOffice</td>
+                                    </tr>
+                                }
                           </table>
                       </section>
                   </div>

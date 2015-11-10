@@ -24,8 +24,8 @@
         [Required(ErrorMessage = "Country")]
         public Guid countryId { get; set; }
 
-        [Display(Name = "Two-letter Country Code(ISO 3166-2 approved)")]
-        public Guid countryCode { get; set; }
+        //[Display(Name = "Two-letter Country Code(ISO 3166-2 approved)")]
+        //public Guid countryCode { get; set; }
 
         [Display(Name = "Office Status(Check if active)")]
         public bool amrefOfficeStatus { get; set; }

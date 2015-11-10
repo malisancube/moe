@@ -46,8 +46,6 @@
                     </div>
                 </div>
               </div>
-            
-
 
   <!-- page start-->
               <div class="row">
@@ -300,16 +298,18 @@ a
                 </thead>
 
                 <tbody>
+                @foreach (var objective in Model.ProjectObjectives)
+                {
                     <tr>
                         <td>
-                            To increase access to quality maternal and newborn health services to
-                             33001 women of reproductive age by 2017 
+                            @objective.Name
                         </td>
                         <td><ol><li> Indicator 1</li>
-                            <li> Indicator 2</li>
-                            <li> Indicator 3</li></ol>
+                                <li> Indicator 2</li>
+                                <li> Indicator 3</li></ol>
                         </td>
                     </tr>
+                }
                 </tbody>
             </table>
         </td>
