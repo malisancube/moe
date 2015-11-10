@@ -19,6 +19,7 @@
     using Areas.ModRAWB.Models;
     using Areas.ModTraining.Models;
     using Web.Areas.ModAmrefOffice.Models;
+    using Web.Areas.ModMonitoring.Models;
 
     public class AimsDataContext : DbContext
     {
@@ -40,6 +41,9 @@
         public DbSet<DepartmentThemeIndicator> DepartmentThemeIndicators { get; set; }
 
         public DbSet<Department> Departments { get; set; }
+        public DbSet<EvaluationResult> EvaluationResults { get; set; }
+        public DbSet<EvaluationType> EvaluationTypes { get; set; }
+        public DbSet<ProjectEvaluation> ProjectEvaluations { get; set; }
 
         public DbSet<OfficeDepartment> OfficeDepartments { get; set; }
 
