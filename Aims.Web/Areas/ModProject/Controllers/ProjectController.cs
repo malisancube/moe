@@ -180,14 +180,16 @@
 
         public ActionResult Target()
         {
+            var target = new TargetSettingViewModel();
+            //Todo: Load data
 
-            return View();
+            return View(target);
         }
 
         public ActionResult Results() 
         {
             var results = new ProjectResultsViewModel();
-
+            //Todo: Load data
 
             return View(results);
         }
