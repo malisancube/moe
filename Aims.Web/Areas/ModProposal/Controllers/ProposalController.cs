@@ -14,6 +14,8 @@ using Rotativa;
 
 namespace Aims.Areas.ModProposal.Controllers
 {
+    using Web.Areas.ModProposal.ViewModels;
+
     public class ProposalController : Controller
     {
         private AimsDataContext db = new AimsDataContext();
@@ -235,9 +237,9 @@ namespace Aims.Areas.ModProposal.Controllers
 
         public ActionResult Dashboard()
         {
-
-
-            return View();
+            var dashboard = new ProposalDashBoardViewModel();
+            //Todo: Load data
+            return View(dashboard);
         }
 
 
