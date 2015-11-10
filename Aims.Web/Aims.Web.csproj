@@ -644,6 +644,7 @@
     <Compile Include="Migrations\201511092029442_MoreColumns2.Designer.cs">
       <DependentUpon>201511092029442_MoreColumns2.cs</DependentUpon>
     </Compile>
+    <Compile Include="Models\ViewModels\UserProfileViewModel.cs" />
     <Compile Include="Repositories\Interfaces\IProjectListRepository.cs" />
     <Compile Include="Repositories\Interfaces\IProjectSecurityRepository.cs" />
     <Compile Include="Migrations\201510260251190_InitialChange.cs" />

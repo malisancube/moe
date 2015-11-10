@@ -36,6 +36,7 @@
         private readonly IEntityRepository<ProjectCountry> _projectCountryRepository;
         private readonly IEntityRepository<ProjectImplementingOffice> _projectImplementingOfficeRepository;
         private readonly IEntityRepository<ProjectSupportOffice> _projectSupportOfficeRepository;
+        private readonly IEntityRepository<ProjectObjective> _projectObjectiveRepository;
         const int pageSize=10;
 
         public ProjectController(
@@ -50,7 +51,8 @@
             IEntityRepository<ProjectCoRecepient> projectCoRecepientRepository,
             IEntityRepository<ProjectCountry> projectCountryRepository,
             IEntityRepository<ProjectImplementingOffice> projectImplementingOfficeRepository,
-            IEntityRepository<ProjectSupportOffice> projectSupportOfficeRepository  
+            IEntityRepository<ProjectSupportOffice> projectSupportOfficeRepository,
+            IEntityRepository<ProjectObjective> projectObjectiveRepository   
             )
         {
             _projectRepository = projectRepository;
@@ -65,6 +67,7 @@
             _projectCountryRepository = projectCountryRepository;
             _projectImplementingOfficeRepository = projectImplementingOfficeRepository;
             _projectSupportOfficeRepository = projectSupportOfficeRepository;
+            _projectObjectiveRepository = projectObjectiveRepository;
         }
 
 
@@ -134,33 +137,44 @@
         public async Task<ActionResult> Profile()
         {
             var id = Guid.Parse("8E96669C-395F-4928-B348-43FA57BB9398");
+            var profile = await GetProfileDetails(id);
+            return View(profile);
+        }
+
+        private async Task<ProjectProfileViewModel> GetProfileDetails(Guid id)
+        {
             var profile = new ProjectProfileViewModel {ProjectId = id};
 
             profile.Locations = await _projectLocationRepository.FindBy(p => p.projectId == profile.ProjectId)
-                .Select(p => new LocationViewModel { Name = p.Locations.locationName })
+                .Select(p => new LocationViewModel {Name = p.Locations.locationName})
                 .ToListAsync();
 
             profile.CoRecepients = await _projectCoRecepientRepository.FindBy(p => p.ProjectId == profile.ProjectId)
-                .Select(p => new CoRecepientViewModel { Name = p.Name })
+                .Select(p => new CoRecepientViewModel {Name = p.Name})
                 .ToListAsync();
 
             profile.Countries = await _projectCountryRepository.FindBy(p => p.projectId == profile.ProjectId)
-                .Select(p => new CountryViewModel { Name = p.Countrys.countryName })
+                .Select(p => new CountryViewModel {Name = p.Countrys.countryName})
                 .ToListAsync();
 
             profile.Partners = await _projectPartnerRepository.FindBy(p => p.projectId == profile.ProjectId)
-                .Select(p => new ProjectPartnerViewModel { Name = p.partnerName })
+                .Select(p => new ProjectPartnerViewModel {Name = p.partnerName})
                 .ToListAsync();
 
-            profile.ImplementingOffices = await _projectImplementingOfficeRepository.FindBy(p => p.projectId == profile.ProjectId)
-                .Select(p => new ImplementingOfficeViewModel { Name = p.AmrefOffices.amrefOfficeName })
-                .ToListAsync();
+            profile.ImplementingOffices =
+                await _projectImplementingOfficeRepository.FindBy(p => p.projectId == profile.ProjectId)
+                    .Select(p => new ImplementingOfficeViewModel {Name = p.AmrefOffices.amrefOfficeName})
+                    .ToListAsync();
 
             profile.SupportingOffices = await _projectSupportOfficeRepository.FindBy(p => p.projectId == profile.ProjectId)
-                .Select(p => new SupportingOfficeViewModel { Name = p.AmrefOffices.amrefOfficeName })
+                .Select(p => new SupportingOfficeViewModel {Name = p.AmrefOffices.amrefOfficeName})
                 .ToListAsync();
 
-            return View(profile);
+            profile.ProjectObjectives = await _projectObjectiveRepository.FindBy(p => p.projectId == profile.ProjectId)
+                .Select(p => new ProjectObjectiveViewModel { Name = p.projectObjectiveName })
+                .ToListAsync();
+            
+            return profile;
         }
 
         public ActionResult Target()

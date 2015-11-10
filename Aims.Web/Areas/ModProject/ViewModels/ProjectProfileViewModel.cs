@@ -21,11 +21,24 @@ namespace Aims.Areas.ModProject.ViewModels
         public Guid ProjectId { get; set; }
 
         public IList<ProjectPartnerViewModel> Partners { get; set; }
+
         public IList<CountryViewModel> Countries { get; set; }
+
         public IList<LocationViewModel> Locations { get; set; }
+
         public IList<CoRecepientViewModel> CoRecepients { get; set; }
+
         public IList<ImplementingOfficeViewModel> ImplementingOffices { get; set; }
+
         public IList<SupportingOfficeViewModel> SupportingOffices { get; set; }
+
+        public IList<ProjectObjectiveViewModel> ProjectObjectives;
+
+    }
+
+    public class ProjectObjectiveViewModel
+    {
+        public string Name { get; set; }
     }
 
     public class SupportingOfficeViewModel
