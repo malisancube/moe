@@ -1,26 +1,23 @@
-﻿using Aims.Models;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Web;
-
-namespace Aims.Web.Areas.ModMonitoring.Models
+﻿namespace Aims.Web.Areas.ModMonitoring.Models
 {
-    public class EvaluationResult
+    using System;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using Aims.Models;
+
+    public class EvaluationResult : IEntity
     {
         [Key]
         [Column("evaluationResultId")]
-        public Guid id { get; set; }
+        public Guid Id { get; set; }
 
-        [Display(Name ="Evaluation Title")]
-        [Required(ErrorMessage ="Evaluation Title is a mandatory field")]
+        [Display(Name = "Evaluation Title")]
+        [Required(ErrorMessage = "Evaluation Title is a mandatory field")]
         public Guid projectEvaluationId { get; set; }
 
 
-        [Display(Name ="Summary of the Evaluation Result")]
-        [Required(ErrorMessage ="Summary of Evaluation Result is a mandatory field")]
+        [Display(Name = "Summary of the Evaluation Result")]
+        [Required(ErrorMessage = "Summary of Evaluation Result is a mandatory field")]
         public String resultSummary { get; set; }
 
 
@@ -28,6 +25,5 @@ namespace Aims.Web.Areas.ModMonitoring.Models
         public String evaluationReport { get; set; }
 
         public virtual ProjectEvaluation ProjectEvaluations { get; set; }
-    
     }
 }
