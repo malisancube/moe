@@ -328,12 +328,15 @@
     <Compile Include="Areas\ModMonitoring\Models\Actuals\SemiAnnualActual.cs" />
     <Compile Include="Areas\ModMonitoring\Models\Actuals\WeeklyActual.cs" />
     <Compile Include="Areas\ModMonitoring\Models\APDIndicatorReport\IndicatorTargetValue.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\EvaluationResult.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\EvaluationType.cs" />
     <Compile Include="Areas\ModMonitoring\Models\IndicatorReports\IndicatorReportTemplate.cs" />
     <Compile Include="Areas\ModMonitoring\Models\IndicatorReports\ReportTemplateIndicator.cs" />
     <Compile Include="Areas\ModMonitoring\Models\IndicatorReports\ReportTemplateIndicatorAggregator.cs" />
     <Compile Include="Areas\ModMonitoring\Models\IndicatorTarget.cs" />
     <Compile Include="Areas\ModMonitoring\Models\IndicatorValue.cs" />
     <Compile Include="Areas\ModMonitoring\Models\MonitoringTools\ProjectOutputMonitoringToolByMonth.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\ProjectEvaluation.cs" />
     <Compile Include="Areas\ModMonitoring\Models\ProjectReportTool\ProjectIndicatorReportTemplate.cs" />
     <Compile Include="Areas\ModMonitoring\Models\ResultFrameworks\Activity.cs" />
     <Compile Include="Areas\ModMonitoring\Models\ResultFrameworks\ResultFrameworkActivity.cs" />
@@ -451,6 +454,7 @@
     <Compile Include="Areas\ModProposal\Models\ProposalSubmittingOffice.cs" />
     <Compile Include="Areas\ModProposal\Models\ProposalSupportOffice.cs" />
     <Compile Include="Areas\ModProposal\ModProposalAreaRegistration.cs" />
+    <Compile Include="Areas\ModProposal\ViewModels\ProposalDashBoardViewModel.cs" />
     <Compile Include="Areas\ModProposal\ViewModels\ProposalDetail.cs" />
     <Compile Include="Areas\ModRAWBS\Controllers\AccountCategoryCodeController.cs" />
     <Compile Include="Areas\ModRAWBS\Controllers\AccountCategoryCodeTypeController.cs" />
