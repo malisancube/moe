@@ -651,6 +651,18 @@
     <Compile Include="Migrations\201511092029442_MoreColumns2.Designer.cs">
       <DependentUpon>201511092029442_MoreColumns2.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511101256204_Migration3.cs" />
+    <Compile Include="Migrations\201511101256204_Migration3.Designer.cs">
+      <DependentUpon>201511101256204_Migration3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511101422089_Migration4.cs" />
+    <Compile Include="Migrations\201511101422089_Migration4.Designer.cs">
+      <DependentUpon>201511101422089_Migration4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511111921084_Migration41.cs" />
+    <Compile Include="Migrations\201511111921084_Migration41.Designer.cs">
+      <DependentUpon>201511111921084_Migration41.cs</DependentUpon>
+    </Compile>
     <Compile Include="Models\ViewModels\UserProfileViewModel.cs" />
     <Compile Include="Repositories\Interfaces\IProjectListRepository.cs" />
     <Compile Include="Repositories\Interfaces\IProjectSecurityRepository.cs" />
@@ -689,6 +701,15 @@
     <Compile Include="ViewModel\UserManager.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Areas\ModProposal\Views\Proposal\Create.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\Dashboard.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\Delete.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\Details.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\Edit.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\ExportData.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\GlobalProposalList.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\Index.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\ProposalToPdf.cshtml" />
     <Content Include="Content\Awesome.css" />
     <Content Include="Content\bootstrap-theme.css" />
     <Content Include="Content\bootstrap-theme.min.css" />
@@ -1280,14 +1301,6 @@
     <Content Include="Areas\ModProject\Views\Shared\_ModProjectLayout.cshtml" />
     <Content Include="Areas\ModProject\Views\Web.config" />
     <Content Include="Areas\ModProposal\Views\Home\Index.cshtml" />
-    <Content Include="Areas\ModProposal\Views\Proposal\Create.cshtml" />
-    <Content Include="Areas\ModProposal\Views\Proposal\Dashboard.cshtml" />
-    <Content Include="Areas\ModProposal\Views\Proposal\Delete.cshtml" />
-    <Content Include="Areas\ModProposal\Views\Proposal\Details.cshtml" />
-    <Content Include="Areas\ModProposal\Views\Proposal\Edit.cshtml" />
-    <Content Include="Areas\ModProposal\Views\Proposal\ExportData.cshtml" />
-    <Content Include="Areas\ModProposal\Views\Proposal\Index.cshtml" />
-    <Content Include="Areas\ModProposal\Views\Proposal\ProposalToPdf.cshtml" />
     <Content Include="Areas\ModProposal\Views\ProposalDetail\Edit.cshtml" />
     <Content Include="Areas\ModProposal\Views\ProposalDetail\Index.cshtml" />
     <Content Include="Areas\ModProposal\Views\ProposalDetail\pdfIndex.cshtml" />
@@ -1667,8 +1680,14 @@
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\GlobalPerformance.cshtml" />
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\ProgramBusinessPlan.cshtml" />
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\ProgramPerformance.cshtml" />
-    <Content Include="Areas\ModProposal\Views\Proposal\GlobalProposalList.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\OfficeProgram\Index.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\anticipatedOpportunity.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\generalOpportunity.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\NewProposal.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\opportunityUnderDev.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\proposalPipeline.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\proposalTraining.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\_ProposalRow.cshtml" />
     <None Include="Scripts\jquery-2.1.4.intellisense.js" />
     <Content Include="lib\TwitterBootstrapMVC5.dll" />
     <Content Include="Rotativa\wkhtmltopdf.exe" />
@@ -1944,6 +1963,8 @@
     <Folder Include="Areas\ModMonitoring\Models\PerformanceIndicatorFrameworks\" />
     <Folder Include="Areas\ModProject\Views\ProjectDetail\Shared\" />
     <Folder Include="Areas\ModProposal\Documents\" />
+    <Folder Include="Areas\ModProposal\ModMonitoring\Models\LogicalFrameworks\" />
+    <Folder Include="Areas\ModProposal\ModMonitoring\Models\PerformanceIndicatorFrameworks\" />
     <Folder Include="Areas\ModProposal\Views\ProposalSubmission\Documents\" />
     <Folder Include="Areas\ModReport\Views\CountryProgrammeReport\" />
     <Folder Include="Areas\ModReport\Views\ProjectSummary\" />
@@ -1978,6 +1999,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511092029442_MoreColumns2.resx">
       <DependentUpon>201511092029442_MoreColumns2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511101256204_Migration3.resx">
+      <DependentUpon>201511101256204_Migration3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511101422089_Migration4.resx">
+      <DependentUpon>201511101422089_Migration4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511111921084_Migration41.resx">
+      <DependentUpon>201511111921084_Migration41.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

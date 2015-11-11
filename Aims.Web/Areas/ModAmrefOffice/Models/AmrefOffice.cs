@@ -8,6 +8,7 @@
 
     public class AmrefOffice : IEntity
     {
+        [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [Column("amrefOfficeId")]
         public Guid Id { get; set; }
@@ -31,6 +32,7 @@
         public bool amrefOfficeStatus { get; set; }
 
         public virtual Country Country { get; set; }
+
         public virtual AmrefOfficeType AmrefOfficeType { get; set; }
     }
 }
