@@ -54,6 +54,14 @@ namespace Aims.Areas.ModProposal.Controllers
             return View(Proposals);
         }
 
+        public ActionResult GlobalProposalList()
+        {
+            List<Proposal> proposals = new List<Proposal>();
+
+            proposals = db.Proposals.ToList();
+            return View();
+        }
+
         public ActionResult proposalTraining() 
         {
 
