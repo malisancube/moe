@@ -7,12 +7,12 @@ namespace Aims.Web.Migrations
     {
         public override void Up()
         {
-            RenameColumn(table: "dbo.AmrefOffices", name: "Id", newName: "amrefOfficeId");
+//RenameColumn(table: "dbo.AmrefOffices", name: "Id", newName: "amrefOfficeId");
         }
         
         public override void Down()
         {
-            RenameColumn(table: "dbo.AmrefOffices", name: "amrefOfficeId", newName: "Id");
+           // RenameColumn(table: "dbo.AmrefOffices", name: "amrefOfficeId", newName: "Id");
         }
     }
 }

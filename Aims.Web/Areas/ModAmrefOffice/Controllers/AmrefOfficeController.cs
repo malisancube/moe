@@ -20,6 +20,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         //
         // GET: /ModAmrefOffice/AmrefOffice/
 
+
         public ViewResult Index()
         {
             bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
@@ -46,7 +47,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
             if (authorised == true)
             {
-                ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c => c.countryName), "countryId", "countryName");
+                ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c => c.countryName), "Id", "countryName");
                 ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true).OrderBy(a => a.AmrefOfficeTypeName), "Id", "AmrefOfficeTypeName");
 
             }
@@ -71,7 +72,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
                 if (!String.IsNullOrEmpty(officeName))
                 {
                     TempData["FailMessage"] = "Failed!! Amref Office with Name [" + officeName + "] Exists.";
-                    ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c => c.countryName), "countryId", "countryName");
+                    ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c => c.countryName), "Id", "countryName");
                     ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true).OrderBy(a => a.AmrefOfficeTypeName), "Id", "AmrefOfficeTypeName");
             
                     return View("Create");
@@ -88,7 +89,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
                
             }
 
-            ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c => c.countryName), "countryId", "countryName");
+            ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c => c.countryName), "Id", "countryName");
             ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true).OrderBy(a => a.AmrefOfficeTypeName), "Id", "AmrefOfficeTypeName");
             
             return View(amrefoffice);
@@ -103,7 +104,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             if (authorised == true)
             {
                 AmrefOffice amrefoffice = db.AmrefOffices.Find(id);
-                ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true), "countryId", "countryName", amrefoffice.countryId);
+                ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true), "Id", "countryName", amrefoffice.countryId);
                 ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true), "Id", "AmrefOfficeTypeName", amrefoffice.amrefOfficeTypeId);
                 return View(amrefoffice);
             }
@@ -128,7 +129,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
                 if (!String.IsNullOrEmpty(officeName))
                 {
                     TempData["FailMessage"] = "Failed!! Amref Office with Name [" + officeName + "] Exists.";
-                    ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true), "countryId", "countryName", amrefoffice.countryId);
+                    ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true), "Id", "countryName", amrefoffice.countryId);
                     ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true), "Id", "AmrefOfficeTypeName", amrefoffice.amrefOfficeTypeId);
                     return View("Edit");
                 }
@@ -142,7 +143,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
                 }
                
             }
-            ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true), "countryId", "countryName", amrefoffice.countryId);
+            ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true), "Id", "countryName", amrefoffice.countryId);
             ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true), "Id", "AmrefOfficeTypeName", amrefoffice.amrefOfficeTypeId);
             return View(amrefoffice);
         }

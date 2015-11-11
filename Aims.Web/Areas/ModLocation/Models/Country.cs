@@ -7,11 +7,14 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Aims.Areas.ModLocation.Models
 {
-    public class Country
+    using Aims.Models;
+
+    public class Country : IEntity
     {
         [Key]
+        [Column("countryId")]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
-        public Guid countryId { get; set; }
+        public Guid Id { get; set; }
 
         [Display(Name="Country Name")]
         [Required(ErrorMessage="The country name is a mandatory field")]

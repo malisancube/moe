@@ -108,7 +108,7 @@ namespace Aims.Areas.ModProject.Controllers
         }
         public JsonResult LoadCountries(string term)
         {
-            var countrylist = (from country in db.Countries where country.countryName.ToLower().Contains(term.ToLower()) && country.countryActive == true select new { countryName = country.countryName,countryId=country.countryId }).ToList();
+            var countrylist = (from country in db.Countries where country.countryName.ToLower().Contains(term.ToLower()) && country.countryActive == true select new { countryName = country.countryName,countryId=country.Id }).ToList();
             return Json(countrylist, JsonRequestBehavior.AllowGet);
         }
         public JsonResult LoadDonors(string term)

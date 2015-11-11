@@ -49,7 +49,7 @@ namespace Aims.Areas.ModLocation.Controllers
             bool authorised = usermanager.authorizeDonor(HttpContext.User.Identity.Name.ToString());
             if (authorised == true)
             {
-                ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c=>c.countryName), "countryId", "countryName");
+                ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c=>c.countryName), "Id", "countryName");
                 ViewBag.locationLevelId = new SelectList(db.LocationLevels.Where(l => l.locationLevelActive == true).OrderBy(l=>l.locationLevelName), "locationLevelId", "locationLevelName");
                 
                 return View();
@@ -74,7 +74,7 @@ namespace Aims.Areas.ModLocation.Controllers
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Location with Name [" + name + "] Exists.";
-                    ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c => c.countryName), "countryId", "countryName");
+                    ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c => c.countryName), "Id", "countryName");
                     ViewBag.locationLevelId = new SelectList(db.LocationLevels.Where(l => l.locationLevelActive == true).OrderBy(l => l.locationLevelName), "locationLevelId", "locationLevelName");
                 
                     return View("Create");
@@ -90,7 +90,7 @@ namespace Aims.Areas.ModLocation.Controllers
                
             }
 
-            ViewBag.countryId = new SelectList(db.Countries.Where(c=>c.countryActive==true), "countryId", "countryName", location.countryId);
+            ViewBag.countryId = new SelectList(db.Countries.Where(c=>c.countryActive==true), "Id", "countryName", location.countryId);
             ViewBag.locationLevelId = new SelectList(db.LocationLevels.Where(l=>l.locationLevelActive==true), "locationLevelId", "locationLevelName", location.locationLevelId);
             return View(location);
         }
@@ -139,7 +139,7 @@ namespace Aims.Areas.ModLocation.Controllers
             if (authorised == true)
             {
                 Location location = db.Locations.Find(id);
-                ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c=>c.countryName), "countryId", "countryName", location.countryId);
+                ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c=>c.countryName), "Id", "countryName", location.countryId);
                 ViewBag.locationLevelId = new SelectList(db.LocationLevels.Where(l => l.locationLevelActive == true).OrderBy(l=>l.locationLevelName), "locationLevelId", "locationLevelName", location.locationLevelId);
                 return View(location);
             }
@@ -163,7 +163,7 @@ namespace Aims.Areas.ModLocation.Controllers
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Location with Name [" + name + "] Exists.";
-                    ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c=>c.countryName), "countryId", "countryName", location.countryId);
+                    ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c=>c.countryName), "Id", "countryName", location.countryId);
                     ViewBag.locationLevelId = new SelectList(db.LocationLevels.Where(l => l.locationLevelActive == true).OrderBy(l=>l.locationLevelName), "locationLevelId", "locationLevelName", location.locationLevelId);
                     return View("Edit");
                 }
@@ -176,7 +176,7 @@ namespace Aims.Areas.ModLocation.Controllers
                 }
                
             }
-            ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true), "countryId", "countryName", location.countryId);
+            ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true), "Id", "countryName", location.countryId);
             ViewBag.locationLevelId = new SelectList(db.LocationLevels.Where(l => l.locationLevelActive == true), "locationLevelId", "locationLevelName", location.locationLevelId);
             return View(location);
         }
