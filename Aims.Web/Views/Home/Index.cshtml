@@ -1,141 +1,103 @@
-﻿@model Aims.Areas.ModReport.ViewModels.ProgrammeReport
-
+﻿
 @{
-    ViewBag.Title = "Home Page";
-}
+    ViewBag.Title = "Landing";
+    Layout = "~/Views/Shared/_LandingLayout.cshtml";
 
-<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table.css" type="text/css" rel="Stylesheet" />
-<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table_jui.css" type="text/css" rel="Stylesheet" />
-<script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.js"></script>
-<script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.dataTables.js"></script>
+    <script type="text/javascript" src="~/Content/jqvmap/jquery-1.11.3.min.js"></script>
+    <script type="text/javascript" src="~/Content/jqvmap/jquery.vmap.js"></script>
+    <script type="text/javascript" src="~/Content/jqvmap/maps/jquery.vmap.world.js"></script>
+    <link href="~/Content/jqvmap/jqvmap.css" media="screen" rel="stylesheet" type="text/css" />
 
-<script type="text/javascript">
-    $(document).ready(function () {
-        //Dropdownlist Selectedchange event
-        $("#Id").change(function () {
-            $("#projectTable").empty();
-            $.ajax({
-                type: 'POST',
-                url: '@Url.Action("../Home/GetProjectsByCountry")', // we are calling json method
-                dataType: 'json',
-                data: { amrefOfficeId: $("#Id").val() }, 
-               // here we are get value of selected country and passing same value
-                 // as inputto json method Get Projects.
- 
-                success: function (projectData) {
-                    // states contains the JSON formatted list
-                    // of Projects passed from the controller
- 
-                    $.each(projectData, function (i, project) {
-                    $("#projectTable").append('<tr><td>'+project.Text+'</td><td><input type="checkbox" name="Id" value="'+project.Value+'"/></td></tr>');                                                                                                
-                  
-                    });
-                },
-                error: function (ex) {
-                    alert('Failed to retrieve projects.' + ex);
-                }
-            });
-            return false;
-        })
-    });
-</script>
- <script type="text/javascript">
-     $(document).ready(function () {
+    <script type="text/javascript" src="~/Content/jqvmap/data/jquery.vmap.sampledata.js"></script>
 
-         var i0 = 0;
-         $('#table0 thead tr').prepend('<th>#</th>');
-         $('#table0 tbody tr').each(function () {
-             i0 += 1;
-             $(this).prepend('<td style="width:2%">' + i0 + '</td>');
-         });
-         var i1 = 0;
-         $('#table1 thead tr').prepend('<th>#</th>');
-         $('#table1 tbody tr').each(function () {
-             i1 += 1;
-             $(this).prepend('<td style="width:2%">' + i1 + '</td>');
-         });
-         $('#table0').dataTable({
-             "bJQueryUI": true,
-             "sPaginationType": "full_numbers"
 
-         });
 
-     })
+
+
+
+    <script>
+      jQuery(document).ready(function () {
+        jQuery('#vmap').vectorMap({
+          map: 'world_en',
+          backgroundColor: '#000000',
+          color: '#ffffff',
+          hoverOpacity: 0.7,
+          selectedColor: '#D21034',
+          enableZoom: true,
+          showTooltip: true,
+
+          onRegionClick: function (event, code, region) {
+              switch (code) {
+                  case "ke":
+                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+                      break;
+                  case "ug":
+                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+
+                      break;
+                  case "tz":
+                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+                      break;
+                  case "mw":
+                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+                      break;
+                  case "za":
+                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+
+                      break;
+                  case "et":
+                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+                      break;
+                  case "sn":
+                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+                      break;
+              }
+
+          },
+
+          values: sample_data,
+          scaleColors: ['#C8EEFF', '#006491'],
+          normalizeFunction: 'polynomial'
+        });
+
+        jQuery('#vmap').vectorMap('set', 'colors', { us: '#D21034' });
+        jQuery('#vmap').vectorMap('set', 'colors', { ke: '#D21034' });
+        jQuery('#vmap').vectorMap('set', 'colors', { ug: '#D21034' });
+        jQuery('#vmap').vectorMap('set', 'colors', { tz: '#D21034' });
+        jQuery('#vmap').vectorMap('set', 'colors', { et: '#D21034' });
+        jQuery('#vmap').vectorMap('set', 'colors', { mw: '#D21034' });
+        jQuery('#vmap').vectorMap('set', 'colors', { za: '#D21034' });
+        jQuery('#vmap').vectorMap('set', 'colors', { ca: '#D21034' });
+        jQuery('#vmap').vectorMap('set', 'colors', { sn: '#D21034' });
+        jQuery('#vmap').vectorMap('set', 'colors', { nl: '#D21034' });
+        jQuery('#vmap').vectorMap('set', 'colors', { fr: '#D21034' });
+        jQuery('#vmap').vectorMap('set', 'colors', { gb: '#D21034' });
+        jQuery('#vmap').vectorMap('set', 'colors', { au: '#D21034' });
+        jQuery('#vmap').vectorMap('set', 'colors', { de: '#D21034' });
+        jQuery('#vmap').vectorMap('set', 'colors', { sd: '#D21034' });
+
+
+
+      });
     </script>
 
-<div class="row">
-    <div class="col-md-6">
-        <h3>Summary for @Model.getCurrentFinancialYear().financialYearName FY: Total Active Projects: @Model.getOpenProjectsInCurrentFinancialYear().Count() </h3>
-    </div>
+
+}
+
+
+<h2>Landing</h2>
+<div class="value">
+    <!--  search form start -->
+
+    <form class="navbar-form">
+        <input class="form-search" placeholder="Search..." type="text" />
+    </form>
+    <!--  search form end -->
 </div>
-<p></p>
-<div class="row">
-    <div class="col-md-6">
-      <div class="panel panel-danger">
-        <div class="panel-header">
-        </div>
-        <div class="panel-body">
-            @(Model.projectBySdCharts)
-        </div><!-- /.box-body -->
-      </div><!-- /.box -->
-    </div>
+<hr />
+<div class="value">
 
-    <div class="col-md-6">
-      <div class="panel panel-danger">
-        <div class="panel-header">
-        </div>
-        <div class="panel-body">
-            @(Model.projectByHSBCharts)
-        </div><!-- /.box-body -->
-      </div><!-- /.box -->
-    </div>
+    <div id="vmap" style="width: 950px; height: 550px;"></div>
+
+
 </div>
-
-
-<div class="row">
-    <div class="col-md-12">
-      <div class="panel panel-danger">
-        <div class="panel-header">
-        </div>
-        <div class="panel-body">
-            @(Model.CountryOfficeProjectCountChart)
-        </div><!-- /.box-body -->
-      </div><!-- /.box -->
-    </div>
-</div>
-
-<div class="row">
-    <div class="col-md-12">
-      <div class="panel panel-danger">
-        <div class="panel-header">
-        </div>
-        <div class="panel-body">
-            @(Model.SupportOfficeProjectCountChart)
-        </div><!-- /.box-body -->
-      </div><!-- /.box -->
-    </div>
-</div>
-
-@*
-<div width="100%">
-    <h3>Summary for @Model.getCurrentFinancialYear().financialYearName FY: Total Active Projects: @Model.getOpenProjectsInCurrentFinancialYear().Count() </h3>
-    
-    <table width="100%">
-        <tr>
-            <td width="50%">
-                @(Model.projectBySdCharts)
-            </td>
-            <td width="50%">
-                @(Model.projectByHSBCharts)
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2">@(Model.CountryOfficeProjectCountChart)</td>
-        </tr>
-        <tr>
-            <td colspan="2">@(Model.SupportOfficeProjectCountChart)</td>
-        </tr>
-        
-    </table>
-  
-    </div>*@
