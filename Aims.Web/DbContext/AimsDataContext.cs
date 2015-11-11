@@ -143,6 +143,8 @@
 
         public DbSet<AmrefOfficeType> AmrefOfficeTypes { get; set; }
 
+        public DbSet<OfficeProgram> OfficePrograms { get; set; }
+
         public DbSet<ReportTemplateIndicatorAggregator> ReportTemplateIndicatorAggregator { get; set; }
 
         public DbSet<FinancialYear> FinancialYears { get; set; }
