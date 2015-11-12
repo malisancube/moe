@@ -246,7 +246,8 @@ namespace Aims.Areas.ModProposal.Controllers
         public ActionResult Dashboard()
         {
             var dashboard = new ProposalDashBoardViewModel();
-            //Todo: Load data
+            //dashboard.SuccessRates
+            
             return View(dashboard);
         }
 

@@ -2454,7 +2454,7 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.ProjectDocuments", "Id", "dbo.Projects");
             DropForeignKey("dbo.ProjectDocuments", "categoryId", "dbo.Categories");
             DropForeignKey("dbo.ProjectCountries", "Id", "dbo.Projects");
-            DropForeignKey("dbo.ProjectCountries", "countryId", "dbo.Countries");
+            DropForeignKey("dbo.ProjectCountries", "Id", "dbo.Countries");
             DropForeignKey("dbo.ProjectChallenges", "Id", "dbo.Projects");
             DropForeignKey("dbo.ProjectAttributes", "Id", "dbo.Projects");
             DropForeignKey("dbo.ProjectAttributes", "projectAttributeTypeId", "dbo.ProjectAttributeTypes");
@@ -2478,7 +2478,7 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.ManagementUnitAdmins", "Id", "dbo.People");
             DropForeignKey("dbo.ManagementUnitAdmins", "managingUnitId", "dbo.ManagingUnits");
             DropForeignKey("dbo.Locations", "locationLevelId", "dbo.LocationLevels");
-            DropForeignKey("dbo.Locations", "countryId", "dbo.Countries");
+            DropForeignKey("dbo.Locations", "Id", "dbo.Countries");
             DropForeignKey("dbo.LocationLevels", "locationTypeId", "dbo.LocationTypes");
             DropForeignKey("dbo.IndicatorValues", "Id", "dbo.Projects");
             DropForeignKey("dbo.IndicatorTargets", "Id", "dbo.Projects");
@@ -2505,7 +2505,7 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.FrActions", "friendOfAmrefId", "dbo.FriendOfAmrefs");
             DropForeignKey("dbo.FriendOfAmrefs", "Id", "dbo.People");
             DropForeignKey("dbo.FriendOfAmrefs", "friendOfAmrefTypeId", "dbo.FriendOfAmrefTypes");
-            DropForeignKey("dbo.FriendOfAmrefs", "countryId", "dbo.Countries");
+            DropForeignKey("dbo.FriendOfAmrefs", "Id", "dbo.Countries");
             DropForeignKey("dbo.FeeItems", "courseUnitId", "dbo.CourseUnits");
             DropForeignKey("dbo.ExamSeries", "examId", "dbo.Exams");
             DropForeignKey("dbo.Donors", "donorCategoryTypeId", "dbo.DonorCategoryTypes");
@@ -2550,7 +2550,7 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.Projects", "Id", "dbo.People");
             DropForeignKey("dbo.ProjectIndicatorReportTemplates", "indicatorReportTemplateId", "dbo.IndicatorReportTemplates");
             DropForeignKey("dbo.AnnualTargets", "fincancialYearId", "dbo.FinancialYears");
-            DropForeignKey("dbo.AmrefOffices", "countryId", "dbo.Countries");
+            DropForeignKey("dbo.AmrefOffices", "Id", "dbo.Countries");
             DropForeignKey("dbo.Countries", "countryStatusId", "dbo.CountryStatus");
             DropForeignKey("dbo.AmrefOffices", "Id", "dbo.AmrefOfficeTypes");
             DropForeignKey("dbo.AggregatorDisaggregators", "disaggregatorId", "dbo.Disaggregators");
@@ -2663,7 +2663,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.ProjectDonors", new[] { "Id" });
             DropIndex("dbo.ProjectDocuments", new[] { "categoryId" });
             DropIndex("dbo.ProjectDocuments", new[] { "Id" });
-            DropIndex("dbo.ProjectCountries", new[] { "countryId" });
+            DropIndex("dbo.ProjectCountries", new[] { "Id" });
             DropIndex("dbo.ProjectCountries", new[] { "Id" });
             DropIndex("dbo.ProjectChallenges", new[] { "Id" });
             DropIndex("dbo.ProjectAttributes", new[] { "projectAttributeTypeId" });
@@ -2687,7 +2687,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.ManagementUnitAdmins", new[] { "managingUnitId" });
             DropIndex("dbo.ManagementUnitAdmins", new[] { "Id" });
             DropIndex("dbo.Locations", new[] { "locationLevelId" });
-            DropIndex("dbo.Locations", new[] { "countryId" });
+            DropIndex("dbo.Locations", new[] { "Id" });
             DropIndex("dbo.LocationLevels", new[] { "locationTypeId" });
             DropIndex("dbo.IndicatorValues", new[] { "Id" });
             DropIndex("dbo.IndicatorTargets", new[] { "Id" });
@@ -2711,7 +2711,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.FriendOfAmrefExternalContacts", new[] { "friendOfAmrefId" });
             DropIndex("dbo.FriendOfAmrefContacts", new[] { "friendOfAmrefId" });
             DropIndex("dbo.FriendOfAmrefs", new[] { "Id" });
-            DropIndex("dbo.FriendOfAmrefs", new[] { "countryId" });
+            DropIndex("dbo.FriendOfAmrefs", new[] { "Id" });
             DropIndex("dbo.FriendOfAmrefs", new[] { "friendOfAmrefTypeId" });
             DropIndex("dbo.FrActions", new[] { "friendOfAmrefId" });
             DropIndex("dbo.FeeItems", new[] { "courseUnitId" });
@@ -2759,7 +2759,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.AnnualActuals", new[] { "disaggregatorId" });
             DropIndex("dbo.AnnualActuals", new[] { "AnnualTargetId" });
             DropIndex("dbo.Countries", new[] { "countryStatusId" });
-            DropIndex("dbo.AmrefOffices", new[] { "countryId" });
+            DropIndex("dbo.AmrefOffices", new[] { "Id" });
             DropIndex("dbo.AmrefOffices", new[] { "Id" });
             DropIndex("dbo.Disaggregators", new[] { "Aggregator_aggregatorId" });
             DropIndex("dbo.AggregatorDisaggregators", new[] { "disaggregatorId" });
