@@ -9,6 +9,7 @@ using Aims.Areas.ModAmrefOffice.Models;
 using Aims.Models;
 using System.Reflection;
 using Aims.ViewModel;
+using Aims.Areas.ModProject.ViewModels;
 
 namespace Aims.Areas.ModAmrefOffice.Controllers
 { 
@@ -30,6 +31,19 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
         //
         // GET: /ModAmrefOffice/AmrefOffice/Details/5
+
+        public ActionResult csa()
+        {
+
+            return View();
+        }
+
+        public ActionResult Dashboard()
+        {
+            ProjectDashBoardViewModel pdv = new ProjectDashBoardViewModel();
+             
+            return View(pdv);
+        }
 
         public ViewResult Details(Guid id)
         {

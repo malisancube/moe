@@ -1,6 +1,6 @@
 ﻿
 @{
-    ViewBag.Title = "Landing";
+    ViewBag.Title = "Amref Information Management System(AIMS)";
     Layout = "~/Views/Shared/_LandingLayout.cshtml";
 
     <script type="text/javascript" src="~/Content/jqvmap/jquery-1.11.3.min.js"></script>
@@ -85,16 +85,18 @@
 }
 
 
-<h2>Landing</h2>
-    <div class="value" >
-        <!--  search form start -->
 
-                <form class="navbar-form">
-                    <input class="form-search" placeholder="Search..." type="text" />
-                </form>
-        <!--  search form end -->
-    </div>
+    <div class="value">
+    <!--  search form start -->
+
+    <form class="navbar-form">
+        <input style="border-radius:5px;height:50px;width:78%;font-size:x-large" placeholder="Type to Start your Search..." type="text" />
+    </form>
+    <!--  search form end -->
+</div>
+
 <hr />
+<h4>View Global Summary</h4>
     <div class="value">
             
             <div id="vmap" style="width: 950px; height: 550px;"></div>
