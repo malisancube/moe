@@ -45,7 +45,104 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
              
             return View(pdv);
         }
+<<<<<<< HEAD
+        //Office Program Actions
 
+        public ActionResult ProgramDashboard()
+        {
+
+
+            return View();
+        }
+
+
+        public ActionResult ProgramBusinessPlanSummary()
+        {
+
+
+            return View();
+        }
+
+
+        public ActionResult ProgramBusinessPlanPerformance()
+        {
+
+
+            return View();
+        }
+
+
+        public ActionResult OfficeSummary()
+        {
+
+
+            return View();
+        }
+
+
+        public ActionResult ProgramProjectList()
+        {
+
+
+            return View();
+        }
+
+        public ActionResult ProgramProposalList()
+        {
+
+
+            return View();
+        }
+
+        public ActionResult ProgramCSA()
+        {
+
+            return View();
+        }
+
+
+        public ActionResult ProgramMonitoring()
+        {
+
+            return View();
+        }
+
+        public ActionResult ProgramEvaluation()
+        {
+
+
+            return View();
+        }
+
+
+        public ActionResult ProgramProjectProfile()
+        {
+
+
+            return View();
+        }
+
+
+        public ActionResult ProgramProposalProfile()
+        {
+
+
+            return View();
+        }
+
+
+       
+
+
+
+
+
+
+
+        //End of Program Actions
+=======
+
+>>>>>>> 6f3c0ca9fddfd8448b63257acb3617427e077e48
         public ViewResult Details(Guid id)
         {
             AmrefOffice amrefoffice = db.AmrefOffices.Find(id);
