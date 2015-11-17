@@ -184,8 +184,8 @@ namespace Aims.Areas.ModReport.ViewModels
         //    {
         //        ItemCount i = new ItemCount();
         //        i.itemName = item.Countrys.countryName;
-        //        i.itemNumber = (from a in db.ProjectCountries where a.countryId.Equals(item.countryId) select a).Count();
-        //        i.statusNumber = (from s in db.ProjectCountries where s.countryId.Equals(item.countryId) && s.Projects.projectStatuses.projectStatusName.Equals("Active") select s.Projects).Count();
+        //        i.itemNumber = (from a in db.ProjectCountries where a.Id.Equals(item.Id) select a).Count();
+        //        i.statusNumber = (from s in db.ProjectCountries where s.Id.Equals(item.Id) && s.Projects.projectStatuses.projectStatusName.Equals("Active") select s.Projects).Count();
 
         //        ic.Add(i);
 
@@ -384,8 +384,8 @@ namespace Aims.Areas.ModReport.ViewModels
         //    {
         //        ItemCount i = new ItemCount();
         //        i.itemName = item.Countrys.countryName;
-        //        i.itemNumber = (from a in db.ProjectCountries where a.countryId.Equals(item.countryId) select a).Count();
-        //        i.statusNumber = (from s in db.ProjectCountries where s.countryId.Equals(item.countryId) && s.Projects.projectStatuses.projectStatusName.Equals("Active") select s.Projects).Count();
+        //        i.itemNumber = (from a in db.ProjectCountries where a.Id.Equals(item.Id) select a).Count();
+        //        i.statusNumber = (from s in db.ProjectCountries where s.Id.Equals(item.Id) && s.Projects.projectStatuses.projectStatusName.Equals("Active") select s.Projects).Count();
 
         //        ic.Add(i);
 

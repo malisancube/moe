@@ -57,7 +57,7 @@ namespace Aims.Areas.ModFundraise.Controllers
 
         public ActionResult Create()
         {
-            ViewBag.countryId = new SelectList(db.Countries, "countryId", "countryName");
+            ViewBag.countryId = new SelectList(db.Countries, "Id", "countryName");
             ViewBag.friendOfAmrefTypeId = new SelectList(db.FriendOfAmrefTypes, "friendOfAmrefTypeId", "friendOfAmrefTypeName");
             return View();
         } 
@@ -91,7 +91,7 @@ namespace Aims.Areas.ModFundraise.Controllers
                 
             }
 
-            ViewBag.countryId = new SelectList(db.Countries, "countryId", "countryName", friendofamref.countryId);
+            ViewBag.countryId = new SelectList(db.Countries, "Id", "countryName", friendofamref.countryId);
             ViewBag.friendOfAmrefTypeId = new SelectList(db.FriendOfAmrefTypes, "friendOfAmrefTypeId", "friendOfAmrefTypeName", friendofamref.friendOfAmrefTypeId);
             return View(friendofamref);
         }
@@ -102,7 +102,7 @@ namespace Aims.Areas.ModFundraise.Controllers
         public ActionResult Edit(Guid id)
         {
             FriendOfAmref friendofamref = db.FriendOfAmrefs.Find(id);
-            ViewBag.countryId = new SelectList(db.Countries, "countryId", "countryName", friendofamref.countryId);
+            ViewBag.countryId = new SelectList(db.Countries, "Id", "countryName", friendofamref.countryId);
             ViewBag.friendOfAmrefTypeId = new SelectList(db.FriendOfAmrefTypes, "friendOfAmrefTypeId", "friendOfAmrefTypeName", friendofamref.friendOfAmrefTypeId);
             return View(friendofamref);
         }
@@ -134,7 +134,7 @@ namespace Aims.Areas.ModFundraise.Controllers
                 }
                 
             }
-            ViewBag.countryId = new SelectList(db.Countries, "countryId", "countryName", friendofamref.countryId);
+            ViewBag.countryId = new SelectList(db.Countries, "Id", "countryName", friendofamref.countryId);
             ViewBag.friendOfAmrefTypeId = new SelectList(db.FriendOfAmrefTypes, "friendOfAmrefTypeId", "friendOfAmrefTypeName", friendofamref.friendOfAmrefTypeId);
             return View(friendofamref);
         }

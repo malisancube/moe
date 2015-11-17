@@ -56,7 +56,7 @@ namespace Aims.Areas.ModProject.Controllers
             var emp = db.Countries.Find(projectcountry.countryId);
             if (!String.IsNullOrEmpty(name) && emp == null)
             {
-                projectcountry.countryId = db.Countries.Where(c => c.countryName == name).Select(c => c.countryId).FirstOrDefault();
+                projectcountry.countryId = db.Countries.Where(c => c.countryName == name).Select(c => c.Id).FirstOrDefault();
                 string pc = db.ProjectCountries.Where(p => p.countryId == projectcountry.countryId && p.projectId==projectcountry.projectId).Select(p => p.Countrys.countryName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(pc))
                 {
@@ -90,7 +90,7 @@ namespace Aims.Areas.ModProject.Controllers
             {
                 var countryId = projectcountry.countryId;
                 string projectCountry = db.ProjectCountries.Where(pc => pc.countryId == projectcountry.countryId && pc.projectId==projectcountry.projectId).Select(pc => pc.Countrys.countryName).FirstOrDefault();
-                string activeCountry = db.Countries.Where(c => c.countryId == projectcountry.countryId && c.countryActive == false).Select(c => c.countryName).FirstOrDefault();
+                string activeCountry = db.Countries.Where(c => c.Id == projectcountry.countryId && c.countryActive == false).Select(c => c.countryName).FirstOrDefault();
 
                 if (countryId==null)
                 {
@@ -131,7 +131,7 @@ namespace Aims.Areas.ModProject.Controllers
         {
             ProjectCountry projectcountry = db.ProjectCountries.Find(id);
             ViewBag.projectId = new SelectList(db.Projects, "Id", "projectTitle", projectcountry.projectId);
-            ViewBag.countryId = new SelectList(db.Countries, "countryId", "countryName", projectcountry.countryId);
+            ViewBag.countryId = new SelectList(db.Countries, "Id", "countryName", projectcountry.countryId);
             return View(projectcountry);
         }
 
@@ -148,7 +148,7 @@ namespace Aims.Areas.ModProject.Controllers
             var emp = db.Countries.Find(projectcountry.countryId);
             if (!String.IsNullOrEmpty(name) && emp == null)
             {
-                projectcountry.countryId = db.Countries.Where(c => c.countryName == name).Select(c => c.countryId).FirstOrDefault();
+                projectcountry.countryId = db.Countries.Where(c => c.countryName == name).Select(c => c.Id).FirstOrDefault();
                 string pc = db.ProjectCountries.Where(p => p.countryId == projectcountry.countryId&&p.projectId==projectcountry.projectId&&p.Id!=projectcountry.Id).Select(p => p.Countrys.countryName).FirstOrDefault();
                 string pc1 = db.ProjectCountries.Where(p => p.countryId == projectcountry.countryId && p.projectId == projectcountry.projectId && p.Id == projectcountry.Id).Select(p => p.Countrys.countryName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(pc))
@@ -186,9 +186,9 @@ namespace Aims.Areas.ModProject.Controllers
             }
             if (emp != null)
             {
-                //string countryName = db.Countries.Where(c => c.countryId == projectcountry.countryId).Select(c => c.countryName).FirstOrDefault();
-                //string projectCountry = db.ProjectCountries.Where(pc => pc.countryId == projectcountry.countryId).Select(pc => pc.Countrys.countryName).FirstOrDefault();
-                string activeCountry = db.Countries.Where(c => c.countryId == projectcountry.countryId && c.countryActive == false).Select(c => c.countryName).FirstOrDefault();
+                //string countryName = db.Countries.Where(c => c.Id == projectcountry.Id).Select(c => c.countryName).FirstOrDefault();
+                //string projectCountry = db.ProjectCountries.Where(pc => pc.Id == projectcountry.Id).Select(pc => pc.Countrys.countryName).FirstOrDefault();
+                string activeCountry = db.Countries.Where(c => c.Id == projectcountry.countryId && c.countryActive == false).Select(c => c.countryName).FirstOrDefault();
                 string pc = db.ProjectCountries.Where(p => p.countryId == projectcountry.countryId && p.projectId == projectcountry.projectId && p.Id != projectcountry.Id).Select(p => p.Countrys.countryName).FirstOrDefault();
                 string pc1 = db.ProjectCountries.Where(p => p.countryId == projectcountry.countryId && p.projectId == projectcountry.projectId && p.Id == projectcountry.Id).Select(p => p.Countrys.countryName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(pc))

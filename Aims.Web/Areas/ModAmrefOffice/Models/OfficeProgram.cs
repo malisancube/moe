@@ -6,6 +6,7 @@
 
     public class OfficeProgram : IEntity
     {
+        [Key]
         public Guid Id { get; set; }
 
         [Display(Name = "Amref Office")]

@@ -31,7 +31,7 @@ namespace Aims.Areas.ModFundraising.Models
 
         public Guid setCountryId()
         {
-            countryId = db.Countries.Where(c => c.countryName == CountryName).First().countryId;
+            countryId = db.Countries.Where(c => c.countryName == CountryName).First().Id;
             return countryId;
         }
 

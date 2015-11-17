@@ -76,10 +76,10 @@ namespace Aims.Areas.ModLocation.Controllers
                 }
                 else
                 {
-                    country.countryId = Guid.NewGuid();
+                    country.Id = Guid.NewGuid();
                     db.Countries.Add(country);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), country.countryId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), country.Id);
                     TempData["SuccessMessage"] = "Success!! Country Added Successfully";
                     return RedirectToAction("Index"); 
                 }
@@ -95,7 +95,7 @@ namespace Aims.Areas.ModLocation.Controllers
             if (authorised == true)
             {
                 List<Country> countries = db.Countries.ToList();
-                ViewBag.parentCountry = new SelectList(db.Countries, "countryId", "countryName");
+                ViewBag.parentCountry = new SelectList(db.Countries, "Id", "countryName");
                 return View(countries);
             }
             else
@@ -176,7 +176,7 @@ namespace Aims.Areas.ModLocation.Controllers
                 country.countryActive = false;
                 db.Entry(country).State = EntityState.Modified;
                 db.SaveChanges();
-                al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), country.countryId);
+                al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), country.Id);
                 return RedirectToAction("Index");
             }
             else
@@ -195,7 +195,7 @@ namespace Aims.Areas.ModLocation.Controllers
                 country.countryActive = true;
                 db.Entry(country).State = EntityState.Modified;
                 db.SaveChanges();
-                al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), country.countryId);
+                al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), country.Id);
                 return RedirectToAction("Index");
             }
             else
@@ -233,7 +233,7 @@ namespace Aims.Areas.ModLocation.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.Countries.Where(c => c.countryName == country.countryName && c.countryId!=country.countryId).Select(c => c.countryName).FirstOrDefault();
+                string name = db.Countries.Where(c => c.countryName == country.countryName && c.Id!=country.Id).Select(c => c.countryName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Country with Name [" + name + "] Exists.";
@@ -244,7 +244,7 @@ namespace Aims.Areas.ModLocation.Controllers
                 {
                     db.Entry(country).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), country.countryId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), country.Id);
                     TempData["SuccessMessage"] = "Success!! Country Updated Successfully";
                     return RedirectToAction("Index");
                 }

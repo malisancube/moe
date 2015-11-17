@@ -42,7 +42,7 @@ else
                 <strong>Country</strong>
             </td>
             <td style="width:89%">
-                 @Html.DropDownList("countryId", (SelectList)ViewBag.countryId, "Select Country", new { @class="form-control"})
+                 @Html.DropDownList("Id", (SelectList)ViewBag.countryId, "Select Country", new { @class="form-control"})
             @Html.ValidationMessageFor(model => model.countryId)
             </td>
         </tr>

@@ -73,7 +73,7 @@
             },
             minLength: 3,
             select: function (event, ui) {
-                var inp = $('.countryId');
+                var inp = $('.Id');
                 var index = inp.index(".countryName");
                 $(inp[index + 1]).val(ui.item.countryId);
             }
@@ -1056,7 +1056,7 @@
                               <td style="width:95%">
                                   <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                                   <input type="text" class="countryName" name="countryName" style="width:100%;border-radius:4px;height:34px" placeholder=" Project Countries" required="required" />
-                                   <input type="hidden" name="countryId" class="countryId"/>
+                                   <input type="hidden" name="Id" class="countryId"/>
                               </td>
                               <td style="width:5%">
                                   <button type="submit" class="btnAdd"></button>
@@ -1094,7 +1094,7 @@
                                           <input type="hidden" name="Id" value="@item.Id" />
                                           <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                                           <input type="hidden" class="countryName" name="countryName" style="width:100%;border-radius:4px;height:30px" placeholder=" Project Countries" required="required" value="@item.Countrys.countryName" />
-                                          <input type="hidden" name="countryId" value="@item.countryId"/>
+                                          <input type="hidden" name="Id" value="@item.countryId"/>
                                           @item.Countrys.countryName
                                       </td>
                                       <td style="width:5%">

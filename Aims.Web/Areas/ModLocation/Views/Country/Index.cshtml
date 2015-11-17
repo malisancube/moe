@@ -56,14 +56,14 @@
         <td>
             @if (ViewBag.authorised == true)
             {
-                @Html.ActionLink("Edit", "Edit", new { id=item.countryId },new { style = "color:blue" }) <label>|</label>
+                @Html.ActionLink("Edit", "Edit", new { id=item.Id },new { style = "color:blue" }) <label>|</label>
             if (item.countryActive == true)
             {
-                 @Html.ActionLink("Deactivate", "Deactivate", new { countryId = item.countryId }, new { style = "color:red" })
+                 @Html.ActionLink("Deactivate", "Deactivate", new { countryId = item.Id }, new { style = "color:red" })
             }
             else
             {
-                 @Html.ActionLink("Activate", "Activate", new { countryId = item.countryId }, new { style = "color:green" })
+                 @Html.ActionLink("Activate", "Activate", new { countryId = item.Id }, new { style = "color:green" })
             } 
             }
             
