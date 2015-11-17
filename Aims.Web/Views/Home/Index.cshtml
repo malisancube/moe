@@ -1,6 +1,6 @@
 ﻿
 @{
-    ViewBag.Title = "Landing";
+    ViewBag.Title = "Amref Information Management System";
     Layout = "~/Views/Shared/_LandingLayout.cshtml";
 
     <script type="text/javascript" src="~/Content/jqvmap/jquery-1.11.3.min.js"></script>
@@ -29,7 +29,7 @@
           onRegionClick: function (event, code, region) {
               switch (code) {
                   case "ke":
-                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+                      window.location.href = '@Url.Content("~/ModAmrefOffice/AmrefOffice/Dashboard")';
                       break;
                   case "ug":
                       window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
@@ -85,7 +85,6 @@
 }
 
 
-<h2>Landing</h2>
 <div class="value">
     <!--  search form start -->
 
@@ -95,6 +94,9 @@
     <!--  search form end -->
 </div>
 <hr />
+<h4><a href="~/Home/Dashboard">Click Here to View Global Summary</a> </h4><h4> Click on a Country map below to get Country-specific details</h4>
+
+<hr/>
 <div class="value">
 
     <div id="vmap" style="width: 950px; height: 550px;"></div>

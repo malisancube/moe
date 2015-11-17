@@ -9,6 +9,7 @@ using Aims.Areas.ModAmrefOffice.Models;
 using Aims.Models;
 using System.Reflection;
 using Aims.ViewModel;
+using Aims.Areas.ModProject.ViewModels;
 
 namespace Aims.Areas.ModAmrefOffice.Controllers
 { 
@@ -31,6 +32,112 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         //
         // GET: /ModAmrefOffice/AmrefOffice/Details/5
 
+        public ActionResult csa()
+        {
+
+            return View();
+        }
+
+        public ActionResult Dashboard()
+        {
+            ProjectDashBoardViewModel pdv = new ProjectDashBoardViewModel();
+             
+            return View(pdv);
+        }
+        //Office Program Actions
+
+        public ActionResult ProgramDashboard()
+        {
+
+
+            return View();
+        }
+
+
+        public ActionResult ProgramBusinessPlanSummary()
+        {
+
+
+            return View();
+        }
+
+
+        public ActionResult ProgramBusinessPlanPerformance()
+        {
+
+
+            return View();
+        }
+
+
+        public ActionResult OfficeSummary()
+        {
+
+
+            return View();
+        }
+
+
+        public ActionResult ProgramProjectList()
+        {
+
+
+            return View();
+        }
+
+        public ActionResult ProgramProposalList()
+        {
+
+
+            return View();
+        }
+
+        public ActionResult ProgramCSA()
+        {
+
+            return View();
+        }
+
+
+        public ActionResult ProgramMonitoring()
+        {
+
+            return View();
+        }
+
+        public ActionResult ProgramEvaluation()
+        {
+
+
+            return View();
+        }
+
+
+        public ActionResult ProgramProjectProfile()
+        {
+
+
+            return View();
+        }
+
+
+        public ActionResult ProgramProposalProfile()
+        {
+
+
+            return View();
+        }
+
+
+       
+
+
+
+
+
+
+
+        //End of Program Actions
         public ViewResult Details(Guid id)
         {
             AmrefOffice amrefoffice = db.AmrefOffices.Find(id);

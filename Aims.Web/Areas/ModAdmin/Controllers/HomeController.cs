@@ -90,5 +90,33 @@ namespace AIMS.Areas.ModAdmin.Controllers
         }
 
 
+        public ActionResult GlobalCSA()
+        {
+
+            return View();
+        }
+
+
+        public ActionResult GlobalProposalSummary()
+        {
+
+
+            return View();
+        }
+
+
+        public ActionResult GlobalProjectSummary()
+        {
+
+
+            return View();
+        }
+
+        public ActionResult GlobalResearch()
+        {
+
+
+            return View();
+        }
     }
 }
