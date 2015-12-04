@@ -1,52 +1,38 @@
-﻿
-@{
-    ViewBag.Title = "GlobalProposalSummary";
-    Layout = "~/Views/Shared/_GlobalLayout.cshtml";
-}
+﻿@model IEnumerable<Aims.Areas.ModProposal.Models.Proposal>
+    @{
+        ViewBag.Title = "GlobalProposalSummary";
+        Layout = "~/Views/Shared/_GlobalLayout.cshtml";
+    }
 
-<h2>Global Proposals Summary</h2>
+    <h2>Global Proposals Summary</h2>
 
-<table class="table table-striped table-advance table-hover">
-    <thead>
-        <tr>
-            <th>Proposal Title </th>
-            <th>Date Submitted to PRC</th>
-            <th>Value in USD</th>
-            <th>Submitting Office</th>
-            <th>Implementing Office</th>
-            <th>Submission Deadline</th>
+    <table class="table table-striped table-advance table-hover">
+        <thead>
+            <tr>
+                <th>Proposal Title </th>
+                <th>Date Submitted to PRC</th>
+                <th>Lead Person</th>
+                <th>Value in USD</th>
+                <th>Submitting Office</th>
+                <th>Implementing Office</th>
+                <th>Submission Deadline</th>
 
-        </tr>
+            </tr>
         </thead>
-    <tbody>
-        <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
+        <tbody>
+            @foreach (var item in Model)
+            {
+            <tr>
+                <td>@item.proposalShortTitle</td>
+                <td></td>
+                <td>@Html.DisplayFor(modelItem => item.Persons.FullName)</td>
+                <td>@item.proposedBudget</td>
+                <td></td>
+                <td></td>
+                <td></td>
 
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-
-        </tr>
-
-        <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-
-        </tr>
-
-    </tbody>
-</table>
+            </tr>
+            }
+    
+        </tbody>
+    </table>

@@ -9,8 +9,8 @@ using Aims.Areas.ModBusinessPlan.Models;
 using Aims.Models;
 using System.Reflection;
 using Aims.ViewModel;
-
-
+using Aims.Areas.ModBusinessPlan.ViewModels;
+using Aims.Web.Areas.ModBusinessPlan.ViewModels;
 
 namespace Aims.Areas.ModBusinessPlan.Controllers
 { 
@@ -82,6 +82,168 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
 
             return View();
         }
+
+
+        //New Aims Actions/Methods
+
+        public ActionResult CreateBusinessPlan() {
+            
+                ViewBag.businessPlanStatusId = new SelectList(db.BusinessPlanStatus.Where(b => b.statusActive == true).OrderBy(b => b.statusName), "businessPlanstatusId", "statusName");
+             
+
+                return View();
+        }
+        public ActionResult CreateMainBusinessArea() {
+
+            ViewBag.businessPlanId = new SelectList(db.BusinessPlans, "businessPlanId", "businessPlanName");
+            ViewBag.strategicDirectionId = new SelectList(db.StrategicDirections, "strategicDirectionId", "strategicDirectionName");
+            ViewBag.businessPlanStatusId = new SelectList(db.BusinessPlanStatus, "businessPlanStatusId", "statusName");
+            return View();
+
+         }
+
+
+        public ActionResult BusinessPlanSummary()
+        {
+           Guid businessplanId = new Guid("B51D4279-2276-4F4D-ACA4-BF0AFE8755E4");
+            BusinessPlanDetail bp = new BusinessPlanDetail();
+            bp.businessPlanStrategicDirections = bp.getBusinessStrategicDirectionById(businessplanId);
+            bp.businessPlan = db.BusinessPlans.Find(businessplanId);
+
+            foreach (var item in bp.businessPlanStrategicDirections)
+            {
+                
+
+                
+            }
+            return View(bp);
+        }
+
+        [HttpPost]
+        public ActionResult CreateBusinessArea(BusinessPlanStrategicDirection businessPlanStrategicDirection)
+        {
+
+           businessPlanStrategicDirection.businessPlanStrategicDirectionId = Guid.NewGuid();
+            businessPlanStrategicDirection.StrategicDirectionName = db.StrategicDirections.Where(s => s.strategicDirectionId == businessPlanStrategicDirection.strategicDirectionId).FirstOrDefault().strategicDirectionName;
+
+            db.BusinessPlanStrategicDirections.Add(businessPlanStrategicDirection);
+           db.SaveChanges();
+            return View();
+        }
+
+       
+
+
+        [HttpPost]
+        public ActionResult CreateStrategicObjective(Guid businessPlanStrategicDirectionId, String strategicDirectionObjective)
+
+        {
+            StrategicDirectionObjective sdo = new StrategicDirectionObjective();
+
+            sdo.strategicDirectionObjectiveId = Guid.NewGuid();
+            sdo.businessPlanStrategicDirectionId = businessPlanStrategicDirectionId;
+            sdo.strategicDirectionObjective = strategicDirectionObjective;
+            db.StrategicDirectionObjectives.Add(sdo);
+            db.SaveChanges();
+
+            return RedirectToAction("BusinessPlanSummary", "BusinessPlan");
+           
+        }
+
+
+        [HttpPost]
+        public ActionResult CreateBusinessPlan(BusinessPlan businessplan) {
+
+            if (ModelState.IsValid)
+            {
+                string bpName = db.BusinessPlans.Where(b => b.businessPlanName == businessplan.businessPlanName).Select(b => b.businessPlanName).FirstOrDefault();
+
+                if (!String.IsNullOrEmpty(bpName))
+                {
+
+                    TempData["FailMessage"] = "Failed!! Business Plan with Name [" + bpName + "] Exists.";
+                    return View("Create");
+                }
+
+
+                else
+                {
+                    businessplan.businessPlanId = Guid.NewGuid();
+                    db.BusinessPlans.Add(businessplan);
+                    db.SaveChanges();
+                //    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), businessplan.businessPlanId);
+                    TempData["SuccessMessage"] = "Success!! Business Plan Added Successfully";
+                    return RedirectToAction("CreateMainBusinessArea", "BusinessPlan", new { businessPlanId = businessplan.businessPlanId });
+                }
+            }
+
+            ViewBag.businessPlanStatusId = new SelectList(db.BusinessPlanStatus, "businessPlanstatusId", "statusName", businessplan.businessPlanStatusId);
+            return View(businessplan);
+             }
+
+        [HttpPost]
+        public ActionResult CreateMainBusinessArea(BusinessPlanStrategicDirection businessplanstrategicdirection) {
+
+            if (ModelState.IsValid)
+            {
+                string sdName = db.StrategicDirections.Where(s => s.strategicDirectionName == businessplanstrategicdirection.StrategicDirectionName).Select(s => s.strategicDirectionName).FirstOrDefault();
+                string sdBPName = db.BusinessPlanStrategicDirections.Where(s => s.StrategicDirectionName == businessplanstrategicdirection.StrategicDirectionName && s.businessPlanId == businessplanstrategicdirection.businessPlanId).Select(s => s.StrategicDirectionName).FirstOrDefault();
+                string activeSD = db.StrategicDirections.Where(sd => sd.strategicDirectionName == businessplanstrategicdirection.StrategicDirectionName && sd.strategicDirectionStatus == false).Select(sd => sd.strategicDirectionName).FirstOrDefault();
+                if (String.IsNullOrEmpty(sdName))
+                {
+                    TempData["FailMessage"] = "Failed!! Please select a valid Strategic Direction";
+                    return RedirectToAction("Edit", "BusinessPlanDetail", new { businessPlanId = businessplanstrategicdirection.businessPlanId });
+                }
+                if (!String.IsNullOrEmpty(sdBPName))
+                {
+                    TempData["FailMessage"] = "Failed!! Business Plan Strategic Direction with Name [" + sdBPName + "] Exists.";
+                    return RedirectToAction("Edit", "BusinessPlanDetail", new { businessPlanId = businessplanstrategicdirection.businessPlanId });
+                }
+                if (!String.IsNullOrEmpty(activeSD))
+                {
+                    TempData["WarningMessage"] = "The Strategic Direction [" + activeSD + "] is unavailable.";
+                    return RedirectToAction("Edit", "BusinessPlanDetail", new { businessPlanId = businessplanstrategicdirection.businessPlanId });
+                }
+                else
+                {
+                    businessplanstrategicdirection.businessPlanStrategicDirectionId = Guid.NewGuid();
+                    businessplanstrategicdirection.strategicDirectionId = businessplanstrategicdirection.setSDId();
+                    db.BusinessPlanStrategicDirections.Add(businessplanstrategicdirection);
+                    db.SaveChanges();
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), businessplanstrategicdirection.businessPlanStrategicDirectionId);
+                    TempData["SuccessMessage"] = "Success!! Business Plan Strategic Direction Added Successfully";
+                    return RedirectToAction("Edit", "BusinessPlanDetail", new { businessPlanId = businessplanstrategicdirection.businessPlanId });
+                }
+
+            }
+
+            ViewBag.businessPlanId = new SelectList(db.BusinessPlans, "businessPlanId", "businessPlanName", businessplanstrategicdirection.businessPlanId);
+            ViewBag.strategicDirectionId = new SelectList(db.StrategicDirections, "strategicDirectionId", "strategicDirectionName", businessplanstrategicdirection.strategicDirectionId);
+            return View(businessplanstrategicdirection);
+             }
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         public ActionResult GlobalPerformance()
         {

@@ -1,0 +1,47 @@
+﻿@model Aims.Areas.ModBusinessPlan.ViewModels.BusinessPlanDetail
+@{
+    ViewBag.Title = "BusinessPlanSummary";
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
+}
+<h2>BusinessPlan Summary</h2>
+
+<table class="table table-condensed">
+    <thead>
+        <tr>
+            <th>Main Business Area</th>
+            <th>Strategic Objectives</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.businessPlanStrategicDirections)
+        {
+        <tr>
+            <td>
+                @item.StrategicDirectionName
+            </td>
+            <td>
+                <table class="table table-bordered">
+                     @foreach(var item2 in Model.getStrategicDirectionObjectives(item.strategicDirectionId))
+                    {
+                    <tr>
+                        
+                        <td>@item2.strategicDirectionObjective</td>
+                        
+                    </tr>
+                    }
+                    <tr>
+                        <td>
+                            <form action="CreateStrategicObjective" method="post">
+                                <input type="hidden" name="businessPlanStrategicDirectionId" value=@item.businessPlanStrategicDirectionId>
+                                <input type="text" name="strategicDirectionObjective">
+                                <input type="submit" value="Add Strategic Objective">
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        }
+    </tbody>
+
+</table>

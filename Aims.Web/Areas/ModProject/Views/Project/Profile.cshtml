@@ -1,4 +1,4 @@
-﻿@model Aims.Areas.ModProject.ViewModels.ProjectProfileViewModel
+﻿@model Aims.Areas.ModProject.ViewModels.ProjectDetail
 
 @{
     ViewBag.Title = "Profile";
@@ -84,130 +84,202 @@
                           <div class="panel-body">
                               <div class="tab-content">
                                   <div id="basic-info" class="tab-pane active">
-                                 Basic info
-       
+                                    
+                                        <table style="width:100%;font-size:small" class="table table-striped">
+                                          <tr>
+                                              <th>
+                                                  Project Description
+                                              </th>
+                                              
+                                          </tr>
+                                            <tr>
+                                                <td>
+                                                    <table class="table table-bordered">
+                                                        <tr><th>Description</th>
+                                                            <td colspan="5">@Html.DisplayFor(modelItem => Model.project.projectDescription)</td>
+                                                        </tr>
+                                                        <tr>
+                                                        <th>Goal</th><td colspan="5">@Html.DisplayFor(modelItem => Model.project.projectGoal)</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Open Date</th>
+                                                            <td>@Html.DisplayFor(modelItem => Model.project.startDate)</td>
+                                                            <th>Close Date</th>
+                                                            <td>@Html.DisplayFor(modelItem => Model.project.endDate)</td>
+                                                            <th>Current Status</th>
+                                                            <td>@Html.DisplayFor(modelItem => Model.project.projectStatuses.projectStatusName)</td>
+
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Overall Budget</th>
+                                                            <td>@Html.DisplayFor(modelItem => Model.project.totalBudget) @Html.DisplayFor(modelItem => Model.project.currencyType)</td>
+                                                            <th>Receient Type</th>
+                                                            <td>@Html.DisplayFor(modelItem => Model.project.projectRecepientTypes.recepientTypeName)</td>
+                                                            <th>Donors</th>
+                                                            <td>
+                                                                @foreach (var item in Model.donors)
+                                                                {
+                                                                    @item.Donors.donorName <br/>
+                                                                }    
+</td>
+                                                        </tr>
+                                                    </table>
+                                                   
+
+
+                                                </td>
+                                              
+                                            </tr>
+                                            <tr>
+                                                <th>Administrative Information</th>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <table class="table table-bordered">
+                                                        <tr>
+                                                            <th>Project Manager</th>
+                                                            <td><a href="mailto:@Html.DisplayFor(modelItem=>Model.project.managerEmail)" style="color:blue">@Html.DisplayFor(modelItem => Model.project.Persons.FullName)</a></td>
+                                                            <th>Cost Centre</th><td>@Html.DisplayFor(modelItem => Model.project.costCentre)</td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                           <tr>
+                                               <th>Project Objectives</th>
+                                           </tr>
+                                           <tr>
+                                               <td>
+                                                   <table class="table table-bordered">
+                                                       @foreach (var item in Model.projectObjectives)
+                                                       {
+                                                           <tr>
+                                                               <td>
+                                                                   @item.projectObjectiveName
+                                                               </td>
+
+                                                           </tr>
+                                                       }
+                                                   </table>
+                                               </td>
+                                           </tr>
+                                            <tr>
+                                                <th>
+                                                    Operation Research Questions
+                                                </th>
+                                            </tr>
+                                            <tr><td>
+                                                <table class=" table table-bordered">
+                                                   @foreach (var item in Model.projectResearchQuestions)
+                                                   {
+                                                       <tr>
+                                                           <td>@item.researchQuestionTitle</td>
+                                                       </tr>
+                                                   }</td>
+                                                </table>
+                                            </tr>
+                                          <tr>
+                                              <th>Other information</th>
+                                          </tr>
+                                            <tr>
+                                                <td>
+                                                    <table class="table table-bordered">
+                                                        <tr>
+                                                            <th>Attribute</th>
+                                                            <th>information</th>
+                                                        </tr>
+                                                        @foreach (var item in Model.projectAttributes)
+                                                        {
+                                                            <tr>
+                                                                <td style="width:50%">
+                                                                    @item.ProjectAttributeTypes.attributeName
+                                                                </td>
+                                                                <td style="width:50%">
+                                                                    @item.attributeValue
+                                                                </td>
+
+                                                            </tr>
+                                                        }
+                                                    </table>
+
+                                                </td>
+                                            </tr>
+                                      </table>
+
                                   </div>
                                   <!-- profile -->
                                   <div id="partners" class="tab-pane">
 
-                                         <div class="col-sm-6">
-                      <section class="panel">
-                          <header class="panel-heading">
-                              Partners
-                          </header>
-                          <table class="table">
-                              <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Partner's Name</th>
-                                    <th>Type of Partner</th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                              @foreach (var partner in Model.Partners)
-                              {
-                                  <tr>
-                                      <td>1</td>
-                                      <td>@partner.Name</td>
-                                      <td>@partner.Type</td>
-                                  </tr>
-                              }
-                              </tbody>
-                          </table>
-                      </section>
-                  </div>
+                                     <table class="table table-striped">
+                                         <tr>
+                                             <th>
+                                                 Project Partners
+                                             </th>
+                                         </tr>
+                                         <tr>
+                                             <td>
+                                                 <table class="table table-bordered">
+                                                     @foreach (var item in Model.projectPartners)
+                                                     {
+                                                         <tr>
+                                                             <td>
+                                                                 @item.partnerName
+                                                             </td>
+                                                         </tr>
+                                                     }
+                                                 </table>
+                                             </td>
+                                         </tr>
+                                        
+                                         <tr>
+                                             <td>Co-Recepients</td>
+                                         </tr>
+                                         <tr>
+                                             <td>
+                                                 <table class="table table-bordered">
+                                                     <tr>
+                                                         <th>Co-Recepient</th>
+                                                         <th>Type of Recepient</th>
+                                                         <th>Amount Allocated( @Model.project.currencyType )</th>
 
+                                                     </tr>
 
+                                                     <tr>
+                                                         <td></td>
+                                                         <td></td>
+                                                         <td></td>
+                                                     </tr>
+                                                 </table>
+                                             </td>
+                                         </tr>
+                                         <tr>
+                                             <th>Project Location</th>
+                                         </tr>
+                                         <tr>
+                                             <td>
+                                                 <table class="table table-bordered">
+                                                     <tr>
+                                                         <th>Beneficiary Country</th>
+                                                         <th>Location</th>
+                                                     </tr>
+                                                     
+                                                     @foreach (var item in Model.projectCountries)
+                                                     {
 
-                   <div class="col-sm-6">
-                      <section class="panel">
-                          <header class="panel-heading">
-                              Co-Recepients
-                          </header>
-                          <table class="table">
-                              <thead>
-                              <tr>
-                                  <th>#</th>
-                                  <th>Name of Recepient</th>
-                                  <th>Type of Recepient</th>
-                                  <th>Amount Received</th>
-                              </tr>
-                              </thead>
-                              <tbody>
-                              @foreach (var recepient in Model.CoRecepients)
-                              {
-                                  <tr>
-                                      <td>1</td>
-                                      <td>@recepient.Name</td>
-                                      <td>@recepient.Type</td>
-                                      <td>@recepient.AmountReceived</td>
-                                  </tr>
-                              }
-                              </tbody>
-                          </table>
-                      </section>
-                  </div>
+                                                        <tr>
 
+                                                            <td>
+                                                                @item.Countrys.countryName
+                                                            </td>
+                                                            <td></td>
+                                                        </tr>
+                                                     }
+                                                 </table>
+                                             </td>
+                                         </tr>
+                                     </table>
+                                     
 
-
-                 <div class="col-sm-6">
-                      <section class="panel">
-                          <header class="panel-heading">
-                              Beneficiary Countries
-                          </header>
-                          <table class="table">
-                              <thead>
-                              <tr>
-                                  <th>#</th>
-                                  <th>Country</th>
-                                  
-                              </tr>
-                              </thead>
-                              <tbody>
-                              @foreach (var country in Model.Countries)
-                              {
-                                  <tr>
-                                      <td>1</td>
-                                      <td>@country.Name</td>
-
-                                  </tr>
-                              }
-                              </tbody>
-                          </table>
-                      </section>
-                  </div>
-
-
-
-                  <div class="col-sm-6">
-                      <section class="panel">
-                          <header class="panel-heading">
-                              Project Locations 
-                          </header>
-                          <table class="table">
-                              <thead>
-                              <tr>
-                                  <th>#</th>
-                                  <th>Location</th>
-                                  <th>Location Type</th>
-                                 
-                              </tr>
-                              </thead>
-                              <tbody>
-                              @foreach (var location in Model.Locations)
-                              {
-                                  <tr>
-                                      <td>1</td>
-                                      <td>@location.Name</td>
-                                      <td>@location.Type</td>
-                                  </tr>
-                              }
-                              </tbody>
-                          </table>
-                      </section>
-                  </div>
-a
-
+                   
                                   </div>
 
                                   <div id="amref-office" class="tab-pane">
@@ -226,12 +298,12 @@ a
                               </tr>
                               </thead>
                               <tbody>
-                                @foreach (var office in Model.ImplementingOffices)
+                                @foreach (var office in Model.implementingOffices)
                                 {
                                     <tr>
                                         <td>1</td>
-                                        <td>@office.Name</td>
-                                        <td>@office.Type</td>
+                                        <td>@office.AmrefOffices.amrefOfficeName</td>
+                                        <td>@office.AmrefOffices.AmrefOfficeType.AmrefOfficeTypeName</td>
                                     </tr>
                                 }
                           </table>
@@ -254,14 +326,14 @@ a
                               </tr>
                               </thead>
                               <tbody>
-                                @foreach (var office in Model.SupportingOffices)
-                                {
-                                    <tr>
-                                        <td>1</td>
-                                        <td>@office.Name</td>
-                                        <td>@office.Type</td>
-                                    </tr>
-                                }
+                                  @foreach (var office in Model.supportOffices)
+                                  {
+                                      <tr>
+                                          <td>1</td>
+                                          <td>@office.AmrefOffices.amrefOfficeName</td>
+                                          <td>@office.AmrefOffices.AmrefOfficeType.AmrefOfficeTypeName</td>
+                                      </tr>
+                                  }
                           </table>
                       </section>
                   </div>
@@ -278,14 +350,14 @@ a
                           <table class="table table-striped table-advance table-hover">
     <thead>
         <tr>
-            <th>Program Objective</th>
+            <th>Strategic Objective</th>
             <th>Project Objective</th>
             
         </tr>
     </thead>
     <tbody>
     <tr>
-      <td>  Strengthen and Support health facilities in reducing maternal mortality</td>
+      <td>  Strengthen district health systems to deliver integrated health services that meet the needs of communities</td>
         <td>
             <table>
                 <thead>
@@ -293,23 +365,22 @@ a
                         <th>
                             Project Objectives
                         </th>
-                        <th>Indicators</th>
+                        <th>Indicators<a href='#' class='basic'>Ad</a></th>
                     </tr>
                 </thead>
 
                 <tbody>
-                @foreach (var objective in Model.ProjectObjectives)
-                {
+               
                     <tr>
                         <td>
-                            @objective.Name
+                            Train 1000 midwives in Makueni County by 2016
                         </td>
                         <td><ol><li> Indicator 1</li>
                                 <li> Indicator 2</li>
                                 <li> Indicator 3</li></ol>
                         </td>
                     </tr>
-                }
+                
                 </tbody>
             </table>
         </td>

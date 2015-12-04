@@ -1,0 +1,114 @@
+﻿
+@model Aims.Areas.ModBusinessPlan.Models.BusinessPlan
+
+@{
+    ViewBag.Title = "CreateBusinessPlan";
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
+}
+
+<h2>Create Business Plan</h2>
+
+<link href="~/Content/ui-lightness/jquery-ui-1.10.4.custom.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/jquery-ui-1.10.4.custom.min.js"></script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#startDate').datepicker({
+            dateFormat: "d-MM-y",
+            changeMonth: true,
+            changeYear: true,
+            showOtherMonths: true,
+            dayNamesMin: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            numberOfMonths: 1,
+            autoSize: true,
+            onSelect: function (selected) {
+                $('#endDate').datepicker("option", "minDate", selected);
+            }
+        }).draggable();
+
+        $('#endDate').datepicker({
+            dateFormat: "d-MM-y",
+            //  minDate: 0,
+            numberOfMonths: 1,
+            inline: true,
+            changeMonth: true,
+            changeYear: true,
+            showOtherMonths: true,
+            dayNamesMin: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            onSelect: function (selected) {
+                $('#startDate').datepicker("option", "maxDate", selected);
+            }
+
+        });
+    })
+</script>
+
+    <div class="panel panel-default">
+        <div class="panel-heading"><strong>CREATE NEW BUSINESS PLAN</strong></div>
+        <div class="panel-body">
+            @if (TempData["FailMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissable">
+                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                    <strong>@TempData["FailMessage"]</strong>
+                </div>
+            }
+
+            @using (Html.BeginForm("CreateBusinessPlan", "BusinessPlan", FormMethod.Post))
+            {
+                @Html.ValidationSummary(true)
+
+                <table style="width:100%;border-radius:30px;border:1px solid #696">
+
+                    <tr style="vertical-align:central">
+                        <td style="width:11%">
+                            <b>Business Plan Title</b>
+                        </td>
+                        <td style="width:89%">
+                            @Html.TextAreaFor(model => model.businessPlanName, new { @class = "form-control", rows = "1", placeholder = "Business Plan Title", required = "required" })
+                            @Html.ValidationMessageFor(model => model.businessPlanName)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width:11%">
+                            <b> Start Date</b>
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(model => model.startDate, new { @class = "form-control", id = "startDate", placeholder = "Start Date", required = "required", style = "width:50%" })
+                            @Html.ValidationMessageFor(model => model.startDate)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width:11%">
+                            <b>  End Date</b>
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(model => model.endDate, new { @class = "form-control", id = "endDate", placeholder = "End Date", required = "required", style = "width:50%" })
+                            @Html.ValidationMessageFor(model => model.endDate)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width:11%">
+                            <b> Business Plan Status</b>
+                        </td>
+                        <td>
+
+
+                            @Html.DropDownList("businessPlanStatusId", (SelectList)ViewBag.businessPlanStatusId, "Select Business Plan Status", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.businessPlanStatusId)
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width:11%"></td>
+                        <td>
+                            <button type="submit" class="btn btn-default" id="btnSubmit">Submit</button>
+                        </td>
+                    </tr>
+                </table>
+
+
+            }
+        </div>
+    </div>

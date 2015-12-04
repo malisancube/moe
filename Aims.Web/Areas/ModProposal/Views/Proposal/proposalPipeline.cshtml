@@ -37,7 +37,7 @@
                                 </tr>
                               </thead>
                               <tbody>
-                                   @Html.Partial("_ProposalRow", (ViewBag.Proposals as  Dictionary<int, Aims.Areas.ModProposal.Models.Proposal>))  
+                              
                               </tbody>
                             </table>
                           </div>
@@ -49,20 +49,10 @@
            
   
    <div id="loading">
-    <img src='@Url.Content("~/images/spin.gif")' /><p><b>Loading more Records... @ViewBag.RecordsPerPage&hellip;</b></p>
+    
 </div>
 
 
   </body>
-    @section scripts{
-    <script src="~/Scripts/infiniteScroll.js"></script>
-    <script type="text/javascript">
-        $(function () {
-            $("div#loading").hide();
-        });
-        var moreRowsUrl = "/Proposals/GetProposals"; //the URL to your ActionMethod
-        //var moreRowsUrl = ' Url.RouteUrl("CustomerList")'; //if you have a route defined, you can use an Html helper like Url.RouteUrl
-        $(window).scroll(scrollHandler);
-</script>
-}
+   
 </html>

@@ -7,7 +7,7 @@
 
     public class ProjectPartner : IEntity
     {
-        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        [Key]
         [Column("projectPartnerId")]
         public Guid Id { get; set; }
 

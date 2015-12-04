@@ -1,0 +1,45 @@
+﻿@model Aims.Areas.ModBusinessPlan.Models.BusinessPlanStrategicDirection
+
+@{
+    ViewBag.Title = "CreateMainBusinessArea";
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
+}
+
+<h2>CreateMainBusinessArea</h2>
+
+@using (Html.BeginForm("CreateBusinessArea", "BusinessPlan", FormMethod.Post)) 
+{
+    @Html.AntiForgeryToken()
+    
+    <div class="form-horizontal">
+        <h4>Main Business Area</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.Label("Business Plan", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("businessPlanId", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.businessPlanId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        
+        <div class="form-group">
+            @Html.Label("Main Business Area", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("strategicDirectionId", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessage("Main Business Area is a mandatory field", "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

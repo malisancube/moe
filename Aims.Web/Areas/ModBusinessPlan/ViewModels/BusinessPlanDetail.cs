@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using Aims.Models;
 using Aims.Areas.ModBusinessPlan.Models;
+using Aims.Web.Areas.ModBusinessPlan.ViewModels;
 
 namespace Aims.Areas.ModBusinessPlan.ViewModels
 {
@@ -17,6 +18,11 @@ namespace Aims.Areas.ModBusinessPlan.ViewModels
         public IEnumerable<BusinessPlanHealthSystemBlock> healthSystemBlockList { get; set; }
         public IEnumerable<BusinessPlanFocusArea> focusAreaList { get; set; }
         public IEnumerable<BusinessPlanFocusArea> focusAreaSD { get; set; }
+        public IEnumerable<BusinessPlanStrategicDirection> businessPlanStrategicDirections { get; set; }
+
+        public IEnumerable<BpStrategicDirectionViewModel> BpsdViewModel { get; set; }
+
+        public IEnumerable<StrategicDirectionObjective> strategicDirectionObjective { get; set;}
 
         public BusinessPlan getBusinessPlanById(Guid businessPlanId)
         {
@@ -62,9 +68,26 @@ namespace Aims.Areas.ModBusinessPlan.ViewModels
             return focusAreaSD;
 
         }
-      
-       
-           
+
+        public List<StrategicDirectionObjective> getStrategicDirectionObjectives(Guid businessPlanStrategicDirectionId)
+        {
+
+            List<StrategicDirectionObjective> sDObjective = new List<StrategicDirectionObjective>();
+
+           sDObjective = db.StrategicDirectionObjectives.Where(s => s.businessPlanStrategicDirectionId == businessPlanStrategicDirectionId).ToList();
+            // sDObjective=db.strategicDirectionObjective
+
+            return sDObjective;
+        }
+
+        public IEnumerable<BpStrategicDirectionViewModel> getBpStrategicDirectionViewModel(IEnumerable<BusinessPlanStrategicDirection> bpsd)
+        {
+            BpStrategicDirectionViewModel pp = new BpStrategicDirectionViewModel();
+
+            
+
+            return BpsdViewModel;
+        }
 
     }
 }

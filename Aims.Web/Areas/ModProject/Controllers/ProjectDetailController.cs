@@ -56,7 +56,7 @@ namespace Aims.Areas.ModProject.Controllers
             pd.projectAchievements = pd.getAchievementsById(projectId);
             pd.projectLessons = pd.getProjectLessonsById(projectId);
             pd.projectAttributes = pd.getProjectAttributesById(projectId);
-
+            pd.project = db.Projects.Find(projectId);
             ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName");
            // bool authoriseEdit = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), "Edit", Id);
             bool authoriseEdit= ViewBag.authoriseEdit = _projectSecurityRepository.CheckProjectEditRight(HttpContext.User.Identity.Name.ToString(),projectId);

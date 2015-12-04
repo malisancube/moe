@@ -9,6 +9,8 @@ using System.Security.Claims;
 using Aims.Models;
 using Aims.ViewModel;
 using Aims.Areas.ModProject.Models;
+using Aims.Areas.ModProposal.Models;
+
 namespace AIMS.Areas.ModAdmin.Controllers
 {
     public class HomeController : Controller
@@ -99,17 +101,19 @@ namespace AIMS.Areas.ModAdmin.Controllers
 
         public ActionResult GlobalProposalSummary()
         {
-
-
-            return View();
+            List<Proposal> proposals = new List<Proposal>();
+            proposals = db.Proposals.ToList();
+            return View(proposals);
         }
 
 
         public ActionResult GlobalProjectSummary()
         {
+            List<Project> projects = new List<Project>();
+            projects = db.Projects.ToList();
 
-
-            return View();
+            
+            return View(projects);
         }
 
         public ActionResult GlobalResearch()

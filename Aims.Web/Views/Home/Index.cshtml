@@ -16,69 +16,68 @@
 
 
     <script>
-      jQuery(document).ready(function () {
-        jQuery('#vmap').vectorMap({
-          map: 'world_en',
-          backgroundColor: '#000000',
-          color: '#ffffff',
-          hoverOpacity: 0.7,
-          selectedColor: '#D21034',
-          enableZoom: true,
-          showTooltip: true,
+        jQuery(document).ready(function () {
+            jQuery('#vmap').vectorMap({
+                map: 'world_en',
+                backgroundColor: '#000000',
+                color: '#ffffff',
+                hoverOpacity: 0.7,
+                selectedColor: '#D21034',
+                enableZoom: true,
+                showTooltip: true,
 
-          onRegionClick: function (event, code, region) {
-              switch (code) {
-                  case "ke":
-                      window.location.href = '@Url.Content("~/ModAmrefOffice/AmrefOffice/Dashboard")';
-                      break;
-                  case "ug":
-                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+                onRegionClick: function (event, code, region) {
+                    switch (code) {
+                        case "ke":
+                            window.location.href = '@Url.Content("~/ModAmrefOffice/AmrefOffice/Dashboard")';
+                            break;
+                        case "ug":
+                            window.location.href = '@Url.Content("~/ModAmrefOffice/AmrefOffice/Dashboard")';
 
-                      break;
-                  case "tz":
-                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
-                      break;
-                  case "mw":
-                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
-                      break;
-                  case "za":
-                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+                            break;
+                        case "tz":
+                            window.location.href = '@Url.Content("~/ModAmrefOffice/AmrefOffice/Dashboard")';
+                            break;
+                        case "mw":
+                            window.location.href = '@Url.Content("~/ModAmrefOffice/AmrefOffice/Dashboard")';
+                            break;
+                        case "za":
+                            window.location.href = '@Url.Content("~/ModAmrefOffice/AmrefOffice/Dashboard")';
 
-                      break;
-                  case "et":
-                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
-                      break;
-                  case "sn":
-                      window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
-                      break;
-              }
+                            break;
+                        case "et":
+                            window.location.href = '@Url.Content("~/ModAmrefOffice/AmrefOffice/Dashboard")';
+                            break;
+                        case "sn":
+                            window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
+                            break;
+                    }
 
-          },
+                },
 
-          values: sample_data,
-          scaleColors: ['#C8EEFF', '#006491'],
-          normalizeFunction: 'polynomial'
+                values: sample_data,
+                scaleColors: ['#C8EEFF', '#006491'],
+                normalizeFunction: 'polynomial'
+            });
+
+            jQuery('#vmap').vectorMap('set', 'colors', { us: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { ke: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { ug: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { tz: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { et: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { mw: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { za: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { ca: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { sn: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { nl: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { fr: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { gb: '#D21034' });
+           jQuery('#vmap').vectorMap('set', 'colors', { de: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { sd: '#D21034' });
+
+
+
         });
-
-        jQuery('#vmap').vectorMap('set', 'colors', { us: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { ke: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { ug: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { tz: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { et: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { mw: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { za: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { ca: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { sn: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { nl: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { fr: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { gb: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { au: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { de: '#D21034' });
-        jQuery('#vmap').vectorMap('set', 'colors', { sd: '#D21034' });
-
-
-
-      });
     </script>
 
 
@@ -94,7 +93,7 @@
     <!--  search form end -->
 </div>
 <hr />
-<h4><a href="~/Home/Dashboard">Click Here to View Global Summary</a> </h4><h4> Click on a Country map below to get Country-specific details</h4>
+<h4><a href="~/Home/Dashboard">Executive Summary</a> |<a href="~/ModBusinessPlan/BusinessPlan/Dashboard">Business Plan</a> |<a href="~/ModProposal/Proposal/Dashboard">Proposals</a> </h4><h4> Click on a Country map below to get Country-specific details</h4>
 
 <hr/>
 <div class="value">

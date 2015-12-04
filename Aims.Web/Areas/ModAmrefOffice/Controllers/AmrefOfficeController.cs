@@ -10,6 +10,7 @@ using Aims.Models;
 using System.Reflection;
 using Aims.ViewModel;
 using Aims.Areas.ModProject.ViewModels;
+using Aims.Areas.ModProject.Models;
 
 namespace Aims.Areas.ModAmrefOffice.Controllers
 { 
@@ -44,6 +45,66 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
              
             return View(pdv);
         }
+
+
+        public ActionResult OfficeMonitoring()
+        {
+
+            return View();
+        }
+
+
+        public ActionResult OfficeEvaluation()
+        {
+
+            return View();
+        }
+
+
+        public ActionResult OfficeDepartments()
+        {
+
+            return View();
+        }
+
+
+        public ActionResult OfficeProjects()
+        {
+            List<Project> projects = new List<Project>();
+            projects = db.Projects.ToList();
+            return View(projects);
+        }
+
+
+        public ActionResult OfficeGrants()
+        {
+
+            return View();
+        }
+
+
+        public ActionResult OfficeEnterprise()
+        {
+
+            return View();
+        }
+
+
+        public ActionResult OfficeProgramSummary()
+        {
+
+            return View();
+        }
+
+
+        public ActionResult OfficeBPlanPerformance()
+        {
+
+            return View();
+        }
+
+
+
         //Office Program Actions
 
         public ActionResult ProgramDashboard()

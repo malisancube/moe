@@ -219,6 +219,7 @@
     <Compile Include="Areas\ModBusinessPlan\Models\OfficeBusinessPlan\ProgrammeBusinessPlan\ProgramInterventionArea.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\StrategicDirection.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\StrategicDirectionObjective.cs" />
+    <Compile Include="Areas\ModBusinessPlan\ViewModels\BpStrategicDirectionViewModel.cs" />
     <Compile Include="Areas\ModBusinessPlan\ViewModels\BusinessPlanDetail.cs" />
     <Compile Include="Areas\ModDonor\Controllers\DonorCategoryTypeController.cs" />
     <Compile Include="Areas\ModDonor\Controllers\DonorController.cs" />
@@ -284,10 +285,14 @@
     <Compile Include="Areas\ModIndicator\Models\IndicatorReference.cs" />
     <Compile Include="Areas\ModIndicator\Models\IndicatorStatus.cs" />
     <Compile Include="Areas\ModIndicator\Models\IndicatorType.cs" />
+    <Compile Include="Areas\ModIndicator\Models\OfficeDepartmentIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\OfficeProgramIndicator.cs" />
+    <Compile Include="Areas\ModIndicator\Models\OfficeProgramPerformance.cs" />
+    <Compile Include="Areas\ModIndicator\Models\OfficeProgramTarget.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectIndicatorActual.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectIndicatorTarget.cs" />
+    <Compile Include="Areas\ModIndicator\Models\ProjectPerformanceIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectProgramIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\StrategicDirectionIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\StrategicDirectionObjectiveIndicator.cs" />
@@ -369,6 +374,7 @@
     <Compile Include="Areas\ModProject\Controllers\CategoryController.cs" />
     <Compile Include="Areas\ModProject\Controllers\HomeController.cs" />
     <Compile Include="Areas\ModProject\Controllers\ProjectAchievementController.cs" />
+    <Compile Include="Areas\ModProject\Controllers\ProjectAdminController.cs" />
     <Compile Include="Areas\ModProject\Controllers\ProjectAnnualBudgetController.cs" />
     <Compile Include="Areas\ModProject\Controllers\ProjectAttributeController.cs" />
     <Compile Include="Areas\ModProject\Controllers\ProjectAttributeTypeController.cs" />
@@ -427,6 +433,7 @@
     <Compile Include="Areas\ModProject\ViewModels\ProjectDetail.cs" />
     <Compile Include="Areas\ModProject\ViewModels\ProjectListRepository.cs" />
     <Compile Include="Areas\ModProject\ViewModels\ProjectProfileViewModel.cs" />
+    <Compile Include="Areas\ModProject\ViewModels\ProjectTarget.cs" />
     <Compile Include="Areas\ModProject\ViewModels\TargetSettingViewModel.cs" />
     <Compile Include="Areas\ModProposal\Controllers\HomeController.cs" />
     <Compile Include="Areas\ModProposal\Controllers\ProposalController.cs" />
@@ -635,30 +642,22 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201511091447586_AddedNewRequestedEntities.cs" />
-    <Compile Include="Migrations\201511091447586_AddedNewRequestedEntities.Designer.cs">
-      <DependentUpon>201511091447586_AddedNewRequestedEntities.cs</DependentUpon>
+    <Compile Include="Migrations\201512030730237_AIMS_Initial.cs" />
+    <Compile Include="Migrations\201512030730237_AIMS_Initial.Designer.cs">
+      <DependentUpon>201512030730237_AIMS_Initial.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201511091918274_AddedColumns.cs" />
-    <Compile Include="Migrations\201511091918274_AddedColumns.Designer.cs">
-      <DependentUpon>201511091918274_AddedColumns.cs</DependentUpon>
+    <Compile Include="Migrations\201512030736149_AIMS_update.cs" />
+    <Compile Include="Migrations\201512030736149_AIMS_update.Designer.cs">
+      <DependentUpon>201512030736149_AIMS_update.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201511091932255_MoreColumns.cs" />
-    <Compile Include="Migrations\201511091932255_MoreColumns.Designer.cs">
-      <DependentUpon>201511091932255_MoreColumns.cs</DependentUpon>
+    <Compile Include="Migrations\201512030827077_AddTables.cs" />
+    <Compile Include="Migrations\201512030827077_AddTables.Designer.cs">
+      <DependentUpon>201512030827077_AddTables.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201511092029442_MoreColumns2.cs" />
-    <Compile Include="Migrations\201511092029442_MoreColumns2.Designer.cs">
-      <DependentUpon>201511092029442_MoreColumns2.cs</DependentUpon>
-    </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\ViewModels\UserProfileViewModel.cs" />
     <Compile Include="Repositories\Interfaces\IProjectListRepository.cs" />
     <Compile Include="Repositories\Interfaces\IProjectSecurityRepository.cs" />
-    <Compile Include="Migrations\201510260251190_InitialChange.cs" />
-    <Compile Include="Migrations\201510260251190_InitialChange.Designer.cs">
-      <DependentUpon>201510260251190_InitialChange.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\ActivityLog.cs" />
     <Compile Include="Models\AdUser.cs" />
     <Compile Include="DbContext\AimsDataContext.cs" />
@@ -1243,6 +1242,13 @@
     <Content Include="Content\karmanta-lite\scripts.js" />
     <Content Include="Content\karmanta-lite\sliders.js" />
     <Content Include="Content\karmanta-lite\sparkline-chart.js" />
+    <Content Include="Content\modal\css\basic.css" />
+    <Content Include="Content\modal\css\basic_ie.css" />
+    <Content Include="Content\modal\css\demo.css" />
+    <Content Include="Content\modal\img\basic\x.png" />
+    <Content Include="Content\modal\js\basic.js" />
+    <Content Include="Content\modal\js\jquery.js" />
+    <Content Include="Content\modal\js\jquery.simplemodal.js" />
     <Content Include="Content\slick-default-theme.css" />
     <Content Include="Content\slick.columnpicker.css" />
     <Content Include="Content\slick.grid.css" />
@@ -2135,6 +2141,22 @@
     <Content Include="Areas\ModAdmin\Views\Home\GlobalProjectSummary.cshtml" />
     <Content Include="Areas\ModAdmin\Views\Home\GlobalProposalSummary.cshtml" />
     <Content Include="Areas\ModAdmin\Views\Home\GlobalCSA.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeMonitoring.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeEvaluation.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeDepartments.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeProjects.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeGrants.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeEnterprise.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeProgramSummary.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeBPlanPerformance.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\CreateBusinessPlan.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\CreateStrategicObjective.cshtml" />
+    <Content Include="Areas\ModProject\Views\ProjectAdmin\Index.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\AddProject.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\EditProject.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\CreateMainBusinessArea.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\BusinessPlanSummary.cshtml" />
+    <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <None Include="Scripts\jquery-2.1.4.intellisense.js" />
     <Content Include="lib\TwitterBootstrapMVC5.dll" />
     <Content Include="Rotativa\wkhtmltopdf.exe" />
@@ -2433,20 +2455,14 @@
     <Content Include="Scripts\jquery-2.1.4.min.map" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\201510260251190_InitialChange.resx">
-      <DependentUpon>201510260251190_InitialChange.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201512030730237_AIMS_Initial.resx">
+      <DependentUpon>201512030730237_AIMS_Initial.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201511091447586_AddedNewRequestedEntities.resx">
-      <DependentUpon>201511091447586_AddedNewRequestedEntities.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201512030736149_AIMS_update.resx">
+      <DependentUpon>201512030736149_AIMS_update.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201511091918274_AddedColumns.resx">
-      <DependentUpon>201511091918274_AddedColumns.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201511091932255_MoreColumns.resx">
-      <DependentUpon>201511091932255_MoreColumns.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201511092029442_MoreColumns2.resx">
-      <DependentUpon>201511092029442_MoreColumns2.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201512030827077_AddTables.resx">
+      <DependentUpon>201512030827077_AddTables.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

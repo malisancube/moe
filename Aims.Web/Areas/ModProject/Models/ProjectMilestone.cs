@@ -7,6 +7,7 @@
 
     public class ProjectMilestone : IEntity
     {
+        [Key]
         [Column("projectMilestoneId")]
         public Guid Id { get; set; }
 
@@ -30,11 +31,11 @@
         [Required(ErrorMessage = "Expected Completion Date is a mandatory field")]
         public DateTime expectedCompletionDate { get; set; }
 
-        [Display(Name = "Partner Responsible")]
-        public Guid projectPartnerId { get; set; }
+        //[Display(Name = "Partner Responsible")]
+        //public Guid projectPartnerId { get; set; }
 
         public virtual ProjectMember ProjectMembers { get; set; }
 
-        public virtual ProjectPartner ProjectPartners { get; set; }
-    }
+    //    public virtual ProjectPartner ProjectPartners { get; set; }
+   }
 }

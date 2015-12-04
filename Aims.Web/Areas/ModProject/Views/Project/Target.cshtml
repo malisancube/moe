@@ -1,60 +1,61 @@
-﻿@model Aims.Web.Areas.ModProject.ViewModels.TargetSettingViewModel
+﻿@model IEnumerable<Aims.Areas.ModMonitoring.Models.Targets.MonthlyTarget>
 
-@{
-    ViewBag.Title = "Target";
-    Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
-}
+    @{
+        ViewBag.Title = "Target";
+        Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+    }
 
-<h2>Target</h2>
-<div class="row">
-    <div class="col-lg-12">
-        <section class="panel">
-            <header class="panel-heading">
-                Targets for @Model.TargetDescription
-            </header>
+    <h2>Target</h2>
+    <div class="row">
+        <div class="col-lg-12">
+            <section class="panel">
+                <header class="panel-heading"></header>
 
-            <table class="table table-striped table-advance table-hover">
-                <tbody>
-                <tr>
-                    <th><i class="icon_profile"></i> Indicator</th>
-                    <th><i class="icon_calendar"></i> Oct</th>
-                    <th><i class="icon_calendar"></i> Nov</th>
-                    <th><i class="icon_calendar"></i> Dec</th>
-                    <th><i class="icon_calendar"></i> Jan</th>
-                    <th><i class="icon_calendar"></i> Feb</th>
-                    <th><i class="icon_calendar"></i> Mar</th>
-                    <th><i class="icon_calendar"></i> Apr</th>
-                    <th><i class="icon_calendar"></i> May</th>
-                    <th><i class="icon_calendar"></i> Jun</th>
-                    <th><i class="icon_calendar"></i> Jul</th>
-                    <th><i class="icon_calendar"></i> Aug</th>
-                    <th><i class="icon_calendar"></i> Sep</th>
+                <table class="table table-striped table-advance table-hover">
+                    <tbody>
+                        <tr>
+                            <th><i class="icon_profile"></i> Indicator</th>
+                            <th><i class="icon_calendar"></i> Oct</th>
+                            <th><i class="icon_calendar"></i> Nov</th>
+                            <th><i class="icon_calendar"></i> Dec</th>
+                            <th><i class="icon_calendar"></i> Jan</th>
+                            <th><i class="icon_calendar"></i> Feb</th>
+                            <th><i class="icon_calendar"></i> Mar</th>
+                            <th><i class="icon_calendar"></i> Apr</th>
+                            <th><i class="icon_calendar"></i> May</th>
+                            <th><i class="icon_calendar"></i> Jun</th>
+                            <th><i class="icon_calendar"></i> Jul</th>
+                            <th><i class="icon_calendar"></i> Aug</th>
+                            <th><i class="icon_calendar"></i> Sep</th>
 
 
-                </tr>
-                @foreach (var trained in Model.Indicators)
-                {
-                    <tr>
-                        <td>@trained.IndicatorName</td>
-                        <td>@trained.Oct</td>
-                        <td>@trained.Nov</td>
-                        <td>@trained.Dec</td>
-                        <td>@trained.Jan</td>
-                        <td>@trained.Feb</td>
-                        <td>@trained.Mar</td>
-                        <td>@trained.Apr</td>
-                        <td>@trained.May</td>
-                        <td>@trained.Jun</td>
-                        <td>@trained.Jul</td>
-                        <td>@trained.Aug</td>
-                        <td>@trained.Sep</td>
-                    </tr>
-                }
 
-                </tbody>
-            </table>
-        </section>
+                        </tr>
+                        @foreach (var item in Model)
+                        {
+                            foreach (var item2 in item.Indicators)
+                            {
+                            <tr>
+                                <td>@item2.indicatorName</td>
+                                <td>@item.October</td>
+                                <td>@item.November</td>
+                                <td>@item.December</td>
+                                <td>@item.January</td>
+                                <td>@item.February</td>
+                                <td>@item.March</td>
+                                <td>@item.April</td>
+                                <td>@item.May</td>
+                                <td>@item.June</td>
+                                <td>@item.July</td>
+                                <td>@item.August</td>
+                                <td>@item.September</td>
+                            </tr>
+                            }
+                        }
+
+                    </tbody>
+                </table>
+            </section>
+        </div>
     </div>
-</div>
 
-         

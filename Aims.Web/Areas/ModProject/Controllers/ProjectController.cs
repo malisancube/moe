@@ -16,9 +16,14 @@
     using System.Reflection;
     using Aims.Areas.ModProject.ViewModels;
     using System.Text;
+    using Aims.Areas.ModReport.ViewModels;
     using System.Threading.Tasks;
     using Rotativa;
     using Web.Areas.ModProject.ViewModels;
+    using ModReport.ViewModels.Projects;
+    using ModMonitoring.Models.Targets;
+    using ModBusinessPlan.Models;
+    using ModIndicator.Models;
 
     public class ProjectController : Controller
     {
@@ -127,6 +132,8 @@
         }
 
 
+        //This code will be moved to the projectAdmin controller.
+
         public ActionResult Dashboard() 
         {
             var dashboard = new ProjectDashBoardViewModel();
@@ -135,11 +142,85 @@
         }
 
 
+        public ActionResult AddProject()
+        {
+            ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p => p.projectStatusName), "Id", "projectStatusName");
+            ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p => p.recepientTypeName), "Id", "recepientTypeName");
+            ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName");
+            return View();
+        }
+
+        public ActionResult AddProjectProfile()
+        {
+
+            return View();
+        }
+
+        public ActionResult EditProject(Project project)
+        {
+            ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p => p.projectStatusName), "Id", "projectStatusName", project.projectStatusId);
+            ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p => p.recepientTypeName), "Id", "recepientTypeName", project.projectRecepientTypeId);
+            ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", project.personId);
+
+            return View();
+        }
+
+        public ActionResult EditProjectProfile()
+        {
+
+            return View();
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         public async Task<ActionResult> Profile()
         {
-            var id = Guid.Parse("8E96669C-395F-4928-B348-43FA57BB9398");
-            var profile = await GetProfileDetails(id);
-            return View(profile);
+           Guid projectId = new Guid("af893718-1575-47d8-b7ab-c1b4f171c722");
+           ProjectDetail pd = new ProjectDetail();
+            pd.projectProfileReport = new ProjectProfileReport();
+            pd.projectProfileReport = pd.projectProfileReport.checkProfileCompleteness(projectId);
+            pd.project = pd.getProject(projectId);
+            // pd.projectStatuses = pd.getProjectStatusById(Id);
+            pd.donors = pd.getDonorById(projectId);
+            pd.implementingOffices = pd.getImplementingOfficeById(projectId);
+            pd.locations = pd.getLocationById(projectId);
+            //  pd.projectAttributes = pd.getProjectAttributeById(Id);
+            pd.healthSystemBlocks = pd.getHealthSystemBlocksById(projectId);
+            pd.strategicDirections = pd.getStrategicDirectionById(projectId);
+            pd.projectPartners = pd.getProjectPartnerById(projectId);
+            pd.supportOffices = pd.getSupportOfficeById(projectId);
+            pd.annualBudgets = pd.getAnnualBudgetById(projectId);
+            pd.projectCountries = pd.getCountriesById(projectId);
+            pd.projectChallenges = pd.getChallengesById(projectId);
+            pd.projectInnovations = pd.getInnovationsById(projectId);
+            pd.projectObjectives = pd.getObjectivesById(projectId);
+            pd.projectOutputs = pd.getOutputsById(projectId);
+            pd.projectOutcomes = pd.getOutcomesById(projectId);
+            pd.projectOutputs = pd.getOutputsById(projectId);
+            pd.projectResearchQuestions = pd.getResearchQuestionsById(projectId);
+            pd.projectAchievements = pd.getAchievementsById(projectId);
+            pd.projectLessons = pd.getProjectLessonsById(projectId);
+            pd.projectAttributes = pd.getProjectAttributesById(projectId);
+
+            ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName");
+            // bool authoriseEdit = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), "Edit", Id);
+            bool authoriseEdit = ViewBag.authoriseEdit = _projectSecurityRepository.CheckProjectEditRight(HttpContext.User.Identity.Name.ToString(), projectId);
+            return View(pd);
+            
         }
 
         private async Task<ProjectProfileViewModel> GetProfileDetails(Guid id)
@@ -150,9 +231,9 @@
                 .Select(p => new LocationViewModel {Name = p.Locations.locationName})
                 .ToListAsync();
 
-            profile.CoRecepients = await _projectCoRecepientRepository.FindBy(p => p.ProjectId == profile.ProjectId)
-                .Select(p => new CoRecepientViewModel {Name = p.Name})
-                .ToListAsync();
+            //profile.CoRecepients = await _projectCoRecepientRepository.FindBy(p => p.ProjectId == profile.ProjectId)
+            //    .Select(p => new CoRecepientViewModel {Name = p.Name})
+            //    .ToListAsync();
 
             profile.Countries = await _projectCountryRepository.FindBy(p => p.projectId == profile.ProjectId)
                 .Select(p => new CountryViewModel {Name = p.Countrys.countryName})
@@ -178,10 +259,20 @@
             return profile;
         }
 
-        public ActionResult Target()
+        public ActionResult Target(Guid? projectId)
         {
-            var target = new TargetSettingViewModel();
+            projectId = new Guid("af893718-1575-47d8-b7ab-c1b4f171c722");
+            FinancialYear fy = new FinancialYear();
+            ReportUtils ru = new ReportUtils();
+            Guid fyid = new Guid("4B634649-7794-45C5-B3D7-35127DEF4D80");
+            fy = db.FinancialYears.Where(f=>f.fincancialYearId==fyid).FirstOrDefault();
+
+            List<MonthlyTarget>  target = new List<MonthlyTarget>();
             //Todo: Load data
+            target = db.MonthlyTargets.Where(p => p.projectId == projectId&&p.fincancialYearId==fy.fincancialYearId).ToList();
+
+                             
+
 
             return View(target);
         }
