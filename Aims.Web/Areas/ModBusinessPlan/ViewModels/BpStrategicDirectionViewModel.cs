@@ -8,8 +8,8 @@ namespace Aims.Web.Areas.ModBusinessPlan.ViewModels
 {
     public class BpStrategicDirectionViewModel
     {
-        BusinessPlanStrategicDirection bpsd { get; set; }
+       public BusinessPlanStrategicDirection bpsd { get; set; }
 
-        List<StrategicDirectionObjective> sdo { get; set; }
+       public List<StrategicDirectionObjective> sdo { get; set; }
     }
 }
