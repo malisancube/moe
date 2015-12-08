@@ -35,7 +35,7 @@ namespace Aims.Web.Controllers
             IMessagePublisher messagePublisher,
             ICacheClient cacheClient,
             IQueue<ProjectCommand> projectCommandQueue,
-             IQueue<MailMessage> mailQueue)
+            IQueue<MailMessage> mailQueue)
         {
             _projectRepository = projectRepository;
             _storage = storage;
@@ -87,7 +87,7 @@ namespace Aims.Web.Controllers
         [HttpPost]
         public ActionResult SaveToQueue()
         {
-            // This enqueues the command with object to be worked on by background jobs. Because its a queue we can determine more que related things 
+            // This enqueues the command with object to be worked on by background jobs. Because its a queue we can determine more queue related things 
             // Check the bootstraper for this registration
             _projectCommandQueue.Enqueue(new ProjectCommand(new Project()));
 

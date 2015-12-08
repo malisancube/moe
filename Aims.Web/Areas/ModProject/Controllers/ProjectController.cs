@@ -38,7 +38,7 @@
         private readonly IProjectListRepository _projectListRepository;
         private readonly IEntityRepository<ProjectLocation> _projectLocationRepository;
         private readonly IEntityRepository<ProjectPartner> _projectPartnerRepository;
-       private readonly IEntityRepository<ProjectCountry> _projectCountryRepository;
+        private readonly IEntityRepository<ProjectCountry> _projectCountryRepository;
         private readonly IEntityRepository<ProjectImplementingOffice> _projectImplementingOfficeRepository;
         private readonly IEntityRepository<ProjectSupportOffice> _projectSupportOfficeRepository;
         private readonly IEntityRepository<ProjectObjective> _projectObjectiveRepository;
@@ -313,10 +313,6 @@
             List<MonthlyTarget>  target = new List<MonthlyTarget>();
             //Todo: Load data
             target = db.MonthlyTargets.Where(p => p.projectId == projectId&&p.fincancialYearId==fy.fincancialYearId).ToList();
-
-                             
-
-
             return View(target);
         }
 
