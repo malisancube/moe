@@ -40,6 +40,9 @@ namespace Aims.Core
             container.Register<IMailer, Mailer>();
             container.Register<IMailSender>(() => new InMemoryMailSender());
 
+            // Logging
+            container.Register<ILogger, ConsoleLogger>();
+
             // Register cache client to be used by repository
             container.Register<ICacheClient, InMemoryCacheClient>(Lifestyle.Singleton);
         }

@@ -25,6 +25,7 @@ namespace Aims.Web.Controllers
         private readonly IQueue<ProjectCommand> _projectCommandQueue;
         private readonly IQueue<MailMessage> _mailQueue;
         private readonly IMailer _mailer;
+        private readonly ILogger _logger;
 
         // GET: Empty
 
@@ -35,7 +36,8 @@ namespace Aims.Web.Controllers
             IMessagePublisher messagePublisher,
             ICacheClient cacheClient,
             IQueue<ProjectCommand> projectCommandQueue,
-            IQueue<MailMessage> mailQueue)
+            IQueue<MailMessage> mailQueue,
+            ILogger logger)
         {
             _projectRepository = projectRepository;
             _storage = storage;
@@ -43,6 +45,7 @@ namespace Aims.Web.Controllers
             _cacheClient = cacheClient;
             _projectCommandQueue = projectCommandQueue;
             _mailQueue = mailQueue;
+            _logger = logger;
         }
 
         public ActionResult Index(Project project)
@@ -50,7 +53,7 @@ namespace Aims.Web.Controllers
             // this adds new project to database and caches it
             _projectRepository.Add(project, true);
             _projectRepository.Save();
-
+            _logger.LogInfo("Saving Project");
             return View();
         }
 
