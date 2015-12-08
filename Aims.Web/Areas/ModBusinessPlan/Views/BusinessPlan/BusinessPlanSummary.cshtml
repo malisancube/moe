@@ -3,7 +3,7 @@
     ViewBag.Title = "BusinessPlanSummary";
     Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
 }
-<h2>BusinessPlan Summary</h2>
+<h2>@Model.businessPlan.businessPlanName: Model.businessPlan.startDate - @Model.businessPlan.endDate </h2>
 
 <table class="table table-condensed">
     <thead>
@@ -13,15 +13,15 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var item in Model.businessPlanStrategicDirections)
+        @foreach (var item in Model.BpsdViewModel)
         {
         <tr>
-            <td>
-                @item.StrategicDirectionName
-            </td>
+            <th>
+                @item.bpsd.StrategicDirectionName
+            </th>
             <td>
                 <table class="table table-bordered">
-                     @foreach(var item2 in Model.getStrategicDirectionObjectives(item.strategicDirectionId))
+                     @foreach(var item2 in item.sdo)
                     {
                     <tr>
                         
@@ -32,9 +32,9 @@
                     <tr>
                         <td>
                             <form action="CreateStrategicObjective" method="post">
-                                <input type="hidden" name="businessPlanStrategicDirectionId" value=@item.businessPlanStrategicDirectionId>
+                                <input type="hidden" name="businessPlanStrategicDirectionId" value=@item.bpsd.businessPlanStrategicDirectionId>
                                 <input type="text" name="strategicDirectionObjective">
-                                <input type="submit" value="Add Strategic Objective">
+                                <input type="submit" value="Add Strategic Objective" class="jqx-button-android">
                             </form>
                         </td>
                     </tr>

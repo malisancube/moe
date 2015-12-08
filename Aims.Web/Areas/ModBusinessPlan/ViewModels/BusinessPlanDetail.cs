@@ -82,10 +82,19 @@ namespace Aims.Areas.ModBusinessPlan.ViewModels
 
         public IEnumerable<BpStrategicDirectionViewModel> getBpStrategicDirectionViewModel(IEnumerable<BusinessPlanStrategicDirection> bpsd)
         {
-            BpStrategicDirectionViewModel pp = new BpStrategicDirectionViewModel();
+            List<BpStrategicDirectionViewModel> BpsdVModel = new List<BpStrategicDirectionViewModel>();
 
-            
-
+            foreach (var item in bpsd)
+            {
+                BpStrategicDirectionViewModel pp = new BpStrategicDirectionViewModel();
+                pp.bpsd = db.BusinessPlanStrategicDirections.Find(item.businessPlanStrategicDirectionId);
+                pp.sdo = db.StrategicDirectionObjectives.Where(s => s.businessPlanStrategicDirectionId == item.businessPlanStrategicDirectionId).ToList();
+                if (pp != null)
+                {
+                    BpsdVModel.Add(pp);
+                }
+            }
+            BpsdViewModel = BpsdVModel.AsEnumerable();
             return BpsdViewModel;
         }
 

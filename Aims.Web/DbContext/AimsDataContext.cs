@@ -20,6 +20,7 @@
     using Areas.ModTraining.Models;
     using Web.Areas.ModAmrefOffice.Models;
     using Web.Areas.ModMonitoring.Models;
+    using Web.Areas.ModProject.Models;
 
     public class AimsDataContext : DbContext
     {
@@ -37,6 +38,14 @@
         public DbSet<ProjectLesson> ProjectLessons { get; set; }
         public DbSet<Course> Courses { get; set; }
         public DbSet<Simulator> Simulators { get; set; }
+
+        public DbSet<StrategicDirectionObjectiveIndicator> StrategicDirectionObjectiveIndicators { get; set; }
+        
+
+        public DbSet<ProjectStrategicObjective> ProjectStrategicObjectives { get; set; }
+
+
+
         public DbSet<Category> Categories { get; set; }
         public DbSet<SuperAdmin> SuperAdmins { get; set; }
         public DbSet<CountryAdmin> CountryAdmins { get; set; }
@@ -125,6 +134,9 @@
         public DbSet<ProjectResearchQuestion> ProjectResearchQuestions { get; set; }
         public DbSet<ProjectOutcome> ProjectOutcomes { get; set; }
         public DbSet<ProjectObjective> ProjectObjectives { get; set; }
+
+         public DbSet<ProjectCoRecepient> ProjectCoRecepients { get; set; }
+
         public DbSet<ProjectChallenge> ProjectChallenges { get; set; }
         public DbSet<ProjectAnnualBudget> ProjectAnnualBudgets { get; set; }
         public DbSet<ProjectAchievement> ProjectAchievements { get; set; }
@@ -278,9 +290,7 @@
         public DbSet<OfficeDepartment> OfficeDepartments { get; set; }
         public DbSet<ThematicReport> ThematicReport { get; set; }
         public DbSet<OfficeProgram> OfficePrograms { get; set; }
-        public DbSet<ProjectCoRecepient> ProjectCoRecepients { get; set; }
-
-
+       
 
     }
 }

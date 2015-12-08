@@ -38,8 +38,7 @@
         private readonly IProjectListRepository _projectListRepository;
         private readonly IEntityRepository<ProjectLocation> _projectLocationRepository;
         private readonly IEntityRepository<ProjectPartner> _projectPartnerRepository;
-        private readonly IEntityRepository<ProjectCoRecepient> _projectCoRecepientRepository;
-        private readonly IEntityRepository<ProjectCountry> _projectCountryRepository;
+       private readonly IEntityRepository<ProjectCountry> _projectCountryRepository;
         private readonly IEntityRepository<ProjectImplementingOffice> _projectImplementingOfficeRepository;
         private readonly IEntityRepository<ProjectSupportOffice> _projectSupportOfficeRepository;
         private readonly IEntityRepository<ProjectObjective> _projectObjectiveRepository;
@@ -54,7 +53,6 @@
 
             IEntityRepository<ProjectLocation> projectLocationRepository,
             IEntityRepository<ProjectPartner> projectPartnerRepository,
-            IEntityRepository<ProjectCoRecepient> projectCoRecepientRepository,
             IEntityRepository<ProjectCountry> projectCountryRepository,
             IEntityRepository<ProjectImplementingOffice> projectImplementingOfficeRepository,
             IEntityRepository<ProjectSupportOffice> projectSupportOfficeRepository,
@@ -69,7 +67,7 @@
 
             _projectLocationRepository = projectLocationRepository;
             _projectPartnerRepository = projectPartnerRepository;
-            _projectCoRecepientRepository = projectCoRecepientRepository;
+            //_projectCoRecepientRepository = projectCoRecepientRepository;
             _projectCountryRepository = projectCountryRepository;
             _projectImplementingOfficeRepository = projectImplementingOfficeRepository;
             _projectSupportOfficeRepository = projectSupportOfficeRepository;
@@ -133,6 +131,51 @@
 
 
         //This code will be moved to the projectAdmin controller.
+
+
+        public ActionResult projectSetup()
+        {
+            //   bool authorised = projectSecurityRepository.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
+            Guid   projectId = new Guid("af893718-1575-47d8-b7ab-c1b4f171c722");
+                ProjectDetail pd = new ProjectDetail();
+                pd.project = pd.getProject(projectId);
+                //  pd.projectStatuses = pd.getProjectStatusById(Id);
+                pd.donors = pd.getDonorById(projectId);
+                pd.implementingOffices = pd.getImplementingOfficeById(projectId);
+                pd.locations = pd.getLocationById(projectId);
+                //  pd.projectAttributes = pd.getProjectAttributeById(Id);
+                pd.healthSystemBlocks = pd.getHealthSystemBlocksById(projectId);
+                pd.strategicDirections = pd.getStrategicDirectionById(projectId);
+                pd.projectPartners = pd.getProjectPartnerById(projectId);
+                pd.supportOffices = pd.getSupportOfficeById(projectId);
+                pd.projectCoRecepients = pd.getProjectCoReceptientById(projectId);
+                pd.annualBudgets = pd.getAnnualBudgetById(projectId);
+                pd.projectCountries = pd.getCountriesById(projectId);
+                pd.projectChallenges = pd.getChallengesById(projectId);
+                pd.projectInnovations = pd.getInnovationsById(projectId);
+                pd.projectObjectives = pd.getObjectivesById(projectId);
+                pd.projectOutputs = pd.getOutputsById(projectId);
+                pd.projectOutcomes = pd.getOutcomesById(projectId);
+                pd.projectOutputs = pd.getOutputsById(projectId);
+                pd.projectResearchQuestions = pd.getResearchQuestionsById(projectId);
+                pd.projectAchievements = pd.getAchievementsById(projectId);
+                pd.projectLessons = pd.getProjectLessonsById(projectId);
+                pd.projectAttributes = pd.getProjectAttributesById(projectId);
+                ViewBag.fincancialYearId = new SelectList(db.FinancialYears.Where(f => f.financialYearStatus == true), "fincancialYearId", "financialYearName");
+                ViewBag.strategicDirectionObjectiveId = new SelectList(db.StrategicDirectionObjectives, "strategicDirectionObjectiveId", "strategicDirectionObjective");
+                ViewBag.projectAttributeTypeId = new SelectList(db.ProjectAttributeTypes.Where(p => p.attributeStatus == true), "projectAttributeTypeId", "attributeName");
+                ViewBag.userGroupId = new SelectList(db.UserGroup, "userGroupId", "groupName");
+                ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes, "Id", "recepientTypeName").AsEnumerable();
+                return View(pd);
+            }
+
+
+        public JsonResult LoadStrategicObjectives(string term)
+        {
+            var sdlist = (from sd in db.StrategicDirectionObjectives where sd.strategicDirectionObjective.ToLower().Contains(term.ToLower())  select new { sdName = sd.strategicDirectionObjective , strategicDirectionId = sd.strategicDirectionObjectiveId }).Distinct().ToList();
+            return Json(sdlist, JsonRequestBehavior.AllowGet);
+        }
+
 
         public ActionResult Dashboard() 
         {

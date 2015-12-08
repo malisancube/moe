@@ -124,7 +124,7 @@ namespace Aims.Areas.ModProject.Models
 
         public virtual  ICollection<ProjectSupportOffice> ProjectSupportOffices { get; set; }
 
-        public virtual  ICollection<ProjectCoRecepient> ProjectCoRecepients { get; set; }
+    
 
     }
 

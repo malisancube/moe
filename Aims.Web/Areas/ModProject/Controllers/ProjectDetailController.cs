@@ -13,6 +13,7 @@ using Aims.Areas.ModReport.ViewModels.Projects;
 
 namespace Aims.Areas.ModProject.Controllers
 {
+    using Web.Areas.ModProject.Models;
     using Web;
 
     public class ProjectDetailController : Controller
@@ -35,11 +36,11 @@ namespace Aims.Areas.ModProject.Controllers
             pd.projectProfileReport = new ProjectProfileReport();
             pd.projectProfileReport = pd.projectProfileReport.checkProfileCompleteness(projectId);
             pd.project = pd.getProject(projectId);
-           // pd.projectStatuses = pd.getProjectStatusById(Id);
+            // pd.projectStatuses = pd.getProjectStatusById(Id);
             pd.donors = pd.getDonorById(projectId);
             pd.implementingOffices = pd.getImplementingOfficeById(projectId);
             pd.locations = pd.getLocationById(projectId);
-          //  pd.projectAttributes = pd.getProjectAttributeById(Id);
+            //  pd.projectAttributes = pd.getProjectAttributeById(Id);
             pd.healthSystemBlocks = pd.getHealthSystemBlocksById(projectId);
             pd.strategicDirections = pd.getStrategicDirectionById(projectId);
             pd.projectPartners = pd.getProjectPartnerById(projectId);
@@ -58,8 +59,8 @@ namespace Aims.Areas.ModProject.Controllers
             pd.projectAttributes = pd.getProjectAttributesById(projectId);
             pd.project = db.Projects.Find(projectId);
             ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName");
-           // bool authoriseEdit = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), "Edit", Id);
-            bool authoriseEdit= ViewBag.authoriseEdit = _projectSecurityRepository.CheckProjectEditRight(HttpContext.User.Identity.Name.ToString(),projectId);
+            // bool authoriseEdit = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), "Edit", Id);
+            bool authoriseEdit = ViewBag.authoriseEdit = _projectSecurityRepository.CheckProjectEditRight(HttpContext.User.Identity.Name.ToString(), projectId);
             return View(pd);
         }
 
@@ -98,32 +99,32 @@ namespace Aims.Areas.ModProject.Controllers
 
         public JsonResult LoadStrategicDirections(string term)
         {
-            var sdlist = (from sd in db.StrategicDirections where sd.strategicDirectionName.ToLower().Contains(term.ToLower()) || sd.StrategicDirectionNumber.Contains(term) && sd.strategicDirectionStatus == true select new { sdName = sd.strategicDirectionName+"-"+sd.StrategicDirectionNumber, strategicDirectionId = sd.strategicDirectionId }).Distinct().ToList();
+            var sdlist = (from sd in db.StrategicDirections where sd.strategicDirectionName.ToLower().Contains(term.ToLower()) || sd.StrategicDirectionNumber.Contains(term) && sd.strategicDirectionStatus == true select new { sdName = sd.strategicDirectionName + "-" + sd.StrategicDirectionNumber, strategicDirectionId = sd.strategicDirectionId }).Distinct().ToList();
             return Json(sdlist, JsonRequestBehavior.AllowGet);
         }
         public JsonResult LoadHealthSystemBlocks(string term)
         {
-            var hsblist = (from hsb in db.HealthSystemBlocks where hsb.healthSystemBlockName.ToLower().Contains(term.ToLower()) && hsb.healthSystemBlockStatus == true select new { hsbName = hsb.healthSystemBlockName, healthSystemBlockId=hsb.healthSystemBlockId });
+            var hsblist = (from hsb in db.HealthSystemBlocks where hsb.healthSystemBlockName.ToLower().Contains(term.ToLower()) && hsb.healthSystemBlockStatus == true select new { hsbName = hsb.healthSystemBlockName, healthSystemBlockId = hsb.healthSystemBlockId });
             return Json(hsblist, JsonRequestBehavior.AllowGet);
         }
         public JsonResult LoadCountries(string term)
         {
-            var countrylist = (from country in db.Countries where country.countryName.ToLower().Contains(term.ToLower()) && country.countryActive == true select new { countryName = country.countryName,countryId=country.Id }).ToList();
+            var countrylist = (from country in db.Countries where country.countryName.ToLower().Contains(term.ToLower()) && country.countryActive == true select new { countryName = country.countryName, countryId = country.Id }).ToList();
             return Json(countrylist, JsonRequestBehavior.AllowGet);
         }
         public JsonResult LoadDonors(string term)
         {
-            var donorlist = (from d in db.Donors where d.donorName.ToLower().Contains(term.ToLower()) || d.donorAbbrev.ToLower().Contains(term.ToLower()) && d.donorActive == true select new { donorName = d.donorName,donorId=d.donorId }).ToList();
+            var donorlist = (from d in db.Donors where d.donorName.ToLower().Contains(term.ToLower()) || d.donorAbbrev.ToLower().Contains(term.ToLower()) && d.donorActive == true select new { donorName = d.donorName, donorId = d.donorId }).ToList();
             return Json(donorlist, JsonRequestBehavior.AllowGet);
         }
         public JsonResult LoadOffices(string term)
         {
-            var officelist = (from office in db.AmrefOffices where office.amrefOfficeName.ToLower().Contains(term.ToLower()) && office.amrefOfficeStatus == true select new { officeNamme = office.amrefOfficeName, amrefOfficeId=office.Id }).ToList();
+            var officelist = (from office in db.AmrefOffices where office.amrefOfficeName.ToLower().Contains(term.ToLower()) && office.amrefOfficeStatus == true select new { officeNamme = office.amrefOfficeName, amrefOfficeId = office.Id }).ToList();
             return Json(officelist, JsonRequestBehavior.AllowGet);
         }
         public JsonResult LoadLocations(string term)
         {
-            var loclist = (from loc in db.Locations where loc.locationName.ToLower().Contains(term.ToLower()) && loc.locationStatus == true select new { LocationName = loc.locationName,locationId=loc.locationId }).ToList();
+            var loclist = (from loc in db.Locations where loc.locationName.ToLower().Contains(term.ToLower()) && loc.locationStatus == true select new { LocationName = loc.locationName, locationId = loc.locationId }).ToList();
             return Json(loclist, JsonRequestBehavior.AllowGet);
         }
         //
@@ -133,7 +134,7 @@ namespace Aims.Areas.ModProject.Controllers
         {
             return View();
         }
-        
+
         [HttpPost]
         public JsonResult PostJson(ProjectLesson projectlesson)
         {
@@ -151,7 +152,7 @@ namespace Aims.Areas.ModProject.Controllers
                     projectlesson.Id = Guid.NewGuid();
                     db.ProjectLessons.Add(projectlesson);
                     db.SaveChanges();
-                   // al.saveActivityLog(this.GetType().Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectlesson.Id);
+                    // al.saveActivityLog(this.GetType().Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectlesson.Id);
                     result = "Success!!  Project Lesson Added Successfully";
                     //return RedirectToAction("Edit", "ProjectDetail", new { Id = projectlesson.Id });
                     // return Json(TempData["SuccessMessage"],JsonRequestBehavior.AllowGet);
@@ -173,7 +174,7 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult Create()
         {
             return View();
-        } 
+        }
 
         //
         // POST: /ModProject/ProjectDetail/Create
@@ -192,7 +193,7 @@ namespace Aims.Areas.ModProject.Controllers
                 return View();
             }
         }
-        
+
         //
         // GET: /ModProject/ProjectDetail/Edit/5
 
@@ -238,17 +239,18 @@ namespace Aims.Areas.ModProject.Controllers
                 ViewBag.userGroupId = new SelectList(db.UserGroup, "userGroupId", "groupName");
                 return View();
             }
-        
+
         }
 
         public ActionResult Edit(Guid projectId)
         {
-             //   bool authorised = projectSecurityRepository.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
+            //   bool authorised = projectSecurityRepository.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
             bool authorised = _projectSecurityRepository.CheckProjectEditRight(HttpContext.User.Identity.Name.ToString(), projectId);
             if (authorised == true)
             {
                 ProjectDetail pd = new ProjectDetail();
                 pd.project = pd.getProject(projectId);
+                pd.projectCoRecepients = pd.getProjectCoReceptientById(projectId);
                 //  pd.projectStatuses = pd.getProjectStatusById(Id);
                 pd.donors = pd.getDonorById(projectId);
                 pd.implementingOffices = pd.getImplementingOfficeById(projectId);
@@ -275,6 +277,7 @@ namespace Aims.Areas.ModProject.Controllers
                 ViewBag.strategicDirectionId = new SelectList(db.StrategicDirections.Where(s => s.strategicDirectionStatus == true), "strategicDirectionId", "strategicDirectionName");
                 ViewBag.projectAttributeTypeId = new SelectList(db.ProjectAttributeTypes.Where(p => p.attributeStatus == true), "projectAttributeTypeId", "attributeName");
                 ViewBag.userGroupId = new SelectList(db.UserGroup, "userGroupId", "groupName");
+                ViewBag.projectRecepientType = new SelectList(db.ProjectRecepientTypes, "projectRecepientTypeId", "projectRecepientTypeName");
                 return View(pd);
             }
             else
@@ -283,7 +286,7 @@ namespace Aims.Areas.ModProject.Controllers
                 ViewBag.userGroupId = new SelectList(db.UserGroup, "userGroupId", "groupName");
                 return View();
             }
-           
+
         }
 
         //
@@ -295,7 +298,7 @@ namespace Aims.Areas.ModProject.Controllers
             try
             {
                 // TODO: Add update logic here
- 
+
                 return RedirectToAction("Index");
             }
             catch
@@ -306,7 +309,18 @@ namespace Aims.Areas.ModProject.Controllers
 
         //
         // GET: /ModProject/ProjectDetail/Delete/5
- 
+        [HttpPost]
+        public ActionResult AddProjectCoRecepient(ProjectCoRecepient projectcorecepient)
+        {
+            if (ModelState.IsValid)
+            {
+                projectcorecepient.projectCoRecepientId = Guid.NewGuid();
+                db.ProjectCoRecepients.Add(projectcorecepient);
+                db.SaveChanges();
+            }
+            return RedirectToAction("projectSetup", "Project", new { projectId = projectcorecepient.ProjectId });
+
+        }
         public ActionResult Delete(int id)
         {
             return View();

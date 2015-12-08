@@ -51,6 +51,7 @@ namespace Aims.Areas.ModProject.Controllers
         {
             if (ModelState.IsValid)
             {
+                projectannualbudget.projectId = projectannualbudget.Id;
                 double totalbudget = db.Projects.Find(projectannualbudget.projectId).totalBudget;
                 List<float> annualbudgets = db.ProjectAnnualBudgets.Where(p => p.projectId == projectannualbudget.projectId).Select(p => p.amount).ToList();
                 
@@ -58,12 +59,12 @@ namespace Aims.Areas.ModProject.Controllers
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Project Annual Budget for Financial Year [" + name + "] Exists.";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectannualbudget.projectId });
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectannualbudget.projectId });
                 }
                 if ((annualbudgets.Sum()+projectannualbudget.amount) > totalbudget)
                 {
                     TempData["FailMessage"] = "Failed!! Project Total Annual Budgets cannot exceed Total Project Budget.";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectannualbudget.projectId });
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectannualbudget.projectId });
                 }
                 else
                 {
@@ -73,7 +74,7 @@ namespace Aims.Areas.ModProject.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectannualbudget.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Annual Budget Added Successfully";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectannualbudget.projectId });
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectannualbudget.projectId });
                 }
                 
             }
@@ -108,7 +109,7 @@ namespace Aims.Areas.ModProject.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectannualbudget.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Annual Budget Updated Successfully";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectannualbudget.projectId }); 
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectannualbudget.projectId }); 
                 
                  
             }
@@ -136,7 +137,7 @@ namespace Aims.Areas.ModProject.Controllers
             db.ProjectAnnualBudgets.Remove(projectannualbudget);
             db.SaveChanges();
             al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectannualbudget.Id);
-            return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectannualbudget.projectId });  
+            return RedirectToAction("projectSetup", "Project", new { projectId = projectannualbudget.projectId });  
         }
 
         protected override void Dispose(bool disposing)

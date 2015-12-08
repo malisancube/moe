@@ -10,6 +10,7 @@ using Aims.Areas.ModBusinessPlan.Models;
 //using Aims.Areas.DocumentStorage.Models;
 using Aims.Models;
 using Aims.Areas.ModReport.ViewModels.Projects;
+using Aims.Web.Areas.ModProject.Models;
 
 namespace Aims.Areas.ModProject.ViewModels
 {
@@ -40,10 +41,25 @@ namespace Aims.Areas.ModProject.ViewModels
         public IEnumerable<ProjectCountry> projectCountries { get; set; }
         public IEnumerable<ProjectLesson> projectLessons { get; set; }
 
+        public IEnumerable<ProjectCoRecepient> projectCoRecepients { get; set; }
+
+
         public Project getProject(Guid projectId)
         {
             project = db.Projects.Find(projectId);
             return project;
+        }
+
+        public IEnumerable<ProjectCoRecepient> getProjectCoReceptientById(Guid projectId)
+        {
+            projectCoRecepients = db.ProjectCoRecepients.Where(p => p.ProjectId == projectId).AsEnumerable();
+
+
+            return projectCoRecepients;
+
+
+
+
         }
 
         public IEnumerable<ProjectLesson> getProjectLessonsById(Guid projectId)

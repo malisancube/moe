@@ -1,0 +1,596 @@
+﻿
+@model Aims.Areas.ModProject.ViewModels.ProjectDetail
+@using Aims.Models;
+@using Aims.ViewModel;
+@{
+    ViewBag.Title = "Project Setup";
+    Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+}
+
+<script src="~/Scripts/jquery-1.8.3.js"></script>
+<script src="~/Scripts/jquery-ui-1.9.2.custom.min.js"></script>
+
+<link href="~/Content/ui-lightness/jquery-ui-1.9.2.custom.min.css" rel="stylesheet" />
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $(".btnAdd").button({
+            icons: {
+                primary: "ui-icon-circle-plus"
+            },
+            text: false,
+            label: "Add"
+        });
+        $(".btnEdit").button({
+            icons: {
+                primary: "ui-icon-circle-check"
+            },
+            text: false,
+            label: "Save"
+        });
+    });
+
+</script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".sdName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../Project/LoadStrategicDirections",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.sdName, value: item.sdName,strategicDirectionId:item.strategicDirectionId };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('.strategicDirectionId');
+                var index = inp.index(".sdName");
+                $(inp[index + 1]).val(ui.item.strategicDirectionId);
+            }
+
+        });
+        $(".countryName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../ProjectDetail/LoadCountries",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.countryName, value: item.countryName, countryId:item.countryId };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('.Id');
+                var index = inp.index(".countryName");
+                $(inp[index + 1]).val(ui.item.countryId);
+            }
+
+        });
+
+        $(".donorName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../ProjectDetail/LoadDonors",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.donorName, value: item.donorName,donorId:item.donorId };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('.donorId');
+                var index = inp.index(".donorName");
+                $(inp[index + 1]).val(ui.item.donorId);
+            }
+
+        });
+
+        $(".officeName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../ProjectDetail/LoadOffices",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.officeNamme, value: item.officeNamme, amrefOfficeId: item.amrefOfficeId };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('.amrefOfficeId');
+                var index = inp.index(".officeName");
+                $(inp[index + 1]).val(ui.item.amrefOfficeId);
+            }
+
+        });
+        $(".locName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../ProjectDetail/LoadLocations",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.LocationName, value: item.LocationName,locationId:item.locationId };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('.locationId');
+                var index = inp.index(".locName");
+                $(inp[index + 1]).val(ui.item.locationId);
+            }
+
+        });
+        $(".openDialog").button({
+            icons: {
+                primary: "ui-icon-trash"
+            },
+            text: false,
+            label: "Delete Item"
+        });
+
+
+    })
+</script>
+
+<script type="text/javascript">
+
+     $.ajaxSetup({ cache: false });
+
+     $(document).ready(function () {
+         $(".openDialog").live("click", function (e) {
+             e.preventDefault();
+
+             $("<div></div>")
+                 .addClass("dialog")
+                 .attr("id", $(this).attr("data-dialog-id"))
+                 .appendTo("body")
+                 .dialog({
+                     title: $(this).attr("data-dialog-title"),
+                     close: function () { $(this).remove() },
+                     modal: true,
+                     height: 500,
+                     width: 600,
+                     left: 0
+                 })
+                 .load(this.href);
+         });
+
+         $(".close").live("click", function (e) {
+             e.preventDefault();
+             $(this).closest(".dialog").dialog("close");
+         });
+     });
+</script>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+            $("#dialog").dialog();
+
+    })
+    jQuery(function ($) {
+        var focusedElementId = "";
+        var prm = Sys.WebForms.PageRequestManager.getInstance();
+
+        prm.add_beginRequest(function (source, args) {
+            var fe = document.activeElement;
+            if (fe != null) {
+                focusedElementId = fe.id;
+            } else {
+                focusedElementId = "";
+            }
+        });
+
+        prm.add_endRequest(function (source, args) {
+            if (focusedElementId != "") {
+                $("#" + focusedElementId).focus();
+            }
+        });
+    });
+
+</script>
+<script type="text/javascript">
+    //$(document).ready(function () {
+    //    $("#projectLesson").submit(function () {
+    //        var f = $("#projectLesson");
+    //        var action = f.attr("action");
+    //        var serializedForm = f.serialize();
+    //        $.post(action, serializedForm,
+    //                  function (data) {
+    //                      $("#ajaxDiv").html(data.Text);
+    //                  });
+    //        return false;
+    //    });
+    //});
+    $(document).ready(function () {
+
+        // Hide the "busy" Gif at load:
+        //$("#divProcessing").hide();
+
+        // Attach click handler to the submit button:
+        $("#process").click(function () {
+            $("#projectLesson").submit();
+        });
+
+        // Handle the form submit event, and make the Ajax request:
+      
+    })
+</script>
+
+
+
+
+    <p>
+        @Html.ActionLink("Back to View Page", "../ProjectDetail/Index", new { projectId = Model.project.Id }, new { style = "color:blue" }) |
+        @Html.ActionLink("Project Report Templates", "../ProjectIndicatorReportTemplate/Create", new { area = "ModMonitoring", projectId = Model.project.Id }, new { style = "color:blue" }) |
+        @Html.ActionLink("Enter Project Data", "../MonthlyActual/setTargets", new { area = "ModMonitoring", projectId = Model.project.Id }, new { style = "color:blue" })|
+        @Html.ActionLink("Project Documents", "../ProjectDocument/Index", new { projectId = Model.project.Id }, new { style = "color:blue" })
+
+    </p>
+    <div class="panel panel-default">
+        <div class="panel-heading"><strong>EDIT PROJECT PROFILE</strong></div>
+        <div class="panel-body" style="font-size:small">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissable">
+                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                    <strong>@TempData["SuccessMessage"]</strong>
+                </div>
+            }
+            @if (TempData["FailMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissable">
+                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                    <strong>@TempData["FailMessage"]</strong>
+                </div>
+            }
+            @if (TempData["WarningMessage"] != null)
+            {
+                <div class="alert alert-warning alert-dismissable">
+                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                    <strong>@TempData["WarningMessage"]</strong>
+                </div>
+            }
+            <div class="panel panel-default">
+                <div class="panel-heading"><strong>PROJECT BASIC INFO</strong></div>
+             <table style="width:100%;font-size:small" class="table table-striped">
+                        <tr>
+                            <th>
+                                Project Description
+                            </th>
+
+                        </tr>
+                        <tr>
+                            <td>
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <th>Description</th>
+                                        <td colspan="5">@Html.DisplayFor(modelItem => Model.project.projectDescription)</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Goal</th>
+                                        <td colspan="5">@Html.DisplayFor(modelItem => Model.project.projectGoal)</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Open Date</th>
+                                        <td>@Html.DisplayFor(modelItem => Model.project.startDate)</td>
+                                        <th>Close Date</th>
+                                        <td>@Html.DisplayFor(modelItem => Model.project.endDate)</td>
+                                        <th>Current Status</th>
+                                        <td>@Html.DisplayFor(modelItem => Model.project.projectStatuses.projectStatusName)</td>
+
+                                    </tr>
+                                    <tr>
+                                        <th>Overall Budget</th>
+                                        <td>@Html.DisplayFor(modelItem => Model.project.totalBudget) @Html.DisplayFor(modelItem => Model.project.currencyType)</td>
+                                        <th>Receient Type</th>
+                                        <td>@Html.DisplayFor(modelItem => Model.project.projectRecepientTypes.recepientTypeName)</td>
+                                        <th>Donors</th>
+                                        <td>
+                                            @foreach (var item in Model.donors)
+                                            {
+                                                @item.Donors.donorName <br />
+                                            }
+                                        </td>
+                                    </tr>
+                                </table>
+
+
+
+                            </td>
+
+                        </tr>
+                        <tr>
+                            <th>Administrative Information</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <th>Project Manager</th>
+                                        <td><a href="mailto:@Html.DisplayFor(modelItem=>Model.project.managerEmail)" style="color:blue">@Html.DisplayFor(modelItem => Model.project.Persons.FullName)</a></td>
+                                        <th>Cost Centre</th>
+                                        <td>@Html.DisplayFor(modelItem => Model.project.costCentre)</td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Project Objectives</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                <table class="table table-bordered">
+                                    @foreach (var item in Model.projectObjectives)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @item.projectObjectiveName
+                                            </td>
+
+                                        </tr>
+                                    }
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                     <th>Project Budget: Total  @Html.DisplayFor(modelItem => Model.project.totalBudget) @Html.DisplayFor(model => Model.project.currencyType)</th>
+                 </tr>
+                        <tr>
+                            <td>
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <td colspan="5" align="left"><b>Add Annual Budget</b></td>
+
+                                    </tr>
+                                    @using (Html.BeginForm("Create", "ProjectAnnualBudget", FormMethod.Post))
+                                    {
+                                        <tr>
+
+                                            <td colspan="2">
+                                                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                                                @Html.DropDownList("fincancialYearId", (SelectList)ViewBag.fincancialYearId, "Financial Year", new { @class = "form-control", required = "required" })
+                                            </td>
+                                            <td colspan="2">
+                                                <input type="number" name="amount" class="form-control" style="width:100%" placeholder="Amount.." />
+                                            </td>
+                                            <td>
+                                                <button type="submit" class="btnAdd"></button>
+                                            </td>
+                                        </tr>
+                                    }
+                                    <tr>
+                                        <td colspan="5" align="left"><b>Annual Budgets</b></td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <th>
+                                            FINANCIAL YEAR
+                                        </th>
+                                        <th> Currency</th>
+                                        <th colspan="2">
+                                            AMOUNT
+                                        </th>
+                                        <th></th>
+
+                                    </tr>
+
+                                    @foreach (var item in Model.annualBudgets)
+                                    {
+                                        <tr>
+                                            @using (Html.BeginForm("Edit", "ProjectAnnualBudget", FormMethod.Post))
+                                 {
+
+                                <td style="width:45%">
+                                    <input type="hidden" name="fincancialYearId" value="@item.fincancialYearId" />
+                                    @item.FinancialYears.financialYearName
+                                </td>
+                                <td style="width:15%">
+                                    <input type="hidden" name="currencyType" value="@item.currencyType" />
+                                    @item.currencyType
+                                </td>
+                                <td style="width:30%">
+
+                                    <input type="number" name="amount" class="form-control" style="width:100%" placeholder="Amount.." value="@item.amount" />
+                                    <input type="hidden" name="projectId" value="@item.projectId" />
+                                    <input type="hidden" name="Id" value="@item.Id" />
+                                </td>
+                                <td style="width:5%">
+                                    <button type="submit" class="btnEdit"></button>
+                                </td>
+                                <td style="width:5%">
+                                    @Html.ActionLink("Delete", "../ProjectAnnualBudget/Delete", new { id = item.Id }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Annual Budget" })
+                                </td>
+
+
+                                 }
+                                        </tr>
+                                    }
+                                </table>
+                            </td>
+                         </tr>
+                        <tr>
+                            <th>Project Stakeholders</th>
+                        </tr>    
+                 <tr><td>
+    <table class="table table-bordered">
+        <tr>
+            <th colspan="3">Donors</th>
+
+        </tr>
+        <tr>
+            <th colspan="3">Add Donors</th>
+        </tr>
+
+        <tr>
+            @using (Html.BeginForm("Create", "ProjectDonor", FormMethod.Post))
+                            {
+                <td style="width:95%">
+                    <input type="hidden" name="Id" value="@Model.project.Id" />
+                    <input type="text" name="donorName" class="donorName" style="width:100%;border-radius:4px;height:34px" placeholder="Donor Name" required="required" />
+                    <input type="hidden" name="donorId" class="donorId" />
+                </td>
+                                <td></td>
+                                <td style="width:5%">
+                                    <button type="submit" class="btnAdd"></button>
+                                </td>
+
+                            }
+        </tr>
+        <tr>
+
+            <td>
+                <b>
+                    DONOR NAME
+                </b>
+            </td>
+            <td colspan="2"><b>Donor Type</b></td>
+            
+        </tr>
+
+        @foreach (var item in Model.donors)
+                         {
+            <tr>
+                @using (Html.BeginForm("Edit", "ProjectDonor", FormMethod.Post))
+                                 {
+                    <td style="width:88%">
+                        <input type="hidden" name="Id" value="@item.Id" />
+                        <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                        <input type="hidden" name="donorNamme" class="donorNamme" style="width:80%;border-radius:4px;height:34px" placeholder="Donor Name" required="required" value="@item.Donors.donorName" />
+                        <input type="hidden" name="donorId" class="donorId" value="@item.donorId" />
+                        @item.Donors.donorName
+                    </td>
+                                    <td style="width:5%">
+                                        @item.Donors.DonorCategoryTypes.categoryName
+                                    </td>
+                                                    <td style="width:5%">
+                                                        @Html.ActionLink("Delete", "../ProjectDonor/Delete", new { id = item.Id }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Project Donor" })
+                                                    </td>
+                                 }
+            </tr>
+                         }
+
+      </table>
+
+<table class="table table-bordered">
+    <tr>
+        <th colspan="5">Project Co-Recepients </th>
+    </tr>
+    <tr>
+        <th colspan="5">Add Co-Recepients </th>
+    </tr>
+@using (Html.BeginForm("AddProjectCoRecepient", "ProjectDetail", FormMethod.Post))
+{ 
+    <tr>
+        <td><input type="text" name="projectCoRecepientName"  style="width:100%;border-radius:4px;height:34px" placeholder="Name of CoRecepient" required="required" />
+</td>
+        <td><input type="number" name="amountReceived" style="width:100%;border-radius:4px;height:34px" placeholder="Amount Received" required="required" /></td>
+        <input type="hidden" name="projectId" style="width:100%;border-radius:4px;height:34px" placeholder="Name of CoRecepient" required="required" value="@Model.project.Id"/>
+        <td>@Html.DropDownList("projectRecepientTypeId", (SelectList)ViewBag.projectRecepientTypeId, "Recepient Type", new { @class = "form-control", required = "required" })
+</td>
+        <td>
+            @Html.DropDownList("Currency", new List<SelectListItem>
+
+                 {
+                   new SelectListItem{ Text="United States Dollar", Value = "USD" },
+                    new SelectListItem{ Text="United Arab Emirates Dirham", Value = "AED" },
+                     new SelectListItem{ Text="Switzerland Franc", Value = "CHF" },
+                     new SelectListItem{ Text="Denmark Krone", Value = "DKK" },
+                      new SelectListItem{ Text="Egyptian Pound", Value = "EGP" },
+                       new SelectListItem{ Text="Ethiopian Birr", Value = "ETB" },
+                        new SelectListItem{ Text="Euro", Value = "EUR" },
+                         new SelectListItem{ Text="United Kingdom Pound", Value = "GBP" },
+                          new SelectListItem{ Text="Swedish Krona", Value = "SEK" },
+                    new SelectListItem{ Text="Kenya Shilling", Value = "KES" },
+                    new SelectListItem{ Text="Tanzania Shilling", Value = "TZS" },
+                    new SelectListItem{ Text="South African Rand", Value = "ZAR" },
+                    new SelectListItem{ Text="Ugandan Shilling", Value = "UGX" }
+                 }, "Currency", new { @class = "form-control", required = "required" })
+
+
+        </td>
+        <td><button type="submit" class="btnAdd"></button></td>
+    </tr>
+}
+    <tr>
+        <th colspan="5">Edit Co-Recepients </th>
+    </tr>
+    <tr>
+        <td><b>Name of Co-Recepient</b></td>
+        <td><b>Amount Received</b></td>
+        <td><b>Type of Recepient</b></td>
+        <td><b>Currency</b></td>
+        <td></td>
+    </tr>
+    @foreach (var item in Model.projectCoRecepients)
+    {
+        using (Html.BeginForm("EditProjectCoRecepient", "ProjectDetail", FormMethod.Post))
+        {
+
+        <tr>
+            <td><input type="text" name="projectCoRecepientName" style="width:100%;border-radius:4px;height:34px"  required="required" value="@item.projectCoRecepientName"/><input type="hidden" name="projectId" style="width:100%;border-radius:4px;height:34px" placeholder="Name of CoRecepient" required="required" value="@Model.project.Id" />
+</td>
+            <td><input type="number" name="amountReceived" style="width:100%;border-radius:4px;height:34px" required="required" value="@item.AmountReceived"/></td>
+            <td>@Html.DropDownList("projectRecepientTypeId",  (SelectList)ViewBag.projectRecepientTypeId, "Recepient Type", new { @class = "form-control", required = "required" })</td>
+            <td>@Html.DropDownList("Currency",  new List<SelectListItem>
+
+                 {
+                   new SelectListItem{ Text="United States Dollar", Value = "USD" },
+                    new SelectListItem{ Text="United Arab Emirates Dirham", Value = "AED" },
+                     new SelectListItem{ Text="Switzerland Franc", Value = "CHF" },
+                     new SelectListItem{ Text="Denmark Krone", Value = "DKK" },
+                      new SelectListItem{ Text="Egyptian Pound", Value = "EGP" },
+                       new SelectListItem{ Text="Ethiopian Birr", Value = "ETB" },
+                        new SelectListItem{ Text="Euro", Value = "EUR" },
+                         new SelectListItem{ Text="United Kingdom Pound", Value = "GBP" },
+                          new SelectListItem{ Text="Swedish Krona", Value = "SEK" },
+                    new SelectListItem{ Text="Kenya Shilling", Value = "KES" },
+                    new SelectListItem{ Text="Tanzania Shilling", Value = "TZS" },
+                    new SelectListItem{ Text="South African Rand", Value = "ZAR" },
+                    new SelectListItem{ Text="Ugandan Shilling", Value = "UGX" }
+                 }, "Currency", new { @class = "form-control", required = "required" })
+
+
+
+            </td>
+            <td></td>
+        </tr>
+            }
+        }
+</table>
+</td></tr>
+                 <tr></tr>
+                      </table>
+</div>

@@ -1,0 +1,41 @@
+﻿@model Aims.Areas.ModIndicator.Models.StrategicDirectionObjectiveIndicator
+
+@{
+    ViewBag.Title = "AddStrategicDirectionObjectiveIndicator";
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
+}
+
+<h2>Strategic Objective Indicator</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Indicators.indicatorName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.StrategicDirectionObjectives.strategicDirectionObjective)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.StrategicDirectionObjectives.strategicDirectionObjective)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.strategicDirectionObjectiveIndicatorId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.strategicDirectionObjectiveIndicatorId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.strategicDirectionObjectiveIndicatorId })
+        </td>
+    </tr>
+}
+
+</table>

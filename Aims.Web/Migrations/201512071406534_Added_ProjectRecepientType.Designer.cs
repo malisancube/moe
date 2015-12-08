@@ -7,13 +7,13 @@ namespace Aims.Web.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddTables : IMigrationMetadata
+    public sealed partial class Added_ProjectRecepientType : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddTables));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(Added_ProjectRecepientType));
         
         string IMigrationMetadata.Id
         {
-            get { return "201512030827077_AddTables"; }
+            get { return "201512071406534_Added_ProjectRecepientType"; }
         }
         
         string IMigrationMetadata.Source

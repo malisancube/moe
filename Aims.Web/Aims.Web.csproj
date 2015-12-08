@@ -406,6 +406,7 @@
     <Compile Include="Areas\ModProject\Models\ProjectAttribute.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectAttributeType.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectChallenge.cs" />
+    <Compile Include="Areas\ModProject\Models\ProjectCoRecepient.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectCountry.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectDocument.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectDonor.cs" />
@@ -425,6 +426,7 @@
     <Compile Include="Areas\ModProject\Models\ProjectResearchQuestion.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectStatus.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectStrategicDirection.cs" />
+    <Compile Include="Areas\ModProject\Models\ProjectStrategicObjective.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectSubRecepient.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectSupportOffice.cs" />
     <Compile Include="Areas\ModProject\ModProjectAreaRegistration.cs" />
@@ -642,17 +644,13 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201512030730237_AIMS_Initial.cs" />
-    <Compile Include="Migrations\201512030730237_AIMS_Initial.Designer.cs">
-      <DependentUpon>201512030730237_AIMS_Initial.cs</DependentUpon>
+    <Compile Include="Migrations\201512071406534_Added_ProjectRecepientType.cs" />
+    <Compile Include="Migrations\201512071406534_Added_ProjectRecepientType.Designer.cs">
+      <DependentUpon>201512071406534_Added_ProjectRecepientType.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201512030736149_AIMS_update.cs" />
-    <Compile Include="Migrations\201512030736149_AIMS_update.Designer.cs">
-      <DependentUpon>201512030736149_AIMS_update.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201512030827077_AddTables.cs" />
-    <Compile Include="Migrations\201512030827077_AddTables.Designer.cs">
-      <DependentUpon>201512030827077_AddTables.cs</DependentUpon>
+    <Compile Include="Migrations\201512071646316_AlterFieldName_ProjectCoRecepient.cs" />
+    <Compile Include="Migrations\201512071646316_AlterFieldName_ProjectCoRecepient.Designer.cs">
+      <DependentUpon>201512071646316_AlterFieldName_ProjectCoRecepient.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\ViewModels\UserProfileViewModel.cs" />
@@ -2156,6 +2154,8 @@
     <Content Include="Areas\ModProject\Views\Project\EditProject.cshtml" />
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\CreateMainBusinessArea.cshtml" />
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\BusinessPlanSummary.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\AddStrategicDirectionObjectiveIndicator.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\projectSetup.cshtml" />
     <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <None Include="Scripts\jquery-2.1.4.intellisense.js" />
     <Content Include="lib\TwitterBootstrapMVC5.dll" />
@@ -2455,14 +2455,11 @@
     <Content Include="Scripts\jquery-2.1.4.min.map" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\201512030730237_AIMS_Initial.resx">
-      <DependentUpon>201512030730237_AIMS_Initial.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201512071406534_Added_ProjectRecepientType.resx">
+      <DependentUpon>201512071406534_Added_ProjectRecepientType.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201512030736149_AIMS_update.resx">
-      <DependentUpon>201512030736149_AIMS_update.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201512030827077_AddTables.resx">
-      <DependentUpon>201512030827077_AddTables.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201512071646316_AlterFieldName_ProjectCoRecepient.resx">
+      <DependentUpon>201512071646316_AlterFieldName_ProjectCoRecepient.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

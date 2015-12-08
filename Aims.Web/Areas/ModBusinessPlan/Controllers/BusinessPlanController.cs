@@ -109,13 +109,8 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
             BusinessPlanDetail bp = new BusinessPlanDetail();
             bp.businessPlanStrategicDirections = bp.getBusinessStrategicDirectionById(businessplanId);
             bp.businessPlan = db.BusinessPlans.Find(businessplanId);
-
-            foreach (var item in bp.businessPlanStrategicDirections)
-            {
-                
-
-                
-            }
+            bp.BpsdViewModel = bp.getBpStrategicDirectionViewModel(bp.businessPlanStrategicDirections);
+            
             return View(bp);
         }
 

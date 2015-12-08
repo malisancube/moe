@@ -29,28 +29,6 @@
         public virtual Project Projects { get; set; }
     }
 
-    public class ProjectCoRecepient : IEntity
-    {
-        [Key]
-        public Guid Id { get; set; }
-
-        public string Name { get; set; }
-
-        public TypeOfRecepient TypeOfRecepient { get; set; }
-
-        public double AmountReceived { get; set; }
-
-        public string Currency { get; set; }
-
-        [Display(Name = "Project title")]
-        [Required(ErrorMessage = "Project Title is a mandatory field")]
-        public Guid ProjectId { get; set; }
-
-        public virtual Project Project { get; set; }
-    }
-
-    public enum TypeOfRecepient
-    {
-        SubRecepient
-    }
+   
+    
 }

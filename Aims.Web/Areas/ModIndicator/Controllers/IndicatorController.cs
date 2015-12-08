@@ -173,6 +173,34 @@ namespace Aims.Areas.ModIndicator.Controllers
         }
 
 
+
+
+
+
+        public ActionResult AddStrategicDirectionObjectiveIndicator()
+        {
+            List<StrategicDirectionObjectiveIndicator> sdOIndicator = new List<StrategicDirectionObjectiveIndicator>();
+
+            sdOIndicator = db.StrategicDirectionObjectiveIndicators.ToList();
+
+            ViewBag.StrategicDirectionObjectiveId = new SelectList(db.StrategicDirectionObjectives, "StrategicDirectionObjectiveId", "strategicDirectionObjective");
+            ViewBag.indicatorId = new SelectList(db.Indicators, "indicatorId", "indicatorName");
+
+            return View(sdOIndicator);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
         public JsonResult LoadIndicators(string term)
         {
             var indicatorlist = (from i in db.Indicators where i.indicatorName.ToLower().Contains(term.ToLower()) || i.indicatorDescription.Contains(term) select new { indicatorName = i.indicatorName, indicatorId = i.indicatorId }).Distinct().ToList();
