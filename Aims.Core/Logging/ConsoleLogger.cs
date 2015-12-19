@@ -1,22 +1,28 @@
 ﻿using System;
+using System.Diagnostics;
 
 namespace Aims.Core
 {
     public class ConsoleLogger : ILogger
     {
+        public ConsoleLogger()
+        {
+            Trace.Listeners.Add(new TextWriterTraceListener(Console.Out));
+        }
+
         public void LogInfo(string message)
         {
-            Console.WriteLine("[ERROR] {0}", message);
+            Trace.WriteLine("[INFO] {0}", message);
         }
 
         public void LogError(string message)
         {
-            Console.WriteLine("[ERROR] {0}", message);
+            Trace.WriteLine("[ERROR] {0}", message);
         }
 
         public void LogException(Exception exception)
         {
-            Console.WriteLine("[EXCEPTION] {0}.\n[STACKTRACE] {1}", exception.Message, exception.StackTrace);
+            Trace.WriteLine($"[EXCEPTION] {exception.Message}.\n[STACKTRACE] {exception.StackTrace}");
         }
     }
 }
