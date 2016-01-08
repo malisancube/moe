@@ -1,4 +1,6 @@
-﻿namespace Aims.Web
+﻿using Aims.Core;
+
+namespace Aims.Web
 {
     #region References
 
@@ -36,6 +38,7 @@
             var token = context.Get<CancellationToken>("host.OnAppDisposing");
             if (true)
             {
+                container.GetInstance<ILogger>().LogInfo("Starting background processes...");
                 //Task.Factory.StartNew(() => container.GetInstance<EventProjectsJob>().RunContinuousAsync(token: token), token, TaskCreationOptions.LongRunning, TaskScheduler.Default).IgnoreExceptions();
                 //Task.Factory.StartNew(() => container.GetInstance<MailMessageJob>().RunContinuousAsync(token: token), token, TaskCreationOptions.LongRunning, TaskScheduler.Default).IgnoreExceptions();
                 //Task.Factory.StartNew(() => container.GetInstance<EventNotificationsJob>().RunContinuousAsync(token: token), token, TaskCreationOptions.LongRunning, TaskScheduler.Default).IgnoreExceptions();
