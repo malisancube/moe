@@ -24,5 +24,10 @@ namespace Aims.Core
         {
             Trace.WriteLine($"[EXCEPTION] {exception.Message}.\n[STACKTRACE] {exception.StackTrace}");
         }
+
+        public void Info(string message)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
