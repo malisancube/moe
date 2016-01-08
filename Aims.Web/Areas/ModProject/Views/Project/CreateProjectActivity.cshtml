@@ -1,0 +1,81 @@
+﻿@model Aims.Areas.ModProject.Models.ProjectActivity
+
+@{
+    ViewBag.Title = "CreateProjectActivity";
+    Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+}
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#expectedCompletionDate').datepicker({
+            dateFormat: "dd-mm-yy",
+            changeMonth: true,
+            changeYear: true,
+            showOtherMonths: true,
+
+            dayNamesMin: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            numberOfMonths: 1,
+            autoSize: true,
+            onSelect: function (selected) {
+                $('#endDate').datepicker("option", "minDate", selected);
+            }
+        }).draggable();
+
+        
+    })
+</script>
+
+
+<h4>Add Activity for @ViewBag.ProjectTitle</h4>
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            <div class="col-md-10">
+               <input type="hidden" name="projectId" id="projectId" value="@ViewBag.projectId" />            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.personId, "personId", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("personId", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.personId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.activity, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <textarea name="activity" id="activity" rows="4" cols="100%"></textarea>
+                @Html.ValidationMessageFor(model => model.activity, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.expectedCompletionDate, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.expectedCompletionDate, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.expectedCompletionDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        
+
+        
+        
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("View All Activities", "Index")
+</div>

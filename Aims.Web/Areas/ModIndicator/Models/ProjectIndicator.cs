@@ -11,6 +11,7 @@ namespace Aims.Areas.ModIndicator.Models
     public class ProjectIndicator
     {
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        [Key]
         public Guid projectIndicatorId { get; set; }
 
         [Display(Name = "Indicator")]
@@ -26,7 +27,6 @@ namespace Aims.Areas.ModIndicator.Models
         public Guid projectId { get; set; }
 
         [Display(Name = "Indicator Aggregator")]
-        [Required(ErrorMessage = "Indicator Disaggregator is a required field")]
         public Guid aggregatorId { get; set; }
 
 

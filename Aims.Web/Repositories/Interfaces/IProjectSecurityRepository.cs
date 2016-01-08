@@ -4,6 +4,7 @@
     using System.Collections.Generic;
     using Aims.Areas.ModProject.Models;
     using Models;
+    using Aims.Models;
 
     public interface IProjectSecurityRepository
     {

@@ -11,6 +11,7 @@
     using SimpleInjector;
     using SimpleInjector.Packaging;
     using ViewModel;
+    using Aims.Models;
 
     #endregion
 

@@ -8,7 +8,7 @@ namespace Aims.Core
 {
     public interface ILogger
     {
-        void LogInfo(string message);
+        void Info(string message);
 
         void LogError(string message);
 

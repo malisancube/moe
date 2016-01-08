@@ -75,7 +75,7 @@ namespace Aims.Areas.ModProposal.Controllers
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage1"] = "Failed!! Proposal Objective with name [" + name + "] Exists";
-                    return RedirectToAction("Edit", "ProposalDetail", new { proposalId = proposalobjective.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalobjective.proposalId });
 
                 }
                 else
@@ -85,7 +85,7 @@ namespace Aims.Areas.ModProposal.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalobjective.proposalObjectiveId);
                     TempData["SuccessMessage1"] = "Success!! Proposal Objective created successfully";
-                    return RedirectToAction("Edit", "ProposalDetail", new { proposalId = proposalobjective.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalobjective.proposalId });
                     
                     
                     
@@ -119,12 +119,12 @@ namespace Aims.Areas.ModProposal.Controllers
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage1"] = "Failed!! Proposal Objective with name [" + name + "] Exists";
-                    return RedirectToAction("Edit", "ProposalDetail", new { proposalId = proposalobjective.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalobjective.proposalId });
                 }
                 if (!String.IsNullOrEmpty(noChanges))
                 {
                     TempData["WarningMessage1"] = "No Changes Made To Proposal Objective [" + noChanges + "]";
-                    return RedirectToAction("Edit", "ProposalDetail", new { proposalId = proposalobjective.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalobjective.proposalId });
                 }
                 else
                 {
@@ -132,7 +132,7 @@ namespace Aims.Areas.ModProposal.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalobjective.proposalObjectiveId);
                     TempData["SuccessMessage1"] = "Success!!  Proposal Objective Updated Successfully";
-                    return RedirectToAction("Edit", "ProposalDetail", new { proposalId = proposalobjective.proposalId }); 
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalobjective.proposalId }); 
                 }
                  
             }
@@ -160,7 +160,7 @@ namespace Aims.Areas.ModProposal.Controllers
             db.SaveChanges();
             al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalobjective.proposalObjectiveId);
             TempData["SuccessMessage1"] = "Success!!  Proposal Objective Deleted Successfully";
-            return RedirectToAction("Edit", "ProposalDetail", new { proposalId = proposalobjective.proposalId });  
+            return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalobjective.proposalId });  
         }
 
         protected override void Dispose(bool disposing)

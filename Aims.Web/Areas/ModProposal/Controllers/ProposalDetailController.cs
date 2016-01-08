@@ -122,9 +122,7 @@ namespace Aims.Areas.ModProposal.Controllers
  
         public ActionResult Edit(Guid proposalId)
         {
-            bool authorised = usermanager.authorizeProposalModule(HttpContext.User.Identity.Name.ToString(),"Edit", proposalId);
-             if (authorised==true)
-             {
+            
                  ProposalDetail pd = new ProposalDetail();
                  Proposal proposal = db.Proposals.Find(proposalId);
 
@@ -140,12 +138,7 @@ namespace Aims.Areas.ModProposal.Controllers
                  pd.proposalFeedbacks = pd.getFeedbacksById(proposalId);
                  ViewBag.proposalSubmissionTypeId = new SelectList(db.ProposalSubmissionTypes, "proposalSubmissionTypeId", "submissionTypeName");
                  return View(pd);
-             }
-             else
-             {
-                 TempData["UnAuthorised"] = "You are not Authorised to edit proposal detail information";
-                 return View();
-             }
+            
         }
        
         public JsonResult GetProposalSubmissionTypes()

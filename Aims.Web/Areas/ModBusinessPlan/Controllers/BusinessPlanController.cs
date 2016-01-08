@@ -11,6 +11,7 @@ using System.Reflection;
 using Aims.ViewModel;
 using Aims.Areas.ModBusinessPlan.ViewModels;
 using Aims.Web.Areas.ModBusinessPlan.ViewModels;
+using Aims.Web.Areas.ModBusinessPlan.Models;
 
 namespace Aims.Areas.ModBusinessPlan.Controllers
 { 
@@ -102,6 +103,189 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
 
          }
 
+        
+        [HttpPost]
+        public ActionResult CreateStrategicDirectionObjective(StrategicDirectionObjective strategicDirectionObjective)
+        {
+            if (ModelState.IsValid)
+            {
+                db.StrategicDirectionObjectives.Add(strategicDirectionObjective);
+                db.SaveChanges();
+            }
+
+            return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+        }
+
+
+
+        [HttpPost]
+        public ActionResult CreateBusinessPlanKeyResult(BusinessPlanKeyResult keyResultarea)
+        {
+            if (ModelState.IsValid)
+            {
+                keyResultarea.businessPlanKeyResultId = Guid.NewGuid();
+                db.BusinessPlanKeyResults.Add(keyResultarea);
+                db.SaveChanges();
+            }
+
+            return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+        }
+
+
+        [HttpPost]
+        public ActionResult CreateBusinessPlanKeyIntervention(BusinessPlanKeyIntervention businessPlanKeyIntervention)
+        {
+            if (ModelState.IsValid)
+            {
+                businessPlanKeyIntervention.businessPlanKeyInterventionId = Guid.NewGuid(); 
+
+                db.BusinessPlanKeyInterventions.Add(businessPlanKeyIntervention);
+                db.SaveChanges();
+            }
+
+            return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+        }
+
+
+
+
+        [HttpPost]
+        public ActionResult EditStrategicDirectionObjective(StrategicDirectionObjective  strategicDirectionObjectives)
+        {
+
+
+            if (ModelState.IsValid)
+            {
+                string sdName = db.StrategicDirectionObjectives.Where(s => s.strategicDirectionObjective == strategicDirectionObjectives.strategicDirectionObjective && s.strategicDirectionObjectiveId != strategicDirectionObjectives.strategicDirectionObjectiveId).Select(s => s.strategicDirectionObjective).FirstOrDefault();
+                string sdCode = db.StrategicDirectionObjectives.Where(s => s.objectiveCode == strategicDirectionObjectives.objectiveCode && s.strategicDirectionObjectiveId != strategicDirectionObjectives.strategicDirectionObjectiveId).Select(s => s.objectiveCode).FirstOrDefault();
+                if (!String.IsNullOrEmpty(sdCode))
+                {
+                    TempData["FailMessage"] = "Failed!! Strategic Objective with Code [" + sdCode + "] Exists.";
+                    return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+                }
+                if (!String.IsNullOrEmpty(sdName))
+                {
+                    TempData["FailMessage"] = "Failed!! Strategic Objective with Name [" + sdName + "] Exists.";
+                    return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+
+                }
+                else
+                {
+                    db.Entry(strategicDirectionObjectives).State = EntityState.Modified;
+                    db.SaveChanges();
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), strategicDirectionObjectives.strategicDirectionObjectiveId);
+                    TempData["SuccessMessage"] = "Success!! Strategic Objective Updated Successfully";
+                    return RedirectToAction("Index");
+                }
+
+            }
+            return View(strategicDirectionObjectives);
+        }
+
+
+        [HttpPost]
+        public ActionResult EditBusinessPlanKeyResult(BusinessPlanKeyResult businessPlanKeyResult)
+        {
+
+
+            if (ModelState.IsValid)
+            {
+                string sdName = db.BusinessPlanKeyResults.Where(s => s.keyResult == businessPlanKeyResult.keyResult && s.businessPlanKeyResultId != businessPlanKeyResult.businessPlanKeyResultId).Select(s => s.keyResult).FirstOrDefault();
+                string sdCode = db.BusinessPlanKeyResults.Where(s => s.keyResultCode == businessPlanKeyResult.keyResultCode && s.businessPlanKeyResultId != businessPlanKeyResult.businessPlanKeyResultId).Select(s => s.keyResultCode).FirstOrDefault();
+                if (!String.IsNullOrEmpty(sdCode))
+                {
+                    TempData["FailMessage"] = "Failed!! Key Result with Code [" + sdCode + "] Exists.";
+                    return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+                }
+                if (!String.IsNullOrEmpty(sdName))
+                {
+                    TempData["FailMessage"] = "Failed!! Key Result with Name [" + sdName + "] Exists.";
+                    return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+
+                }
+                else
+                {
+                    db.Entry(businessPlanKeyResult).State = EntityState.Modified;
+                    db.SaveChanges();
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), businessPlanKeyResult.businessPlanKeyResultId);
+                    TempData["SuccessMessage"] = "Success!! Key Result Updated Successfully";
+                    return RedirectToAction("TransitionBusinessPlan");
+                }
+
+            }
+            return View(businessPlanKeyResult);
+        }
+
+
+
+        [HttpPost]
+        public ActionResult EditBusinessPlanKeyIntervention(BusinessPlanKeyIntervention businessPlanKeyIntervention)
+        {
+
+
+            if (ModelState.IsValid)
+            {
+                string sdName = db.BusinessPlanKeyInterventions.Where(s => s.keyIntervention == businessPlanKeyIntervention.keyIntervention && s.businessPlanKeyInterventionId != businessPlanKeyIntervention.businessPlanKeyInterventionId).Select(s => s.keyIntervention).FirstOrDefault();
+                string sdCode = db.BusinessPlanKeyInterventions.Where(s => s.keyInterventionCode == businessPlanKeyIntervention.keyInterventionCode && s.businessPlanKeyInterventionId != businessPlanKeyIntervention.businessPlanKeyInterventionId).Select(s => s.keyInterventionCode).FirstOrDefault();
+                if (!String.IsNullOrEmpty(sdCode))
+                {
+                    TempData["FailMessage"] = "Failed!! Key Intervention with Code [" + sdCode + "] Exists.";
+                    return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+                }
+                if (!String.IsNullOrEmpty(sdName))
+                {
+                    TempData["FailMessage"] = "Failed!! Key Intervention with Name [" + sdName + "] Exists.";
+                    return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+
+                }
+                else
+                {
+                    db.Entry(businessPlanKeyIntervention).State = EntityState.Modified;
+                    db.SaveChanges();
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), businessPlanKeyIntervention.businessPlanKeyInterventionId);
+                    TempData["SuccessMessage"] = "Success!! Key Intervention Updated Successfully";
+                    return RedirectToAction("TransitionBusinessPlan");
+                }
+
+            }
+            return View(businessPlanKeyIntervention);
+        }
+
+
+
+        public ActionResult TransitionBusinessPlan()
+        {
+            BusinessPlanViewModel bp = new BusinessPlanViewModel();
+            bp.businessPlanKeyInterventions = new List<BusinessPlanKeyIntervention>();
+            bp.businessPlanKeyResults = new List<BusinessPlanKeyResult>();
+            bp.businessPlanStrategicDirections = new List<BusinessPlanStrategicDirection>();
+            bp.strategicDirections = new List<StrategicDirection>();   
+            
+            bp.businessPlan = new BusinessPlan();
+            bp.strategicDirections = bp.getActiveStrategicDirections();
+            bp.resetToCurrentBusinessPlan();
+            bp.businessPlan = db.BusinessPlans.Where(b => b.closed == false).FirstOrDefault();
+         //   bp.businessPlanKeyInterventions=bp.getBusinessPlanKeyIntervention(bp.businessPlan.businessPlanId);
+         //   bp.businessPlanKeyResults=bp.getBusinessPlanKeyResults(bp.businessPlan.businessPlanId);
+            bp.businessPlanStrategicDirections=bp.getBusinessPlanStrategicDirections(bp.businessPlan.businessPlanId);
+           // bp.strategicDirectionObjectives=bp.getStrategicObjectives(bp.businessPlan.businessPlanId);
+            return View(bp);
+        }
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         public ActionResult BusinessPlanSummary()
         {
@@ -123,25 +307,23 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
 
             db.BusinessPlanStrategicDirections.Add(businessPlanStrategicDirection);
            db.SaveChanges();
-            return View();
+            return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
         }
 
        
 
 
         [HttpPost]
-        public ActionResult CreateStrategicObjective(Guid businessPlanStrategicDirectionId, String strategicDirectionObjective)
+        public ActionResult CreateStrategicObjective(StrategicDirectionObjective s)
 
         {
-            StrategicDirectionObjective sdo = new StrategicDirectionObjective();
-
-            sdo.strategicDirectionObjectiveId = Guid.NewGuid();
-            sdo.businessPlanStrategicDirectionId = businessPlanStrategicDirectionId;
-            sdo.strategicDirectionObjective = strategicDirectionObjective;
-            db.StrategicDirectionObjectives.Add(sdo);
-            db.SaveChanges();
-
-            return RedirectToAction("BusinessPlanSummary", "BusinessPlan");
+            if (ModelState.IsValid)
+            {
+                s.strategicDirectionObjectiveId = Guid.NewGuid();
+                db.StrategicDirectionObjectives.Add(s);
+                db.SaveChanges();
+            }
+            return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
            
         }
 
@@ -216,29 +398,6 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
             ViewBag.strategicDirectionId = new SelectList(db.StrategicDirections, "strategicDirectionId", "strategicDirectionName", businessplanstrategicdirection.strategicDirectionId);
             return View(businessplanstrategicdirection);
              }
-
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
         public ActionResult GlobalPerformance()
         {

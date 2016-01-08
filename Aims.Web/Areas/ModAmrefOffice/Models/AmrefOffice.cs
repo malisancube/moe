@@ -21,6 +21,10 @@
         [Required(ErrorMessage = "The AMREF office type is a mandatory field")]
         public Guid amrefOfficeTypeId { get; set; }
 
+        [Display(Name ="Head of Office")]
+        [Required(ErrorMessage ="Head of office is a mandatory field")]
+        public Guid personId { get; set; }
+
         [Display(Name = "Country")]
         [Required(ErrorMessage = "Country")]
         public Guid countryId { get; set; }
@@ -32,7 +36,7 @@
         public bool amrefOfficeStatus { get; set; }
 
         public virtual Country Country { get; set; }
-
+        public virtual Person People { get; set; }
         public virtual AmrefOfficeType AmrefOfficeType { get; set; }
     }
 }

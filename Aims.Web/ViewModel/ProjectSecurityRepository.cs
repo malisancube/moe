@@ -262,5 +262,10 @@
             }
             return response;
         }
+
+        Person IProjectSecurityRepository.GetPersonfromLoginName(string loginName)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

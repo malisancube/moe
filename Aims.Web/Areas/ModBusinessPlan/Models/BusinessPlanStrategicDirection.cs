@@ -25,8 +25,11 @@ namespace Aims.Areas.ModBusinessPlan.Models
         public String StrategicDirectionName { get; set; }
 
         [Display(Name = "Strategic Direction")]
-       
         public Guid strategicDirectionId { get; set; }
+
+
+        [Display(Name ="Strategic Direction Code")]
+        public String strategicDirectionCode { get; set; }
         public Guid setSDId()
         {
 

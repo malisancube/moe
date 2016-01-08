@@ -11,6 +11,7 @@ using System.Reflection;
 using Aims.ViewModel;
 using Aims.Areas.ModProject.ViewModels;
 using Aims.Areas.ModProject.Models;
+using Aims.Web.Areas.ModAmrefOffice.ViewModels;
 
 namespace Aims.Areas.ModAmrefOffice.Controllers
 { 
@@ -61,13 +62,23 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         }
 
 
-        public ActionResult OfficeDepartments()
-        {
 
-            return View();
+
+
+        public ActionResult EditOfficeDetail()
+        {
+            
+            Guid amrefOfficeId = new Guid("FC0484EF-E1FD-4BBC-AF67-27D380E8A84E");
+            
+            AmrefOfficeDetail aod = new AmrefOfficeDetail();
+
+            aod.officeDepartments = aod.getOfficeDepartmentByOfficeId(amrefOfficeId);
+            aod.officePrograms = aod.getOfficeProgramByOfficeId(amrefOfficeId);
+            
+            return View(aod);
         }
 
-
+       
         public ActionResult OfficeProjects()
         {
             List<Project> projects = new List<Project>();

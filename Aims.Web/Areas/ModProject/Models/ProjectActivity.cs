@@ -5,7 +5,7 @@
     using System.ComponentModel.DataAnnotations.Schema;
     using Aims.Models;
 
-    public class ProjectActivity : IEntity
+    public class ProjectActivity 
     {
         [Key]
         [Column("projectActivityId")]
@@ -15,6 +15,10 @@
         [Required(ErrorMessage = "Project Title is a mandatory field")]
         public Guid projectId { get; set; }
 
+        [Display(Name ="Person Responsible")]
+        [Required(ErrorMessage ="Person Responsible is a mandatory field")]
+        public Guid personId { get; set; }
+
         [Display(Name = "Activity")]
         [Required(ErrorMessage = "Activity is a mandatory field")]
         public String activity { get; set; }
@@ -22,6 +26,9 @@
         [Display(Name = "Expected Completion Date")]
         [Required(ErrorMessage = "Expected Completion Date is a mandatory field")]
         public DateTime expectedCompletionDate { get; set; }
+
+        [Display(Name ="Percentage Complete")]
+        public int percentageComplete { get; set; }
 
         [Display(Name = "Actual Completion Date")]
         public DateTime actualCompletionDate { get; set; }
@@ -33,5 +40,6 @@
         public bool done { get; set; }
 
         public virtual Project Projects { get; set; }
+        public virtual Person Persons { get; set; }
     }
 }

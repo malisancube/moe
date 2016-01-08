@@ -14,6 +14,8 @@ using Rotativa;
 
 namespace Aims.Areas.ModProposal.Controllers
 {
+    using Web.Areas.ModProposal.Models;
+    using ViewModel;
     using Web.Areas.ModProposal.ViewModels;
 
     public class ProposalController : Controller
@@ -52,6 +54,25 @@ namespace Aims.Areas.ModProposal.Controllers
                 Proposals=db.Proposals.ToList();
 
             return View(Proposals);
+        }
+
+        public ActionResult ProposalDetail(Guid proposalId)
+        {
+            proposalId = new Guid("1AA94E21-F882-4314-AD97-02316CB4D74E");
+            ProposalDetail pd = new ProposalDetail();
+            Proposal proposal = db.Proposals.Find(proposalId);
+
+            pd.proposal = pd.getProposal(proposalId);
+            pd.donorList = pd.getDonorsById(proposalId);
+            pd.implementingOfficeList = pd.getImplementingOfficesById(proposalId);
+            pd.locationList = pd.getLocationsById(proposalId);
+            pd.objectiveList = pd.getObjectivesById(proposalId);
+            pd.strategicDirectionList = pd.getStrategicDirectionById(proposalId);
+            pd.submissionList = pd.getSubmissionsById(proposalId);
+            pd.submittingOfficeList = pd.getSubmittingOfficesById(proposalId);
+            pd.supportOfficeList = pd.getSupportOfficeById(proposalId);
+            pd.proposalFeedbacks = pd.getFeedbacksById(proposalId);
+            return View(pd);
         }
 
         public ActionResult GlobalProposalList()
@@ -133,31 +154,149 @@ namespace Aims.Areas.ModProposal.Controllers
 
         public ActionResult NewProposal()
         {
-            bool authorised = usermanager.authorizeCreateProp(HttpContext.User.Identity.Name.ToString());
-            if (authorised)
-            {
+            
                 ViewBag.proposalStatusId = new SelectList(db.ProposalStatus.OrderBy(p => p.proposalStatusName), "proposalStatusId", "proposalStatusName");
                 ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName");
                 ViewBag.fincancialYearId = new SelectList(db.FinancialYears.OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
-                return View();
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to add a project";
-            }
             return View();
         }
 
 
+        [HttpPost]
+
+        public ActionResult NewProposal(Proposal proposal)
+        {
+            if (ModelState.IsValid)
+            {
+                proposal.proposalId = Guid.NewGuid();
+                db.Proposals.Add(proposal);
+                db.SaveChanges();
+
+            }
+
+            return RedirectToAction("EditProposalDetail");
+        }
 
 
+        public ActionResult EditProposalDetail(Guid proposalId)
+        {
+
+            ProposalDetail pd = new ProposalDetail();
+            Proposal proposal = db.Proposals.Find(proposalId);
+
+            pd.proposal = pd.getProposal(proposalId);
+            pd.donorList = pd.getDonorsById(proposalId);
+            pd.implementingOfficeList = pd.getImplementingOfficesById(proposalId);
+            pd.locationList = pd.getLocationsById(proposalId);
+            pd.objectiveList = pd.getObjectivesById(proposalId);
+            pd.strategicDirectionList = pd.getStrategicDirectionById(proposalId);
+            pd.submissionList = pd.getSubmissionsById(proposalId);
+            pd.submittingOfficeList = pd.getSubmittingOfficesById(proposalId);
+            pd.supportOfficeList = pd.getSupportOfficeById(proposalId);
+            pd.proposalFeedbacks = pd.getFeedbacksById(proposalId);
+            pd.proposalCorecepients = pd.getProposalCorecepients(proposalId);
+
+            ViewBag.proposalSubmissionTypeId = new SelectList(db.ProposalSubmissionTypes, "proposalSubmissionTypeId", "submissionTypeName");
 
 
+            return View(pd);
+        }
 
 
+        [HttpPost]
+        public ActionResult CreateSubmittingOffice(ProposalSubmittingOffice proposalsubmittingoffice, string officeName)
+        {
+            
+            string name1 = db.AmrefOffices.Where(a => a.amrefOfficeName == officeName && a.amrefOfficeStatus == true).Select(a => a.amrefOfficeName).FirstOrDefault();
+            string name2 = db.AmrefOffices.Where(a => a.amrefOfficeName == officeName && a.amrefOfficeStatus == false).Select(a => a.amrefOfficeName).FirstOrDefault();
+            var emp = db.AmrefOffices.Find(proposalsubmittingoffice.amrefOfficeId);
+
+            if (!String.IsNullOrEmpty(name1) && emp == null)
+            {
+                proposalsubmittingoffice.amrefOfficeId = db.AmrefOffices.Where(a => a.amrefOfficeName == name1).Select(a => a.Id).FirstOrDefault();
+                string office = db.ProposalSubmittingOffices.Where(p => p.amrefOfficeId == proposalsubmittingoffice.amrefOfficeId && p.proposalId == proposalsubmittingoffice.proposalId).Select(p => p.AmrefOffices.amrefOfficeName).FirstOrDefault();
+                if (!String.IsNullOrEmpty(office))
+                {
+                    TempData["FailMessage"] = "Failed!! proposal Implementing Office with name [" + office + "] Exists";
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalsubmittingoffice.proposalId });
+                }
+                else
+                {
+                    proposalsubmittingoffice.proposalSubmittingOfficeId = Guid.NewGuid();
+
+                    db.ProposalSubmittingOffices.Add(proposalsubmittingoffice);
+                    db.SaveChanges();
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalsubmittingoffice.proposalSubmittingOfficeId);
+                    TempData["SuccessMessage"] = "Success!!  proposal Implementing Office Added Successfully";
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalsubmittingoffice.proposalId });
+                }
+            }
+            if (!String.IsNullOrEmpty(name2) && emp == null)
+            {
+
+                TempData["WarningMessage"] = "Amref Office with name [" + name2 + "] is Unavailable";
+                return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalsubmittingoffice.proposalId });
+            }
+            if (String.IsNullOrEmpty(name1) && String.IsNullOrEmpty(name2) && emp == null)
+            {
+                TempData["FailMessage"] = "Failed!! Amref Office [" + officeName + "] is not available in the database";
+                return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalsubmittingoffice.proposalId });
+            }
+            if (emp != null)
+            {
+
+                string proposalOffice = db.ProposalSubmittingOffices.Where(pa => pa.amrefOfficeId == proposalsubmittingoffice.amrefOfficeId && pa.proposalId == proposalsubmittingoffice.proposalId).Select(pa => pa.AmrefOffices.amrefOfficeName).FirstOrDefault();
+                string activeOffice = db.AmrefOffices.Where(a => a.Id == proposalsubmittingoffice.amrefOfficeId && a.amrefOfficeStatus == false).Select(a => a.amrefOfficeName).FirstOrDefault();
+
+                if (!String.IsNullOrEmpty(proposalOffice))
+                {
+                    TempData["FailMessage"] = "Failed!! proposal Implementing Office with name [" + proposalOffice + "] Exists";
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalsubmittingoffice.proposalId });
+                }
+                if (!String.IsNullOrEmpty(activeOffice))
+                {
+                    TempData["WarningMessage"] = "Amref Office with name [" + activeOffice + "] is Unavailable";
+                    return RedirectToAction("EdtiProposalDetail", "Proposal", new { proposalId = proposalsubmittingoffice.proposalId });
+                }
+                else
+                {
+                    proposalsubmittingoffice.proposalSubmittingOfficeId = Guid.NewGuid();
+
+                    db.ProposalSubmittingOffices.Add(proposalsubmittingoffice);
+                    db.SaveChanges();
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalsubmittingoffice.proposalSubmittingOfficeId);
+                    TempData["SuccessMessage"] = "Success!!  proposal Implementing Office Added Successfully";
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalsubmittingoffice.proposalId });
+                }
+
+            }
+            return View(proposalsubmittingoffice);
+        }
 
 
+        [HttpPost]
+        public ActionResult AddProposalCorecepient(ProposalCorecepient proposalCorecepient)
+        {
+            if (ModelState.IsValid)
+            {
+                db.ProposalCorecepients.Add(proposalCorecepient);
+                db.SaveChanges();
+            }
+            return RedirectToAction("EditProposalCorecepient", "Proposal", new { proposalId = proposalCorecepient.proposalId });
+        }
 
+
+        [HttpPost]
+        public ActionResult EditProposalCorecepient(ProposalCorecepient proposalCorecepient)
+        {
+         if(ModelState.IsValid)
+             {
+                    db.Entry(proposalCorecepient).State = EntityState.Modified;
+                    db.SaveChanges();
+                return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalCorecepient.proposalId });
+            }
+            return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalCorecepient.proposalId });
+        }
 
 
 

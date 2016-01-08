@@ -11,6 +11,7 @@ using Aims.Areas.ModMonitoring.Models.ProjectReportTool;
 using Aims.Areas.ModMonitoring.Models.IndicatorReports;
 using Aims.Areas.ModProject.Models;
 using Aims.Areas.ModBusinessPlan.Models;
+using Aims.Web.Areas.ModMonitoring.ViewModel;
 
 namespace Aims.Areas.ModMonitoring.ViewModel
 {
@@ -18,6 +19,7 @@ namespace Aims.Areas.ModMonitoring.ViewModel
     {
         private AimsDataContext db = new AimsDataContext();
 
+        public DoubleDisaggregator doubleDisaggegator { get; set; }
         public List<MonthlyTarget> MonthlyTargets = new List<MonthlyTarget>();
         public Project project;
         public Guid projectId;

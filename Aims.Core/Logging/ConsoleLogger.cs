@@ -4,7 +4,7 @@ namespace Aims.Core
 {
     public class ConsoleLogger : ILogger
     {
-        public void LogInfo(string message)
+        public void Info(string message)
         {
             Console.WriteLine("[ERROR] {0}", message);
         }

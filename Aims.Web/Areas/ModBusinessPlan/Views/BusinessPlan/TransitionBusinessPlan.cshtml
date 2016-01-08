@@ -1,0 +1,132 @@
+﻿@model Aims.Web.Areas.ModBusinessPlan.ViewModels.BusinessPlanViewModel
+@{
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
+}
+
+<h2>@Model.businessPlan.businessPlanName Setup</h2>
+
+<table class="table table-bordered">
+    <thead><tr>
+    <th>Main Business Area
+        
+        @using (Html.BeginForm("CreateBusinessArea", "BusinessPlan", FormMethod.Post))
+        {
+            <select name="strategicDirectionId">
+                <option value="" disabled selected>Select your Business Area</option>
+                @foreach (var item in Model.strategicDirections)
+                {
+                    <option value="@item.strategicDirectionId">@item.strategicDirectionName</option>
+                }
+            </select>
+            <input type="text" id="strategicDirectionCode" name="strategicDirectionCode" placeholder="Main Business Area Code.." />
+            <input type="hidden" id="businessPlanId" name="businessPlanId" value="@Model.businessPlan.businessPlanId" />
+            <input type="submit" value="Add Main Business Area" />
+         }
+
+        </th>
+    
+</tr></thead>
+    <tbody>
+
+    @foreach (var mba in Model.getBusinessPlanStrategicDirections(Model.businessPlan.businessPlanId))
+    {
+        <tr>
+            <th style="background-color:brown;color:aliceblue">
+                @mba.StrategicDirectionName
+            </th>
+
+        </tr>
+
+<tr>
+    
+    <th style="background-color:#ce954b;">Strategic Objectives
+    
+    @using (Html.BeginForm("CreateStrategicObjective", "BusinessPlan", FormMethod.Post))
+    {
+        <input type="text" disabled value=" @mba.StrategicDirectionName" />
+        <input type="text" id="strategicDirectionObjective" name="strategicDirectionObjective" placeholder="Strategic Objective..."/>
+        <input type="text" id="objectiveCode" name="objectiveCode" placeholder="Strategic Objective Code..." />
+        <input type="hidden" id="businessPlanStrategicDirectionId" name="businessPlanStrategicDirectionId"value="@mba.businessPlanStrategicDirectionId" />
+        <input type="submit" value="Add Strategic Objective" />
+    }
+    </th> 
+</tr>
+
+        
+            foreach (var objective in Model.getStrategicObjectives(mba.businessPlanStrategicDirectionId))
+            {
+                <tr>
+                    <td style="background-color:#EBC79E;">@objective.strategicDirectionObjective</td>
+                </tr>
+                <tr>
+                    <td style="background-color:#deb887"><b>Key Results</b>
+                    
+                        @using (Html.BeginForm("CreateBusinessPlanKeyResult", "BusinessPlan", FormMethod.Post))
+                        {
+                            <input type="text" disabled value=" @objective.strategicDirectionObjective" />
+                            <input type="text" id="keyResult" name="keyResult" placeholder="Key Result..." />
+                            <input type="text" id="keyResultCode" name="keyResultCode" placeholder="Key Result Code..." />
+                            <input type="hidden" id="strategicDirectionObjectiveId" name="strategicDirectionObjectiveId" value="@objective.strategicDirectionObjectiveId" />
+                            <input type="submit" value="Add Key Result" />
+                        }
+                    
+                    </td>
+                </tr>
+            foreach (var kresults in Model.getBusinessPlanKeyResults(objective.strategicDirectionObjectiveId))
+            {
+                <tr>
+                    <td>@kresults.keyResult</td>
+                </tr>
+                <tr>
+                    <td style="background-color:#F5E4D1"><b>Interventions</b>
+                    
+                    
+                    @using (Html.BeginForm("CreateBusinessPlanKeyIntervention", "BusinessPlan", FormMethod.Post))
+                        {
+                        <input type="text" disabled value=" @kresults.keyResult" />
+                            <input type="text" id="keyIntervention" name="keyIntervention" placeholder="Key Intervention..." />
+                            <input type="text" id="keyInterventionCode" name="keyInterventionCode" placeholder="Key Intervention Code..." />
+                            <input type="hidden" id="businessPlanKeyResultId" name="businessPlanKeyResultId" value="@kresults.businessPlanKeyResultId" />
+                            <input type="submit" value="Add Key Intervention" />
+                    }
+                    
+                    </td>
+                </tr>
+                foreach (var intervention in Model.getBusinessPlanKeyIntervention(kresults.businessPlanKeyResultId))
+                {
+                    <tr>
+                        <td>@intervention.keyIntervention</td>
+                    </tr>
+                }
+            }
+        }
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </tbody>
+</table>

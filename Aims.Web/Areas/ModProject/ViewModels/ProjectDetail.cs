@@ -22,6 +22,8 @@ namespace Aims.Areas.ModProject.ViewModels
 
         public Project project { get; set; }
        
+        public List<Person> People { get; set; }
+
         public IEnumerable<ProjectAttribute> projectAttributes{get; set;}
         public IEnumerable<ProjectImplementingOffice> implementingOffices { get; set; }
         public IEnumerable<ProjectDonor> donors { get; set; }
@@ -41,8 +43,25 @@ namespace Aims.Areas.ModProject.ViewModels
         public IEnumerable<ProjectCountry> projectCountries { get; set; }
         public IEnumerable<ProjectLesson> projectLessons { get; set; }
 
+        public List<ProjectMember> projectMembers { get; set; }
         public IEnumerable<ProjectCoRecepient> projectCoRecepients { get; set; }
 
+        public List<Person> getAllPeople()
+        {
+            People = new List<Person>();
+
+            People = db.People.ToList();
+
+            return People;
+        }
+
+        public List<ProjectMember> getProjectMembersByProjectId(Guid projectId)
+        {
+            projectMembers = new List<ProjectMember>();
+            projectMembers = db.ProjectMembers.Where(m => m.projectId == projectId).ToList();
+
+            return projectMembers;
+        }
 
         public Project getProject(Guid projectId)
         {

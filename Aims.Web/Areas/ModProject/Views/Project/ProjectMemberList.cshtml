@@ -1,0 +1,60 @@
+﻿@model IEnumerable<Aims.Areas.ModProject.Models.ProjectMember>
+
+@{
+    ViewBag.Title = "ProjectMemberList";
+    Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+}
+
+<h2>@ViewBag.projectTitle Project Members</h2>
+
+<p>
+    @Html.ActionLink("Add Project Member", "AddProjectMember")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.People.LastName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ProjectRoles.role)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.photo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.active)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.People.LastName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ProjectRoles.role)
+        </td>
+       
+        <td>
+            @Html.DisplayFor(modelItem => item.photo)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.active)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "EditProjecMember", new { projectMemberId=item.Id }) |
+          @if (item.active == false)
+          {
+            @Html.ActionLink("Approve", "ApproveProjectMember", new { id = item.Id })
+          }
+          else
+          {
+            @Html.ActionLink("Deactivate", "DeactivateProjectMember", new { id = item.Id })
+          }
+
+        </td>
+    </tr>
+}
+
+</table>

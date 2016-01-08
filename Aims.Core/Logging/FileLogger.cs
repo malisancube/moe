@@ -34,7 +34,7 @@ namespace Aims.Core
             AppendLog($"{DateTime.Now} [EXCEPTION]{exception.StackTrace}");
         }
 
-        public void LogInfo(string message)
+        public void Info(string message)
         {
             AppendLog($"{DateTime.Now} [INFO]{message}");
         }

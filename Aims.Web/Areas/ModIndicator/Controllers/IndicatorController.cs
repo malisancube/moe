@@ -14,20 +14,20 @@ using System.Reflection;
 using System.Text;
 using Rotativa;
 using Aims.Areas.ModMonitoring.Models.Actuals;
-
+using Aims.Areas.ModIndicator.ViewModel;
 
 namespace Aims.Areas.ModIndicator.Controllers
-{ 
+{
     public class IndicatorController : Controller
     {
         private AimsDataContext db = new AimsDataContext();
         private UserManager usermanager = new UserManager();
         private ActivityLog al = new ActivityLog();
         protected string toMail, MailSubject, MailMessage;
-      
+
         //
         // GET: /ModIndicator/Indicator/
-        
+
         public ViewResult Index()
         {
             bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
@@ -57,7 +57,7 @@ namespace Aims.Areas.ModIndicator.Controllers
         public ActionResult removeDuplicateIndicators()
         {
             List<Indicator> allIndicators = new List<Indicator>();
-            List<Indicator> duplicateIndicators=new List<Indicator>();
+            List<Indicator> duplicateIndicators = new List<Indicator>();
             allIndicators = db.Indicators.ToList();
             foreach (var item in allIndicators)
             {
@@ -70,7 +70,7 @@ namespace Aims.Areas.ModIndicator.Controllers
 
             }
 
-            
+
             return View(allIndicators);
 
         }
@@ -115,31 +115,83 @@ namespace Aims.Areas.ModIndicator.Controllers
         //    return new Rotativa.ActionAsPdf("Index");
         //}
 
+        public ActionResult IndicatorDetail(Guid indicatorId)
+        {
+
+            IndicatorDetail indicatorDetail = new IndicatorDetail();
+            indicatorDetail.indicator = indicatorDetail.getIndicatorById(indicatorId);
+            indicatorDetail.IndicatorAggregators = indicatorDetail.getIndicatorAggregatorsById(indicatorId);
+            indicatorDetail.IndicatorAliases = indicatorDetail.getIndicatorAliasById(indicatorId);
+            indicatorDetail.IndicatorReferences = indicatorDetail.getReferencesById(indicatorId);
+            indicatorDetail.HealthSystemBlockIndicators = indicatorDetail.getHealthSystemBlocksById(indicatorId);
+            indicatorDetail.StrategicDirectionIndicators = indicatorDetail.getStrategicDirectionsById(indicatorId);
+
+            bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
+            ViewBag.authorized = authorized;
+            return View(indicatorDetail);
+        }
+
+
+
+        public ActionResult EditIndicatorDetail(Guid indicatorId)
+        {
+
+            IndicatorDetail indicatorDetail = new IndicatorDetail();
+            indicatorDetail.indicator = indicatorDetail.getIndicatorById(indicatorId);
+            indicatorDetail.IndicatorAggregators = indicatorDetail.getIndicatorAggregatorsById(indicatorId);
+            indicatorDetail.IndicatorAliases = indicatorDetail.getIndicatorAliasById(indicatorId);
+            indicatorDetail.IndicatorReferences = indicatorDetail.getReferencesById(indicatorId);
+            indicatorDetail.HealthSystemBlockIndicators = indicatorDetail.getHealthSystemBlocksById(indicatorId);
+            indicatorDetail.StrategicDirectionIndicators = indicatorDetail.getStrategicDirectionsById(indicatorId);
+            indicatorDetail.Aggregators = indicatorDetail.getAggregators();
+            ViewBag.agencyId = new SelectList(db.Agencies, "agencyId", "agencyName");
+            return View(indicatorDetail);
+
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         public ViewResult Details(Guid id)
         {
-            
+
             Indicator indicator = db.Indicators.Find(id);
-            
+
             return View(indicator);
         }
-       
+
         //
         // GET: /ModIndicator/Indicator/Create
 
         public ActionResult Create()
         {
             bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
-            if (authorized == true)
-            {
-                ViewBag.indicatorStatusId = new SelectList(db.IndicatorStatus, "indicatorStatusId", "indicatorStatusName");
-                return View();
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this resource";
-                return View();
-            }
-            
+
+            ViewBag.indicatorStatusId = new SelectList(db.IndicatorStatus, "indicatorStatusId", "indicatorStatusName");
+            return View();
+
+
         }
 
 
@@ -163,7 +215,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicator.indicatorId);
                     TempData["SuccessMessage"] = "Success!! Indicator Added Successfully";
-                    return RedirectToAction("Edit", "IndicatorDetail", new { indicatorId = indicator.indicatorId });
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicator.indicatorId });
                 }
 
             }
@@ -222,7 +274,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                 return View();
             }
 
-        } 
+        }
 
         //
         // POST: /ModIndicator/Indicator/Create
@@ -246,9 +298,9 @@ namespace Aims.Areas.ModIndicator.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicator.indicatorId);
                     TempData["SuccessMessage"] = "Success!! Indicator Added Successfully";
-                    return RedirectToAction("Edit", "IndicatorDetail", new { indicatorId = indicator.indicatorId });  
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicator.indicatorId });
                 }
-                
+
             }
 
             ViewBag.indicatorStatusId = new SelectList(db.IndicatorStatus, "indicatorStatusId", "indicatorStatusName", indicator.indicatorStatusId);
@@ -271,21 +323,21 @@ namespace Aims.Areas.ModIndicator.Controllers
                 TempData["UnAuthorised"] = "You are not Authorised to access this resource";
                 return View();
             }
-            
+
         }
 
         [HttpPost]
         public ActionResult MergeIndicator(string indicatorName, List<Guid> childIndicators)
         {
-            Indicator inn=new Indicator();
+            Indicator inn = new Indicator();
             Guid parentIndicator;
-            inn=db.Indicators.Where(p=>p.indicatorName==indicatorName).FirstOrDefault();
-            if (inn==null)
+            inn = db.Indicators.Where(p => p.indicatorName == indicatorName).FirstOrDefault();
+            if (inn == null)
             {
                 TempData["FailMessage"] = "Failed!! Indicator Name [" + indicatorName + "] does not exist";
                 return RedirectToAction("MergeIndicator", "Indicator");
             }
-            else 
+            else
             {
                 parentIndicator = inn.indicatorId;
             }
@@ -314,12 +366,12 @@ namespace Aims.Areas.ModIndicator.Controllers
                 indicatorReferences = db.IndicatorReferences.Where(d => d.indicatorId == item).ToList();
                 monthlyActuals = db.MonthlyActuals.Where(m => m.IndicatorDisaggregators.indicatorId == item).ToList();
                 monthlyTarget = db.MonthlyTargets.Where(m => m.indicatorId == item).ToList();
-                projectIndicators = db.ProjectIndicators.Where(i => i.indicatorId==item).ToList();
+                projectIndicators = db.ProjectIndicators.Where(i => i.indicatorId == item).ToList();
 
                 foreach (var ia in indicatorAggregators)
                 {
                     List<IndicatorAggregator> parentAggregators = new List<IndicatorAggregator>();
-                    parentAggregators=db.IndicatorAggregators.Where(a => a.indicatorId == parentIndicator&&a.aggregatorId==ia.aggregatorId).ToList();
+                    parentAggregators = db.IndicatorAggregators.Where(a => a.indicatorId == parentIndicator && a.aggregatorId == ia.aggregatorId).ToList();
 
                     if (parentAggregators.Count() == 0)
                     {
@@ -328,7 +380,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                         db.SaveChanges();
                     }
 
-                
+
                 }
 
                 foreach (var ia in indicatorDisaggregators)
@@ -342,7 +394,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                         db.IndicatorDisaggregators.Add(ia);
                         db.SaveChanges();
                     }
-                    
+
                 }
                 foreach (var ia in indicatorReferences)
                 {
@@ -385,7 +437,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                         ia.IndicatorDisaggregators.indicatorId = parentIndicator;
                         db.Entry(ia).State = EntityState.Modified;
                         db.SaveChanges();
-                        
+
                     }
 
 
@@ -401,7 +453,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                         ia.indicatorId = parentIndicator;
                         db.Entry(ia).State = EntityState.Modified;
                         db.SaveChanges();
-                        
+
                     }
 
 
@@ -411,15 +463,15 @@ namespace Aims.Areas.ModIndicator.Controllers
                 indicator = db.Indicators.Find(item);
                 db.Indicators.Remove(indicator);
                 db.SaveChanges();
-            
-                }            //foreach (var item in childIndicators)
-            //{
-            //    List<IndicatorAggregator> ia = db.IndicatorAggregators.Where(i => i.indicatorId == item).ToList();
-            //    List<IndicatorDisaggregator> id = db.IndicatorDisaggregators.Where(i => i.indicatorId == item).ToList();
-            //    List<IndicatorAlias> il = db.IndicatorAlias.Where(i => i.indicatorId == item).ToList();
-            //    List<IndicatorReference> ir = db.IndicatorReferences.Where(i => i.indicatorId == item).ToList();
-            //    List<ReportTemplateIndicator> rt = db.ReportTemplateIndicators.Where(r => r.indicatorId == item).ToList();
-            //    List<MonthlyTarget> mt = db.MonthlyTargets.Where(m => m.indicatorId == item).ToList();
+
+            }            //foreach (var item in childIndicators)
+                         //{
+                         //    List<IndicatorAggregator> ia = db.IndicatorAggregators.Where(i => i.indicatorId == item).ToList();
+                         //    List<IndicatorDisaggregator> id = db.IndicatorDisaggregators.Where(i => i.indicatorId == item).ToList();
+                         //    List<IndicatorAlias> il = db.IndicatorAlias.Where(i => i.indicatorId == item).ToList();
+                         //    List<IndicatorReference> ir = db.IndicatorReferences.Where(i => i.indicatorId == item).ToList();
+                         //    List<ReportTemplateIndicator> rt = db.ReportTemplateIndicators.Where(r => r.indicatorId == item).ToList();
+                         //    List<MonthlyTarget> mt = db.MonthlyTargets.Where(m => m.indicatorId == item).ToList();
 
             //    foreach (var indicatoraggregator in ia)
             //    {
@@ -478,12 +530,12 @@ namespace Aims.Areas.ModIndicator.Controllers
             //    Indicator indicator = db.Indicators.Find(item);
             //    db.Indicators.Remove(indicator);
             //    db.SaveChanges();
-            
+
             return RedirectToAction("MergeIndicator");
         }
         //
         // GET: /ModIndicator/Indicator/Edit/5
- 
+
         public ActionResult Edit(Guid id)
         {
             bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
@@ -491,15 +543,15 @@ namespace Aims.Areas.ModIndicator.Controllers
             {
                 Indicator indicator = db.Indicators.Find(id);
                 ViewBag.indicatorStatusId = new SelectList(db.IndicatorStatus, "indicatorStatusId", "indicatorStatusName", indicator.indicatorStatusId);
-                return View(indicator); 
+                return View(indicator);
             }
             else
             {
                 TempData["UnAuthorised"] = "You are not Authorised to access this resource";
                 return View();
             }
-            
-            
+
+
         }
 
         //
@@ -510,7 +562,7 @@ namespace Aims.Areas.ModIndicator.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.Indicators.Where(i => i.indicatorDescription == indicator.indicatorDescription && i.indicatorName == indicator.indicatorName && i.indicatorId!=indicator.indicatorId).Select(i => i.indicatorName).FirstOrDefault();
+                string name = db.Indicators.Where(i => i.indicatorDescription == indicator.indicatorDescription && i.indicatorName == indicator.indicatorName && i.indicatorId != indicator.indicatorId).Select(i => i.indicatorName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Indicator with name[" + name + "] Exists";
@@ -523,9 +575,9 @@ namespace Aims.Areas.ModIndicator.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicator.indicatorId);
                     TempData["SuccessMessage"] = "Success!! Indicator Updated Successfully";
-                    return RedirectToAction("Edit", "IndicatorDetail", new { indicatorId = indicator.indicatorId });  
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicator.indicatorId });
                 }
-                
+
             }
             ViewBag.indicatorStatusId = new SelectList(db.IndicatorStatus, "indicatorStatusId", "indicatorStatusName", indicator.indicatorStatusId);
             return View(indicator);
@@ -533,19 +585,19 @@ namespace Aims.Areas.ModIndicator.Controllers
 
         //
         // GET: /ModIndicator/Indicator/Delete/5
- 
+
         public ActionResult Delete(Guid id)
         {
             Indicator indicator = db.Indicators.Find(id);
             return View(indicator);
         }
 
-        //
+
         // POST: /ModIndicator/Indicator/Delete/5
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {            
+        {
             Indicator indicator = db.Indicators.Find(id);
             db.Indicators.Remove(indicator);
             db.SaveChanges();

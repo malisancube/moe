@@ -54,7 +54,7 @@ namespace Aims.Areas.ModProject.Controllers
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Project Objective with name [" + name + "] Exists";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectobjective.projectId });
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectobjective.projectId });
                 }
                 else
                 {
@@ -63,7 +63,7 @@ namespace Aims.Areas.ModProject.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectobjective.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Objective Added Successfully";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectobjective.projectId }); 
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectobjective.projectId }); 
 
                 }
                 
@@ -96,12 +96,12 @@ namespace Aims.Areas.ModProject.Controllers
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Project Objective with name [" + name + "] Exists";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectobjective.projectId });
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectobjective.projectId });
                 }
                 if (!String.IsNullOrEmpty(noChanges))
                 {
                     TempData["WarningMessage"] = "No Changes Made to Project Objective [" + noChanges + "]";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectobjective.projectId });
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectobjective.projectId });
                 }
                 else
                 {
@@ -109,7 +109,7 @@ namespace Aims.Areas.ModProject.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectobjective.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Objective Updated Successfully";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectobjective.projectId });
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectobjective.projectId });
                 }
                 
             }
@@ -137,7 +137,7 @@ namespace Aims.Areas.ModProject.Controllers
             db.SaveChanges();
             al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectobjective.Id);
             TempData["SuccessMessage"] = "Success!!  Project Objective Deleted Successfully";
-            return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectobjective.projectId });
+            return RedirectToAction("projectSetup", "Project", new { projectId = projectobjective.projectId });
         }
 
         protected override void Dispose(bool disposing)

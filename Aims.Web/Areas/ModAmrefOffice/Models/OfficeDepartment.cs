@@ -21,8 +21,12 @@
         [Required(ErrorMessage = "Amref Office is a mandatory field")]
         public Guid amrefOfficeId { get; set; }
 
+        [Display(Name ="Head of Department")]
+        [Required(ErrorMessage ="Head of department is a mandatory field")]
+        public Guid personId { get; set; }
 
         public virtual Department Departments { get; set; }
         public virtual AmrefOffice AmrefOffices { get; set; }
+        public virtual Person People { get; set; }
     }
 }

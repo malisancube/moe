@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "Add Indicator";
-    Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorLayout.cshtml";
+    Layout = "~/Views/Shared/_MonitoringLayout.cshtml";
 }
 
 
@@ -30,7 +30,7 @@ else
 
 @using (Html.BeginForm()) {
     @Html.ValidationSummary(true)
-   <table style="width:100%">
+   <table style="width:100%" class=" table table-bordered">
        <tr>
            <td style="width:15%">
                <b>INDICATOR NAME</b>
@@ -81,7 +81,5 @@ else
 }
       </div>
     </div>
-<div>
-    @Html.ActionLink("Back to List", "Index", null, new { style="color:blue",hideFocus="hideFocus"})
-</div>
+
 }
