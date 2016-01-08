@@ -27,7 +27,7 @@ namespace Aims.Core
 
         public void Info(string message)
         {
-            throw new NotImplementedException();
+            Trace.WriteLine("[INFO] {0}", message);
         }
     }
 }
