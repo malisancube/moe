@@ -25,6 +25,9 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         private IEntityRepository<AmrefOffice> _amrefOfficeRepository;
         private IEntityRepository<OfficeProgram> _officeProgramRepository;
         private IEntityRepository<OfficeDepartment> _officeDepartmentRepository;
+        private IEntityRepository<Programme> _programmeRepostory;
+        private IEntityRepository<Department> _departmentRepository;
+        private IEntityRepository<Person> _personRepository;
 
         //
         // GET: /ModAmrefOffice/AmrefOffice/
@@ -32,11 +35,18 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         public AmrefOfficeController(
             IEntityRepository<AmrefOffice> amrefOfficeRepository, 
             IEntityRepository<OfficeProgram> officeProgramRepository,
-            IEntityRepository<OfficeDepartment> officeDepartmentRepository)
+            IEntityRepository<OfficeDepartment> officeDepartmentRepository,
+            IEntityRepository<Programme> programmeRepository,
+            IEntityRepository<Department> departmentRepository,
+            IEntityRepository<Person> personRepository)
+        
         {
             _amrefOfficeRepository = amrefOfficeRepository;
             _officeProgramRepository = officeProgramRepository;
             _officeDepartmentRepository = officeDepartmentRepository;
+            _programmeRepostory = programmeRepository;
+            _departmentRepository = departmentRepository;
+            _personRepository = personRepository;
         }
 
         public ViewResult Index()
@@ -70,16 +80,29 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View();
         }
 
-
-        public ActionResult OfficeEvaluation()
+        public ActionResult CreateDepartmentIndicator()
         {
 
             return View();
         }
 
 
+        public ActionResult OfficeEvaluation()
+        {
 
+            return View();
+        }
+        public JsonResult LoadPerson(string term)
+        {
+            var personlist = (from p in db.People where p.FullName.ToLower().Contains(term.ToLower()) || p.FirstMidName.ToLower().Contains(term.ToLower()) ||p.LastName.ToLower().Contains(term.ToLower()) select new { FullName = p.FullName, Id = p.Id }).ToList();
+            return Json(personlist, JsonRequestBehavior.AllowGet);
+        }
 
+        public JsonResult LoadPersons(string term)
+        {
+            var personlist = _personRepository.FindBy(p => p.FullName.ToLower().Contains(term.ToLower())).ToList();
+            return Json(personlist, JsonRequestBehavior.AllowGet);
+        }
 
         public ActionResult EditOfficeDetail()
         {
@@ -88,10 +111,81 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             aod.amrefOffice =_amrefOfficeRepository.GetById(officeId);
             aod.officePrograms = _officeProgramRepository.FindBy(o => o.amrefOfficeId == officeId);
             aod.officeDepartments = _officeDepartmentRepository.FindBy(o => o.amrefOfficeId == officeId);
+            aod.department = _departmentRepository.GetAll();
+            aod.program = _programmeRepostory.GetAll();
+
             return View(aod);
         }
 
+        [HttpPost]
+        public ActionResult CreateOfficeProgram(OfficeProgram officeprogram)
+        {
+            officeprogram.Id = Guid.NewGuid();
+            _officeProgramRepository.Add(officeprogram);
+            _officeProgramRepository.Save();
+            return RedirectToAction("EditOfficeDetail", new { officeId=officeprogram.amrefOfficeId});
+        }
+
+        public ActionResult ProgrammeList()
+        {
+            IEnumerable<Programme> p = new List<Programme>();
+            p = _programmeRepostory.GetAll();
+            return View(p);
+        }
+        public ActionResult CreateProgramme()
+        {
+            
+
+            return View();
+        }
        
+        [HttpPost]
+        public ActionResult CreateProgramme(Programme p)
+        {
+            p.Id = Guid.NewGuid();
+           _programmeRepostory.Add(p);
+            _programmeRepostory.Save();
+
+            return RedirectToAction("ProgrammeList");
+        
+        }
+
+        [HttpPost]
+        public ActionResult EditProgramme(Programme p)
+        {
+          //  _programmeRepostory.Edit();
+          //  _programmeRepostory.Save();
+
+
+            return RedirectToAction("ProgrammeList");
+        }
+
+        public ActionResult DepartmentList()
+        {
+
+            var departments = _departmentRepository.GetAll();
+
+            return View(departments);
+        }
+
+        public ActionResult CreateDepartment()
+        {
+
+            return View();
+        }
+
+        
+
+        [HttpPost]
+        public ActionResult CreateDepartment(Department department)
+        {
+            department.Id = Guid.NewGuid();
+            _departmentRepository.Add(department);
+            _departmentRepository.Save();
+
+            return RedirectToAction("DepartmentList");
+        }
+
         public ActionResult OfficeProjects()
         {
             List<Project> projects = new List<Project>();

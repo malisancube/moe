@@ -2223,6 +2223,10 @@
     <Content Include="Content\bootstrap.css.map" />
     <Content Include="Content\bootstrap-theme.min.css.map" />
     <Content Include="Content\bootstrap-theme.css.map" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateProgramme.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgrammeList.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\DepartmentList.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateDepartment.cshtml" />
     <None Include="Properties\PublishProfiles\AimsWeb.pubxml" />
     <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <None Include="Scripts\jquery-2.1.4.intellisense.js" />

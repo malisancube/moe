@@ -2,6 +2,46 @@
 
 @model Aims.Web.Areas.ModAmrefOffice.ViewModels.AmrefOfficeDetail
 
+
+<script type="text/javascript">
+    $("#FullName").autocomplete({
+        source: function (request, response) {
+            $.ajax({
+                url: "../AmrefOffice/LoadPerson",
+                type: "POST",
+                dataType: "json",
+                data: { term: request.term },
+                success: function (data) {
+                    response($.map(data, function (item) {
+                        return { label: item.FullName, value:item.Id };
+                    }))
+
+                }
+            })
+        },
+        minLength: 3,
+        select: function (event, ui) {
+            var inp = $('.Id');
+            var index = inp.index(".FullName");
+            $(inp[index + 1]).val(ui.item.Id);
+        }
+
+    });
+    
+        
+        $(".openDialog").button({
+            icons: {
+                primary: "ui-icon-trash"
+            },
+            text: false,
+            label: "Delete Item"
+        });
+
+
+    })
+</script>
+
+
 @{
     ViewBag.Title = "EditOfficeDetail";
     Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
@@ -16,7 +56,39 @@
         </th>
     </tr>
     <tr>
-        <td></td>
+
+        <td>
+            <table class="table table-bordered">
+                <tr>
+                    <th>Office Name</th> <th>Office Type</th> <th>Country</th><th>Head</th><th>Status</th>
+                </tr>
+
+                
+                    <tr>
+                        <td>@Model.amrefOffice.amrefOfficeName</td>
+                        <td>@Model.amrefOffice.AmrefOfficeType.AmrefOfficeTypeName</td>
+                        <td>@Model.amrefOffice.Country.countryName</td>
+                       @if (Model.amrefOffice.personId.Equals("00000000-0000-0000-0000-000000000000"))
+                       {
+                         <td>@Model.amrefOffice.People.FullName</td>
+                       }
+                       else
+                       {
+                           <td>-</td>
+                       }
+                        @if (@Model.amrefOffice.amrefOfficeStatus == true)
+                        {
+                            <td>Active</td>
+                        }
+                        else
+                        {
+                            <td>Closed</td>
+                        }
+                    </tr>
+             
+            </table>
+
+        </td>
     </tr>
 
 
@@ -24,8 +96,73 @@
         <th>Programs</th>
     </tr>
 
+
     <tr>
-        <td></td>
+        <td>
+
+            <table class="table table-bordered">
+                <tr>
+                    <th>Programme</th><th>Status</th><th>Programme Head</th>
+                </tr>
+                <form action="../AmrefOffice/CreateOfficeProgram" method="post">
+                    <tr>
+                        <td><input type="hidden" name="amrefOfficeId" id="amrefOfficeId" required value="@Model.amrefOffice.Id"/> 
+                        <select name="programme" id="programme" class="form-control">
+                            @foreach (var item in Model.program)
+                            {
+
+                                <option value="@item.Id">@item.programme</option>
+                            }
+                        </select>
+                    </td>
+                        <td>
+                            <input type="checkbox" name="status" id="status" />
+                        </td>
+                        <td>
+                            <input type="text" name="FullName" id="FullName" style="width:100%;border-radius:4px;height:34px" placeholder="Programme Lead" required="required" />
+
+                        </td>
+                        <td><button type="submit" class="btnAdd"></button> </td>
+                        <td></td>
+                    </tr>
+                </form>
+
+                @foreach (var item in Model.officePrograms)
+                {
+                    <form action="../AmrefOffice/EditOfficeProgram" method="post">
+                        <tr>
+                            <td>
+                                <input type="hidden" name="amrefOfficeId" id="amrefOfficeId" required value="@Model.amrefOffice.Id" />
+                                <select name="programme" id="programme" class="form-control">
+                                    @foreach (var prog in Model.program)
+                                    {
+                                        if(prog.Id==item.programmeId)
+                                        { 
+                                        <option value="@prog.Id" selected>@prog.programme</option>
+                                        }
+                                        else { 
+                                            <option value="@prog.Id">@prog.programme</option>
+                                        }
+                                    }
+                                </select>
+                            </td>
+                            <td>
+                                <input type="checkbox" name="status" id="status" value="@item.status" />
+                            </td>
+                            <td>
+                                <input type="text" name="FullName" class="FullName" style="width:100%;border-radius:4px;height:34px" placeholder="Programme Lead" required="required" value="@item.People.FullName" />
+
+                            </td>
+                            <td><button type="submit" class="btnedit"></button> </td>
+                            <td>@Html.ActionLink("Delete", "../AmrefOffice/DeleteOfficeProgram", new { id = item.Id }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Office Program" })</td>
+                        </tr>
+                    </form>
+
+                }
+
+            </table>
+
+        </td>
     </tr>
 
 
@@ -33,5 +170,65 @@
         <th>
             Departments
         </th>
+    </tr>
+
+    <tr>
+        <td>
+            <table class="table table-bordered">
+                <tr>
+                    <th>Department</th><th>Head of Department</th><th></th>
+                </tr>
+                <form name="officeDepartment" action="../AmrefOffice/OfficeDepartment" method="post">
+                    <tr>
+                        <td>
+                            <select class="form-control" name="departmentId" id="departmentId">
+                                @foreach (var item in Model.department)
+                                {
+                                    <option>@item.DepartmentName</option>
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            <input type="text" name="FullName" class="FullName" style="width:100%;border-radius:4px;height:34px" placeholder="Head of Department" required="required" " />
+
+                        </td>
+                        <td><button type="submit" value="Create Department"></button> </td>
+                    </tr>
+                </form>
+
+                @foreach (var dept in Model.officeDepartments)
+                {
+                    <form name="officeDepartment" action="../AmrefOffice/EditOfficeDepartment" method="post">
+                        <tr>
+                            <td>
+                                <select class="form-control" name="departmentId" id="departmentId">
+                                    @foreach (var item in Model.department)
+                                    {
+                                        if (dept.departmentId == item.Id)
+                                        {
+                                            <option selected>@item.DepartmentName</option>
+                                        }
+                                        else
+                                        {
+                                            <option>@item.DepartmentName</option>
+                                        }
+                                    }
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" name="FullName" class="FullName" value="@dept.People.FullName" style="width:100%;border-radius:4px;height:34px" placeholder="Head of Department" required="required" />
+                                <input type="hidden" name="personId" id="personId" value="dept.personId" />
+                            </td>
+                            <td><button type="submit" value="Edit Department"></button> </td>
+                            <td>@Html.ActionLink("Delete", "../AmrefOffice/DeleteOfficeDepartment", new { id = dept.Id }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Office Program" })</td>
+
+                        </tr>
+
+                    </form>
+                }
+
+
+</table>
+        </td>
     </tr>
 </table>

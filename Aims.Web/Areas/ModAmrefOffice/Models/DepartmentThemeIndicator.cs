@@ -17,7 +17,6 @@
         public Guid officeDepartmentId { get; set; }
 
         [Display(Name = "Theme")]
-        [Required(ErrorMessage = "Theme is a mandatory field")]
         public Guid themeId { get; set; }
 
 

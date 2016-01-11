@@ -16,5 +16,11 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
         public IEnumerable<OfficeDepartment> officeDepartments { get; set; }
         public IEnumerable<OfficeProgram> officePrograms { get; set; }
 
+        public IEnumerable<Programme> program { get; set; }
+
+        public IEnumerable<Department> department { get; set; }
+
+        public IEnumerable<Person> people { get; set; }
+
     }
 }
