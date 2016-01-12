@@ -3,43 +3,6 @@
 @model Aims.Web.Areas.ModAmrefOffice.ViewModels.AmrefOfficeDetail
 
 
-<script type="text/javascript">
-    $("#FullName").autocomplete({
-        source: function (request, response) {
-            $.ajax({
-                url: "../AmrefOffice/LoadPerson",
-                type: "POST",
-                dataType: "json",
-                data: { term: request.term },
-                success: function (data) {
-                    response($.map(data, function (item) {
-                        return { label: item.FullName, value:item.Id };
-                    }))
-
-                }
-            })
-        },
-        minLength: 3,
-        select: function (event, ui) {
-            var inp = $('.Id');
-            var index = inp.index(".FullName");
-            $(inp[index + 1]).val(ui.item.Id);
-        }
-
-    });
-    
-        
-        $(".openDialog").button({
-            icons: {
-                primary: "ui-icon-trash"
-            },
-            text: false,
-            label: "Delete Item"
-        });
-
-
-    })
-</script>
 
 
 @{

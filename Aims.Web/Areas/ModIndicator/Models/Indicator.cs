@@ -4,13 +4,16 @@ using System.Linq;
 using System.Web;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Aims.Models;
 
 namespace Aims.Areas.ModIndicator.Models
 {
-    public class Indicator
+    public class Indicator:IEntity
     {
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
-        public Guid indicatorId { get; set; }
+        [Key]
+        [Column("indicatorId")]
+        public Guid Id { get; set; }
 
         [Display(Name = "Indicator name")]
         [Required(ErrorMessage = "The indicator name is a mandatory field")]

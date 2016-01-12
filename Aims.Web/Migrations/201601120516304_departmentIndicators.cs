@@ -3,7 +3,7 @@ namespace Aims.Web.Migrations
     using System;
     using System.Data.Entity.Migrations;
     
-    public partial class ProjectActivity : DbMigration
+    public partial class departmentIndicators : DbMigration
     {
         public override void Up()
         {
@@ -163,13 +163,16 @@ namespace Aims.Web.Migrations
                         amrefOfficeId = c.Guid(nullable: false),
                         amrefOfficeName = c.String(nullable: false),
                         amrefOfficeTypeId = c.Guid(nullable: false),
+                        personId = c.Guid(nullable: false),
                         countryId = c.Guid(nullable: false),
                         amrefOfficeStatus = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.amrefOfficeId)
                 .ForeignKey("dbo.AmrefOfficeTypes", t => t.amrefOfficeTypeId)
                 .ForeignKey("dbo.Countries", t => t.countryId)
+                .ForeignKey("dbo.People", t => t.personId)
                 .Index(t => t.amrefOfficeTypeId)
+                .Index(t => t.personId)
                 .Index(t => t.countryId);
             
             CreateTable(
@@ -206,6 +209,18 @@ namespace Aims.Web.Migrations
                 .PrimaryKey(t => t.countryStatusId);
             
             CreateTable(
+                "dbo.People",
+                c => new
+                    {
+                        personId = c.Guid(nullable: false),
+                        LastName = c.String(nullable: false, maxLength: 50),
+                        FirstName = c.String(nullable: false, maxLength: 50),
+                        EmailAddress = c.String(nullable: false),
+                        FullName = c.String(),
+                    })
+                .PrimaryKey(t => t.personId);
+            
+            CreateTable(
                 "dbo.AnnualActuals",
                 c => new
                     {
@@ -228,12 +243,13 @@ namespace Aims.Web.Migrations
                         projectIndicatorReportTemplateId = c.Guid(nullable: false),
                         fincancialYearId = c.Guid(nullable: false),
                         targetClosed = c.Boolean(nullable: false),
+                        FinancialYears_Id = c.Guid(),
                     })
                 .PrimaryKey(t => t.annualTargetId)
-                .ForeignKey("dbo.FinancialYears", t => t.fincancialYearId)
+                .ForeignKey("dbo.FinancialYears", t => t.FinancialYears_Id)
                 .ForeignKey("dbo.ProjectIndicatorReportTemplates", t => t.projectIndicatorReportTemplateId)
                 .Index(t => t.projectIndicatorReportTemplateId)
-                .Index(t => t.fincancialYearId);
+                .Index(t => t.FinancialYears_Id);
             
             CreateTable(
                 "dbo.FinancialYears",
@@ -303,18 +319,6 @@ namespace Aims.Web.Migrations
                 .Index(t => t.personId);
             
             CreateTable(
-                "dbo.People",
-                c => new
-                    {
-                        personId = c.Guid(nullable: false),
-                        LastName = c.String(nullable: false, maxLength: 50),
-                        FirstName = c.String(nullable: false, maxLength: 50),
-                        EmailAddress = c.String(nullable: false),
-                        FullName = c.String(),
-                    })
-                .PrimaryKey(t => t.personId);
-            
-            CreateTable(
                 "dbo.ProjectAchievements",
                 c => new
                     {
@@ -336,6 +340,7 @@ namespace Aims.Web.Migrations
                         personId = c.Guid(nullable: false),
                         activity = c.String(nullable: false),
                         expectedCompletionDate = c.DateTime(nullable: false),
+                        percentageComplete = c.Int(nullable: false),
                         actualCompletionDate = c.DateTime(nullable: false),
                         comments = c.String(),
                         done = c.Boolean(nullable: false),
@@ -355,12 +360,13 @@ namespace Aims.Web.Migrations
                         fincancialYearId = c.Guid(nullable: false),
                         currencyType = c.String(),
                         amount = c.Single(nullable: false),
+                        FinancialYears_Id = c.Guid(),
                     })
                 .PrimaryKey(t => t.projectAnnualBudgetId)
-                .ForeignKey("dbo.FinancialYears", t => t.fincancialYearId)
+                .ForeignKey("dbo.FinancialYears", t => t.FinancialYears_Id)
                 .ForeignKey("dbo.Projects", t => t.projectId)
                 .Index(t => t.projectId)
-                .Index(t => t.fincancialYearId);
+                .Index(t => t.FinancialYears_Id);
             
             CreateTable(
                 "dbo.ProjectAttributes",
@@ -603,65 +609,27 @@ namespace Aims.Web.Migrations
                         projectMemberId = c.Guid(nullable: false),
                         projectId = c.Guid(nullable: false),
                         personId = c.Guid(nullable: false),
-                        userRoleId = c.Guid(nullable: false),
+                        projectRoleId = c.Guid(nullable: false),
                         photo = c.String(),
                         active = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.projectMemberId)
                 .ForeignKey("dbo.People", t => t.personId)
+                .ForeignKey("dbo.ProjectRoles", t => t.projectRoleId)
                 .ForeignKey("dbo.Projects", t => t.projectId)
-                .ForeignKey("dbo.UserRoles", t => t.userRoleId)
                 .Index(t => t.projectId)
                 .Index(t => t.personId)
-                .Index(t => t.userRoleId);
+                .Index(t => t.projectRoleId);
             
             CreateTable(
-                "dbo.UserRoles",
+                "dbo.ProjectRoles",
                 c => new
                     {
-                        userRoleId = c.Guid(nullable: false),
-                        personId = c.Guid(nullable: false),
-                        groupRoleId = c.Guid(nullable: false),
+                        projectRoleId = c.Guid(nullable: false),
+                        role = c.String(nullable: false),
+                        active = c.Boolean(nullable: false),
                     })
-                .PrimaryKey(t => t.userRoleId)
-                .ForeignKey("dbo.GroupRoles", t => t.groupRoleId)
-                .ForeignKey("dbo.People", t => t.personId)
-                .Index(t => t.personId)
-                .Index(t => t.groupRoleId);
-            
-            CreateTable(
-                "dbo.GroupRoles",
-                c => new
-                    {
-                        groupRoleId = c.Guid(nullable: false),
-                        userGroupId = c.Guid(nullable: false),
-                        roleId = c.Guid(nullable: false),
-                    })
-                .PrimaryKey(t => t.groupRoleId);
-            
-            CreateTable(
-                "dbo.Roles",
-                c => new
-                    {
-                        roleId = c.Guid(nullable: false),
-                        roleName = c.String(nullable: false),
-                        createRight = c.Boolean(nullable: false),
-                        editRight = c.Boolean(nullable: false),
-                        deleteRight = c.Boolean(nullable: false),
-                        GroupRole_groupRoleId = c.Guid(),
-                    })
-                .PrimaryKey(t => t.roleId)
-                .ForeignKey("dbo.GroupRoles", t => t.GroupRole_groupRoleId)
-                .Index(t => t.GroupRole_groupRoleId);
-            
-            CreateTable(
-                "dbo.UserGroups",
-                c => new
-                    {
-                        userGroupId = c.Guid(nullable: false),
-                        groupName = c.String(nullable: false),
-                    })
-                .PrimaryKey(t => t.userGroupId);
+                .PrimaryKey(t => t.projectRoleId);
             
             CreateTable(
                 "dbo.ProjectMilestones",
@@ -1278,12 +1246,15 @@ namespace Aims.Web.Migrations
                         officeDepartmentId = c.Guid(nullable: false),
                         departmentId = c.Guid(nullable: false),
                         amrefOfficeId = c.Guid(nullable: false),
+                        personId = c.Guid(nullable: false),
                     })
                 .PrimaryKey(t => t.officeDepartmentId)
                 .ForeignKey("dbo.AmrefOffices", t => t.amrefOfficeId)
                 .ForeignKey("dbo.Departments", t => t.departmentId)
+                .ForeignKey("dbo.People", t => t.personId)
                 .Index(t => t.departmentId)
-                .Index(t => t.amrefOfficeId);
+                .Index(t => t.amrefOfficeId)
+                .Index(t => t.personId);
             
             CreateTable(
                 "dbo.Themes",
@@ -1461,6 +1432,40 @@ namespace Aims.Web.Migrations
                         organisationActive = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.organisationId);
+            
+            CreateTable(
+                "dbo.GroupRoles",
+                c => new
+                    {
+                        groupRoleId = c.Guid(nullable: false),
+                        userGroupId = c.Guid(nullable: false),
+                        roleId = c.Guid(nullable: false),
+                    })
+                .PrimaryKey(t => t.groupRoleId);
+            
+            CreateTable(
+                "dbo.Roles",
+                c => new
+                    {
+                        roleId = c.Guid(nullable: false),
+                        roleName = c.String(nullable: false),
+                        createRight = c.Boolean(nullable: false),
+                        editRight = c.Boolean(nullable: false),
+                        deleteRight = c.Boolean(nullable: false),
+                        GroupRole_groupRoleId = c.Guid(),
+                    })
+                .PrimaryKey(t => t.roleId)
+                .ForeignKey("dbo.GroupRoles", t => t.GroupRole_groupRoleId)
+                .Index(t => t.GroupRole_groupRoleId);
+            
+            CreateTable(
+                "dbo.UserGroups",
+                c => new
+                    {
+                        userGroupId = c.Guid(nullable: false),
+                        groupName = c.String(nullable: false),
+                    })
+                .PrimaryKey(t => t.userGroupId);
             
             CreateTable(
                 "dbo.HealthSystemBlockIndicators",
@@ -1646,15 +1651,14 @@ namespace Aims.Web.Migrations
                         indicatorDisaggregatorId = c.Guid(nullable: false),
                         month = c.String(nullable: false),
                         Indicatorvalue = c.Int(),
-                        FinancialYears_fincancialYearId = c.Guid(),
                     })
                 .PrimaryKey(t => t.monthlyActualId)
-                .ForeignKey("dbo.FinancialYears", t => t.FinancialYears_fincancialYearId)
+                .ForeignKey("dbo.FinancialYears", t => t.financialYearId)
                 .ForeignKey("dbo.IndicatorDisaggregators", t => t.indicatorDisaggregatorId)
                 .ForeignKey("dbo.Projects", t => t.projectId)
+                .Index(t => t.financialYearId)
                 .Index(t => t.projectId)
-                .Index(t => t.indicatorDisaggregatorId)
-                .Index(t => t.FinancialYears_fincancialYearId);
+                .Index(t => t.indicatorDisaggregatorId);
             
             CreateTable(
                 "dbo.MonthlyTargets",
@@ -1677,12 +1681,13 @@ namespace Aims.Web.Migrations
                         August = c.Int(),
                         September = c.Int(),
                         targetClosed = c.Boolean(nullable: false),
+                        FinancialYears_Id = c.Guid(),
                     })
                 .PrimaryKey(t => t.monthlyTargetId)
-                .ForeignKey("dbo.FinancialYears", t => t.fincancialYearId)
+                .ForeignKey("dbo.FinancialYears", t => t.FinancialYears_Id)
                 .ForeignKey("dbo.Projects", t => t.projectId)
-                .Index(t => t.fincancialYearId)
-                .Index(t => t.projectId);
+                .Index(t => t.projectId)
+                .Index(t => t.FinancialYears_Id);
             
             CreateTable(
                 "dbo.OfficePrograms",
@@ -1690,12 +1695,27 @@ namespace Aims.Web.Migrations
                     {
                         Id = c.Guid(nullable: false),
                         amrefOfficeId = c.Guid(nullable: false),
-                        officeProgramName = c.String(nullable: false),
+                        programmeId = c.Guid(nullable: false),
+                        personId = c.Guid(nullable: false),
                         status = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.AmrefOffices", t => t.amrefOfficeId)
-                .Index(t => t.amrefOfficeId);
+                .ForeignKey("dbo.People", t => t.personId)
+                .ForeignKey("dbo.Programmes", t => t.programmeId)
+                .Index(t => t.amrefOfficeId)
+                .Index(t => t.programmeId)
+                .Index(t => t.personId);
+            
+            CreateTable(
+                "dbo.Programmes",
+                c => new
+                    {
+                        programmeId = c.Guid(nullable: false),
+                        programme = c.String(nullable: false),
+                        active = c.Boolean(nullable: false),
+                    })
+                .PrimaryKey(t => t.programmeId);
             
             CreateTable(
                 "dbo.OrganisationActivities",
@@ -1938,14 +1958,15 @@ namespace Aims.Web.Migrations
                         proposalStatusId = c.Guid(nullable: false),
                         personId = c.Guid(nullable: false),
                         fincancialYearId = c.Guid(nullable: false),
+                        FinancialYears_Id = c.Guid(),
                     })
                 .PrimaryKey(t => t.proposalId)
-                .ForeignKey("dbo.FinancialYears", t => t.fincancialYearId)
+                .ForeignKey("dbo.FinancialYears", t => t.FinancialYears_Id)
                 .ForeignKey("dbo.People", t => t.personId)
                 .ForeignKey("dbo.ProposalStatus", t => t.proposalStatusId)
                 .Index(t => t.proposalStatusId)
                 .Index(t => t.personId)
-                .Index(t => t.fincancialYearId);
+                .Index(t => t.FinancialYears_Id);
             
             CreateTable(
                 "dbo.ProposalStatus",
@@ -2144,12 +2165,13 @@ namespace Aims.Web.Migrations
                         fincancialYearId = c.Guid(nullable: false),
                         quarter = c.Int(nullable: false),
                         targetClosed = c.Boolean(nullable: false),
+                        FinancialYears_Id = c.Guid(),
                     })
                 .PrimaryKey(t => t.quarterlyTargetId)
-                .ForeignKey("dbo.FinancialYears", t => t.fincancialYearId)
+                .ForeignKey("dbo.FinancialYears", t => t.FinancialYears_Id)
                 .ForeignKey("dbo.ProjectIndicatorReportTemplates", t => t.projectIndicatorReportTemplateId)
                 .Index(t => t.projectIndicatorReportTemplateId)
-                .Index(t => t.fincancialYearId);
+                .Index(t => t.FinancialYears_Id);
             
             CreateTable(
                 "dbo.ReportTemplateIndicatorAggregators",
@@ -2205,12 +2227,13 @@ namespace Aims.Web.Migrations
                         fincancialYearId = c.Guid(nullable: false),
                         half = c.Int(nullable: false),
                         targetClosed = c.Boolean(nullable: false),
+                        FinancialYears_Id = c.Guid(),
                     })
                 .PrimaryKey(t => t.semiAnnualTargetId)
-                .ForeignKey("dbo.FinancialYears", t => t.fincancialYearId)
+                .ForeignKey("dbo.FinancialYears", t => t.FinancialYears_Id)
                 .ForeignKey("dbo.ProjectIndicatorReportTemplates", t => t.projectIndicatorReportTemplateId)
                 .Index(t => t.projectIndicatorReportTemplateId)
-                .Index(t => t.fincancialYearId);
+                .Index(t => t.FinancialYears_Id);
             
             CreateTable(
                 "dbo.Simulators",
@@ -2579,6 +2602,20 @@ namespace Aims.Web.Migrations
                 .Index(t => t.subjectId);
             
             CreateTable(
+                "dbo.UserRoles",
+                c => new
+                    {
+                        userRoleId = c.Guid(nullable: false),
+                        personId = c.Guid(nullable: false),
+                        groupRoleId = c.Guid(nullable: false),
+                    })
+                .PrimaryKey(t => t.userRoleId)
+                .ForeignKey("dbo.GroupRoles", t => t.groupRoleId)
+                .ForeignKey("dbo.People", t => t.personId)
+                .Index(t => t.personId)
+                .Index(t => t.groupRoleId);
+            
+            CreateTable(
                 "dbo.WeeklyActuals",
                 c => new
                     {
@@ -2703,6 +2740,8 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.WeeklyActuals", "weeklyTargetId", "dbo.WeeklyTargets");
             DropForeignKey("dbo.WeeklyTargets", "projectIndicatorReportTemplateId", "dbo.ProjectIndicatorReportTemplates");
             DropForeignKey("dbo.WeeklyActuals", "disaggregatorId", "dbo.Disaggregators");
+            DropForeignKey("dbo.UserRoles", "personId", "dbo.People");
+            DropForeignKey("dbo.UserRoles", "groupRoleId", "dbo.GroupRoles");
             DropForeignKey("dbo.UnitSubjects", "unitId", "dbo.Units");
             DropForeignKey("dbo.UnitSubjects", "subjectId", "dbo.Subjects");
             DropForeignKey("dbo.TutorAttributes", "tutorId", "dbo.Tutors");
@@ -2738,7 +2777,7 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.Simulators", "personId", "dbo.People");
             DropForeignKey("dbo.SemiAnnualActuals", "semiAnnualTargetId", "dbo.SemiAnnualTargets");
             DropForeignKey("dbo.SemiAnnualTargets", "projectIndicatorReportTemplateId", "dbo.ProjectIndicatorReportTemplates");
-            DropForeignKey("dbo.SemiAnnualTargets", "fincancialYearId", "dbo.FinancialYears");
+            DropForeignKey("dbo.SemiAnnualTargets", "FinancialYears_Id", "dbo.FinancialYears");
             DropForeignKey("dbo.SemiAnnualActuals", "disaggregatorId", "dbo.Disaggregators");
             DropForeignKey("dbo.ReportTemplateIndicators", "indicatorTypeId", "dbo.IndicatorTypes");
             DropForeignKey("dbo.ReportTemplateIndicators", "indicatorId", "dbo.Indicators");
@@ -2746,7 +2785,7 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.ReportTemplateIndicatorAggregators", "aggregatorId", "dbo.Aggregators");
             DropForeignKey("dbo.QuarterlyActuals", "quarterlyTargetId", "dbo.QuarterlyTargets");
             DropForeignKey("dbo.QuarterlyTargets", "projectIndicatorReportTemplateId", "dbo.ProjectIndicatorReportTemplates");
-            DropForeignKey("dbo.QuarterlyTargets", "fincancialYearId", "dbo.FinancialYears");
+            DropForeignKey("dbo.QuarterlyTargets", "FinancialYears_Id", "dbo.FinancialYears");
             DropForeignKey("dbo.QuarterlyActuals", "disaggregatorId", "dbo.Disaggregators");
             DropForeignKey("dbo.ProposalUserGroups", "proposalId", "dbo.Proposals");
             DropForeignKey("dbo.ProposalUserGroups", "groupRoleId", "dbo.GroupRoles");
@@ -2770,7 +2809,7 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.ProposalCorecepients", "proposalId", "dbo.Proposals");
             DropForeignKey("dbo.Proposals", "proposalStatusId", "dbo.ProposalStatus");
             DropForeignKey("dbo.Proposals", "personId", "dbo.People");
-            DropForeignKey("dbo.Proposals", "fincancialYearId", "dbo.FinancialYears");
+            DropForeignKey("dbo.Proposals", "FinancialYears_Id", "dbo.FinancialYears");
             DropForeignKey("dbo.ProjectUserGroups", "projectId", "dbo.Projects");
             DropForeignKey("dbo.ProjectUserGroups", "groupRoleId", "dbo.GroupRoles");
             DropForeignKey("dbo.ProjectStrategicObjectives", "strategicDirectionObjectiveId", "dbo.StrategicDirectionObjectives");
@@ -2796,13 +2835,15 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.OrganisationContacts", "organisationId", "dbo.Organisations");
             DropForeignKey("dbo.OrganisationActivities", "organisationId", "dbo.Organisations");
             DropForeignKey("dbo.OrganisationActivities", "friendOfAmrefId", "dbo.FriendOfAmrefs");
+            DropForeignKey("dbo.OfficePrograms", "programmeId", "dbo.Programmes");
+            DropForeignKey("dbo.OfficePrograms", "personId", "dbo.People");
             DropForeignKey("dbo.OfficePrograms", "amrefOfficeId", "dbo.AmrefOffices");
             DropForeignKey("dbo.MonthlyTargets", "projectId", "dbo.Projects");
             DropForeignKey("dbo.Indicators", "MonthlyTarget_monthlyTargetId", "dbo.MonthlyTargets");
-            DropForeignKey("dbo.MonthlyTargets", "fincancialYearId", "dbo.FinancialYears");
+            DropForeignKey("dbo.MonthlyTargets", "FinancialYears_Id", "dbo.FinancialYears");
             DropForeignKey("dbo.MonthlyActuals", "projectId", "dbo.Projects");
             DropForeignKey("dbo.MonthlyActuals", "indicatorDisaggregatorId", "dbo.IndicatorDisaggregators");
-            DropForeignKey("dbo.MonthlyActuals", "FinancialYears_fincancialYearId", "dbo.FinancialYears");
+            DropForeignKey("dbo.MonthlyActuals", "financialYearId", "dbo.FinancialYears");
             DropForeignKey("dbo.ManagementUnitAdmins", "personId", "dbo.People");
             DropForeignKey("dbo.ManagementUnitAdmins", "managingUnitId", "dbo.ManagingUnits");
             DropForeignKey("dbo.IndicatorValues", "projectId", "dbo.Projects");
@@ -2819,6 +2860,9 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.HealthSystemBlockIndicators", "indicatorTypeId", "dbo.IndicatorTypes");
             DropForeignKey("dbo.HealthSystemBlockIndicators", "indicatorId", "dbo.Indicators");
             DropForeignKey("dbo.HealthSystemBlockIndicators", "healthSystemBlockId", "dbo.HealthSystemBlocks");
+            DropForeignKey("dbo.UserGroupGroupRoles", "GroupRole_groupRoleId", "dbo.GroupRoles");
+            DropForeignKey("dbo.UserGroupGroupRoles", "UserGroup_userGroupId", "dbo.UserGroups");
+            DropForeignKey("dbo.Roles", "GroupRole_groupRoleId", "dbo.GroupRoles");
             DropForeignKey("dbo.FriendOfAmrefOrganisationContactPersons", "organisationId", "dbo.Organisations");
             DropForeignKey("dbo.FriendOfAmrefOrganisationContactPersons", "friendOfAmrefId", "dbo.FriendOfAmrefs");
             DropForeignKey("dbo.FriendOfAmrefExternalContacts", "friendOfAmrefId", "dbo.FriendOfAmrefs");
@@ -2833,6 +2877,7 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.ProjectEvaluations", "evaluationTypeId", "dbo.EvaluationTypes");
             DropForeignKey("dbo.DepartmentThemeIndicators", "themeId", "dbo.Themes");
             DropForeignKey("dbo.DepartmentThemeIndicators", "officeDepartmentId", "dbo.OfficeDepartments");
+            DropForeignKey("dbo.OfficeDepartments", "personId", "dbo.People");
             DropForeignKey("dbo.OfficeDepartments", "departmentId", "dbo.Departments");
             DropForeignKey("dbo.OfficeDepartments", "amrefOfficeId", "dbo.AmrefOffices");
             DropForeignKey("dbo.DepartmentThemeIndicators", "indicatorId", "dbo.Indicators");
@@ -2889,13 +2934,8 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.ProjectObjectives", "projectId", "dbo.Projects");
             DropForeignKey("dbo.ProjectMilestones", "projectId", "dbo.Projects");
             DropForeignKey("dbo.ProjectMilestones", "projectMemberId", "dbo.ProjectMembers");
-            DropForeignKey("dbo.ProjectMembers", "userRoleId", "dbo.UserRoles");
-            DropForeignKey("dbo.UserRoles", "personId", "dbo.People");
-            DropForeignKey("dbo.UserRoles", "groupRoleId", "dbo.GroupRoles");
-            DropForeignKey("dbo.UserGroupGroupRoles", "GroupRole_groupRoleId", "dbo.GroupRoles");
-            DropForeignKey("dbo.UserGroupGroupRoles", "UserGroup_userGroupId", "dbo.UserGroups");
-            DropForeignKey("dbo.Roles", "GroupRole_groupRoleId", "dbo.GroupRoles");
             DropForeignKey("dbo.ProjectMembers", "projectId", "dbo.Projects");
+            DropForeignKey("dbo.ProjectMembers", "projectRoleId", "dbo.ProjectRoles");
             DropForeignKey("dbo.ProjectMembers", "personId", "dbo.People");
             DropForeignKey("dbo.ProjectLocations", "projectId", "dbo.Projects");
             DropForeignKey("dbo.ProjectLocations", "locationId", "dbo.Locations");
@@ -2919,13 +2959,14 @@ namespace Aims.Web.Migrations
             DropForeignKey("dbo.ProjectAttributes", "projectId", "dbo.Projects");
             DropForeignKey("dbo.ProjectAttributes", "projectAttributeTypeId", "dbo.ProjectAttributeTypes");
             DropForeignKey("dbo.ProjectAnnualBudgets", "projectId", "dbo.Projects");
-            DropForeignKey("dbo.ProjectAnnualBudgets", "fincancialYearId", "dbo.FinancialYears");
+            DropForeignKey("dbo.ProjectAnnualBudgets", "FinancialYears_Id", "dbo.FinancialYears");
             DropForeignKey("dbo.ProjectActivities", "projectId", "dbo.Projects");
             DropForeignKey("dbo.ProjectActivities", "personId", "dbo.People");
             DropForeignKey("dbo.ProjectAchievements", "projectId", "dbo.Projects");
             DropForeignKey("dbo.Projects", "personId", "dbo.People");
             DropForeignKey("dbo.ProjectIndicatorReportTemplates", "indicatorReportTemplateId", "dbo.IndicatorReportTemplates");
-            DropForeignKey("dbo.AnnualTargets", "fincancialYearId", "dbo.FinancialYears");
+            DropForeignKey("dbo.AnnualTargets", "FinancialYears_Id", "dbo.FinancialYears");
+            DropForeignKey("dbo.AmrefOffices", "personId", "dbo.People");
             DropForeignKey("dbo.AmrefOffices", "countryId", "dbo.Countries");
             DropForeignKey("dbo.Countries", "countryStatusId", "dbo.CountryStatus");
             DropForeignKey("dbo.AmrefOffices", "amrefOfficeTypeId", "dbo.AmrefOfficeTypes");
@@ -2948,6 +2989,8 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.WeeklyTargets", new[] { "projectIndicatorReportTemplateId" });
             DropIndex("dbo.WeeklyActuals", new[] { "disaggregatorId" });
             DropIndex("dbo.WeeklyActuals", new[] { "weeklyTargetId" });
+            DropIndex("dbo.UserRoles", new[] { "groupRoleId" });
+            DropIndex("dbo.UserRoles", new[] { "personId" });
             DropIndex("dbo.UnitSubjects", new[] { "subjectId" });
             DropIndex("dbo.UnitSubjects", new[] { "unitId" });
             DropIndex("dbo.TutorAttributes", new[] { "tutorAttributeTypeId" });
@@ -2981,7 +3024,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.SponsorAddresses", new[] { "contactTypeId" });
             DropIndex("dbo.SponsorAddresses", new[] { "sponsorId" });
             DropIndex("dbo.Simulators", new[] { "personId" });
-            DropIndex("dbo.SemiAnnualTargets", new[] { "fincancialYearId" });
+            DropIndex("dbo.SemiAnnualTargets", new[] { "FinancialYears_Id" });
             DropIndex("dbo.SemiAnnualTargets", new[] { "projectIndicatorReportTemplateId" });
             DropIndex("dbo.SemiAnnualActuals", new[] { "disaggregatorId" });
             DropIndex("dbo.SemiAnnualActuals", new[] { "semiAnnualTargetId" });
@@ -2989,7 +3032,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.ReportTemplateIndicators", new[] { "indicatorId" });
             DropIndex("dbo.ReportTemplateIndicators", new[] { "indicatorReportTemplateId" });
             DropIndex("dbo.ReportTemplateIndicatorAggregators", new[] { "aggregatorId" });
-            DropIndex("dbo.QuarterlyTargets", new[] { "fincancialYearId" });
+            DropIndex("dbo.QuarterlyTargets", new[] { "FinancialYears_Id" });
             DropIndex("dbo.QuarterlyTargets", new[] { "projectIndicatorReportTemplateId" });
             DropIndex("dbo.QuarterlyActuals", new[] { "disaggregatorId" });
             DropIndex("dbo.QuarterlyActuals", new[] { "quarterlyTargetId" });
@@ -3012,7 +3055,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.ProposalFeedbacks", new[] { "proposalId" });
             DropIndex("dbo.ProposalDonors", new[] { "donorId" });
             DropIndex("dbo.ProposalDonors", new[] { "proposalId" });
-            DropIndex("dbo.Proposals", new[] { "fincancialYearId" });
+            DropIndex("dbo.Proposals", new[] { "FinancialYears_Id" });
             DropIndex("dbo.Proposals", new[] { "personId" });
             DropIndex("dbo.Proposals", new[] { "proposalStatusId" });
             DropIndex("dbo.ProposalCorecepients", new[] { "proposalId" });
@@ -3041,12 +3084,14 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.OrganisationContacts", new[] { "organisationId" });
             DropIndex("dbo.OrganisationActivities", new[] { "friendOfAmrefId" });
             DropIndex("dbo.OrganisationActivities", new[] { "organisationId" });
+            DropIndex("dbo.OfficePrograms", new[] { "personId" });
+            DropIndex("dbo.OfficePrograms", new[] { "programmeId" });
             DropIndex("dbo.OfficePrograms", new[] { "amrefOfficeId" });
+            DropIndex("dbo.MonthlyTargets", new[] { "FinancialYears_Id" });
             DropIndex("dbo.MonthlyTargets", new[] { "projectId" });
-            DropIndex("dbo.MonthlyTargets", new[] { "fincancialYearId" });
-            DropIndex("dbo.MonthlyActuals", new[] { "FinancialYears_fincancialYearId" });
             DropIndex("dbo.MonthlyActuals", new[] { "indicatorDisaggregatorId" });
             DropIndex("dbo.MonthlyActuals", new[] { "projectId" });
+            DropIndex("dbo.MonthlyActuals", new[] { "financialYearId" });
             DropIndex("dbo.ManagementUnitAdmins", new[] { "managingUnitId" });
             DropIndex("dbo.ManagementUnitAdmins", new[] { "personId" });
             DropIndex("dbo.IndicatorValues", new[] { "projectId" });
@@ -3063,6 +3108,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.HealthSystemBlockIndicators", new[] { "indicatorTypeId" });
             DropIndex("dbo.HealthSystemBlockIndicators", new[] { "indicatorId" });
             DropIndex("dbo.HealthSystemBlockIndicators", new[] { "healthSystemBlockId" });
+            DropIndex("dbo.Roles", new[] { "GroupRole_groupRoleId" });
             DropIndex("dbo.FriendOfAmrefOrganisationContactPersons", new[] { "friendOfAmrefId" });
             DropIndex("dbo.FriendOfAmrefOrganisationContactPersons", new[] { "organisationId" });
             DropIndex("dbo.FriendOfAmrefExternalContacts", new[] { "friendOfAmrefId" });
@@ -3075,6 +3121,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.ExamSeries", new[] { "examId" });
             DropIndex("dbo.ProjectEvaluations", new[] { "evaluationTypeId" });
             DropIndex("dbo.EvaluationResults", new[] { "projectEvaluationId" });
+            DropIndex("dbo.OfficeDepartments", new[] { "personId" });
             DropIndex("dbo.OfficeDepartments", new[] { "amrefOfficeId" });
             DropIndex("dbo.OfficeDepartments", new[] { "departmentId" });
             DropIndex("dbo.Indicators", new[] { "MonthlyTarget_monthlyTargetId" });
@@ -3128,10 +3175,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.ProjectObjectives", new[] { "projectId" });
             DropIndex("dbo.ProjectMilestones", new[] { "projectMemberId" });
             DropIndex("dbo.ProjectMilestones", new[] { "projectId" });
-            DropIndex("dbo.Roles", new[] { "GroupRole_groupRoleId" });
-            DropIndex("dbo.UserRoles", new[] { "groupRoleId" });
-            DropIndex("dbo.UserRoles", new[] { "personId" });
-            DropIndex("dbo.ProjectMembers", new[] { "userRoleId" });
+            DropIndex("dbo.ProjectMembers", new[] { "projectRoleId" });
             DropIndex("dbo.ProjectMembers", new[] { "personId" });
             DropIndex("dbo.ProjectMembers", new[] { "projectId" });
             DropIndex("dbo.LocationLevels", new[] { "locationTypeId" });
@@ -3155,7 +3199,7 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.ProjectChallenges", new[] { "projectId" });
             DropIndex("dbo.ProjectAttributes", new[] { "projectAttributeTypeId" });
             DropIndex("dbo.ProjectAttributes", new[] { "projectId" });
-            DropIndex("dbo.ProjectAnnualBudgets", new[] { "fincancialYearId" });
+            DropIndex("dbo.ProjectAnnualBudgets", new[] { "FinancialYears_Id" });
             DropIndex("dbo.ProjectAnnualBudgets", new[] { "projectId" });
             DropIndex("dbo.ProjectActivities", new[] { "personId" });
             DropIndex("dbo.ProjectActivities", new[] { "projectId" });
@@ -3165,12 +3209,13 @@ namespace Aims.Web.Migrations
             DropIndex("dbo.Projects", new[] { "projectStatusId" });
             DropIndex("dbo.ProjectIndicatorReportTemplates", new[] { "indicatorReportTemplateId" });
             DropIndex("dbo.ProjectIndicatorReportTemplates", new[] { "projectId" });
-            DropIndex("dbo.AnnualTargets", new[] { "fincancialYearId" });
+            DropIndex("dbo.AnnualTargets", new[] { "FinancialYears_Id" });
             DropIndex("dbo.AnnualTargets", new[] { "projectIndicatorReportTemplateId" });
             DropIndex("dbo.AnnualActuals", new[] { "disaggregatorId" });
             DropIndex("dbo.AnnualActuals", new[] { "AnnualTargetId" });
             DropIndex("dbo.Countries", new[] { "countryStatusId" });
             DropIndex("dbo.AmrefOffices", new[] { "countryId" });
+            DropIndex("dbo.AmrefOffices", new[] { "personId" });
             DropIndex("dbo.AmrefOffices", new[] { "amrefOfficeTypeId" });
             DropIndex("dbo.Disaggregators", new[] { "Aggregator_aggregatorId" });
             DropIndex("dbo.AggregatorDisaggregators", new[] { "disaggregatorId" });
@@ -3186,6 +3231,7 @@ namespace Aims.Web.Migrations
             DropTable("dbo.WorkplanNumbers");
             DropTable("dbo.WeeklyTargets");
             DropTable("dbo.WeeklyActuals");
+            DropTable("dbo.UserRoles");
             DropTable("dbo.UnitSubjects");
             DropTable("dbo.TutorAttributeTypes");
             DropTable("dbo.TutorAttributes");
@@ -3249,6 +3295,7 @@ namespace Aims.Web.Migrations
             DropTable("dbo.PartnerApportionments");
             DropTable("dbo.OrganisationContacts");
             DropTable("dbo.OrganisationActivities");
+            DropTable("dbo.Programmes");
             DropTable("dbo.OfficePrograms");
             DropTable("dbo.MonthlyTargets");
             DropTable("dbo.MonthlyActuals");
@@ -3264,6 +3311,9 @@ namespace Aims.Web.Migrations
             DropTable("dbo.HQAdmins");
             DropTable("dbo.IndicatorTypes");
             DropTable("dbo.HealthSystemBlockIndicators");
+            DropTable("dbo.UserGroups");
+            DropTable("dbo.Roles");
+            DropTable("dbo.GroupRoles");
             DropTable("dbo.Organisations");
             DropTable("dbo.FriendOfAmrefOrganisationContactPersons");
             DropTable("dbo.FriendOfAmrefExternalContacts");
@@ -3325,10 +3375,7 @@ namespace Aims.Web.Migrations
             DropTable("dbo.ProjectOutcomes");
             DropTable("dbo.ProjectObjectives");
             DropTable("dbo.ProjectMilestones");
-            DropTable("dbo.UserGroups");
-            DropTable("dbo.Roles");
-            DropTable("dbo.GroupRoles");
-            DropTable("dbo.UserRoles");
+            DropTable("dbo.ProjectRoles");
             DropTable("dbo.ProjectMembers");
             DropTable("dbo.LocationTypes");
             DropTable("dbo.LocationLevels");
@@ -3351,13 +3398,13 @@ namespace Aims.Web.Migrations
             DropTable("dbo.ProjectAnnualBudgets");
             DropTable("dbo.ProjectActivities");
             DropTable("dbo.ProjectAchievements");
-            DropTable("dbo.People");
             DropTable("dbo.Projects");
             DropTable("dbo.IndicatorReportTemplates");
             DropTable("dbo.ProjectIndicatorReportTemplates");
             DropTable("dbo.FinancialYears");
             DropTable("dbo.AnnualTargets");
             DropTable("dbo.AnnualActuals");
+            DropTable("dbo.People");
             DropTable("dbo.CountryStatus");
             DropTable("dbo.Countries");
             DropTable("dbo.AmrefOfficeTypes");

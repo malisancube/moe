@@ -56,7 +56,7 @@ namespace Aims.Areas.ModIndicator.Controllers
 
         public JsonResult LoadIndicators(string term)
         {
-            var indicatorlist = (from i in db.Indicators where i.indicatorName.ToLower().Contains(term.ToLower()) || i.indicatorDescription.Contains(term) select new { indicatorName = i.indicatorName, indicatorId = i.indicatorId }).Distinct().ToList();
+            var indicatorlist = (from i in db.Indicators where i.indicatorName.ToLower().Contains(term.ToLower()) || i.indicatorDescription.Contains(term) select new { indicatorName = i.indicatorName, indicatorId = i.Id }).Distinct().ToList();
             return Json(indicatorlist, JsonRequestBehavior.AllowGet);
         }
         //
@@ -82,7 +82,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                     projectindicator = new ProjectIndicator();
                         projectindicator.projectIndicatorId=Guid.NewGuid();
                         projectindicator.projectId=projectId;
-                        projectindicator.indicatorId = indicator.indicatorId;
+                        projectindicator.indicatorId = indicator.Id;
                         projectindicator.indicatorTypeId=indicatorTypeId;
                         projectindicator.aggregatorId=aggregatorId;
                         db.ProjectIndicators.Add(projectindicator);
@@ -132,7 +132,7 @@ namespace Aims.Areas.ModIndicator.Controllers
             {
                 return HttpNotFound();
             }
-            ViewBag.indicatorId = new SelectList(db.Indicators.Where(i=>i.indicatorId.Equals(projectindicator.indicatorId)), "indicatorId", "indicatorName", projectindicator.indicatorId);
+            ViewBag.indicatorId = new SelectList(db.Indicators.Where(i=>i.Id.Equals(projectindicator.indicatorId)), "indicatorId", "indicatorName", projectindicator.indicatorId);
             ViewBag.indicatorTypeId = new SelectList(db.IndicatorTypes, "indicatorTypeId", "indicatorTypeName", projectindicator.indicatorTypeId);
             ViewBag.projectId = new SelectList(db.Projects.Where(p=>p.Id.Equals(projectindicator.projectId)), "Id", "projectShortTitle", projectindicator.projectId);
             ViewBag.aggregatorId = new SelectList(db.Aggregators, "aggregatorId", "aggregatorDescription", projectindicator.aggregatorId);

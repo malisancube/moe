@@ -37,7 +37,7 @@ namespace Aims.Areas.ModReport.Controllers
         {
             ProposalReport pr = new ProposalReport();
             ReportUtils rp = new ReportUtils();
-            Guid fy = rp.getCurrentFinancialYear().fincancialYearId;
+            Guid fy = rp.getCurrentFinancialYear().Id;
  
             pr.ProposalsBySDList = pr.getProposalsBySDList().OrderBy(s => s.itemName).ToList();
             pr.ProposalsBySuccessRate = pr.getProposalsSuccessRate().OrderBy(s => s.itemName).ToList();

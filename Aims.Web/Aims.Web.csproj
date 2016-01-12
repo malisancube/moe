@@ -197,6 +197,7 @@
     <Compile Include="Areas\ModAmrefOffice\Models\ThematicReport.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\Theme.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\AmrefOfficeDetail.cs" />
+    <Compile Include="Areas\ModAmrefOffice\ViewModels\DepartmentIndicator.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanController.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanDetailController.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanFocusAreaController.cs" />
@@ -663,33 +664,13 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201512311820251_ProjectActivity.cs" />
-    <Compile Include="Migrations\201512311820251_ProjectActivity.Designer.cs">
-      <DependentUpon>201512311820251_ProjectActivity.cs</DependentUpon>
+    <Compile Include="Migrations\201601120516304_departmentIndicators.cs" />
+    <Compile Include="Migrations\201601120516304_departmentIndicators.Designer.cs">
+      <DependentUpon>201601120516304_departmentIndicators.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201601011447146_ProjectRole.cs" />
-    <Compile Include="Migrations\201601011447146_ProjectRole.Designer.cs">
-      <DependentUpon>201601011447146_ProjectRole.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601011734451_ProjectRole_Modified.cs" />
-    <Compile Include="Migrations\201601011734451_ProjectRole_Modified.Designer.cs">
-      <DependentUpon>201601011734451_ProjectRole_Modified.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601020609161_ModifiedProjectMember.cs" />
-    <Compile Include="Migrations\201601020609161_ModifiedProjectMember.Designer.cs">
-      <DependentUpon>201601020609161_ModifiedProjectMember.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601050610396_AddedPercentageComplete_ProjectActivity.cs" />
-    <Compile Include="Migrations\201601050610396_AddedPercentageComplete_ProjectActivity.Designer.cs">
-      <DependentUpon>201601050610396_AddedPercentageComplete_ProjectActivity.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601061035296_AddedProgrammes.cs" />
-    <Compile Include="Migrations\201601061035296_AddedProgrammes.Designer.cs">
-      <DependentUpon>201601061035296_AddedProgrammes.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601061043452_AddedProgrammes1.cs" />
-    <Compile Include="Migrations\201601061043452_AddedProgrammes1.Designer.cs">
-      <DependentUpon>201601061043452_AddedProgrammes1.cs</DependentUpon>
+    <Compile Include="Migrations\201601120527278_financialYearIdRectified.cs" />
+    <Compile Include="Migrations\201601120527278_financialYearIdRectified.Designer.cs">
+      <DependentUpon>201601120527278_financialYearIdRectified.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -2227,6 +2208,7 @@
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgrammeList.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\DepartmentList.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateDepartment.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateDepartmentIndicator.cshtml" />
     <None Include="Properties\PublishProfiles\AimsWeb.pubxml" />
     <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <None Include="Scripts\jquery-2.1.4.intellisense.js" />
@@ -2504,7 +2486,6 @@
     <Folder Include="App_Data\" />
     <Folder Include="Areas\ModAdmin\Models\" />
     <Folder Include="Areas\ModAdmin\Views\Shared\" />
-    <Folder Include="Areas\ModAmrefOffice\ViewModels\" />
     <Folder Include="Areas\ModIndicator\Views\IndicatorCluster\" />
     <Folder Include="Areas\ModMonitoring\Models\LogicalFrameworks\" />
     <Folder Include="Areas\ModMonitoring\Models\PerformanceIndicatorFrameworks\" />
@@ -2533,26 +2514,11 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\201512311820251_ProjectActivity.resx">
-      <DependentUpon>201512311820251_ProjectActivity.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201601120516304_departmentIndicators.resx">
+      <DependentUpon>201601120516304_departmentIndicators.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601011447146_ProjectRole.resx">
-      <DependentUpon>201601011447146_ProjectRole.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601011734451_ProjectRole_Modified.resx">
-      <DependentUpon>201601011734451_ProjectRole_Modified.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601020609161_ModifiedProjectMember.resx">
-      <DependentUpon>201601020609161_ModifiedProjectMember.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601050610396_AddedPercentageComplete_ProjectActivity.resx">
-      <DependentUpon>201601050610396_AddedPercentageComplete_ProjectActivity.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601061035296_AddedProgrammes.resx">
-      <DependentUpon>201601061035296_AddedProgrammes.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601061043452_AddedProgrammes1.resx">
-      <DependentUpon>201601061043452_AddedProgrammes1.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201601120527278_financialYearIdRectified.resx">
+      <DependentUpon>201601120527278_financialYearIdRectified.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

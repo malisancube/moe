@@ -165,7 +165,7 @@
                 pd.projectLessons = pd.getProjectLessonsById(projectId);
                 pd.projectMembers = pd.getProjectMembersByProjectId(projectId);
                 pd.projectAttributes = pd.getProjectAttributesById(projectId);
-                ViewBag.fincancialYearId = new SelectList(db.FinancialYears.Where(f => f.financialYearStatus == true), "fincancialYearId", "financialYearName");
+                ViewBag.fincancialYearId = new SelectList(db.FinancialYears.Where(f => f.financialYearStatus == true), "Id", "financialYearName");
                 ViewBag.strategicDirectionObjectiveId = new SelectList(db.StrategicDirectionObjectives, "strategicDirectionObjectiveId", "strategicDirectionObjective");
                 ViewBag.projectAttributeTypeId = new SelectList(db.ProjectAttributeTypes.Where(p => p.attributeStatus == true), "projectAttributeTypeId", "attributeName");
                 ViewBag.userGroupId = new SelectList(db.UserGroup, "userGroupId", "groupName");
@@ -574,11 +574,11 @@
             FinancialYear fy = new FinancialYear();
             ReportUtils ru = new ReportUtils();
             Guid fyid = new Guid("4B634649-7794-45C5-B3D7-35127DEF4D80");
-            fy = db.FinancialYears.Where(f=>f.fincancialYearId==fyid).FirstOrDefault();
+            fy = db.FinancialYears.Where(f=>f.Id==fyid).FirstOrDefault();
 
             List<MonthlyTarget>  target = new List<MonthlyTarget>();
             //Todo: Load data
-            target = db.MonthlyTargets.Where(p => p.projectId == projectId&&p.fincancialYearId==fy.fincancialYearId).ToList();
+            target = db.MonthlyTargets.Where(p => p.projectId == projectId&&p.fincancialYearId==fy.Id).ToList();
             return View(target);
         }
 

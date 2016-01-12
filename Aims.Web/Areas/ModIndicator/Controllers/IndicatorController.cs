@@ -210,12 +210,12 @@ namespace Aims.Areas.ModIndicator.Controllers
                 else
                 {
                     //indicator.indicatorId = Guid.NewGuid();
-                    indicator.indicatorId = Guid.NewGuid();
+                    indicator.Id = Guid.NewGuid();
                     db.Indicators.Add(indicator);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicator.indicatorId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicator.Id);
                     TempData["SuccessMessage"] = "Success!! Indicator Added Successfully";
-                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicator.indicatorId });
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicator.Id });
                 }
 
             }
@@ -255,7 +255,7 @@ namespace Aims.Areas.ModIndicator.Controllers
 
         public JsonResult LoadIndicators(string term)
         {
-            var indicatorlist = (from i in db.Indicators where i.indicatorName.ToLower().Contains(term.ToLower()) || i.indicatorDescription.Contains(term) select new { indicatorName = i.indicatorName, indicatorId = i.indicatorId }).Distinct().ToList();
+            var indicatorlist = (from i in db.Indicators where i.indicatorName.ToLower().Contains(term.ToLower()) || i.indicatorDescription.Contains(term) select new { indicatorName = i.indicatorName, indicatorId = i.Id }).Distinct().ToList();
             return Json(indicatorlist, JsonRequestBehavior.AllowGet);
         }
 
@@ -296,9 +296,9 @@ namespace Aims.Areas.ModIndicator.Controllers
                     //indicator.indicatorId = Guid.NewGuid();
                     db.Indicators.Add(indicator);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicator.indicatorId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicator.Id);
                     TempData["SuccessMessage"] = "Success!! Indicator Added Successfully";
-                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicator.indicatorId });
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicator.Id });
                 }
 
             }
@@ -339,7 +339,7 @@ namespace Aims.Areas.ModIndicator.Controllers
             }
             else
             {
-                parentIndicator = inn.indicatorId;
+                parentIndicator = inn.Id;
             }
 
             foreach (var item in childIndicators)
@@ -562,7 +562,7 @@ namespace Aims.Areas.ModIndicator.Controllers
         {
             if (ModelState.IsValid)
             {
-                string name = db.Indicators.Where(i => i.indicatorDescription == indicator.indicatorDescription && i.indicatorName == indicator.indicatorName && i.indicatorId != indicator.indicatorId).Select(i => i.indicatorName).FirstOrDefault();
+                string name = db.Indicators.Where(i => i.indicatorDescription == indicator.indicatorDescription && i.indicatorName == indicator.indicatorName && i.Id != indicator.Id).Select(i => i.indicatorName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Indicator with name[" + name + "] Exists";
@@ -573,9 +573,9 @@ namespace Aims.Areas.ModIndicator.Controllers
                 {
                     db.Entry(indicator).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicator.indicatorId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicator.Id);
                     TempData["SuccessMessage"] = "Success!! Indicator Updated Successfully";
-                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicator.indicatorId });
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicator.Id });
                 }
 
             }
@@ -601,7 +601,7 @@ namespace Aims.Areas.ModIndicator.Controllers
             Indicator indicator = db.Indicators.Find(id);
             db.Indicators.Remove(indicator);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicator.indicatorId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicator.Id);
             TempData["SuccessMessage"] = "Success!! Indicator Deleted Successfully";
             return RedirectToAction("Index");
         }

@@ -71,10 +71,10 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
                 }
                 else
                 {
-                    financialyear.fincancialYearId = Guid.NewGuid();
+                    financialyear.Id = Guid.NewGuid();
                     db.FinancialYears.Add(financialyear);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), financialyear.fincancialYearId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), financialyear.Id);
                     TempData["SuccessMessage"] = "Financial Year Added Successfully";
                     return RedirectToAction("Index"); 
                 }
@@ -127,7 +127,7 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
         {
             if (ModelState.IsValid)
             {
-                string yearName = db.FinancialYears.Where(f => f.financialYearName == financialyear.financialYearName && f.fincancialYearId!=financialyear.fincancialYearId).Select(f => f.financialYearName).FirstOrDefault();
+                string yearName = db.FinancialYears.Where(f => f.financialYearName == financialyear.financialYearName && f.Id!=financialyear.Id).Select(f => f.financialYearName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(yearName))
                 {
                     TempData["FailMessage"] = "Failed!! Financial Year with Name [" + yearName + "] Exists.";
@@ -137,7 +137,7 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
                 {
                     db.Entry(financialyear).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), financialyear.fincancialYearId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), financialyear.Id);
                     TempData["SuccessMessage"] = "Financial Year Updated Successfully";
                     return RedirectToAction("Index");
                 }
@@ -174,7 +174,7 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
             FinancialYear financialyear = db.FinancialYears.Find(id);
             db.FinancialYears.Remove(financialyear);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), financialyear.fincancialYearId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), financialyear.Id);
             TempData["SuccessMessage"] = "Financial Year Deleted Successfully";
             return RedirectToAction("Index");
         }

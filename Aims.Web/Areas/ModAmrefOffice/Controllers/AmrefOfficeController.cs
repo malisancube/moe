@@ -14,6 +14,8 @@ using Aims.Areas.ModProject.Models;
 using Aims.Web.Areas.ModAmrefOffice.ViewModels;
 using Aims.Core;
 using Aims.Web.Areas.ModAmrefOffice.Models;
+using Aims.Areas.ModIndicator.Models;
+using Aims.Areas.ModBusinessPlan.Models;
 
 namespace Aims.Areas.ModAmrefOffice.Controllers
 { 
@@ -28,6 +30,10 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         private IEntityRepository<Programme> _programmeRepostory;
         private IEntityRepository<Department> _departmentRepository;
         private IEntityRepository<Person> _personRepository;
+        private IEntityRepository<DepartmentThemeIndicator> _departmentThemeIndicatorRepository;
+        private IEntityRepository<Theme> _themeRepository;
+        private IEntityRepository<Indicator> _indicatorRepository;
+        private IEntityRepository<FinancialYear> _financialYearRepository;
 
         //
         // GET: /ModAmrefOffice/AmrefOffice/
@@ -38,7 +44,12 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             IEntityRepository<OfficeDepartment> officeDepartmentRepository,
             IEntityRepository<Programme> programmeRepository,
             IEntityRepository<Department> departmentRepository,
-            IEntityRepository<Person> personRepository)
+            IEntityRepository<Person> personRepository,
+            IEntityRepository<DepartmentThemeIndicator> departmentThemeIndicatorRepository,
+            IEntityRepository<Theme> themeRepository,
+            IEntityRepository<Indicator> indicatorRepository,
+            IEntityRepository <FinancialYear>financialYearRepository)
+            
         
         {
             _amrefOfficeRepository = amrefOfficeRepository;
@@ -47,6 +58,10 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             _programmeRepostory = programmeRepository;
             _departmentRepository = departmentRepository;
             _personRepository = personRepository;
+            _departmentThemeIndicatorRepository = departmentThemeIndicatorRepository;
+            _themeRepository = themeRepository;
+            _indicatorRepository = indicatorRepository;
+            _financialYearRepository = financialYearRepository;
         }
 
         public ViewResult Index()
@@ -80,11 +95,24 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View();
         }
 
-        public ActionResult CreateDepartmentIndicator()
+        public ActionResult CreateDepartmentIndicator(Guid officeDepartmentId)
         {
+            DepartmentIndicator di = new DepartmentIndicator();
+            di.amrefOffice = _officeDepartmentRepository.FindBy(d => d.Id == officeDepartmentId).FirstOrDefault().AmrefOffices;
+            di.department=_officeDepartmentRepository.FindBy(d => d.Id == officeDepartmentId).FirstOrDefault().Departments;
+            di.financialYear = _financialYearRepository.FindBy(y => y.financialYearStatus == true).ToList();
+            di.theme = _themeRepository.GetAll().ToList();
+            return View(di);
+        }
 
+        [HttpPost]
+        public ActionResult CreateDepartmentIndicator(DepartmentThemeIndicator departmentThemeIndicator)
+        {
+            _departmentThemeIndicatorRepository.Add(departmentThemeIndicator);
+            _departmentThemeIndicatorRepository.Save();
             return View();
         }
+
 
 
         public ActionResult OfficeEvaluation()
@@ -113,7 +141,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             aod.officeDepartments = _officeDepartmentRepository.FindBy(o => o.amrefOfficeId == officeId);
             aod.department = _departmentRepository.GetAll();
             aod.program = _programmeRepostory.GetAll();
-
+            aod.people = _personRepository.GetAll();
             return View(aod);
         }
 

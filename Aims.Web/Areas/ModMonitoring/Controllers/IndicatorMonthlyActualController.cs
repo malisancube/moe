@@ -408,10 +408,10 @@ namespace Aims.Areas.ModMonitoring.Controllers
                 foreach (var item in i)
                 {
                     bool aggregatorExists = new bool();
-                    aggregatorExists = ima.checkIndicatorAggregator(item.indicatorId);
+                    aggregatorExists = ima.checkIndicatorAggregator(item.Id);
                     if (aggregatorExists == false)
                     {
-                        ima.createIndicatorDefaultAggregator(item.indicatorId);
+                        ima.createIndicatorDefaultAggregator(item.Id);
                     }
                 }
                 foreach (var item in ima.MonthlyActuals)
@@ -435,7 +435,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
                     {
                         ProjectIndicator pi = new ProjectIndicator();
                         pi.projectIndicatorId = Guid.NewGuid();
-                        pi.indicatorId = item.indicatorId;
+                        pi.indicatorId = item.Id;
                         pi.projectId = projectId;
                         pi.indicatorTypeId=(from t in db.IndicatorTypes where t.indicatorTypeName.Equals("Output") select t.indicatorTypeId).FirstOrDefault();
                         db.ProjectIndicators.Add(pi);

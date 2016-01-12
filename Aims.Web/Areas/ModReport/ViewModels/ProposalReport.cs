@@ -63,7 +63,7 @@ namespace Aims.Areas.ModReport.ViewModels
 
         public List<Donor> getAllDonors(Guid fincancialYearId)
         {
-            return db.ProposalDonors.Where(d => d.Proposals.FinancialYears.fincancialYearId.Equals(fincancialYearId)).Select(d => d.Donors).Distinct().ToList();
+            return db.ProposalDonors.Where(d => d.Proposals.FinancialYears.Id.Equals(fincancialYearId)).Select(d => d.Donors).Distinct().ToList();
         }
 
         public List<DonorCategoryType> getAllDonorCategoryTypes()
@@ -75,14 +75,14 @@ namespace Aims.Areas.ModReport.ViewModels
         {
             ItemCount ic = new ItemCount();
             ic.itemName = db.StrategicDirections.Find(strategicDirectionId).strategicDirectionName;
-            ic.itemNumber = db.ProposalStrategicDirections.Where(psd => psd.strategicDirectionId.Equals(strategicDirectionId) && psd.Proposals.proposalStatusId.Equals(proposalStatusId)&&psd.Proposals.FinancialYears.fincancialYearId.Equals(fincancialYearId)).Select(p => p.Proposals).Distinct().ToList().Count();
+            ic.itemNumber = db.ProposalStrategicDirections.Where(psd => psd.strategicDirectionId.Equals(strategicDirectionId) && psd.Proposals.proposalStatusId.Equals(proposalStatusId)&&psd.Proposals.FinancialYears.Id.Equals(fincancialYearId)).Select(p => p.Proposals).Distinct().ToList().Count();
             return ic;
         }
 
         public List<Proposal> getAllProposalsInCurrentFinancialYear()
         {
             List<Proposal> proposals = new List<Proposal>();
-            Guid fy = getCurrentFinancialYear().fincancialYearId;
+            Guid fy = getCurrentFinancialYear().Id;
             try
             {
                 proposals = (from p in db.Proposals where (p.fincancialYearId == fy) select p).ToList();
@@ -123,7 +123,7 @@ namespace Aims.Areas.ModReport.ViewModels
             ProposalsBySuccessRate = new List<ItemCount>();
             List<Proposal> proposals = new List<Proposal>();
             List<ProposalStatus> ps = new List<ProposalStatus>();
-            Guid fy = getCurrentFinancialYear().fincancialYearId;
+            Guid fy = getCurrentFinancialYear().Id;
             ps = db.ProposalStatus.ToList();
             proposals=getAllProposalsInCurrentFinancialYear();
             foreach (var item in ps)
@@ -143,7 +143,7 @@ namespace Aims.Areas.ModReport.ViewModels
         {
             List<ProposalDonor> proposalDonors = new List<ProposalDonor>();
             List<ItemCount> donorCount = new List<ItemCount>();
-            Guid fy = getCurrentFinancialYear().fincancialYearId;
+            Guid fy = getCurrentFinancialYear().Id;
             List<Donor> donors = new List<Donor>();
             proposalDonors = (from p in db.ProposalDonors where p.Proposals.fincancialYearId==(fy) select p).ToList();
             donors = (from pd in proposalDonors select pd.Donors).Distinct().ToList();
@@ -233,7 +233,7 @@ namespace Aims.Areas.ModReport.ViewModels
         {
             ItemCount ic = new ItemCount();
             ic.itemName = db.AmrefOffices.Find(amrefOfficeId).amrefOfficeName;
-            ic.itemNumber = db.ProposalImplementingOffices.Where(i => i.Proposal.FinancialYears.fincancialYearId.Equals(fincancialYearId) && i.Proposal.proposalStatusId.Equals(proposalStatusId) && i.amrefOfficeId.Equals(amrefOfficeId)).Select(i => i.Proposal).Distinct().ToList().Count();
+            ic.itemNumber = db.ProposalImplementingOffices.Where(i => i.Proposal.FinancialYears.Id.Equals(fincancialYearId) && i.Proposal.proposalStatusId.Equals(proposalStatusId) && i.amrefOfficeId.Equals(amrefOfficeId)).Select(i => i.Proposal).Distinct().ToList().Count();
             return ic;
         }
 
@@ -241,7 +241,7 @@ namespace Aims.Areas.ModReport.ViewModels
         {
             ItemCount ic = new ItemCount();
             ic.itemName = db.AmrefOffices.Find(amrefOfficeId).amrefOfficeName;
-            ic.itemNumber = db.ProposalSubmittingOffices.Where(i => i.Proposals.FinancialYears.fincancialYearId.Equals(fincancialYearId) && i.Proposals.proposalStatusId.Equals(proposalStatusId) && i.amrefOfficeId.Equals(amrefOfficeId)).Select(i => i.Proposals).Distinct().ToList().Count();
+            ic.itemNumber = db.ProposalSubmittingOffices.Where(i => i.Proposals.FinancialYears.Id.Equals(fincancialYearId) && i.Proposals.proposalStatusId.Equals(proposalStatusId) && i.amrefOfficeId.Equals(amrefOfficeId)).Select(i => i.Proposals).Distinct().ToList().Count();
             return ic;
         }
 
@@ -249,7 +249,7 @@ namespace Aims.Areas.ModReport.ViewModels
         {
             ItemCount ic = new ItemCount();
             ic.itemName = db.AmrefOffices.Find(amrefOfficeId).amrefOfficeName;
-            ic.itemNumber = db.ProposalSupportOffices.Where(i => i.Proposals.FinancialYears.fincancialYearId.Equals(fincancialYearId) && i.Proposals.proposalStatusId.Equals(proposalStatusId) && i.amrefOfficeId.Equals(amrefOfficeId)).Select(i => i.Proposals).Distinct().ToList().Count();
+            ic.itemNumber = db.ProposalSupportOffices.Where(i => i.Proposals.FinancialYears.Id.Equals(fincancialYearId) && i.Proposals.proposalStatusId.Equals(proposalStatusId) && i.amrefOfficeId.Equals(amrefOfficeId)).Select(i => i.Proposals).Distinct().ToList().Count();
             return ic;
         }
 
@@ -257,7 +257,7 @@ namespace Aims.Areas.ModReport.ViewModels
         {
             ItemCount ic = new ItemCount();
             ic.itemName = db.Donors.Find(donorId).donorName;
-            ic.itemNumber = db.ProposalDonors.Where(i => i.Proposals.FinancialYears.fincancialYearId.Equals(fincancialYearId) && i.Proposals.proposalStatusId.Equals(proposalStatusId) && i.donorId.Equals(donorId)).Select(i => i.Proposals).Distinct().ToList().Count();
+            ic.itemNumber = db.ProposalDonors.Where(i => i.Proposals.FinancialYears.Id.Equals(fincancialYearId) && i.Proposals.proposalStatusId.Equals(proposalStatusId) && i.donorId.Equals(donorId)).Select(i => i.Proposals).Distinct().ToList().Count();
             return ic;
         }
 
@@ -265,7 +265,7 @@ namespace Aims.Areas.ModReport.ViewModels
         {
             ItemCount ic = new ItemCount();
             ic.itemName = db.DonorCategoryTypes.Find(donorCategoryTypeId).categoryName;
-            ic.itemNumber = db.ProposalDonors.Where(i => i.Proposals.FinancialYears.fincancialYearId.Equals(fincancialYearId) && i.Proposals.proposalStatusId.Equals(proposalStatusId) && i.Donors.donorCategoryTypeId.Equals(donorCategoryTypeId)).Select(i => i.Proposals).Distinct().ToList().Count();
+            ic.itemNumber = db.ProposalDonors.Where(i => i.Proposals.FinancialYears.Id.Equals(fincancialYearId) && i.Proposals.proposalStatusId.Equals(proposalStatusId) && i.Donors.donorCategoryTypeId.Equals(donorCategoryTypeId)).Select(i => i.Proposals).Distinct().ToList().Count();
             return ic;
         }
     }
