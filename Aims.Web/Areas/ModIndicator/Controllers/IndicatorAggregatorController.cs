@@ -65,7 +65,7 @@ namespace Aims.Areas.ModIndicator.Controllers
 
             if (!String.IsNullOrEmpty(name) && emp == null)
             {
-                indicatoraggregator.aggregatorId = db.Aggregators.Where(a => a.aggregatorDescription == name).Select(a => a.aggregatorId).FirstOrDefault();
+                indicatoraggregator.aggregatorId = db.Aggregators.Where(a => a.aggregatorDescription == name).Select(a => a.Id).FirstOrDefault();
                 string ic = db.IndicatorAggregators.Where(i => i.aggregatorId == indicatoraggregator.aggregatorId && i.indicatorId == indicatoraggregator.indicatorId).Select(i => i.Aggregators.aggregatorDescription).FirstOrDefault();
                 if (!String.IsNullOrEmpty(ic))
                 {
@@ -112,7 +112,7 @@ namespace Aims.Areas.ModIndicator.Controllers
             {
                 var aggregatorId = indicatoraggregator.aggregatorId;
                 string s1 = db.IndicatorAggregators.Where(a => a.aggregatorId == indicatoraggregator.aggregatorId && a.indicatorId == indicatoraggregator.indicatorId).Select(a => a.Aggregators.aggregatorDescription).FirstOrDefault();
-                string s2 = db.Aggregators.Where(a => a.aggregatorId == indicatoraggregator.aggregatorId && a.aggregatorStatus == false).Select(a => a.aggregatorDescription).FirstOrDefault();
+                string s2 = db.Aggregators.Where(a => a.Id == indicatoraggregator.aggregatorId && a.aggregatorStatus == false).Select(a => a.aggregatorDescription).FirstOrDefault();
 
                 if (aggregatorId == null)
                 {

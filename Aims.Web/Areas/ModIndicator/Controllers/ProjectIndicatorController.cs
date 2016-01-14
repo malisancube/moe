@@ -80,7 +80,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                     Indicator indicator = new Indicator();
                     indicator = db.Indicators.Where(i => i.indicatorName == indicatorName).FirstOrDefault();
                     projectindicator = new ProjectIndicator();
-                        projectindicator.projectIndicatorId=Guid.NewGuid();
+                        projectindicator.Id=Guid.NewGuid();
                         projectindicator.projectId=projectId;
                         projectindicator.indicatorId = indicator.Id;
                         projectindicator.indicatorTypeId=indicatorTypeId;

@@ -15,6 +15,7 @@ using System.Text;
 using Rotativa;
 using Aims.Areas.ModMonitoring.Models.Actuals;
 using Aims.Areas.ModIndicator.ViewModel;
+using Aims.Core;
 
 namespace Aims.Areas.ModIndicator.Controllers
 {
@@ -24,10 +25,16 @@ namespace Aims.Areas.ModIndicator.Controllers
         private UserManager usermanager = new UserManager();
         private ActivityLog al = new ActivityLog();
         protected string toMail, MailSubject, MailMessage;
+        private IEntityRepository<Aggregator> _aggregatorRepository;
 
         //
         // GET: /ModIndicator/Indicator/
 
+        public IndicatorController(IEntityRepository<Aggregator> aggregatorRepository)
+        {
+            _aggregatorRepository = aggregatorRepository;
+        }
+        
         public ViewResult Index()
         {
             bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
@@ -44,6 +51,58 @@ namespace Aims.Areas.ModIndicator.Controllers
 
             return View(indicators.ToList());
         }
+
+        //Adding integrated indicator components
+
+        public ActionResult AggregatorList()
+        {
+            List <Aggregator> aggregator= _aggregatorRepository.GetAll().ToList();
+            return View(aggregator);
+        }
+
+        public ActionResult CreateAggregator()
+        {
+
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult CreateAggregator(Aggregator aggregator)
+        {
+            aggregator.Id = Guid.NewGuid();
+            _aggregatorRepository.Add(aggregator);
+
+            _aggregatorRepository.Save();
+            return RedirectToAction("AggregatorList");
+        }
+
+
+
+
+       //End of integrated indicator components
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         public ActionResult IndicatorsToPdf()
         {

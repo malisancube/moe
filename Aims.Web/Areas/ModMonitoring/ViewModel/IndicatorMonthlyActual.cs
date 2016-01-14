@@ -88,12 +88,12 @@ namespace Aims.Areas.ModMonitoring.ViewModel
             a = db.Aggregators.Where(g => g.aggregatorDescription.Equals("APD-Gender")).FirstOrDefault();
             ia.indicatorAggregatorId = Guid.NewGuid();
             ia.indicatorId = indicatorId;
-            ia.aggregatorId = a.aggregatorId;
+            ia.aggregatorId = a.Id;
             db.IndicatorAggregators.Add(ia);
             db.SaveChanges();
 
             List<AggregatorDisaggregator> d = new List<AggregatorDisaggregator>();
-            d = db.AggregatorDisaggregators.Where(ad => ad.aggregatorId.Equals(a.aggregatorId)).ToList();
+            d = db.AggregatorDisaggregators.Where(ad => ad.aggregatorId.Equals(a.Id)).ToList();
             foreach (var item in d)
             {
                 IndicatorDisaggregator ida = new IndicatorDisaggregator();
@@ -273,7 +273,7 @@ namespace Aims.Areas.ModMonitoring.ViewModel
                     if (!projectIndicators.Contains(item))
                     { 
                         ProjectIndicator pi=new ProjectIndicator();
-                        pi.projectIndicatorId=Guid.NewGuid();
+                        pi.Id=Guid.NewGuid();
                         pi.indicatorId=pi.indicatorId;
                         pi.projectId=projectId;
                         pi.indicatorTypeId=db.IndicatorTypes.Where(y=>y.indicatorTypeName.Equals("Output")).FirstOrDefault().indicatorTypeId;

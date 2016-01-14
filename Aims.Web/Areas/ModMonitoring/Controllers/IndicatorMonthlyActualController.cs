@@ -434,7 +434,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
                     if (!projectIndicators.Contains(item))
                     {
                         ProjectIndicator pi = new ProjectIndicator();
-                        pi.projectIndicatorId = Guid.NewGuid();
+                        pi.Id = Guid.NewGuid();
                         pi.indicatorId = item.Id;
                         pi.projectId = projectId;
                         pi.indicatorTypeId=(from t in db.IndicatorTypes where t.indicatorTypeName.Equals("Output") select t.indicatorTypeId).FirstOrDefault();

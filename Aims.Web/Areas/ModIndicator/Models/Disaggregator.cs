@@ -4,14 +4,16 @@ using System.Linq;
 using System.Web;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Aims.Models;
 
 namespace Aims.Areas.ModIndicator.Models
 {
-    public class Disaggregator
+    public class Disaggregator:IEntity
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
-        public Guid disaggregatorId { get; set; }
+        [Column("disaggregatorId")]
+        public Guid Id { get; set; }
 
         //[Display(Name = "Aggregator")]
         //[Required(ErrorMessage = "Aggregator is a mandatory field")]

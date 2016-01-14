@@ -27,7 +27,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                 a = db.Aggregators.ToList();
                 foreach (var item in a)
                 {
-                    item.Disaggregators = (from ad in db.AggregatorDisaggregators where ad.aggregatorId.Equals(item.aggregatorId) select ad.Disaggregators).ToList();
+                    item.Disaggregators = (from ad in db.AggregatorDisaggregators where ad.aggregatorId.Equals(item.Id) select ad.Disaggregators).ToList();
                 }
                 ViewBag.authorized = authorized;
                 return View(a);
@@ -92,22 +92,22 @@ namespace Aims.Areas.ModIndicator.Controllers
             else
             if (ModelState.IsValid)
             {
-                aggregator.aggregatorId = Guid.NewGuid();
+                aggregator.Id = Guid.NewGuid();
                 if (disaggregatorId.Count > 0)
                 {
                     foreach (var item in disaggregatorId)
                     { 
                         AggregatorDisaggregator ad=new AggregatorDisaggregator();
-                        ad.aggregatorDisaggregatorId=Guid.NewGuid();
-                        ad.aggregatorId=aggregator.aggregatorId;
+                        ad.Id=Guid.NewGuid();
+                        ad.aggregatorId=aggregator.Id;
                         ad.disaggregatorId=item;
                         db.AggregatorDisaggregators.Add(ad);
-                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), ad.aggregatorDisaggregatorId);
+                        al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), ad.Id);
                     }
                 }
                 db.Aggregators.Add(aggregator);
                 db.SaveChanges();
-                al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), aggregator.aggregatorId);
+                al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), aggregator.Id);
                 TempData["SuccessMessage"] = "Success!! Aggregator Added Successfully";
                 return RedirectToAction("Index");  
             }
@@ -177,7 +177,7 @@ namespace Aims.Areas.ModIndicator.Controllers
         [HttpPost]
         public ActionResult Edit(Aggregator aggregator, List<Guid> disaggregatorId)
         {
-            string name = db.Aggregators.Where(a => a.aggregatorDescription == aggregator.aggregatorDescription && a.aggregatorId!=aggregator.aggregatorId).Select(a => a.aggregatorDescription).FirstOrDefault();
+            string name = db.Aggregators.Where(a => a.aggregatorDescription == aggregator.aggregatorDescription && a.Id!=aggregator.Id).Select(a => a.aggregatorDescription).FirstOrDefault();
             if (!String.IsNullOrEmpty(name))
             {
                 TempData["FailMessage"] = "Failed!! Aggregator with name[" + name + "] Exists";
@@ -188,19 +188,19 @@ namespace Aims.Areas.ModIndicator.Controllers
                 
                 if (disaggregatorId.Count > 0)
                 {
-                    List<AggregatorDisaggregator> ag = db.AggregatorDisaggregators.Where(a => a.aggregatorId == aggregator.aggregatorId).ToList();
+                    List<AggregatorDisaggregator> ag = db.AggregatorDisaggregators.Where(a => a.aggregatorId == aggregator.Id).ToList();
                  //  ag.
                     foreach (var item in disaggregatorId)
                     {
                         AggregatorDisaggregator ad= new AggregatorDisaggregator();
 
-                        ad = db.AggregatorDisaggregators.Where(a => a.disaggregatorId.Equals(item) && a.aggregatorId.Equals(aggregator.aggregatorId)).FirstOrDefault();
+                        ad = db.AggregatorDisaggregators.Where(a => a.disaggregatorId.Equals(item) && a.aggregatorId.Equals(aggregator.Id)).FirstOrDefault();
                         if(ad==null)
                         {
                             ad = new AggregatorDisaggregator();
                             ad.disaggregatorId = item;
-                            ad.aggregatorId = aggregator.aggregatorId;
-                            ad.aggregatorDisaggregatorId = Guid.NewGuid();
+                            ad.aggregatorId = aggregator.Id;
+                            ad.Id = Guid.NewGuid();
                             db.AggregatorDisaggregators.Add(ad);
                             db.SaveChanges();
                         }
@@ -241,7 +241,7 @@ namespace Aims.Areas.ModIndicator.Controllers
         {            
             Aggregator aggregator = db.Aggregators.Find(id);
 
-            List<AggregatorDisaggregator> ad = db.AggregatorDisaggregators.Where(a => a.aggregatorId.Equals(aggregator.aggregatorId)).ToList();
+            List<AggregatorDisaggregator> ad = db.AggregatorDisaggregators.Where(a => a.aggregatorId.Equals(aggregator.Id)).ToList();
             if (ad.Count > 0)
             {
                 foreach (var item in ad)

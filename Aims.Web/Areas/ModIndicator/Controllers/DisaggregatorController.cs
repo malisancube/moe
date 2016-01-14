@@ -70,7 +70,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                 }
                 else
                 {
-                    disaggregator.disaggregatorId = Guid.NewGuid();
+                    disaggregator.Id = Guid.NewGuid();
                     db.Disaggregators.Add(disaggregator);
                     db.SaveChanges();
                     TempData["SuccessMessage"] = "Success!! Disaggregator Added Successfully";
@@ -112,7 +112,7 @@ namespace Aims.Areas.ModIndicator.Controllers
         {
             if (ModelState.IsValid)
             {
-                 string name = db.Disaggregators.Where(d => d.disaggregatorDescription == disaggregator.disaggregatorDescription && d.disaggregatorId!=disaggregator.disaggregatorId).Select(d => d.disaggregatorDescription).FirstOrDefault();
+                 string name = db.Disaggregators.Where(d => d.disaggregatorDescription == disaggregator.disaggregatorDescription && d.Id!=disaggregator.Id).Select(d => d.disaggregatorDescription).FirstOrDefault();
                  if (!String.IsNullOrEmpty(name))
                  {
                      TempData["FailMessage"] = "Failed!! Disaggregator with name[" + name + "] Exists";

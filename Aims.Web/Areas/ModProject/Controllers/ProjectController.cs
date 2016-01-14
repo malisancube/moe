@@ -25,6 +25,7 @@
     using ModBusinessPlan.Models;
     using ModIndicator.Models;
     using Web.Areas.ModProject.Models;
+    using System.Web.Mvc.Html;
 
     public class ProjectController : Controller
     {
@@ -44,6 +45,10 @@
         private readonly IEntityRepository<ProjectSupportOffice> _projectSupportOfficeRepository;
         private readonly IEntityRepository<ProjectObjective> _projectObjectiveRepository;
         const int pageSize=10;
+        private IEntityRepository<Disaggregator> _disaggregatorRepository;
+        private IEntityRepository<Indicator> _indicatorRepository;
+        private IEntityRepository<ProjectIndicator> _projectIndicatorRepository;
+        private IEntityRepository<AggregatorDisaggregator> _aggregatorDisaggregatorRepository;
 
         public ProjectController(
             IEntityRepository<Project> projectRepository, 
@@ -57,7 +62,11 @@
             IEntityRepository<ProjectCountry> projectCountryRepository,
             IEntityRepository<ProjectImplementingOffice> projectImplementingOfficeRepository,
             IEntityRepository<ProjectSupportOffice> projectSupportOfficeRepository,
-            IEntityRepository<ProjectObjective> projectObjectiveRepository   
+            IEntityRepository<ProjectObjective> projectObjectiveRepository,
+            IEntityRepository<Disaggregator> disaggregatorRepository,
+            IEntityRepository<Indicator> indicatorRepository,
+            IEntityRepository<ProjectIndicator> projectIndicatorRepository,
+            IEntityRepository<AggregatorDisaggregator> aggregatorDisaggregatorRepository   
             )
         {
             _projectRepository = projectRepository;
@@ -73,6 +82,10 @@
             _projectImplementingOfficeRepository = projectImplementingOfficeRepository;
             _projectSupportOfficeRepository = projectSupportOfficeRepository;
             _projectObjectiveRepository = projectObjectiveRepository;
+            _disaggregatorRepository = disaggregatorRepository;
+            _indicatorRepository = indicatorRepository;
+            _projectIndicatorRepository = projectIndicatorRepository;
+            _aggregatorDisaggregatorRepository = aggregatorDisaggregatorRepository;
         }
 
 
@@ -174,6 +187,9 @@
             }
 
 
+
+
+
         public JsonResult LoadStrategicObjectives(string term)
         {
             var sdlist = (from sd in db.StrategicDirectionObjectives where sd.strategicDirectionObjective.ToLower().Contains(term.ToLower())  select new { sdName = sd.strategicDirectionObjective , strategicDirectionId = sd.strategicDirectionObjectiveId }).Distinct().ToList();
@@ -188,6 +204,17 @@
             return View(dashboard);
         }
 
+        public ActionResult projectIndicatorActuals(Guid projectId)
+        {
+            List<ProjectDoubleAggregationIndicator> pdai = new List<ProjectDoubleAggregationIndicator>();
+            List<ProjectIndicator> projectIndicators = new List<ProjectIndicator>();
+            List<Aggregator> aggregators = new List<Aggregator>();
+            projectIndicators = _projectIndicatorRepository.FindBy(i => i.projectId == projectId).ToList();
+            aggregators = projectIndicators.Select(i => i.Aggregators).Distinct().ToList();
+
+                       
+            return View(pdai);
+        }
 
         public ActionResult AddProject()
         {

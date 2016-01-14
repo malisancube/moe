@@ -5,14 +5,16 @@ using System.Web;
 using Aims.Areas.ModProject.Models;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Aims.Models;
 
 namespace Aims.Areas.ModIndicator.Models
 {
-    public class ProjectIndicator
+    public class ProjectIndicator:IEntity
     {
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [Key]
-        public Guid projectIndicatorId { get; set; }
+        [Column("projectIndicatorId")]
+        public Guid Id { get; set; }
 
         [Display(Name = "Indicator")]
         [Required(ErrorMessage = "The indicator is a mandatory field")]
@@ -29,7 +31,11 @@ namespace Aims.Areas.ModIndicator.Models
         [Display(Name = "Indicator Aggregator")]
         public Guid aggregatorId { get; set; }
 
+        [Display(Name ="First Disaggregator")]
+        public Guid disaggregator1 { get; set; }
 
+        [Display(Name="Second Disaggregator")]
+        public Guid disaggregator2 { get; set; }
         public virtual Indicator Indicators { get; set; }
         public virtual IndicatorType IndicatorTypes { get; set; }
         public virtual Project Projects { get; set; }
