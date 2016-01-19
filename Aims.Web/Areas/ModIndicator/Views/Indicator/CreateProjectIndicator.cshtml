@@ -20,7 +20,7 @@
         @foreach (var item in Model)
         {
             <tr>
-                @if (item.disaggregator1 == Guid.Empty)
+             @if (item.disaggregator1 != Guid.Empty)
              {
                     <td>
                         @item.firstDisaggregator.disaggregatorDescription

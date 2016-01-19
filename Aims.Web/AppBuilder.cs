@@ -38,7 +38,7 @@ namespace Aims.Web
             var token = context.Get<CancellationToken>("host.OnAppDisposing");
             if (true)
             {
-                container.GetInstance<ILogger>().LogInfo("Starting background processes...");
+                container.GetInstance<ILogger>().Info("Starting background processes...");
                 //Task.Factory.StartNew(() => container.GetInstance<EventProjectsJob>().RunContinuousAsync(token: token), token, TaskCreationOptions.LongRunning, TaskScheduler.Default).IgnoreExceptions();
                 //Task.Factory.StartNew(() => container.GetInstance<MailMessageJob>().RunContinuousAsync(token: token), token, TaskCreationOptions.LongRunning, TaskScheduler.Default).IgnoreExceptions();
                 //Task.Factory.StartNew(() => container.GetInstance<EventNotificationsJob>().RunContinuousAsync(token: token), token, TaskCreationOptions.LongRunning, TaskScheduler.Default).IgnoreExceptions();
