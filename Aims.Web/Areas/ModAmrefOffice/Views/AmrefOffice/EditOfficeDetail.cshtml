@@ -29,8 +29,8 @@
                 
                     <tr>
                         <td>@Model.amrefOffice.amrefOfficeName</td>
-                        <td>@Model.amrefOffice.AmrefOfficeType.AmrefOfficeTypeName</td>
-                        <td>@Model.amrefOffice.Country.countryName</td>
+                        <td>@(Model.amrefOffice.AmrefOfficeType?.AmrefOfficeTypeName)</td>
+                        <td>@(Model.amrefOffice.Country?.countryName)</td>
                        @if (Model.amrefOffice.personId.Equals("00000000-0000-0000-0000-000000000000"))
                        {
                          <td>@Model.amrefOffice.People.FullName</td>
