@@ -5,7 +5,7 @@ namespace Aims.Core
 {
     public class DebugLogger : ILogger
     {
-        public void LogInfo(string message)
+        public void Info(string message)
         {
             Debug.WriteLine("[ERROR] {0}", message);
         }

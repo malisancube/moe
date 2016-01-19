@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Aims.Web.Areas.ModAmrefOffice.Models.Programme>
+
+@{
+    ViewBag.Title = "ProgrammeList";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<h2>ProgrammeList</h2>
+
+<p>
+    @Html.ActionLink("Create New Programme", "CreateProgramme")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.programme)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.active)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model)
+{
+    @using (Html.BeginForm())
+    {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.programme)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.active)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id = item.Id }) |
+            @if (item.active == true)
+            {
+            @Html.ActionLink("Deactivate", "Delete", new { id = item.Id })
+            }
+            else
+            {
+                @Html.ActionLink("Activate", "Delete", new { id = item.Id })
+
+            }
+        </td>
+    </tr>
+    }
+    }
+
+</table>

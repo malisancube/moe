@@ -1,0 +1,498 @@
+﻿@model Aims.Areas.ModIndicator.ViewModel.IndicatorDetail
+
+@{
+    ViewBag.Title = "Edit Indicators Profile";
+    Layout = "~/Views/Shared/_MonitoringLayout.cshtml";
+}
+
+<link href="~/Content/ui-lightness/jquery-ui-1.10.4.custom.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/jquery-ui-1.10.4.custom.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $(".btnAdd").button({
+            icons: {
+                primary: "ui-icon-circle-plus"
+            },
+            text: false,
+            label: "Add"
+        });
+        $(".btnEdit").button({
+            icons: {
+                primary: "ui-icon-circle-check"
+            },
+            text: false,
+            label: "Save"
+        });
+    });
+
+</script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+
+
+
+        $(".openDialog").button({
+            icons: {
+                primary: "ui-icon-trash"
+            },
+            text: false,
+            label: "Delete Item"
+        });
+        $("btnResearchSave").click(function () {
+            alert("Confirm Save!!");
+        });
+
+    });
+</script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".aggregatorId").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../IndicatorDetail/LoadAggregators",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.aggregatorName, value: item.aggregatorName };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 2
+
+        });
+        $(".aggregatorName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../IndicatorDetail/LoadAggregators",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.aggregatorName, value: item.aggregatorName, countryId: item.aggregatorId };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 1,
+            select: function (event, ui) {
+                var inp = $('.aggregatorId');
+                var index = inp.index(".aggregatorName");
+                $(inp[index + 1]).val(ui.item.aggregatorId);
+            }
+
+        });
+
+
+
+    })
+</script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#DateLastAccessed').datepicker({
+            dateFormat: "d-MM-y",
+            changeMonth: true,
+            changeYear: true,
+            showOtherMonths: true,
+
+            dayNamesMin: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            numberOfMonths: 1,
+            autoSize: true
+        }).draggable();
+
+
+    })
+</script>
+
+<p>@Html.ActionLink("Back to View Page", "Index", new { indicatorId = Model.indicator.indicatorId }, new { style = "color:blue" })</p>
+
+<div class="panel panel-default">
+    <div class="panel-heading"><strong>EDIT INDICATOR PROFILE</strong></div>
+    <div class="panel-body" style="font-size:small">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <strong>@TempData["SuccessMessage"]</strong>
+            </div>
+        }
+        @if (TempData["FailMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <strong>@TempData["FailMessage"]</strong>
+            </div>
+        }
+        @if (TempData["WarningMessage"] != null)
+        {
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <strong>@TempData["WarningMessage"]</strong>
+            </div>
+        }
+
+        <div class="panel panel-default">
+            <div class="panel-heading"><strong>INDICATOR BASIC INFO</strong></div>
+            <div class="panel-body" style="font-size:small">
+                <table style="width:100%">
+                    <tr>
+                        <td style="width:11%">
+                            <b> Indicator Name</b>
+                        </td>
+                        <td style="width:89%">
+                            @Html.DisplayFor(modelItem => Model.indicator.indicatorName)
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td style="width:11%">
+                            <b>Indicator Description</b>
+                        </td>
+                        <td style="width:89%">
+                            @Html.DisplayFor(modelItem => Model.indicator.indicatorDescription)
+                        </td>
+                    </tr>
+                </table>
+
+                <table style="width:100%">
+                    <tr>
+                        <td style="width:11%">
+                            <b>Indicator Status</b>
+                        </td>
+                        <td style="width:39%">
+                            @Html.DisplayFor(modelItem => Model.indicator.IndicatorStatuses.indicatorStatusName)
+                        </td>
+                        <td style="width:11%;text-align:right">
+                            <b>Global Use</b>
+                        </td>
+                        <td style="width:39%">
+                            @Html.DisplayFor(modelItem => Model.indicator.globalUse)
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        @if (TempData["UnAuthorised"] != null)
+        {
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <strong>@TempData["UnAuthorised"]</strong>
+            </div>
+        }
+        else
+        {
+            <div class="panel panel-default">
+                <div class="panel-heading"><strong>INDICATOR ALIAS</strong></div>
+                <div class="panel-body" style="font-size:small">
+                    <table style="width:100%">
+                        <tr valign="center">
+                            <td style="width:11%;font-style:italic">
+                                Add indicator Alias
+                            </td>
+                            <td style="width:89%" />
+                            @using (Html.BeginForm("Create", "IndicatorAlias", FormMethod.Post))
+                            {
+                                <table style="width:100%">
+                                    <tr>
+                                        <td style="width:45%">
+                                            <input type="hidden" name="indicatorId" value="@Html.DisplayFor(modelItem => Model.indicator.indicatorId)" />
+                                            <textarea name="indicatorName" rows="1" class="form-control" style="width:100%" placeholder="Enter Alias Name..." required="required"></textarea>
+                                        </td>
+                                        <td style="width:50%">
+                                            <textarea name="indicatorDescription" rows="1" class="form-control" style="width:100%" placeholder="Enter Alias Description..." required="required"></textarea>
+                                        </td>
+                                        <td style="width:5%">
+                                            <button type="submit" class="btnAdd"></button>
+                                        </td>
+                                    </tr>
+                                </table>
+                            }
+                        </tr>
+                    </table>
+                    <table style="width:100%">
+                        <tr style="vertical-align:top">
+                            <td style="width:11%">
+                                <b>Indicator Aliases</b>
+                            </td>
+                            <td style="width:89%">
+                                <table style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>Alias Name</th>
+                                            <th>Alias Description</th>
+                                            <th></th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.IndicatorAliases)
+                                        {
+                                            <tr>
+                                                @using (Html.BeginForm("Edit", "IndicatorAlias", FormMethod.Post))
+                                                {
+                                                    <td style="width:45%">
+                                                        <input type="hidden" name="indicatorAliasId" value="@item.indicatorAliasId" />
+                                                        <input type="hidden" name="indicatorId" value="@Html.DisplayFor(modelItem => Model.indicator.indicatorId)" />
+                                                        <textarea name="indicatorName" rows="1" class="form-control" style="width:100%" placeholder="Enter Alias Name..." required="required">@item.indicatorName</textarea>
+
+                                                    </td>
+                                                    <td style="width:45%">
+                                                        <textarea name="indicatorDescription" style="width:100%" rows="1" class="form-control" placeholder="Enter Alias Description..." required="required"> @item.indicatorDescription</textarea>
+
+                                                    </td>
+                                                    <td style="width:5%">
+                                                        <button type="submit" class="btnEdit"></button>
+                                                    </td>
+                                                    <td style="width:5%">
+                                                        @Html.ActionLink("Delete", "../IndicatorAlias/Delete", new { id = item.indicatorAliasId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Indicator Alias" })
+                                                    </td>
+                                                }
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </td>
+
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading"><strong>INDICATOR AGGREGATORS</strong></div>
+                <div class="panel-body" style="font-size:small">
+                    <table style="width:100%">
+                        <tr valign="center">
+                            <td style="width:11%;font-style:italic">
+                                Add Aggregator
+                            </td>
+                            <td style="width:40%">
+                                @using (Html.BeginForm("Create", "IndicatorAggregator", FormMethod.Post))
+                                {
+                                    <table style="width:100%">
+                                        <tr>
+                                            <td style="width:95%">
+                                                <input type="hidden" name="indicatorId" value="@Html.DisplayFor(modelItem => Model.indicator.indicatorId)" />
+
+                                                <input type="text" name="aggregatorName" class="aggregatorName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Type Indicator Aggregator" />
+                                                <input type="hidden" name="aggregatorId" class="aggregatorId" />
+
+                                            </td>
+                                            <td style="width:5%">
+                                                <button type="submit" class="btnAdd"></button>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                }
+                            </td>
+
+
+                        </tr>
+                    </table>
+                    <table style="width:100%">
+                        <tr valign="center">
+                            <td style="width:11%">
+                                <b>Aggregators</b>
+                            </td>
+                            <td style="width:40%">
+                                <table style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                Aggregator Description
+                                            </th>
+                                            <th>Disaggregators</th>
+                                            <th></th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.IndicatorAggregators)
+                                        {
+                                            <tr>
+                                                @using (Html.BeginForm("Edit", "IndicatorAggregator", FormMethod.Post))
+                                                {
+                                                    <td style="width:75%">
+                                                        <input type="hidden" name="indicatorAggregatorId" value="@item.indicatorAggregatorId" />
+                                                        <input type="hidden" name="indicatorId" value="@Html.DisplayFor(modelItem => Model.indicator.indicatorId)" />
+                                                        @item.Aggregators.aggregatorDescription
+
+
+                                                        <input type="hidden" name="aggregatorId" value="@item.aggregatorId" />
+                                                    </td>
+                                                    <td>
+                                                        <ol>
+                                                            @foreach (var disagg in Model.getAggregatorDisaggregatorByAggregatorId(item.aggregatorId))
+                                                            {
+                                                                <li>@disagg.Disaggregators.disaggregatorDescription</li>
+                                                            }
+                                                        </ol>
+                                                    </td>
+                                                    <td style="width:5%">
+                                                        @*  <button type="submit" class="btnEdit"></button>
+                                                        *@
+                                                    </td>
+                                                    <td style="width:5%">
+                                                        @Html.ActionLink("Delete", "../IndicatorAggregator/Delete", new { id = item.indicatorAggregatorId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Indicator Aggregator" })
+                                                    </td>
+                                                }
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </td>
+
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading"><strong>INDICATOR REFERENCE</strong></div>
+                <div class="panel-body" style="font-size:small">
+                    <table style="width:100%">
+                        <tr valign="center">
+                            <td style="width:11%;font-style:italic">
+                                Add Indicator Reference
+                            </td>
+                            <td style="width:89%">
+                                @using (Html.BeginForm("Create", "IndicatorReference", FormMethod.Post))
+                                {
+
+                                    <table style="width:100%">
+
+
+                                        <tr>
+                                            <td style="width:20%">
+                                                <input type="hidden" name="indicatorId" value="@Html.DisplayFor(modelItem => Model.indicator.indicatorId)" />
+                                                @Html.DropDownList("agencyId", (SelectList)ViewBag.agencyId, "Select Agency", new { @class = "form-control", required = "required" })
+                                            </td>
+                                            <td style="width:20%">
+                                                <input type="text" style="width:100%" name="AgencyDocument" class="form-control" placeholder="Reference Document" id="documentId" required="required" />
+                                            </td>
+                                            <td style="width:20%">
+                                                <input type="url" name="agencyDocumentUrl" style="width:100%" class="form-control" placeholder="Reference Url" />
+                                            </td>
+                                            <td style="width:15%">
+                                                <input type="text" name="pageNumber" style="width:100%" placeholder="Page #" class="form-control" />
+                                            </td>
+                                            <td style="width:15%">
+                                                <input type="text" name="DateLastAccessed" class="form-control" required="required" placeholder="Date Last Accessed" id="DateLastAccessed">
+                                            </td>
+                                            <td style="width:2%">
+                                                <input name="closed" type="hidden" value="true" />
+                                            </td>
+                                            <td style="width:3%">
+                                                <button type="submit" class="btnAdd"></button>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                }
+                            </td>
+                        </tr>
+                    </table>
+                    <table style="width:100%">
+                        <tr valign="top">
+                            <td style="width:11%">
+                                <b>Indicator Reference</b>
+                            </td>
+                            <td style="width:89%">
+                                <table style="width:100%" id="table2">
+                                    <thead>
+                                        <tr>
+
+                                            <th>
+                                                Agency
+                                            </th>
+                                            <th>
+                                                Document
+                                            </th>
+                                            <th>
+                                                Reference URL
+                                            </th>
+                                            <th>
+                                                Page Number
+                                            </th>
+                                            <th>
+                                                Date Last Accessed
+                                            </th>
+
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        @foreach (var item in Model.IndicatorReferences)
+                                        {
+                                            <tr>
+                                                <td>@item.Agencies.agencyName</td>
+                                                <td>@item.AgencyDocument</td>
+                                                <td>@item.pageNumber</td>
+                                                <td><a href="@item.agencyDocumentUrl" style="color:blue">@item.agencyDocumentUrl</a></td>
+                                                <td>
+                                                    @item.DateLastAccessed.ToShortDateString()
+                                            </td>
+                                            <td>
+                                                @Html.ActionLink("Delete", "../IndicatorReference/Delete", new { id = item.indicatorReferenceId }, new { style = "color:blue" })
+                                            </td>
+
+                                        </tr>
+                                        @*<tr>
+                                                                @using (Html.BeginForm("Edit", "IndicatorReference", FormMethod.Post))
+                                                                {
+
+                                            @Html.Hidden("indicatorReferenceId", item.indicatorReferenceId)
+
+                                            <td style="width:20%">
+                                                <input type="hidden" name="indicatorReferenceId" value="@item.indicatorReferenceId" />
+                                                            <input type="hidden" name="indicatorId" value="@item.indicatorId" />
+                                                            <select style="width:100%" name="agencyId" class="form-control" required="required" id="editAgencyId"></select>
+                                                        </td>
+                                                        <td style="width:20%">
+                                                            <input type="text" style="width:100%" name="AgencyDocument" class="form-control" placeholder="Reference Document" required="required" value="@item.AgencyDocument"></input>
+                                                        </td>
+                                                        <td style="width:20%">
+                                                            <input type="url" name="agencyDocumentUrl" style="width:100%" class="form-control" placeholder="Reference Url" required="required" value="@item.agencyDocumentUrl"/>
+                                                        </td>
+                                                         <td style="width:15%">
+                                                            <input type="text" name="pageNumber" style="width:100%" placeholder="Page #" class="form-control" required="required" value="@item.pageNumber"/>
+                                                        </td>
+                                                        <td style="width:15%">
+                                                            <input type="date" name="DateLastAccessed"  class="form-control" required="required" value="@item.DateLastAccessed"/>
+                                                        </td>
+                                                             <input name="closed" type="hidden" value="true" />
+                                                         <td>
+                                                                        <button type="submit" class="btnEdit"></button>
+
+                                            </td>
+
+                                                                }
+
+
+                                                                @using (Html.BeginForm("Delete", "IndicatorReference", FormMethod.Post))
+                                                                {
+                                                                   <td>
+                                                                       @Html.ActionLink("Delete", "../IndicatorReference/Delete", new { id = item.indicatorReferenceId })
+                                                                </td>
+
+                                                                }
+
+                                                            </tr>*@
+                                        }
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -32,6 +32,8 @@ namespace Aims.Areas.ModBusinessPlan.Models
         [Required(ErrorMessage="The status of the business plan is a mandatory field")]
         public Guid businessPlanStatusId { get; set; }
 
+        [Display(Name ="Is businessPlan Closed?")]
+        public bool closed { get; set; }
         public virtual BusinessPlanStatus BusinessPlanStatuses { get; set; }
     }
 }

@@ -57,13 +57,13 @@ namespace Aims.Areas.ModMonitoring.Controllers
         }
         public JsonResult LoadIndicators(string term)
         {
-            var indicatorlist = (from i in db.Indicators where i.indicatorName.ToLower().Contains(term.ToLower()) || i.indicatorDescription.Contains(term) select new { indicatorName = i.indicatorName, indicatorId = i.indicatorId }).Distinct().ToList();
+            var indicatorlist = (from i in db.Indicators where i.indicatorName.ToLower().Contains(term.ToLower()) || i.indicatorDescription.Contains(term) select new { indicatorName = i.indicatorName, indicatorId = i.Id }).Distinct().ToList();
             return Json(indicatorlist, JsonRequestBehavior.AllowGet);
         }
         public JsonResult GetIndicators()
         {
             var statuslist = db.Indicators.ToList();
-            var indicatordata = statuslist.Select(bs => new SelectListItem { Text = bs.indicatorName, Value = bs.indicatorId.ToString() });
+            var indicatordata = statuslist.Select(bs => new SelectListItem { Text = bs.indicatorName, Value = bs.Id.ToString() });
             return Json(indicatordata, JsonRequestBehavior.AllowGet);
         }
         public JsonResult GetIndicatorTypes()
@@ -82,7 +82,7 @@ namespace Aims.Areas.ModMonitoring.Controllers
             var emp = db.Indicators.Find(reporttemplateindicator.indicatorId);
             if (!String.IsNullOrEmpty(name) && emp == null)
             {
-                reporttemplateindicator.indicatorId = db.Indicators.Where(i => i.indicatorName == name).Select(i => i.indicatorId).FirstOrDefault();
+                reporttemplateindicator.indicatorId = db.Indicators.Where(i => i.indicatorName == name).Select(i => i.Id).FirstOrDefault();
                 string rid = db.ReportTemplateIndicators.Where(ri => ri.indicatorId == reporttemplateindicator.indicatorId && ri.indicatorReportTemplateId == reporttemplateindicator.indicatorReportTemplateId).Select(ri => ri.Indicators.indicatorName).FirstOrDefault();
                 var irt = db.IndicatorReportTemplates.Find(reporttemplateindicator.indicatorReportTemplateId);
                 if (!String.IsNullOrEmpty(rid))

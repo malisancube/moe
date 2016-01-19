@@ -21,6 +21,10 @@
     using Web.Areas.ModAmrefOffice.Models;
     using Web.Areas.ModMonitoring.Models;
     using Web.Areas.ModProject.Models;
+    using Web.Areas.ModBusinessPlan.Models;
+    using Web.Areas.ModProposal.Models;
+    using Web.Models;
+    using Web.Areas.ModIndicator.Models;
 
     public class AimsDataContext : DbContext
     {
@@ -54,6 +58,7 @@
         public DbSet<Student> Students { get; set; }
         public DbSet<Person> People { get; set; }
 
+        public DbSet<ProjectIndicatorValue> ProjectIndicatorValues { get; set; }
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             modelBuilder.Conventions.Remove<OneToManyCascadeDeleteConvention>();
@@ -79,6 +84,9 @@
             //   .WillCascadeOnDelete(false);
         }
 
+
+        public DbSet<ProjectMember> ProjectMembers { get; set; }
+        public DbSet<ProjectRole> ProjectRoles { get; set; }
         public DbSet<ProjectUserGroup> ProjectUserGroups { get; set; }
         public DbSet<Project> Projects { get; set; }
         public DbSet<ProjectStatus> ProjectStatus { get; set; }
@@ -96,6 +104,19 @@
 
         //  public DbSet<ProjectDocumentCategory> ProjectDocumentCategory { get; set; }
 
+        public DbSet<MessageType> MessageTypes { get; set; }
+        public DbSet<PersonNotification> PersonNotifications { get; set; }
+
+        public DbSet<ProjectIndicatorAggregator> ProjectIndicatorAggregators { get; set; }
+
+
+        public DbSet<BusinessPlanKeyResult> BusinessPlanKeyResults { get; set; }
+
+        public DbSet<BusinessPlanKeyIntervention> BusinessPlanKeyInterventions { get; set; }
+
+        public DbSet<Programme> Programmes { get; set; }
+
+        public DbSet<ProposalCorecepient> ProposalCorecepients { get; set; }
         public DbSet<Donor> Donors { get; set; }
         public DbSet<ProposalImplementingOffice> ProposalImplementingOffices { get; set; }
         public DbSet<AmrefOffice> AmrefOffices { get; set; }
@@ -135,7 +156,9 @@
         public DbSet<ProjectOutcome> ProjectOutcomes { get; set; }
         public DbSet<ProjectObjective> ProjectObjectives { get; set; }
 
-         public DbSet<ProjectCoRecepient> ProjectCoRecepients { get; set; }
+        public DbSet<ProjectCoRecepient> ProjectCoRecepients { get; set; }
+
+       public DbSet<ProjectActivity> ProjectActivities { get; set; }
 
         public DbSet<ProjectChallenge> ProjectChallenges { get; set; }
         public DbSet<ProjectAnnualBudget> ProjectAnnualBudgets { get; set; }

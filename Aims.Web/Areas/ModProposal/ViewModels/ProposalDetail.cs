@@ -8,7 +8,7 @@ using Aims.Areas.ModDonor.Models;
 using Aims.Areas.ModAmrefOffice.Models;
 using Aims.Areas.ModLocation.Models;
 using Aims.Areas.ModBusinessPlan.Models;
-
+using Aims.Web.Areas.ModProposal.Models;
 
 namespace Aims.Areas.ModProposal.ViewModel
 {
@@ -27,6 +27,7 @@ namespace Aims.Areas.ModProposal.ViewModel
         public IEnumerable<ProposalSupportOffice> supportOfficeList { get; set; }
         public IEnumerable<ProposalFeedback> proposalFeedbacks { get; set; }
 
+        public IEnumerable<ProposalCorecepient> proposalCorecepients { get; set; }
 
 
         public Proposal getProposal(Guid proposalId) 
@@ -43,6 +44,14 @@ namespace Aims.Areas.ModProposal.ViewModel
             return donorList;
         }
 
+        public IEnumerable<ProposalCorecepient> getProposalCorecepients(Guid proposalId)
+        {
+            proposalCorecepients = db.ProposalCorecepients.Where(c => c.proposalId == proposalId).ToList().AsEnumerable();
+
+            return proposalCorecepients;
+
+
+        }
         public IEnumerable<ProposalImplementingOffice> getImplementingOfficesById(Guid proposalId)
         {
             implementingOfficeList = (from ol in db.ProposalImplementingOffices where ol.proposalId.Equals(proposalId) select ol).ToList();

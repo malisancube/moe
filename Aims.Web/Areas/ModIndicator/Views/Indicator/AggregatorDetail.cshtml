@@ -1,0 +1,45 @@
+﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.AggregatorDisaggregator>
+
+@{
+    ViewBag.Title = "AggregatorDetail";
+    Layout = "~/Views/Shared/_MonitoringLayout.cshtml";
+}
+
+<h2>AggregatorDetail</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        
+        <th>
+            @Html.DisplayNameFor(model => model.Disaggregators.disaggregatorDescription)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.disaggregator2)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Aggregators.aggregatorDescription)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Disaggregators.disaggregatorDescription)
+        </td>
+        <td>
+            @ViewBag.disaggregatorId.Where(d=>d.disaggregatorId==item.disaggregator2).FirstOrDefault().disaggregatorDescription
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.Id }) |
+            @Html.ActionLink("Details", "Details", new { id=item.Id }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.Id })
+        </td>
+    </tr>
+}
+
+</table>

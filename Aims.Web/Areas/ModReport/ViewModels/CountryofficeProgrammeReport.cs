@@ -75,7 +75,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.ProjectImplementingOffices where p.amrefOfficeId.Equals(officeId) select p.Projects).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectStartsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -96,7 +96,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.ProjectImplementingOffices where p.amrefOfficeId.Equals(officeId) select p.Projects).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectEndsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -120,7 +120,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.ProjectImplementingOffices where p.amrefOfficeId.Equals(officeId) select p.Projects).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectStartsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -143,7 +143,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.ProjectImplementingOffices where p.amrefOfficeId.Equals(officeId) select p.Projects).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectEndsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -351,7 +351,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.ProjectImplementingOffices where p.amrefOfficeId.Equals(officeId) select p.Projects).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectStartsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -369,7 +369,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.ProjectImplementingOffices where p.amrefOfficeId.Equals(officeId) select p.Projects).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectEndsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -389,7 +389,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.ProjectImplementingOffices where p.amrefOfficeId.Equals(officeId) select p.Projects).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectStartsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -406,7 +406,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.ProjectImplementingOffices where p.amrefOfficeId.Equals(officeId) select p.Projects).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectEndsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -432,7 +432,7 @@ namespace Aims.Areas.ModReport.ViewModels
             List<MonthlyActual> countryMonthlyActual = new List<MonthlyActual>();
             List<Project> allCountryProjects = new List<Project>();
             allCountryProjects = getOpenProjectsInCurrentFinancialYear(financialYearId, officeId);
-            monthlyActual = (from ma in db.MonthlyActuals where ma.IndicatorDisaggregators.Indicators.indicatorId.Equals(indicatorId) && ma.financialYearId.Equals(fy.fincancialYearId) select ma).ToList();
+            monthlyActual = (from ma in db.MonthlyActuals where ma.IndicatorDisaggregators.Indicators.Id.Equals(indicatorId) && ma.financialYearId.Equals(fy.Id) select ma).ToList();
 
             foreach (var item in monthlyActual)
             {
@@ -488,7 +488,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.ProjectImplementingOffices where p.amrefOfficeId.Equals(officeId) select p.Projects).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectStartsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -506,7 +506,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.ProjectImplementingOffices where p.amrefOfficeId.Equals(officeId) select p.Projects).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectEndsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     if (!openProjects.Contains(item))
                     {

@@ -4,6 +4,7 @@
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
     using Aims.Models;
+    using Web.Areas.ModProject.Models;
 
     public class ProjectMember : IEntity
     {
@@ -20,7 +21,7 @@
 
         [Display(Name = "Role of Staff Member")]
         [Required(ErrorMessage = "Role of Staff Member is a mandatory field")]
-        public Guid userRoleId { get; set; }
+        public Guid projectRoleId { get; set; }
 
         [Display(Name = "Photo")]
         public String photo { get; set; }
@@ -32,6 +33,6 @@
 
         public virtual Person People { get; set; }
 
-        public virtual UserRole UserRole { get; set; }
+        public virtual ProjectRole ProjectRoles { get; set; }
     }
 }

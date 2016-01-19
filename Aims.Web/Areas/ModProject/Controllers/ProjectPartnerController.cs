@@ -54,7 +54,7 @@ namespace Aims.Areas.ModProject.Controllers
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Project Partner with name [" + name + "] Exists";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectpartner.projectId });
+                    return RedirectToAction("ProjectSetup", "Project", new { projectId = projectpartner.projectId });
                 }
                 else
                 {
@@ -63,7 +63,7 @@ namespace Aims.Areas.ModProject.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectpartner.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Partner Added Successfully";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectpartner.projectId }); 
+                    return RedirectToAction("ProjectSetup", "Project", new { projectId = projectpartner.projectId }); 
                 }
                  
             }
@@ -96,12 +96,12 @@ namespace Aims.Areas.ModProject.Controllers
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Project Partner with name [" + name + "] Exists";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectpartner.projectId });
+                    return RedirectToAction("ProjectSetup", "Project", new { projectId = projectpartner.projectId });
                 }
                 if (!String.IsNullOrEmpty(noChanges))
                 {
                     TempData["FailMessage"] = "No Changes Made to Project Partner [" + noChanges + "]";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectpartner.projectId });
+                    return RedirectToAction("ProjectSetup", "Project", new { projectId = projectpartner.projectId });
                 }
                 else
                 {
@@ -109,7 +109,7 @@ namespace Aims.Areas.ModProject.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectpartner.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Partner Updated Successfully";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectpartner.projectId });
+                    return RedirectToAction("ProjectSetup", "Project", new { projectId = projectpartner.projectId });
                 }
                   
             }
@@ -137,7 +137,7 @@ namespace Aims.Areas.ModProject.Controllers
             db.SaveChanges();
             al.saveActivityLog(this.GetType().Name.ToString(),HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectpartner.Id);
             TempData["SuccessMessage"] = "Success!!  Project Partner Deleted Successfully";
-            return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectpartner.projectId });  
+            return RedirectToAction("ProjectSetup", "Project", new { projectId = projectpartner.projectId });  
         }
 
         protected override void Dispose(bool disposing)

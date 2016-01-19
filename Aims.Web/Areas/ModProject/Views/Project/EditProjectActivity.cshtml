@@ -1,0 +1,79 @@
+﻿@model Aims.Areas.ModProject.Models.ProjectActivity
+
+@{ 
+
+    ViewBag.Title = "EditProjectActivity";
+    Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+
+}
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#expectedCompletionDate').datepicker({
+            dateFormat: "dd-mm-yy",
+            changeMonth: true,
+            changeYear: true,
+            showOtherMonths: true,
+
+            dayNamesMin: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            numberOfMonths: 1,
+            autoSize: true,
+            onSelect: function (selected) {
+                $('#endDate').datepicker("option", "minDate", selected);
+            }
+        }).draggable();
+
+
+    })
+</script>
+
+<h2> Edit Project Activity</h2>
+@using (Html.BeginForm())
+{
+<table class="table table-bordered">
+
+    <tr>
+        <th width="15%">Member Responsible</th><td colspan="3">@Html.DropDownList("personId", null, htmlAttributes: new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.personId, "", new { @class = "text-danger" })
+</td>
+        </tr>
+    <tr>
+        <th>
+        <input type="hidden" name="Id" value="@Model.Id" />
+        Activity<input type="hidden" name="projectId" value="@Model.projectId" />
+</th><td colspan="3"><textarea name="activity" class="form-control">@Model.activity</textarea>
+@Html.ValidationMessageFor(model => model.activity, "", new { @class = "text-danger" })
+</td></tr>
+
+    <tr>
+        <th colspan="4" style="text-align:center">Completion Dates</th>
+    </tr>
+    <tr>
+        <th>Expected Date (dd/mm/yyy)</th>
+        <td>@Html.EditorFor(model => model.expectedCompletionDate, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessageFor(model => model.expectedCompletionDate, "", new { @class = "text-danger" })</td>
+        
+        <th>Actual Date(dd/mm/yyy)</th>
+        <td>@Html.EditorFor(model => model.actualCompletionDate, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.ValidationMessageFor(model => model.actualCompletionDate, "", new { @class = "text-danger" })
+ </td>
+    </tr>
+    <tr>
+        <th>Percentage Complete</th>
+        <td colspan="3"><input type="number" name=" percentageComplete" value="@Model.percentageComplete" class="form-control"/></td>
+    </tr>
+    <tr><th>Comments</th>
+    <td  colspan="3"><textarea class="form-control" name="comments">@Model.comments</textarea>
+    @Html.ValidationMessageFor(model => model.comments, "", new { @class = "text-danger" })</td>
+    </tr>
+    <tr>
+        <th>Mark as Done</th><td  colspan="3">@Html.EditorFor(model => model.done)
+        @Html.ValidationMessageFor(model => model.done, "", new { @class = "text-danger" })
+</td>
+    </tr>
+    <tr>
+        <td style="text-align:center" colspan="4"><input type="submit" value="Save Update" class="btn btn-default" /></td>
+    </tr>
+
+ </table>
+}

@@ -1,0 +1,64 @@
+﻿@model IEnumerable<Aims.Areas.ModProject.Models.ProjectActivity>
+
+@{
+    ViewBag.Title = "ProjectActivityList";
+    Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+}
+
+<h2>Activities for @ViewBag.projectTitle</h2>
+
+<p>
+    @Html.ActionLink("Create New Activity", "CreateProjectActivity")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            Person Responsible
+        </th>
+        
+        <th>
+            @Html.DisplayNameFor(model => model.activity)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.expectedCompletionDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.actualCompletionDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.comments)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.done)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Persons.FullName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.activity)
+        </td>
+        <td>
+            @item.expectedCompletionDate.Date.ToString("dd MMM yyyy")
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.actualCompletionDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.comments)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.done)
+        </td>
+        <td>
+            @Html.ActionLink("Update Progress", "EditProjectActivity", new { projectActivityId = item.Id }) 
+            
+        </td>
+    </tr>
+}
+
+</table>

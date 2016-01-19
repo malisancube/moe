@@ -21,6 +21,8 @@ namespace Aims.Areas.ModBusinessPlan.Models
         [Required(ErrorMessage ="Strategic Objective is a mandatory field")]
         public String strategicDirectionObjective { get; set; }
 
+        [Display(Name ="Strategic Objective Code")]
+        public String objectiveCode { get; set; }
         public virtual BusinessPlanStrategicDirection BusinessPlanStrategicDirections { get; set; }
 
     }

@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.Aggregator>
+
+@{
+    ViewBag.Title = "AggregatorList";
+    Layout = "~/Views/Shared/_MonitoringLayout.cshtml";
+}
+
+<h2>AggregatorList</h2>
+
+<p>
+    @Html.ActionLink("Create New Aggregator", "CreateAggregator")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.aggregatorDescription)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.aggregatorStatus)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.defaultAggregator)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.aggregatorDescription)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.aggregatorStatus)
+        </td>
+        <td>
+            @if (item.defaultAggregator)
+            {
+                @Html.ActionLink("Yes", "MakeAggregatorDefault", new { id = item.Id })
+            }
+            else
+            {
+                @Html.ActionLink("No", "MakeAggregatorDefault", new { id = item.Id })
+            }
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.Id }) |
+            @Html.ActionLink("Details", "Details", new { id=item.Id }) |
+            
+        </td>
+    </tr>
+}
+
+</table>

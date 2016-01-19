@@ -60,7 +60,7 @@ namespace Aims.Areas.ModProject.Controllers
                 if (!String.IsNullOrEmpty(office))
                 {
                     TempData["FailMessage"] = "Failed!! Project Implementing Office with name [" + office + "] Exists";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectimplementingoffice.projectId });
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectimplementingoffice.projectId });
                 }
                 else
                 {
@@ -70,19 +70,19 @@ namespace Aims.Areas.ModProject.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectimplementingoffice.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Implementing Office Added Successfully";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectimplementingoffice.projectId }); 
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectimplementingoffice.projectId }); 
                 }
             }
             if (!String.IsNullOrEmpty(name2) && emp == null)
             {
 
                 TempData["WarningMessage"] = "Amref Office with name [" + name2 + "] is Unavailable";
-                return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectimplementingoffice.projectId });
+                return RedirectToAction("projectSetup", "Project", new { projectId = projectimplementingoffice.projectId });
             }
             if (String.IsNullOrEmpty(name1) && String.IsNullOrEmpty(name2) && emp == null)
             {
                 TempData["FailMessage"] = "Failed!! Amref Office ["+officeName+"] is not available in the database";
-                return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectimplementingoffice.projectId });
+                return RedirectToAction("projectSetup", "Project", new { projectId = projectimplementingoffice.projectId });
             }
             if (emp!=null)
             {
@@ -93,12 +93,12 @@ namespace Aims.Areas.ModProject.Controllers
                 if (!String.IsNullOrEmpty(projectOffice))
                 {
                     TempData["FailMessage"] = "Failed!! Project Implementing Office with name [" + projectOffice + "] Exists";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectimplementingoffice.projectId });
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectimplementingoffice.projectId });
                 }
                 if (!String.IsNullOrEmpty(activeOffice))
                 {
                     TempData["WarningMessage"] = "Amref Office with name [" + activeOffice + "] is Unavailable";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectimplementingoffice.projectId });
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectimplementingoffice.projectId });
                 }
                 else
                 {
@@ -108,7 +108,7 @@ namespace Aims.Areas.ModProject.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectimplementingoffice.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Implementing Office Added Successfully";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectimplementingoffice.projectId }); 
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectimplementingoffice.projectId });
                 }
                 
             }
@@ -230,7 +230,7 @@ namespace Aims.Areas.ModProject.Controllers
             db.SaveChanges();
             al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectimplementingoffice.Id);
             TempData["SuccessMessage"] = "Success!!  Project Implementing Office Deleted Successfully";
-            return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectimplementingoffice.projectId }); 
+            return RedirectToAction("projectSetup", "Project", new { projectId = projectimplementingoffice.projectId }); 
         }
 
         protected override void Dispose(bool disposing)

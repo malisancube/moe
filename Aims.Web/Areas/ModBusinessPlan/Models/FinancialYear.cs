@@ -4,15 +4,16 @@ using System.Linq;
 using System.Web;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-
+using Aims.Models;
 
 namespace Aims.Areas.ModBusinessPlan.Models
 {
-    public class FinancialYear
+    public class FinancialYear:IEntity
     {
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [Key]
-        public Guid fincancialYearId { get; set; }
+        [Column("fincancialYearId")]
+        public Guid Id { get; set; }
 
         [Display(Name="Name of financial year")]
         [Required(ErrorMessage="The name of the financial year is a mandatory field")]

@@ -7,12 +7,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Aims.Models;
 namespace Aims.Areas.ModIndicator.Models
 {
-    public class Aggregator
+    public class Aggregator:IEntity
     {
       private  AimsDataContext db = new AimsDataContext();
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
-        public Guid aggregatorId { get; set; }
+        [Column("aggregatorId")]
+        public Guid Id { get; set; }
 
         [Display(Name = "Aggregator")]
         [Required(ErrorMessage = "Aggregator is a mandatory field")]
@@ -20,6 +21,9 @@ namespace Aims.Areas.ModIndicator.Models
 
         [Display(Name="Aggregator Status")]
         public bool aggregatorStatus { get; set; }
+
+        [Display(Name ="Is this the default Aggregator?")]
+        public bool defaultAggregator { get; set; }
 
         public virtual IList<Disaggregator> Disaggregators { get; set; }
 

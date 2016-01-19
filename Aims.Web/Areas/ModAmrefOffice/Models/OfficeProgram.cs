@@ -3,6 +3,7 @@
     using System;
     using System.ComponentModel.DataAnnotations;
     using Aims.Models;
+    using Web.Areas.ModAmrefOffice.Models;
 
     public class OfficeProgram : IEntity
     {
@@ -16,11 +17,17 @@
 
         [Display(Name = "Programme Name")]
         [Required(ErrorMessage = "Programe name is a mandatory field")]
-        public String officeProgramName { get; set; }
+        public Guid  programmeId { get; set; }
+
+        [Display(Name ="Programme Head")]
+        [Required(ErrorMessage ="Programme Head is a mandatory field")]
+        public Guid personId { get; set; }
 
         [Display(Name = "Is the program Active?")]
         public bool status { get; set; }
 
         public virtual AmrefOffice AmrefOffices { get; set; }
+        public virtual Programme Programmes { get; set; }
+        public virtual Person People { get; set; }
     }
 }

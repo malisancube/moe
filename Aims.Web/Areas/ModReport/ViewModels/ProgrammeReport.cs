@@ -108,7 +108,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectStartsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -129,7 +129,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectEndsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -153,7 +153,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectStartsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -175,7 +175,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectEndsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -383,7 +383,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectStartsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -401,7 +401,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectEndsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -421,7 +421,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectStartsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectStartsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     openProjects.Add(item);
                 }
@@ -438,7 +438,7 @@ namespace Aims.Areas.ModReport.ViewModels
             allProjects = (from p in db.Projects select p).ToList();
             foreach (var item in allProjects)
             {
-                if (projectEndsWithinFinancialYear(item.Id, fy.fincancialYearId) == true)
+                if (projectEndsWithinFinancialYear(item.Id, fy.Id) == true)
                 {
                     if (!openProjects.Contains(item))
                     {
@@ -461,8 +461,8 @@ namespace Aims.Areas.ModReport.ViewModels
             FinancialYear fy = new FinancialYear();
             fy = getCurrentFinancialYear();
             List<MonthlyActual> monthlyActual = new List<MonthlyActual>();
-            monthlyActual = (from ma in db.MonthlyActuals where ma.IndicatorDisaggregators.Indicators.indicatorId.Equals(indicatorId) && ma.financialYearId.Equals(fy.fincancialYearId) select ma).ToList();
-            List<string> disaggregators = (from ma in db.MonthlyActuals where ma.IndicatorDisaggregators.Indicators.indicatorId.Equals(indicatorId) && ma.financialYearId.Equals(fy.fincancialYearId) select ma.IndicatorDisaggregators.Disaggregators.disaggregatorDescription).Distinct().ToList();
+            monthlyActual = (from ma in db.MonthlyActuals where ma.IndicatorDisaggregators.Indicators.Id.Equals(indicatorId) && ma.financialYearId.Equals(fy.Id) select ma).ToList();
+            List<string> disaggregators = (from ma in db.MonthlyActuals where ma.IndicatorDisaggregators.Indicators.Id.Equals(indicatorId) && ma.financialYearId.Equals(fy.Id) select ma.IndicatorDisaggregators.Disaggregators.disaggregatorDescription).Distinct().ToList();
             List<ItemCount> indicatorValues = new List<ItemCount>();
             foreach (var item in disaggregators)
             {

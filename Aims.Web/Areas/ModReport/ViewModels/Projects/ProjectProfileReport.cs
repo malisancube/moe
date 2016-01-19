@@ -161,7 +161,7 @@ namespace Aims.Areas.ModReport.ViewModels.Projects
             List<Project> projects = new List<Project>();
             FinancialYear fy = getCurrentFinancialYear();
             ProgrammeUtils pu = new ProgrammeUtils();
-            projects = pu.openProjects(fy.fincancialYearId);
+            projects = pu.openProjects(fy.Id);
             
 
             foreach (var item in projects)

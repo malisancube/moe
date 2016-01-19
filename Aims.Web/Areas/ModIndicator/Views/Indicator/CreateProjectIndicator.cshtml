@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.ProjectIndicator>
+
+    @{
+        ViewBag.Title = "CreateProjectIndicator";
+        Layout = "~/Views/Shared/_MonitoringLayout.cshtml";
+    }
+
+    <h2>Create Project Indicator</h2>
+
+    <table class="table-bordered">
+        <tr>
+            <th>Indicator 1</th><th>Indicator 2</th>
+        </tr>
+        <form name="createProjectIndicator" action="CreateProjectIndicator" method="post">
+            <tr>
+                <td><input type="text" name="indicatorId" </td><td><input type="text" name="indicatorTypeId" /> <input type="text" name="projectId" /><input type="text" name="aggregatorId" /> </td>
+                <td></td>
+            </tr>
+        </form>
+        @foreach (var item in Model)
+        {
+            <tr>
+                @if (item.disaggregator1 == Guid.Empty)
+             {
+                    <td>
+                        @item.firstDisaggregator.disaggregatorDescription
+                    </td>
+                }
+                else
+                {
+                    <td>-</td>
+                }
+
+                
+            </tr>
+
+        }
+    </table>
+
+    <div>
+        @Html.ActionLink("Back to List", "Index")
+    </div>

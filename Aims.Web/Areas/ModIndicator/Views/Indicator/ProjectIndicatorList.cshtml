@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.ProjectIndicator>
+
+@{
+    ViewBag.Title = "ProjectIndicatorList";
+    Layout = "~/Views/Shared/_MonitoringLayout.cshtml";
+}
+
+<h2>Project Indicator List</h2>
+
+<p>
+    @Html.ActionLink("Add New Indicator", "../ProjectIndicator/Create",new { projectId= @ViewBag.projectId })
+</p>
+<table class="table">
+    <tr>
+        <th>
+           Indicator
+        </th>
+        <th>
+            Type of Indicator
+        </th>
+        
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        
+        <td>
+            @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IndicatorTypes.indicatorTypeName)
+        </td>
+        
+        <td>
+            @Html.ActionLink("Details", "CreateProjectIndicator", new { projectIndicatorId = item.Id }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.Id })
+        </td>
+    </tr>
+}
+
+</table>

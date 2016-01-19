@@ -51,7 +51,6 @@ namespace Aims.Areas.ModProject.Controllers
         {
             if (ModelState.IsValid)
             {
-                projectannualbudget.projectId = projectannualbudget.Id;
                 double totalbudget = db.Projects.Find(projectannualbudget.projectId).totalBudget;
                 List<float> annualbudgets = db.ProjectAnnualBudgets.Where(p => p.projectId == projectannualbudget.projectId).Select(p => p.amount).ToList();
                 

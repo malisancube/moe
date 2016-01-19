@@ -2,16 +2,14 @@
 {
     #region References
 
-    using System;
     using System.Data.Entity;
     using Aims.Areas.ModProject.ViewModels;
     using Controllers;
-    using Models;
     using Queues;
     using SimpleInjector;
     using SimpleInjector.Packaging;
     using ViewModel;
-
+    using Aims.Models;
     #endregion
 
     public class Bootstrapper : IPackage

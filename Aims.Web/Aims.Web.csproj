@@ -180,13 +180,16 @@
     <Compile Include="Areas\ModAmrefOffice\Controllers\OfficeProgramController.cs" />
     <Compile Include="Areas\ModAmrefOffice\ModAmrefOfficeAreaRegistration.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\AmrefOffice.cs" />
+    <Compile Include="Areas\ModAmrefOffice\Models\AmrefOfficeDetail.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\AmrefOfficeType.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\Department.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\DepartmentThemeIndicator.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\OfficeDepartment.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\OfficeProgram.cs" />
+    <Compile Include="Areas\ModAmrefOffice\Models\Programme.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\ThematicReport.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\Theme.cs" />
+    <Compile Include="Areas\ModAmrefOffice\ViewModels\DepartmentIndicator.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanController.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanDetailController.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanFocusAreaController.cs" />
@@ -204,6 +207,8 @@
     <Compile Include="Areas\ModBusinessPlan\Models\BusinessPlan.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\BusinessPlanFocusArea.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\BusinessPlanHealthSystemBlock.cs" />
+    <Compile Include="Areas\ModBusinessPlan\Models\BusinessPlanKeyIntervention.cs" />
+    <Compile Include="Areas\ModBusinessPlan\Models\BusinessPlanKeyResult.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\BusinessPlanObjective.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\BusinessPlanStatus.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\BusinessPlanStrategicDirection.cs" />
@@ -221,6 +226,8 @@
     <Compile Include="Areas\ModBusinessPlan\Models\StrategicDirectionObjective.cs" />
     <Compile Include="Areas\ModBusinessPlan\ViewModels\BpStrategicDirectionViewModel.cs" />
     <Compile Include="Areas\ModBusinessPlan\ViewModels\BusinessPlanDetail.cs" />
+    <Compile Include="Areas\ModBusinessPlan\ViewModels\BusinessPlanViewModel.cs" />
+    <Compile Include="Areas\ModBusinessPlan\ViewModels\RowspanValues.cs" />
     <Compile Include="Areas\ModDonor\Controllers\DonorCategoryTypeController.cs" />
     <Compile Include="Areas\ModDonor\Controllers\DonorController.cs" />
     <Compile Include="Areas\ModDonor\ModDonorAreaRegistration.cs" />
@@ -291,6 +298,7 @@
     <Compile Include="Areas\ModIndicator\Models\OfficeProgramTarget.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectIndicatorActual.cs" />
+    <Compile Include="Areas\ModIndicator\Models\ProjectIndicatorAggregator.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectIndicatorTarget.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectPerformanceIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectProgramIndicator.cs" />
@@ -343,6 +351,7 @@
     <Compile Include="Areas\ModMonitoring\Models\IndicatorValue.cs" />
     <Compile Include="Areas\ModMonitoring\Models\MonitoringTools\ProjectOutputMonitoringToolByMonth.cs" />
     <Compile Include="Areas\ModMonitoring\Models\ProjectEvaluation.cs" />
+    <Compile Include="Areas\ModMonitoring\Models\ProjectIndicatorValue.cs" />
     <Compile Include="Areas\ModMonitoring\Models\ProjectReportTool\ProjectIndicatorReportTemplate.cs" />
     <Compile Include="Areas\ModMonitoring\Models\ResultFrameworks\Activity.cs" />
     <Compile Include="Areas\ModMonitoring\Models\ResultFrameworks\ResultFrameworkActivity.cs" />
@@ -365,6 +374,7 @@
     <Compile Include="Areas\ModMonitoring\Models\Targets\WeeklyTarget.cs" />
     <Compile Include="Areas\ModMonitoring\ModMonitoringAreaRegistration.cs" />
     <Compile Include="Areas\ModMonitoring\ViewModel\DisaggregatorValue.cs" />
+    <Compile Include="Areas\ModMonitoring\ViewModel\DoubleDisaggregator.cs" />
     <Compile Include="Areas\ModMonitoring\ViewModel\IndicatorActualSet.cs" />
     <Compile Include="Areas\ModMonitoring\ViewModel\IndicatorDataSet.cs" />
     <Compile Include="Areas\ModMonitoring\ViewModel\IndicatorMonthlyActual.cs" />
@@ -424,12 +434,14 @@
     <Compile Include="Areas\ModProject\Models\ProjectPartner.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectRecepientType.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectResearchQuestion.cs" />
+    <Compile Include="Areas\ModProject\Models\ProjectRole.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectStatus.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectStrategicDirection.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectStrategicObjective.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectSubRecepient.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectSupportOffice.cs" />
     <Compile Include="Areas\ModProject\ModProjectAreaRegistration.cs" />
+    <Compile Include="Areas\ModProject\ViewModels\ProjectDoubleAggregationIndicator.cs" />
     <Compile Include="Areas\ModProject\ViewModels\ProjectResultsViewModel.cs" />
     <Compile Include="Areas\ModProject\ViewModels\ProjectDashBoardViewModel.cs" />
     <Compile Include="Areas\ModProject\ViewModels\ProjectDetail.cs" />
@@ -452,6 +464,7 @@
     <Compile Include="Areas\ModProposal\Controllers\ProposalSubmittingOfficeController.cs" />
     <Compile Include="Areas\ModProposal\Controllers\ProposalSupportOfficeController.cs" />
     <Compile Include="Areas\ModProposal\Models\Proposal.cs" />
+    <Compile Include="Areas\ModProposal\Models\ProposalCorecepient.cs" />
     <Compile Include="Areas\ModProposal\Models\ProposalDonor.cs" />
     <Compile Include="Areas\ModProposal\Models\ProposalFeedback.cs" />
     <Compile Include="Areas\ModProposal\Models\ProposalImplementingOffice.cs" />
@@ -644,16 +657,22 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201512071406534_Added_ProjectRecepientType.cs" />
-    <Compile Include="Migrations\201512071406534_Added_ProjectRecepientType.Designer.cs">
-      <DependentUpon>201512071406534_Added_ProjectRecepientType.cs</DependentUpon>
+    <Compile Include="Migrations\201601180856287_ProjectActivityModified.cs" />
+    <Compile Include="Migrations\201601180856287_ProjectActivityModified.Designer.cs">
+      <DependentUpon>201601180856287_ProjectActivityModified.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201512071646316_AlterFieldName_ProjectCoRecepient.cs" />
-    <Compile Include="Migrations\201512071646316_AlterFieldName_ProjectCoRecepient.Designer.cs">
-      <DependentUpon>201512071646316_AlterFieldName_ProjectCoRecepient.cs</DependentUpon>
+    <Compile Include="Migrations\201601181310022_ProjectIndicatorValue.cs" />
+    <Compile Include="Migrations\201601181310022_ProjectIndicatorValue.Designer.cs">
+      <DependentUpon>201601181310022_ProjectIndicatorValue.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201601190700123_ProjectIndicators.cs" />
+    <Compile Include="Migrations\201601190700123_ProjectIndicators.Designer.cs">
+      <DependentUpon>201601190700123_ProjectIndicators.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
-    <Compile Include="Models\ViewModels\UserProfileViewModel.cs" />
+    <Compile Include="Models\MessageType.cs" />
+    <Compile Include="Models\PersonNotification.cs" />
+    <Compile Include="ViewModels\UserProfileViewModel.cs" />
     <Compile Include="Repositories\Interfaces\IProjectListRepository.cs" />
     <Compile Include="Repositories\Interfaces\IProjectSecurityRepository.cs" />
     <Compile Include="Models\ActivityLog.cs" />
@@ -2156,6 +2175,35 @@
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\BusinessPlanSummary.cshtml" />
     <Content Include="Areas\ModIndicator\Views\Indicator\AddStrategicDirectionObjectiveIndicator.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\projectSetup.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\TransitionBusinessPlan.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\EditProposalDetail.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\anticipatedOpportunity.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\generalOpportunity.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\NewProposal.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\opportunityUnderDev.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\proposalPipeline.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\proposalTraining.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\_ProposalRow.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\AddProjectMember.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\CreateProjectActivity.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\CreateProjectRole.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\EditMonthlyTarget.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\EditProjecMember.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\EditProjectRole.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\monthlyTarget.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\ProjectActivityList.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\projectIndicatorActuals.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\ProjectMemberList.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\ProjectRoleList.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\EditProjectActivity.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\AggregatorList.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\CreateAggregator.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\EditIndicatorDetail.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\IndicatorDetail.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\AggregatorDetail.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\ProjectIndicatorList.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\CreateProjectIndicator.cshtml" />
+    <None Include="Properties\PublishProfiles\AimsWeb.pubxml" />
     <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <None Include="Scripts\jquery-2.1.4.intellisense.js" />
     <Content Include="lib\TwitterBootstrapMVC5.dll" />
@@ -2287,6 +2335,7 @@
     <Content Include="Scripts\jquery.jqGrid.js" />
     <Content Include="Scripts\jquery.jqGrid.min.js" />
     <Content Include="Scripts\jquery.js" />
+    <Content Include="Scripts\jquery.tools.min.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\jquery.validate.js" />
@@ -2425,6 +2474,7 @@
     <Content Include="Views\Shared\_CountryOfficeLayout.cshtml" />
     <Content Include="Views\Shared\Awesome\_ProgrammeLayout.cshtml" />
     <Content Include="Views\Shared\_Scripts.cshtml" />
+    <Content Include="Views\Shared\_MonitoringLayout.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -2455,11 +2505,17 @@
     <Content Include="Scripts\jquery-2.1.4.min.map" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\201512071406534_Added_ProjectRecepientType.resx">
-      <DependentUpon>201512071406534_Added_ProjectRecepientType.cs</DependentUpon>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\201601180856287_ProjectActivityModified.resx">
+      <DependentUpon>201601180856287_ProjectActivityModified.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201512071646316_AlterFieldName_ProjectCoRecepient.resx">
-      <DependentUpon>201512071646316_AlterFieldName_ProjectCoRecepient.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201601181310022_ProjectIndicatorValue.resx">
+      <DependentUpon>201601181310022_ProjectIndicatorValue.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601190700123_ProjectIndicators.resx">
+      <DependentUpon>201601190700123_ProjectIndicators.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

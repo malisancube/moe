@@ -1,0 +1,80 @@
+﻿@model IEnumerable<Aims.Areas.ModMonitoring.Models.Targets.MonthlyTarget>
+    @using Aims.Models;
+    @using Aims.Areas.ModMonitoring.Models.Actuals;
+    @{
+        ViewBag.Title = "Index";
+        Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+    }
+
+
+
+    <div class="panel panel-default">
+        <div class="panel-heading"><strong>INDICATOR TARGETS FOR: @Html.ActionLink((ViewBag.projectTitle as String), "../ProjectDetail/Index", new { area = "ModProject", projectId = ViewBag.projectId }, new { style = "color:blue" }) for @ViewBag.financialYearName</strong></div>
+        <div class="panel-body" style="font-size:small">
+            <p>
+                @Html.ActionLink("Edit Target Data", "../MonthlyTarget/Edit", new { projectId = ViewBag.projectId, fincancialYearId = ViewBag.fincancialYearId }, new { style = "color:blue" }) |
+                @{
+                    Guid id = ViewBag.projectId;
+                    Guid id1 = ViewBag.fincancialYearId;
+                    AimsDataContext db = new AimsDataContext();
+                    List<MonthlyActual> ma = db.MonthlyActuals.Where(m => m.projectId.Equals(id) && m.financialYearId.Equals(id1)).ToList();
+                    if (ma.Count > 0)
+                    {
+                        @Html.ActionLink("Edit Actual Data", "../IndicatorMonthlyActual/Edit", new { projectId = ViewBag.projectId, fincancialYearId = ViewBag.fincancialYearId }, new { style = "color:blue" })
+                    }
+                    else
+                    {
+                        @Html.ActionLink("Enter Actual Data", "../IndicatorMonthlyActual/Create", new { projectId = ViewBag.projectId, fincancialYearId = ViewBag.fincancialYearId }, new { style = "color:blue" })
+                    }
+                }
+
+
+            </p>
+            <table id="dataTable" class="table table-bordered">
+                <thead>
+                    <tr><th>Indicator</th><th>Oct</th><th>Nov</th><th >Dec</th><th >Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sept</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        foreach (var item2 in item.Indicators)
+                        {
+                            <tr>
+                                <td><b> @item2.indicatorName</b></td>
+                                <td >@item.October</td>
+                                <td >@item.November</td>
+                                <td >@item.December</td>
+                                <td >@item.January</td>
+                                <td >@item.February</td>
+                                <td >@item.March</td>
+                                <td >@item.April</td>
+                                <td >@item.May</td>
+                                <td >@item.June</td>
+                                <td >@item.July</td>
+                                <td >@item.August</td>
+                                <td >@item.September</td>
+                                <td>
+                                   
+                                    @if (item.targetClosed == true)
+                                    {
+                                        string status;
+                                        status = "Approved";
+                                        @status
+                                    }
+                                    else
+                                    {
+                                        string status;
+                                        status = "Not Approved";
+                                        @status;
+                                    }
+
+                                </td>
+                            </tr>
+
+                        }
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>

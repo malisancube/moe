@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "New Project Indicator";
-    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
+    Layout = "~/Views/Shared/_MonitoringLayout.cshtml";
 }
 <script src="~/Scripts/jquery-1.8.3.js"></script>
 <script src="~/Scripts/jquery-ui-1.9.2.custom.min.js"></script>
@@ -89,8 +89,7 @@
               <tr>
                   <td style="text-align:right;"> @Html.LabelFor(model => model.indicatorTypeId, "Indicator Type")</td>
                   <td>
-                    
-           
+                         
                 
             
            
@@ -104,14 +103,13 @@
                       <input type="hidden" name="Id" id="projectId" value="@ViewBag.projectId" />
                    @Html.ValidationMessageFor(model => model.projectId)
                   <td style="text-align:right">
-                        @Html.LabelFor(model => model.aggregatorId, "Aggregator")
+                        Aggregator
                   </td>
 
                   <td>
                        @Html.DropDownList("aggregatorId",(SelectList)ViewBag.aggregatorId,"Select Aggregator",  new { @class = "form-control", required = "required" })
                      
-                       @Html.ValidationMessageFor(model => model.aggregatorId)
- 
+                       
                   </td>
               </tr>
               <tr>
@@ -125,6 +123,6 @@
 }
 
 <div>
-    @Html.ActionLink("Back to List", "Index", new { projectId = @ViewBag.projectId }, new { style = "color:blue" })
+    @Html.ActionLink("Back to List", "../Indicator/ProjectIndicatorList", new { projectId = @ViewBag.projectId }, new { style = "color:blue" })
 </div>
 

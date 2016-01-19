@@ -1,0 +1,33 @@
+﻿@model IEnumerable<Aims.Web.Areas.ModAmrefOffice.Models.Department>
+
+@{
+    ViewBag.Title = "DepartmentList";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<h2>Departments</h2>
+
+<p>
+    @Html.ActionLink("Create New Department", "CreateDepartment")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.DepartmentName)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.DepartmentName)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.Id }) |
+           
+        </td>
+    </tr>
+}
+
+</table>

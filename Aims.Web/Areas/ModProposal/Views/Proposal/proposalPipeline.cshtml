@@ -1,4 +1,4 @@
-﻿
+﻿@model IEnumerable<Aims.Areas.ModProposal.Models.Proposal>
 @{
     ViewBag.Title = "proposalPipeline";
     Layout = "~/Views/Shared/_ProposalLayoutPage.cshtml";
@@ -31,13 +31,26 @@
                                   <th>Project Duration(Months)</th>
                                   <th>Financial Year</th>
                                   <th>Budget(US$)</th>
-                                  <th>Lead Agency</th>
+                                  <th>Lead Donor</th>
                                   <th>Lead Person</th>
                                     <th>Status</th>
                                 </tr>
                               </thead>
-                              <tbody>
-                              
+                                <tbody>
+                                    @foreach(var item in Model)
+                                    {
+                                    <tr>
+                                        <td>#</td>
+                                        <td>@Html.ActionLink(@item.proposalShortTitle, "../Proposal/EditProposalDetail", new { proposalId=item.proposalId},new { style = "color:blue" })</td>
+                                        <td>@item.projectDuration</td>
+                                        <td></td>
+                                        <td>@item.proposedBudget</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>@item.ProposalStatuses.proposalStatusName</td>
+
+                                    </tr>
+                                    }                          
                               </tbody>
                             </table>
                           </div>

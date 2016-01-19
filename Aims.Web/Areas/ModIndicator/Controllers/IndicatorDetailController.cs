@@ -60,7 +60,7 @@ namespace Aims.Areas.ModIndicator.Controllers
 
         public JsonResult LoadAggregators(string term)
         {
-            var aggregatorList = (from aggr in db.Aggregators where aggr.aggregatorDescription.ToLower().Contains(term.ToLower()) && aggr.aggregatorStatus==true select new { aggregatorName = aggr.aggregatorDescription,aggregatorId=aggr.aggregatorId });
+            var aggregatorList = (from aggr in db.Aggregators where aggr.aggregatorDescription.ToLower().Contains(term.ToLower()) && aggr.aggregatorStatus==true select new { aggregatorName = aggr.aggregatorDescription,aggregatorId=aggr.Id });
             return Json(aggregatorList, JsonRequestBehavior.AllowGet);
         }
         

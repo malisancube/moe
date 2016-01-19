@@ -71,11 +71,11 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
                 }
                 else
                 {
-                    businessplanstrategicdirection.businessPlanStrategicDirectionId = Guid.NewGuid();
+                    businessplanstrategicdirection.Id = Guid.NewGuid();
                     businessplanstrategicdirection.strategicDirectionId = businessplanstrategicdirection.setSDId();
                     db.BusinessPlanStrategicDirections.Add(businessplanstrategicdirection);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), businessplanstrategicdirection.businessPlanStrategicDirectionId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), businessplanstrategicdirection.Id);
                     TempData["SuccessMessage"] = "Success!! Business Plan Strategic Direction Added Successfully";
                     return RedirectToAction("Edit", "BusinessPlanDetail", new { businessPlanId = businessplanstrategicdirection.businessPlanId });  
                 }
@@ -107,8 +107,8 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
             if (ModelState.IsValid)
             {
                 string sdName = db.StrategicDirections.Where(s => s.strategicDirectionName == businessplanstrategicdirection.StrategicDirectionName).Select(s => s.strategicDirectionName).FirstOrDefault();
-                string sdBPName = db.BusinessPlanStrategicDirections.Where(s => s.StrategicDirectionName == businessplanstrategicdirection.StrategicDirectionName && s.businessPlanStrategicDirectionId!=businessplanstrategicdirection.businessPlanStrategicDirectionId && s.businessPlanId==businessplanstrategicdirection.businessPlanId).Select(s => s.StrategicDirectionName).FirstOrDefault();
-                string sdBPName1 = db.BusinessPlanStrategicDirections.Where(s => s.StrategicDirectionName == businessplanstrategicdirection.StrategicDirectionName && s.businessPlanStrategicDirectionId==businessplanstrategicdirection.businessPlanStrategicDirectionId && s.businessPlanId==businessplanstrategicdirection.businessPlanId).Select(s => s.StrategicDirectionName).FirstOrDefault();
+                string sdBPName = db.BusinessPlanStrategicDirections.Where(s => s.StrategicDirectionName == businessplanstrategicdirection.StrategicDirectionName && s.Id!=businessplanstrategicdirection.Id && s.businessPlanId==businessplanstrategicdirection.businessPlanId).Select(s => s.StrategicDirectionName).FirstOrDefault();
+                string sdBPName1 = db.BusinessPlanStrategicDirections.Where(s => s.StrategicDirectionName == businessplanstrategicdirection.StrategicDirectionName && s.Id==businessplanstrategicdirection.Id && s.businessPlanId==businessplanstrategicdirection.businessPlanId).Select(s => s.StrategicDirectionName).FirstOrDefault();
                 string activeSD = db.StrategicDirections.Where(sd => sd.strategicDirectionName == businessplanstrategicdirection.StrategicDirectionName && sd.strategicDirectionStatus==false).Select(sd => sd.strategicDirectionName).FirstOrDefault();
                 if (String.IsNullOrEmpty(sdName))
                 {
@@ -135,7 +135,7 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
                     businessplanstrategicdirection.strategicDirectionId = businessplanstrategicdirection.setSDId();
                     db.Entry(businessplanstrategicdirection).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), businessplanstrategicdirection.businessPlanStrategicDirectionId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), businessplanstrategicdirection.Id);
                     TempData["SuccessMessage"] = "Success!! Business Plan Strategic Direction Updated Successfully";
                     return RedirectToAction("Edit", "BusinessPlanDetail", new { businessPlanId = businessplanstrategicdirection.businessPlanId }); 
                 }
@@ -164,7 +164,7 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
             BusinessPlanStrategicDirection businessplanstrategicdirection = db.BusinessPlanStrategicDirections.Find(id);
             db.BusinessPlanStrategicDirections.Remove(businessplanstrategicdirection);
             db.SaveChanges();
-            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), businessplanstrategicdirection.businessPlanStrategicDirectionId);
+            al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), businessplanstrategicdirection.Id);
             TempData["SuccessMessage"] = "Success!! Business Plan Strategic Direction Deleted Successfully";
             return RedirectToAction("Edit", "BusinessPlanDetail", new { businessPlanId = businessplanstrategicdirection.businessPlanId });  
         }

@@ -35,7 +35,7 @@ Done
 - Improve Migrations
 - Restructure the project and separate cross cutting concerns to core project
 - Consider using an in-memory queue and background task for persistence. CQRS
-- Create infrastructure for inmemory jobs for sending emails, notifications.
+- Create infrastructure for in-memory jobs for sending emails, notifications.
 - Create caching infrastructure for performance improvement
 - Create a trigger mechanism (Pub/Sub) for starting jobs and broadcasting messages
 - Upgrade the solution to new .NET 4.5 

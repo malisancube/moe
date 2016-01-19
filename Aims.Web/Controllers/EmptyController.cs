@@ -27,6 +27,14 @@ namespace Aims.Web.Controllers
         private readonly IMailer _mailer;
         private readonly ILogger _logger;
 
+        public ILogger Logger
+        {
+            get
+            {
+                return _logger;
+            }
+        }
+
         // GET: Empty
 
         public EmptyController(
@@ -53,7 +61,7 @@ namespace Aims.Web.Controllers
             // this adds new project to database and caches it
             _projectRepository.Add(project, true);
             _projectRepository.Save();
-            _logger.LogInfo("Saving Project");
+            Logger.Info("Saving Project");
             return View();
         }
 

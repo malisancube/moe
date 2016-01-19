@@ -87,8 +87,8 @@ namespace Aims.Areas.ModBusinessPlan.ViewModels
             foreach (var item in bpsd)
             {
                 BpStrategicDirectionViewModel pp = new BpStrategicDirectionViewModel();
-                pp.bpsd = db.BusinessPlanStrategicDirections.Find(item.businessPlanStrategicDirectionId);
-                pp.sdo = db.StrategicDirectionObjectives.Where(s => s.businessPlanStrategicDirectionId == item.businessPlanStrategicDirectionId).ToList();
+                pp.bpsd = db.BusinessPlanStrategicDirections.Find(item.Id);
+                pp.sdo = db.StrategicDirectionObjectives.Where(s => s.businessPlanStrategicDirectionId == item.Id).ToList();
                 if (pp != null)
                 {
                     BpsdVModel.Add(pp);

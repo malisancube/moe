@@ -65,12 +65,12 @@ namespace Aims.Areas.ModIndicator.Controllers
 
             if (!String.IsNullOrEmpty(name) && emp == null)
             {
-                indicatoraggregator.aggregatorId = db.Aggregators.Where(a => a.aggregatorDescription == name).Select(a => a.aggregatorId).FirstOrDefault();
+                indicatoraggregator.aggregatorId = db.Aggregators.Where(a => a.aggregatorDescription == name).Select(a => a.Id).FirstOrDefault();
                 string ic = db.IndicatorAggregators.Where(i => i.aggregatorId == indicatoraggregator.aggregatorId && i.indicatorId == indicatoraggregator.indicatorId).Select(i => i.Aggregators.aggregatorDescription).FirstOrDefault();
                 if (!String.IsNullOrEmpty(ic))
                 {
                     TempData["FailMessage"] = "Failed!! Indicator Aggregator with name[" + ic + "] Exists";
-                    return RedirectToAction("Edit", "IndicatorDetail", new { indicatorId = indicatoraggregator.indicatorId });
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });
                 }
                 else
                 {
@@ -95,39 +95,39 @@ namespace Aims.Areas.ModIndicator.Controllers
                         }
                     }
                     TempData["SuccessMessage"] = "Success!!  Indicator Aggregator Added Successfully";
-                    return RedirectToAction("Edit", "IndicatorDetail", new { indicatorId = indicatoraggregator.indicatorId });  
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });  
                 }
             }
             if (!String.IsNullOrEmpty(name1) && emp == null)
             {
                 TempData["FailMessage"] = "Failed!! Aggregator is in active";
-                return RedirectToAction("Edit", "IndicatorDetail", new { indicatorId = indicatoraggregator.indicatorId });
+                return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });
             }
             if (String.IsNullOrEmpty(name) && String.IsNullOrEmpty(name1) && emp == null)
             {
                 TempData["WarningMessage"] = "Failed!! The Aggregator you entered is unavailable in the database.";
-                return RedirectToAction("Edit", "IndicatorDetail", new { indicatorId = indicatoraggregator.indicatorId });
+                return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });
             }
             if (emp != null)
             {
                 var aggregatorId = indicatoraggregator.aggregatorId;
                 string s1 = db.IndicatorAggregators.Where(a => a.aggregatorId == indicatoraggregator.aggregatorId && a.indicatorId == indicatoraggregator.indicatorId).Select(a => a.Aggregators.aggregatorDescription).FirstOrDefault();
-                string s2 = db.Aggregators.Where(a => a.aggregatorId == indicatoraggregator.aggregatorId && a.aggregatorStatus == false).Select(a => a.aggregatorDescription).FirstOrDefault();
+                string s2 = db.Aggregators.Where(a => a.Id == indicatoraggregator.aggregatorId && a.aggregatorStatus == false).Select(a => a.aggregatorDescription).FirstOrDefault();
 
                 if (aggregatorId == null)
                 {
                     TempData["FailMessage"] = "Failed!! You have entered invalid aggregator";
-                    return RedirectToAction("Edit", "IndicatorDetail", new { indicatorId = indicatoraggregator.indicatorId });
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });
                 }
                 if (!String.IsNullOrEmpty(s1))
                 {
                     TempData["FailMessage"] = "Failed!! Indicator Aggregator with name[" + s1 + "] Exists";
-                    return RedirectToAction("Edit", "IndicatorDetail", new { indicatorId = indicatoraggregator.indicatorId });
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });
                 }
                 if (!String.IsNullOrEmpty(s2))
                 {
                     TempData["FailMessage"] = "Failed!! Aggregator with name[" + s2 + "] is inactive";
-                    return RedirectToAction("Edit", "IndicatorDetail", new { indicatorId = indicatoraggregator.indicatorId });
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });
                 }
                 else
                 {
@@ -152,7 +152,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                         }
                     }
                     TempData["SuccessMessage"] = "Success!!  Indicator Aggregator Added Successfully";
-                    return RedirectToAction("Edit", "IndicatorDetail", new { indicatorId = indicatoraggregator.indicatorId });  
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });  
                 }
                 
             }
@@ -189,7 +189,7 @@ namespace Aims.Areas.ModIndicator.Controllers
               //  indicatoraggregator.aggregatorId = indicatoraggregator.setAggregatorId();
                 db.Entry(indicatoraggregator).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Edit", "IndicatorDetail", new { indicatorId = indicatoraggregator.indicatorId });
+                return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });
             }
             ViewBag.aggregatorId = new SelectList(db.Aggregators, "aggregatorId", "aggregatorDescription", indicatoraggregator.aggregatorId);
             ViewBag.indicatorId = new SelectList(db.Indicators, "indicatorId", "indicatorName", indicatoraggregator.indicatorId);
@@ -245,7 +245,8 @@ namespace Aims.Areas.ModIndicator.Controllers
             
             db.IndicatorAggregators.Remove(indicatoraggregator);
             db.SaveChanges();
-            return RedirectToAction("Edit", "IndicatorDetail", new { indicatorId = indicatoraggregator.indicatorId });
+            return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });
+
         }
 
         protected override void Dispose(bool disposing)

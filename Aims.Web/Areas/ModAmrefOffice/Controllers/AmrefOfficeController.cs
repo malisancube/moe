@@ -11,6 +11,11 @@ using System.Reflection;
 using Aims.ViewModel;
 using Aims.Areas.ModProject.ViewModels;
 using Aims.Areas.ModProject.Models;
+using Aims.Web.Areas.ModAmrefOffice.ViewModels;
+using Aims.Core;
+using Aims.Web.Areas.ModAmrefOffice.Models;
+using Aims.Areas.ModIndicator.Models;
+using Aims.Areas.ModBusinessPlan.Models;
 
 namespace Aims.Areas.ModAmrefOffice.Controllers
 { 
@@ -19,8 +24,45 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         private UserManager usermanager = new UserManager();
+        private IEntityRepository<AmrefOffice> _amrefOfficeRepository;
+        private IEntityRepository<OfficeProgram> _officeProgramRepository;
+        private IEntityRepository<OfficeDepartment> _officeDepartmentRepository;
+        private IEntityRepository<Programme> _programmeRepostory;
+        private IEntityRepository<Department> _departmentRepository;
+        private IEntityRepository<Person> _personRepository;
+        private IEntityRepository<DepartmentThemeIndicator> _departmentThemeIndicatorRepository;
+        private IEntityRepository<Theme> _themeRepository;
+        private IEntityRepository<Indicator> _indicatorRepository;
+        private IEntityRepository<FinancialYear> _financialYearRepository;
+
         //
         // GET: /ModAmrefOffice/AmrefOffice/
+
+        public AmrefOfficeController(
+            IEntityRepository<AmrefOffice> amrefOfficeRepository, 
+            IEntityRepository<OfficeProgram> officeProgramRepository,
+            IEntityRepository<OfficeDepartment> officeDepartmentRepository,
+            IEntityRepository<Programme> programmeRepository,
+            IEntityRepository<Department> departmentRepository,
+            IEntityRepository<Person> personRepository,
+            IEntityRepository<DepartmentThemeIndicator> departmentThemeIndicatorRepository,
+            IEntityRepository<Theme> themeRepository,
+            IEntityRepository<Indicator> indicatorRepository,
+            IEntityRepository <FinancialYear>financialYearRepository)
+            
+        
+        {
+            _amrefOfficeRepository = amrefOfficeRepository;
+            _officeProgramRepository = officeProgramRepository;
+            _officeDepartmentRepository = officeDepartmentRepository;
+            _programmeRepostory = programmeRepository;
+            _departmentRepository = departmentRepository;
+            _personRepository = personRepository;
+            _departmentThemeIndicatorRepository = departmentThemeIndicatorRepository;
+            _themeRepository = themeRepository;
+            _indicatorRepository = indicatorRepository;
+            _financialYearRepository = financialYearRepository;
+        }
 
         public ViewResult Index()
         {
@@ -53,20 +95,124 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View();
         }
 
+        public ActionResult CreateDepartmentIndicator(Guid officeDepartmentId)
+        {
+            DepartmentIndicator di = new DepartmentIndicator();
+            di.amrefOffice = _officeDepartmentRepository.FindBy(d => d.Id == officeDepartmentId).FirstOrDefault().AmrefOffices;
+            di.department=_officeDepartmentRepository.FindBy(d => d.Id == officeDepartmentId).FirstOrDefault().Departments;
+            di.financialYear = _financialYearRepository.FindBy(y => y.financialYearStatus == true).ToList();
+            di.theme = _themeRepository.GetAll().ToList();
+            return View(di);
+        }
+
+        [HttpPost]
+        public ActionResult CreateDepartmentIndicator(DepartmentThemeIndicator departmentThemeIndicator)
+        {
+            _departmentThemeIndicatorRepository.Add(departmentThemeIndicator);
+            _departmentThemeIndicatorRepository.Save();
+            return View();
+        }
+
+
 
         public ActionResult OfficeEvaluation()
         {
 
             return View();
         }
+        public JsonResult LoadPerson(string term)
+        {
+            var personlist = (from p in db.People where p.FullName.ToLower().Contains(term.ToLower()) || p.FirstMidName.ToLower().Contains(term.ToLower()) ||p.LastName.ToLower().Contains(term.ToLower()) select new { FullName = p.FullName, Id = p.Id }).ToList();
+            return Json(personlist, JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult LoadPersons(string term)
+        {
+            var personlist = _personRepository.FindBy(p => p.FullName.ToLower().Contains(term.ToLower())).ToList();
+            return Json(personlist, JsonRequestBehavior.AllowGet);
+        }
+
+        public ActionResult EditOfficeDetail()
+        {
+            var officeId = new Guid("FC0484EF-E1FD-4BBC-AF67-27D380E8A84E");
+            var aod = new AmrefOfficeDetail();
+            aod.amrefOffice =_amrefOfficeRepository.GetById(officeId);
+            aod.officePrograms = _officeProgramRepository.FindBy(o => o.amrefOfficeId == officeId);
+            aod.officeDepartments = _officeDepartmentRepository.FindBy(o => o.amrefOfficeId == officeId);
+            aod.department = _departmentRepository.GetAll();
+            aod.program = _programmeRepostory.GetAll();
+            aod.people = _personRepository.GetAll();
+            return View(aod);
+        }
+
+        [HttpPost]
+        public ActionResult CreateOfficeProgram(OfficeProgram officeprogram)
+        {
+            officeprogram.Id = Guid.NewGuid();
+            _officeProgramRepository.Add(officeprogram);
+            _officeProgramRepository.Save();
+            return RedirectToAction("EditOfficeDetail", new { officeId=officeprogram.amrefOfficeId});
+        }
+
+        public ActionResult ProgrammeList()
+        {
+            IEnumerable<Programme> p = new List<Programme>();
+            p = _programmeRepostory.GetAll();
+            return View(p);
+        }
+        public ActionResult CreateProgramme()
+        {
+            
+
+            return View();
+        }
+       
+        [HttpPost]
+        public ActionResult CreateProgramme(Programme p)
+        {
+            p.Id = Guid.NewGuid();
+           _programmeRepostory.Add(p);
+            _programmeRepostory.Save();
+
+            return RedirectToAction("ProgrammeList");
+        
+        }
+
+        [HttpPost]
+        public ActionResult EditProgramme(Programme p)
+        {
+          //  _programmeRepostory.Edit();
+          //  _programmeRepostory.Save();
 
 
-        public ActionResult OfficeDepartments()
+            return RedirectToAction("ProgrammeList");
+        }
+
+        public ActionResult DepartmentList()
+        {
+
+            var departments = _departmentRepository.GetAll();
+
+            return View(departments);
+        }
+
+        public ActionResult CreateDepartment()
         {
 
             return View();
         }
 
+        
+
+        [HttpPost]
+        public ActionResult CreateDepartment(Department department)
+        {
+            department.Id = Guid.NewGuid();
+            _departmentRepository.Add(department);
+            _departmentRepository.Save();
+
+            return RedirectToAction("DepartmentList");
+        }
 
         public ActionResult OfficeProjects()
         {
@@ -184,24 +330,14 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
         public ActionResult ProgramProposalProfile()
         {
-
-
             return View();
         }
-
-
-       
-
-
-
-
-
 
 
         //End of Program Actions
         public ViewResult Details(Guid id)
         {
-            AmrefOffice amrefoffice = db.AmrefOffices.Find(id);
+            AmrefOffice amrefoffice = _amrefOfficeRepository.GetById(id);
             return View(amrefoffice);
         }
 
@@ -235,7 +371,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         {
             if (ModelState.IsValid)
             {
-                string officeName = db.AmrefOffices.Where(a => a.amrefOfficeName == amrefoffice.amrefOfficeName && a.Id!=amrefoffice.Id).Select(a => a.amrefOfficeName).FirstOrDefault();
+                string officeName = _amrefOfficeRepository.FindBy(a => a.amrefOfficeName == amrefoffice.amrefOfficeName && a.Id!=amrefoffice.Id).Select(a => a.amrefOfficeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(officeName))
                 {
                     TempData["FailMessage"] = "Failed!! Amref Office with Name [" + officeName + "] Exists.";
@@ -247,8 +383,8 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
                 else
                 {
                     amrefoffice.Id = Guid.NewGuid();
-                    db.AmrefOffices.Add(amrefoffice);
-                    db.SaveChanges();
+                    _amrefOfficeRepository.Add(amrefoffice);
+                    _amrefOfficeRepository.Save();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefoffice.Id);
                     TempData["SuccessMessage"] = "Success!! Amref Office Added Successfully";
                     return RedirectToAction("Index");  
@@ -270,7 +406,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
             if (authorised == true)
             {
-                AmrefOffice amrefoffice = db.AmrefOffices.Find(id);
+                AmrefOffice amrefoffice = _amrefOfficeRepository.GetById(id);
                 ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true), "countryId", "countryName", amrefoffice.countryId);
                 ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true), "Id", "AmrefOfficeTypeName", amrefoffice.amrefOfficeTypeId);
                 return View(amrefoffice);
@@ -292,7 +428,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             if (ModelState.IsValid)
             {
 
-                string officeName = db.AmrefOffices.Where(a => a.amrefOfficeName == amrefoffice.amrefOfficeName && a.Id!=amrefoffice.Id).Select(a => a.amrefOfficeName).FirstOrDefault();
+                string officeName = _amrefOfficeRepository.FindBy(a => a.amrefOfficeName == amrefoffice.amrefOfficeName && a.Id!=amrefoffice.Id).Select(a => a.amrefOfficeName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(officeName))
                 {
                     TempData["FailMessage"] = "Failed!! Amref Office with Name [" + officeName + "] Exists.";
@@ -302,8 +438,8 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
                 }
                 else
                 {
-                    db.Entry(amrefoffice).State = EntityState.Modified;
-                    db.SaveChanges();
+                    _amrefOfficeRepository.Edit(amrefoffice, o => o.Id == amrefoffice.Id);
+                    _amrefOfficeRepository.Save();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefoffice.Id);
                     TempData["SuccessMessage"] = "Success!! Amref Office Updated Successfully";
                     return RedirectToAction("Index");
@@ -319,10 +455,10 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
             if (authorised == true)
             {
-                AmrefOffice amrefoffice = db.AmrefOffices.Find(amrefOfficeId);
+                AmrefOffice amrefoffice = _amrefOfficeRepository.GetById(amrefOfficeId);
                 amrefoffice.amrefOfficeStatus = false;
-                db.Entry(amrefoffice).State = EntityState.Modified;
-                db.SaveChanges();
+                _amrefOfficeRepository.Edit(amrefoffice, o => o.Id == amrefoffice.Id);
+                _amrefOfficeRepository.Save();
                 return RedirectToAction("Index");
             }
             else
@@ -337,10 +473,10 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
             if (authorised == true)
             {
-                AmrefOffice amrefoffice = db.AmrefOffices.Find(amrefOfficeId);
+                AmrefOffice amrefoffice = _amrefOfficeRepository.GetById(amrefOfficeId);
                 amrefoffice.amrefOfficeStatus = true;
-                db.Entry(amrefoffice).State = EntityState.Modified;
-                db.SaveChanges();
+                _amrefOfficeRepository.Edit(amrefoffice, o => o.Id == amrefoffice.Id);
+                _amrefOfficeRepository.Save();
                 return RedirectToAction("Index");
             }
             else
@@ -358,7 +494,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
             if (authorised == true)
             {
-                AmrefOffice amrefoffice = db.AmrefOffices.Find(id);
+                AmrefOffice amrefoffice = _amrefOfficeRepository.GetById(id);
                 return View(amrefoffice);
             }
             else
@@ -373,10 +509,10 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
-        {            
-            AmrefOffice amrefoffice = db.AmrefOffices.Find(id);
-            db.AmrefOffices.Remove(amrefoffice);
-            db.SaveChanges();
+        {
+            AmrefOffice amrefoffice = _amrefOfficeRepository.GetById(id);
+            _amrefOfficeRepository.Delete(amrefoffice);
+            _amrefOfficeRepository.Save();
             al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), amrefoffice.Id);
             TempData["SuccessMessage"] = "Success!! Amref Office Deleted Successfully";
             return RedirectToAction("Index");

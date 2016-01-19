@@ -1,0 +1,89 @@
+﻿@model Aims.Web.Areas.ModAmrefOffice.Models.DepartmentThemeIndicator
+
+@{
+    ViewBag.Title = "CreateDepartmentIndicator";
+    Layout = "~/Views/Shared/_OfficeProgramLayout.cshtml";
+}
+<script type="text/javascript">
+    $("#FullName").autocomplete({
+        source: function (request, response) {
+            $.ajax({
+                url: "../AmrefOffice/LoadPerson",
+                type: "POST",
+                dataType: "json",
+                data: { term: request.term },
+                success: function (data) {
+                    response($.map(data, function (item) {
+                        return { label: item.FullName, value:item.Id };
+                    }))
+
+                }
+            })
+        },
+        minLength: 3,
+        select: function (event, ui) {
+            var inp = $('.Id');
+            var index = inp.index(".FullName");
+            $(inp[index + 1]).val(ui.item.Id);
+        }
+
+    });
+
+
+        $(".openDialog").button({
+            icons: {
+                primary: "ui-icon-trash"
+            },
+            text: false,
+            label: "Delete Item"
+        });
+
+
+    })
+</script>
+
+<h2>CreateDepartmentIndicator</h2>
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+    <div class="form-horizontal">
+        <h4>Department Indicators</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.officeDepartmentId, "officeDepartmentId", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("officeDepartmentId", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.officeDepartmentId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.themeId, "themeId", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("themeId", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.themeId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.indicatorId, "indicatorId", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("indicatorId", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.indicatorId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

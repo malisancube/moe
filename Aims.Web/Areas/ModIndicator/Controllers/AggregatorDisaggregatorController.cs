@@ -55,7 +55,7 @@ namespace Aims.Areas.ModIndicator.Controllers
         {
             if (ModelState.IsValid)
             {
-                aggregatordisaggregator.aggregatorDisaggregatorId = Guid.NewGuid();
+                aggregatordisaggregator.Id = Guid.NewGuid();
                 db.AggregatorDisaggregators.Add(aggregatordisaggregator);
                 db.SaveChanges();
                 return RedirectToAction("Index");

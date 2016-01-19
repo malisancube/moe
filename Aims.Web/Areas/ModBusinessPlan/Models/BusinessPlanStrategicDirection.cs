@@ -10,12 +10,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Aims.Areas.ModBusinessPlan.Models
 {
     
-    public class BusinessPlanStrategicDirection
+    public class BusinessPlanStrategicDirection:IEntity
     {
         private AimsDataContext db = new AimsDataContext();
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [Key]
-        public Guid businessPlanStrategicDirectionId { get; set; }
+        [Column("businessPlanStrategicDirection")]
+        public Guid Id { get; set; }
 
         [Display(Name = "Business Plan")]
         [Required(ErrorMessage = "The business plan is a mandatory field")]
@@ -25,8 +26,15 @@ namespace Aims.Areas.ModBusinessPlan.Models
         public String StrategicDirectionName { get; set; }
 
         [Display(Name = "Strategic Direction")]
-       
         public Guid strategicDirectionId { get; set; }
+
+
+        [Display(Name ="Strategic Direction Code")]
+        public String strategicDirectionCode { get; set; }
+     
+        public virtual BusinessPlan BusinessPlans { get; set; }
+        public virtual StrategicDirection StrategicDirections { get; set; }
+
         public Guid setSDId()
         {
 
@@ -35,16 +43,5 @@ namespace Aims.Areas.ModBusinessPlan.Models
 
         }
 
-        public IEnumerable<BusinessPlanFocusArea> falist
-        {
-            get
-            {
-                var fa = db.BusinessPlanFocusAreas.Where(f => f.FocusAreas.StrategicDirectionObjetives.BusinessPlanStrategicDirections.strategicDirectionId == strategicDirectionId);
-                return fa;
-            }
-        }
-
-        public virtual BusinessPlan BusinessPlans { get; set; }
-        public virtual StrategicDirection StrategicDirections { get; set; }
     }
-}
+    }
