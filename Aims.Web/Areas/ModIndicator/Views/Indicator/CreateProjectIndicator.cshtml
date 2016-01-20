@@ -4,17 +4,41 @@
         ViewBag.Title = "CreateProjectIndicator";
         Layout = "~/Views/Shared/_MonitoringLayout.cshtml";
     }
+    <h3>Project:</h3>
+    <h3>Indicator: </h3>
 
-    <h2>Create Project Indicator</h2>
+    <table class="table table-bordered">
+        <tr>
+            <th>Project</th><td>@ViewBag.ProjectIndicator.Projects.projectShortTitle</td>
+        </tr>
+        <tr>
+            <th>Indicator</th><td>@ViewBag.ProjectIndicator.Indicators.indicatorName</td><th>Indicator Type</th><td>@ViewBag.ProjectIndicator.IndicatorTypes.indicatorTypeName</td>
+        </tr>
+    </table>
 
     <table class="table-bordered">
         <tr>
-            <th>Indicator 1</th><th>Indicator 2</th>
+            <th>Disaggregator 1</th><th>Disaggregator 2</th>
         </tr>
-        <form name="createProjectIndicator" action="CreateProjectIndicator" method="post">
+        <form name="CreateProjectIndicator" action="CreateProjectIndicator" method="post">
             <tr>
-                <td><input type="text" name="indicatorId" </td><td><input type="text" name="indicatorTypeId" /> <input type="text" name="projectId" /><input type="text" name="aggregatorId" /> </td>
-                <td></td>
+                <td><input type="hidden" name="indicatorId" value="@ViewBag.ProjectIndicator.indicatorId"/> <input type="hidden" name="indicatorTypeId" value="@ViewBag.ProjectIndicator.indicatorTypeId"/> <input type="hidden" name="projectId" value="@ViewBag.ProjectIndicator.projectId" /><input type="hidden" name="aggregatorId" value="@ViewBag.ProjectIndicator.aggregatorId" /> 
+                    
+                    @Html.DropDownList("disaggregator1", (SelectList)ViewBag.disaggregatorId, "Select Disaggregator", new { @class = "form-control", required = "required" })
+
+
+                </td>
+
+                <td>
+                    <input type="hidden" name="indicatorId" value="@ViewBag.ProjectIndicator.indicatorId" /> <input type="hidden" name="indicatorTypeId" value="@ViewBag.ProjectIndicator.indicatorTypeId" /> <input type="hidden" name="projectId" value="@ViewBag.ProjectIndicator.projectId" /><input type="hidden" name="aggregatorId" value="@ViewBag.ProjectIndicator.aggregatorId" />
+
+                    @Html.DropDownList("disaggregator2", (SelectList)ViewBag.disaggregatorId, "Select Disaggregator", new { @class = "form-control", required = "required" })
+
+
+                </td>
+                <td>
+                    <button type="submit" class="btnAdd"></button>
+                </td>
             </tr>
         </form>
         @foreach (var item in Model)
@@ -30,13 +54,22 @@
                 {
                     <td>-</td>
                 }
-
-                
+                @if (item.disaggregator2 != Guid.Empty)
+                {
+                    <td>
+                        @item.secondDisaggregator.disaggregatorDescription
+                    </td>
+                }
+                else
+                {
+                    <td>-</td>
+                }
+            <td>@Html.ActionLink("Delete", "../Indicator/DeleteProjectIndicator", new { projectIndicatorId = @item.Id })</td>    
             </tr>
 
         }
     </table>
 
     <div>
-        @Html.ActionLink("Back to List", "Index")
+        @Html.ActionLink("Back to List", "ProjectIndicatorList",new { projectId= @ViewBag.ProjectIndicator.projectId })
     </div>

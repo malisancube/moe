@@ -33,18 +33,18 @@
         <tr style="background-color:brown"><td style="width:3%"><label style="color:white">@count</label></td><td align="right" style="width:30%;border-right:solid;background-color:brown"><label style="color:white">@item.indicatorName</label></td>
             
             
-         <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().October)</label></td>
- <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().November)</label></td>
-<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().December)</label></td>
-<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().January)</label></td>
-<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().February)</label></td>
-   <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().March)</label></td>
-<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().April)</label></td>
-            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().May)</label></td>
-            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().June)</label></td>
-            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().July)</label></td>
-            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().August)</label></td>
-            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.indicatorId).FirstOrDefault().September)</label></td>
+         <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.Id).FirstOrDefault().October)</label></td>
+ <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.Id).FirstOrDefault().November)</label></td>
+<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.Id).FirstOrDefault().December)</label></td>
+<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.Id).FirstOrDefault().January)</label></td>
+<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.Id).FirstOrDefault().February)</label></td>
+   <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.Id).FirstOrDefault().March)</label></td>
+<td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.Id).FirstOrDefault().April)</label></td>
+            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.Id).FirstOrDefault().May)</label></td>
+            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.Id).FirstOrDefault().June)</label></td>
+            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.Id).FirstOrDefault().July)</label></td>
+            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.Id).FirstOrDefault().August)</label></td>
+            <td style="background-color:brown"><label style="color:white">@Html.DisplayFor(m=>Model.MonthlyTargets.Where(n=>n.indicatorId==item.Id).FirstOrDefault().September)</label></td>
             </tr>
         
         
@@ -52,7 +52,7 @@
              <td></td>
             <td style="border-right:solid">
                     <table style="float:right">
-                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.Id))
                     {
                         
                         
@@ -81,7 +81,7 @@
 
             <td>
                     <table style="float:left;width:auto">
-                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.Id))
                     {
                         
                         
@@ -92,7 +92,7 @@
                                 <tr style="border:none">
                                     <td>
                                       <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
-                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.Id)" />
                                         <input type="hidden" name="month" value="October"/>
                                          @Html.TextBox("IndicatorValue",null, new { type = "number",style="width:50px",autocomplete="off"})
 
@@ -115,7 +115,7 @@
             
             <td>
                     <table style="float:left;width:auto">
-                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.Id))
                     {
                         
                         
@@ -126,7 +126,7 @@
                                 <tr>
                                     <td>
                                       <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
-                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.Id)" />
                                         <input type="hidden" name="month" value="November"/>
                                          @Html.TextBox("IndicatorValue",null, new { type = "number",style="width:50px",autocomplete="off"})
 
@@ -149,7 +149,7 @@
             
             <td>
                     <table style="float:left;width:auto">
-                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.Id))
                     {
                         
                         
@@ -160,7 +160,7 @@
                                 <tr>
                                     <td>
                                       <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
-                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.Id)" />
                                         <input type="hidden" name="month" value="December"/>
                                          @Html.TextBox("IndicatorValue",null, new { type = "number",style="width:50px",autocomplete="off"})
 
@@ -183,7 +183,7 @@
             
             <td>
                     <table style="float:left;width:auto">
-                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.Id))
                     {
                         
                         
@@ -194,7 +194,7 @@
                                 <tr>
                                     <td>
                                       <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
-                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.Id)" />
                                         <input type="hidden" name="month" value="January"/>
                                          @Html.TextBox("IndicatorValue",null, new { type = "number",style="width:50px",autocomplete="off"})
 
@@ -217,7 +217,7 @@
             
             <td>
                     <table style="float:left;width:auto">
-                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.Id))
                     {
                         
                         
@@ -228,7 +228,7 @@
                                 <tr>
                                     <td>
                                       <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
-                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.Id)" />
                                         <input type="hidden" name="month" value="February"/>
                                          @Html.TextBox("IndicatorValue",null, new { type = "number",style="width:50px",autocomplete="off"})
 
@@ -251,7 +251,7 @@
             
             <td>
                     <table style="float:left;width:auto">
-                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.Id))
                     {
                         
                         
@@ -262,7 +262,7 @@
                                 <tr>
                                     <td>
                                       <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
-                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.Id)" />
                                         <input type="hidden" name="month" value="March"/>
                                         @Html.TextBox("IndicatorValue",null, new { type = "number",style="width:50px",autocomplete="off"})
 
@@ -285,7 +285,7 @@
             
             <td>
                     <table style="float:left;width:auto">
-                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.Id))
                     {
                         
                         
@@ -296,7 +296,7 @@
                                 <tr>
                                     <td>
                                       <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
-                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.Id)" />
                                         <input type="hidden" name="month" value="April"/>
                                         @Html.TextBox("IndicatorValue",null, new { type = "number",style="width:50px",autocomplete="off"})
 
@@ -319,7 +319,7 @@
             
             <td>
                     <table style="float:left;width:auto">
-                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.Id))
                     {
                         
                         
@@ -330,7 +330,7 @@
                                 <tr>
                                     <td>
                                       <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
-                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.Id)" />
                                         <input type="hidden" name="month" value="May"/>
                                         @Html.TextBox("IndicatorValue",null, new { type = "number",style="width:50px",autocomplete="off"})
 
@@ -353,7 +353,7 @@
             
             <td>
                     <table style="float:left;width:auto">
-                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.Id))
                     {
                         
                         
@@ -364,7 +364,7 @@
                                 <tr>
                                     <td>
                                       <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
-                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.Id)" />
                                         <input type="hidden" name="month" value="June"/>
                                         @Html.TextBox("IndicatorValue",null, new { type = "number",style="width:50px",autocomplete="off"})
 
@@ -387,7 +387,7 @@
             
             <td>
                     <table style="float:left;width:auto">
-                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.Id))
                     {
                         
                         
@@ -398,7 +398,7 @@
                                 <tr>
                                     <td>
                                       <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
-                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.Id)" />
                                         <input type="hidden" name="month" value="July"/>
                                         @Html.TextBox("IndicatorValue",null, new { type = "number",style="width:50px",autocomplete="off"})
 
@@ -421,7 +421,7 @@
             
             <td>
                     <table style="float:left;width:auto">
-                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.Id))
                     {
                         
                         
@@ -432,7 +432,7 @@
                                 <tr>
                                     <td>
                                       <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
-                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.Id)" />
                                         <input type="hidden" name="month" value="August"/>
                                         @Html.TextBox("IndicatorValue",null, new { type = "number",style="width:50px",autocomplete="off"})
 
@@ -455,7 +455,7 @@
             
             <td>
                     <table style="float:left;width:auto">
-                    @foreach(var aggregator in Model.getIndicatorAggregator(item.indicatorId))
+                    @foreach(var aggregator in Model.getIndicatorAggregator(item.Id))
                     {
                         
                         
@@ -466,7 +466,7 @@
                                 <tr>
                                     <td>
                                       <input type="hidden" name="aggregatorId" value="@aggregator.aggregatorId"/>
-                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.indicatorId)" />
+                                        <input type="hidden" name="indicatorDisaggregatorId" value="@Model.getIndicatorDisaggregator(disaggregator.disaggregatorId,item.Id)" />
                                         <input type="hidden" name="month" value="September"/>
                                         @Html.TextBox("IndicatorValue",null, new { type = "number",style="width:50px",autocomplete="off"})
 

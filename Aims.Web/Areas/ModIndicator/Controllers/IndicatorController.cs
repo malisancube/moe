@@ -96,7 +96,9 @@ namespace Aims.Areas.ModIndicator.Controllers
                 }
             }
             ViewBag.projectId = p.projectId;
-            
+            ViewBag.ProjectIndicator = p;
+            ViewBag.disaggregatorId = new SelectList(db.Disaggregators, "Id", "disaggregatorDescription");
+
             return View(projectindicator);
         }
 
@@ -108,9 +110,33 @@ namespace Aims.Areas.ModIndicator.Controllers
                 projectIndicator.Id = Guid.NewGuid();
                 db.ProjectIndicators.Add(projectIndicator);
                 db.SaveChanges();
-                RedirectToAction("EditProjectIndicator", "Indicator", new { projectId = projectIndicator.projectId });
+                return RedirectToAction("CreateProjectIndicator", new { projectIndicatorId = projectIndicator.Id });
             }
         return View();
+        }
+
+        public ActionResult DeleteProjectIndicator(Guid projectIndicatorId)
+        {
+            ProjectIndicator projectindicator = new ProjectIndicator();
+            projectindicator = db.ProjectIndicators.Find(projectIndicatorId);
+
+            Guid projectId = Guid.NewGuid();
+            Guid indicatorId = Guid.NewGuid();
+            projectId = projectindicator.projectId;
+            indicatorId = projectindicator.indicatorId;
+            ProjectIndicator pi = new ProjectIndicator();
+            pi = db.ProjectIndicators.Where(p => p.projectId == projectId && p.indicatorId == indicatorId).FirstOrDefault();
+
+
+            db.ProjectIndicators.Remove(projectindicator);
+            db.SaveChanges();
+
+            if(pi.Id==Guid.Empty)
+            {
+                return RedirectToAction("ProjectIndicatorList", new { projectId = projectId });
+            }
+            return RedirectToAction("CreateProjectIndicator", new { projectIndicatorId = pi.Id });
+
         }
         public ActionResult CreateAggregator()
         {

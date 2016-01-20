@@ -31,46 +31,17 @@ namespace Aims.Web.Areas.ModMonitoring.Models
 
         [Display(Name ="First Disaggregator")]
 
-        public Guid disaggregator1 { get; set; }
+        public Guid? disaggregator1 { get; set; }
 
         [Display(Name ="Second Disaggregator")]
-        public Guid disaggregator2 { get; set; }
+        public Guid? disaggregator2 { get; set; }
 
-        [Display(Name ="October")]
-        public int? oct { get; set; }
+        [Display(Name ="Month")]
+        [Required(ErrorMessage ="Month is a mandatory field")]
+        public String month { get; set; }
 
-        [Display(Name = "November")]
-        public int? nov { get; set; }
-
-        [Display(Name = "December")]
-        public int? dec { get; set; }
-
-        [Display(Name = "January")]
-        public int? jan { get; set; }
-
-        [Display(Name = "February")]
-        public int? feb { get; set; }
-
-        [Display(Name = "March")]
-        public int? mar { get; set; }
-
-        [Display(Name = "April")]
-        public int? apr { get; set; }
-
-        [Display(Name = "May")]
-        public int? may { get; set; }
-
-        [Display(Name = "June")]
-        public int? jun { get; set; }
-
-        [Display(Name = "July")]
-        public int? jul { get; set; }
-
-        [Display(Name = "August")]
-        public int? aug { get; set; }
-
-        [Display(Name = "September")]
-        public int? sept { get; set; }
+        [Display(Name = "Value")]
+        public int value { get; set; }
 
         public bool confirmed { get; set; }
         public bool approved { get; set; }

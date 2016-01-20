@@ -1,0 +1,45 @@
+﻿@model IEnumerable<Aims.Areas.ModMonitoring.ViewModel.IndicatorDataSet>
+
+
+    @{
+        ViewBag.Title = "projectActuals";
+        Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+    }
+                          <h2>project Actuals</h2>
+                      <table class="table table-bordered">
+
+                          
+                              @foreach (var item in Model)
+                              {
+                                  if (item.indicator != null)
+                                  {
+                                      <tr>
+                                          
+                                          <td>  @item.indicator.indicatorName</td>
+                                      @if (item.disaggregators != null)
+                                      {
+                                          
+                                              foreach (var item2 in item.disaggregators)
+                                              {
+                                                  <tr>
+                                                <td>
+                                                    @item2.disaggregator1.disaggregatorDescription
+                                                </td>
+                                                <td>@item2.disaggregator2.disaggregatorDescription</td>
+                                                  <td><input type="hidden" name="disaggregator1" value="item2.disaggregatorId"/><input type="hidden" name="disaggregator2" value="item2.disaggregatorId" /><input type="text" name="value" /><input type="hidden" name="projectId" value="@item.project.Id" /><input type="hidden" name="financialYearId" value="@item.financialYear.Id" /></td>
+                                                  </tr>
+                                          }
+
+                                      }
+                                      else
+                                      { 
+                                        <td><input type="hidden" name="disaggregator1" value="item2.disaggregatorId" /><input type="hidden" name="disaggregator2" value="item2.disaggregatorId" /><input type="text" name="value" /><input type="hidden" name="projectId" value="@item.project.Id" /><input type="hidden" name="financialYearId" value="@item.financialYear.Id" /></td>
+                                      }
+                              </tr>
+                                  }
+                              }
+                          <tr>
+<td><button type="submit" value="Save"></button></td>
+</tr>
+
+                      </table>

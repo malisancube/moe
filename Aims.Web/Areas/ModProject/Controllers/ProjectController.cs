@@ -26,6 +26,7 @@
     using ModIndicator.Models;
     using Web.Areas.ModProject.Models;
     using System.Web.Mvc.Html;
+    using ModMonitoring.ViewModel;
 
     public class ProjectController : Controller
     {
@@ -190,7 +191,37 @@
             }
 
 
+        public ActionResult projectActuals(Guid projectId, Guid financialYearId)
+        {
+            List<ProjectIndicator> projectIndicators = new List<ProjectIndicator>();
+            List<IndicatorDataSet> ids = new List<IndicatorDataSet>();
 
+            projectIndicators = db.ProjectIndicators.Where(pi => pi.projectId == projectId).ToList();
+
+            foreach (var item in projectIndicators)
+            {
+                if(item.indicatorId!=null)
+                { 
+                IndicatorDataSet d = new IndicatorDataSet(projectId,financialYearId,item.indicatorId);
+
+                if (d != null)
+                {
+                    ids.Add(d);
+                }
+                }
+            }
+
+            return View(ids);
+        }
+
+
+        [HttpPost]
+        public ActionResult projectActuals()
+        {
+
+
+            return View();
+        }
 
 
         public JsonResult LoadStrategicObjectives(string term)
@@ -198,6 +229,8 @@
             var sdlist = (from sd in db.StrategicDirectionObjectives where sd.strategicDirectionObjective.ToLower().Contains(term.ToLower())  select new { sdName = sd.strategicDirectionObjective , strategicDirectionId = sd.strategicDirectionObjectiveId }).Distinct().ToList();
             return Json(sdlist, JsonRequestBehavior.AllowGet);
         }
+
+
 
 
         public ActionResult Dashboard() 
@@ -269,6 +302,46 @@
 
 
             return View(mt);
+        }
+
+        public ActionResult CreateMonthlyTarget(Guid projectId, Guid fincancialYearId)
+        {
+
+            MonthlyTarget mt = new MonthlyTarget();
+            mt.Indicators = db.ProjectIndicators.Where(i => i.projectId == projectId).Select(i => i.Indicators).Distinct().ToList();
+            if (mt.Indicators.Count() <= 0)
+            {
+                TempData["NoTemplate"] = "There are no indicators available for this project.  Please adopt an indicator template";
+                ViewBag.noIndicatorTemplates = "There are no indicator templates selected.  Please adopt an indicator template";
+            }
+            ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "Id", "financialYearName");
+            ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle");
+            return View(mt);
+        }
+
+
+        [HttpPost]
+        public ActionResult CreateMonthlyTarget(List<MonthlyTarget> monthlytarget, Guid fincancialYearId, Guid projectId)
+        {
+
+            if (ModelState.IsValid)
+            {
+                foreach (MonthlyTarget mt in monthlytarget)
+                {
+                    if (!(mt.October.Equals(null) && mt.November.Equals(null) && mt.December.Equals(null) && mt.January.Equals(null) && mt.February.Equals(null) && mt.February.Equals(null) && mt.March.Equals(null) && mt.April.Equals(null) && mt.May.Equals(null) && mt.June.Equals(null) && mt.July.Equals(null) && mt.August.Equals(null) && mt.September.Equals(null)))
+                    {
+                        mt.monthlyTargetId = Guid.NewGuid();
+                        mt.fincancialYearId = fincancialYearId;
+                        db.MonthlyTargets.Add(mt);
+                        db.SaveChanges();
+                    }
+                }
+                return RedirectToAction("monthlyTarget", "Project", new { projectId = projectId, fincancialYearId = fincancialYearId });
+            }
+
+            //ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName", monthlytarget.fincancialYearId);
+            // ViewBag.Id = new SelectList(db.Projects, "Id", "projectShortTitle", monthlytarget.Id);
+            return View(monthlytarget);
         }
 
         public ActionResult EditMonthlyTarget(Guid projectId, Guid fincancialYearId)
