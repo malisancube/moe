@@ -4,9 +4,13 @@
     @{
         ViewBag.Title = "projectActuals";
         Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+        int indicatorRow = 0;
     }
-                          <h2>project Actuals</h2>
-                      <table class="table table-bordered">
+
+
+<h2>project Actuals</h2>
+
+<table class="table table-bordered">
 
                           
                               @foreach (var item in Model)
@@ -14,29 +18,48 @@
                                   if (item.indicator != null)
                                   {
                                       <tr>
-                                          
+                                          <input type="hidden" name="IndicatorDataSet[@indicatorRow].IndicatorId" value = "@item.indicator.Id"/>
+                                          <input type="hidden" name="IndicatorDataSet[@indicatorRow].ProjectId" value="@item.project.Id" />
+                                          <input type="hidden" name="IndicatorDataSet[@indicatorRow].FinancialYearId" value="@item.financialYear.Id" />
+                                          <input type="hidden" name="IndicatorDataSet[@indicatorRow].MonthlyTargetId" value="@item.monthlyTarget.monthlyTargetId" />
+
                                           <td>  @item.indicator.indicatorName</td>
                                       @if (item.disaggregators != null)
                                       {
-                                          
-                                              foreach (var item2 in item.disaggregators)
-                                              {
-                                                  <tr>
-                                                <td>
-                                                    @item2.disaggregator1.disaggregatorDescription
-                                                </td>
-                                                <td>@item2.disaggregator2.disaggregatorDescription</td>
-                                                  <td><input type="hidden" name="disaggregator1" value="item2.disaggregatorId"/><input type="hidden" name="disaggregator2" value="item2.disaggregatorId" /><input type="text" name="value" /><input type="hidden" name="projectId" value="@item.project.Id" /><input type="hidden" name="financialYearId" value="@item.financialYear.Id" /></td>
-                                                  </tr>
-                                          }
+                                          int aggregatorRow = 0;
+                                          foreach (var item2 in item.disaggregators)
+                                          {
+                                              <tr>
+                                                  <td>
+                                                      <input type="hidden" name="IndicatorDataSet[@indicatorRow].disaggregators[@aggregatorRow].disaggregator1.Id" value="@item2.disaggregator1.Id"/>
+                                                      <input type="hidden" name="IndicatorDataSet[@indicatorRow].disaggregators[@aggregatorRow].disaggregator1.disaggregatorDescription" value="@item2.disaggregator1.disaggregatorDescription"/>
+                                                      @item2.disaggregator1.disaggregatorDescription
+                                                  </td>
 
+
+                                                  <td>
+                                                      <input type="hidden" name="IndicatorDataSet[@indicatorRow].disaggregators[@aggregatorRow].disaggregator2.Id" value="@item2.disaggregator2.Id"/>
+                                                      <input type="hidden" name="IndicatorDataSet[@indicatorRow].disaggregators[@aggregatorRow].disaggregator2.disaggregatorDescription" value="@item2.disaggregator2.disaggregatorDescription"/>
+                                                      @item2.disaggregator2.disaggregatorDescription
+                                                  </td>
+                                                  <td><input type="hidden" name="disaggregator1" value="item2.disaggregatorId"/><input type="hidden" name="disaggregator2" value="item2.disaggregatorId"/><input type="text" name="value"/><input type="hidden" name="projectId" value="@item.project.Id"/><input type="hidden" name="financialYearId" value="@item.financialYear.Id"/></td>
+                                              </tr>
+                                              aggregatorRow++;
+                                          }
                                       }
                                       else
-                                      { 
-                                        <td><input type="hidden" name="disaggregator1" value="item2.disaggregatorId" /><input type="hidden" name="disaggregator2" value="item2.disaggregatorId" /><input type="text" name="value" /><input type="hidden" name="projectId" value="@item.project.Id" /><input type="hidden" name="financialYearId" value="@item.financialYear.Id" /></td>
+                                      {
+                                        <td>
+                                            <input type="hidden" name="disaggregator1" value="item2.disaggregatorId" />
+                                            <input type="hidden" name="disaggregator2" value="item2.disaggregatorId" />
+
+                                            <input type="text" name="value" /><input type="hidden" name="projectId" value="@item.project.Id" />
+                                            <input type="hidden" name="financialYearId" value="@item.financialYear.Id" />
+                                        </td>
                                       }
                               </tr>
                                   }
+                                  indicatorRow++;
                               }
                           <tr>
 <td><button type="submit" value="Save"></button></td>

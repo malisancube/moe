@@ -216,10 +216,16 @@
 
 
         [HttpPost]
-        public ActionResult projectActuals()
+        public ActionResult projectActuals(List<IndicatorDataSet> dataset)
         {
-
-
+            foreach (var indicator in dataset)
+            {
+                //indicator.IndicatorId
+                //indicator.ProjectId
+                //indicator.FinancialYearId
+                //indicator.MonthlyTargetId
+                //indicator.disaggregators
+            }
             return View();
         }
 

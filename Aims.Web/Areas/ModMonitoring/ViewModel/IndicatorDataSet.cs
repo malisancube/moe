@@ -15,6 +15,15 @@ namespace Aims.Areas.ModMonitoring.ViewModel
     public class IndicatorDataSet
     {
         AimsDataContext db = new AimsDataContext();
+
+       public  Guid IndicatorId { get; set; }
+
+       public  Guid ProjectId { get; set; }
+
+       public  Guid FinancialYearId { get; set; }
+
+       public  Guid MonthlyTargetId { get; set; }
+
        public  Indicator indicator { get; set; }
 
        public List<DisaggregatorSet> disaggregators { get; set; }
@@ -38,7 +47,7 @@ namespace Aims.Areas.ModMonitoring.ViewModel
                 ds.disaggregator2 = db.Disaggregators.Find(item.disaggregator2);
                 if(disaggregators != null&&(!disaggregators.Contains(ds)))
                 { 
-                disaggregators.Add(ds);
+                    disaggregators.Add(ds);
                 }
             }
 
