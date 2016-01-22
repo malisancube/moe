@@ -10,6 +10,6 @@ namespace Aims.Areas.ModMonitoring.ViewModel
     {
       public  Disaggregator disaggregator1 { get; set; }
       public  Disaggregator disaggregator2 { get; set; }
-
+      public double? ActualValue { get; set; }
     }
 }

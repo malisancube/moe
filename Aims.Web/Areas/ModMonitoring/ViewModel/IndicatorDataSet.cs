@@ -15,7 +15,8 @@ namespace Aims.Areas.ModMonitoring.ViewModel
     public class IndicatorDataSet
     {
         AimsDataContext db = new AimsDataContext();
-       public  Indicator indicator { get; set; }
+
+        public  Indicator indicator { get; set; }
 
        public List<DisaggregatorSet> disaggregators { get; set; }
 
@@ -24,6 +25,8 @@ namespace Aims.Areas.ModMonitoring.ViewModel
        public Project project { get; set; }
 
        public  FinancialYear financialYear { get; set; }
+
+        public double? ActualValue { get; set; }
 
         public IndicatorDataSet(Guid projectId, Guid financialYearId, Guid indicatorId)
         {
@@ -36,14 +39,22 @@ namespace Aims.Areas.ModMonitoring.ViewModel
                 DisaggregatorSet ds = new DisaggregatorSet();
                 ds.disaggregator1 = db.Disaggregators.Find(item.disaggregator1);
                 ds.disaggregator2 = db.Disaggregators.Find(item.disaggregator2);
-                if(disaggregators != null&&(!disaggregators.Contains(ds)))
+                if(disaggregators == null && (ds.disaggregator1 != null || ds.disaggregator2 != null))
+                {
+                    disaggregators = new List<DisaggregatorSet>();
+                }
+
+                if (disaggregators != null)
                 { 
-                disaggregators.Add(ds);
+                    disaggregators.Add(ds);
                 }
             }
 
             monthlyTarget = db.MonthlyTargets.Where(m => m.projectId == projectId && m.fincancialYearId == financialYearId && m.indicatorId == indicatorId).FirstOrDefault();  
         }
 
+        public IndicatorDataSet()
+        {
+        }
     }
 }

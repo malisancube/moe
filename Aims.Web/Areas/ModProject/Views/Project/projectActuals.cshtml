@@ -1,45 +1,84 @@
-﻿@model IEnumerable<Aims.Areas.ModMonitoring.ViewModel.IndicatorDataSet>
+﻿@model IList<Aims.Areas.ModMonitoring.ViewModel.IndicatorDataSet>
 
 
     @{
-        ViewBag.Title = "projectActuals";
-        Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+    ViewBag.Title = "projectActuals";
+    Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+    int indicatorRow = 0;
     }
-                          <h2>project Actuals</h2>
-                      <table class="table table-bordered">
 
-                          
-                              @foreach (var item in Model)
-                              {
-                                  if (item.indicator != null)
-                                  {
-                                      <tr>
-                                          
-                                          <td>  @item.indicator.indicatorName</td>
-                                      @if (item.disaggregators != null)
-                                      {
-                                          
-                                              foreach (var item2 in item.disaggregators)
-                                              {
-                                                  <tr>
-                                                <td>
-                                                    @item2.disaggregator1.disaggregatorDescription
-                                                </td>
-                                                <td>@item2.disaggregator2.disaggregatorDescription</td>
-                                                  <td><input type="hidden" name="disaggregator1" value="item2.disaggregatorId"/><input type="hidden" name="disaggregator2" value="item2.disaggregatorId" /><input type="text" name="value" /><input type="hidden" name="projectId" value="@item.project.Id" /><input type="hidden" name="financialYearId" value="@item.financialYear.Id" /></td>
-                                                  </tr>
-                                          }
 
-                                      }
-                                      else
-                                      { 
-                                        <td><input type="hidden" name="disaggregator1" value="item2.disaggregatorId" /><input type="hidden" name="disaggregator2" value="item2.disaggregatorId" /><input type="text" name="value" /><input type="hidden" name="projectId" value="@item.project.Id" /><input type="hidden" name="financialYearId" value="@item.financialYear.Id" /></td>
-                                      }
-                              </tr>
-                                  }
-                              }
-                          <tr>
-<td><button type="submit" value="Save"></button></td>
-</tr>
+    <h2>project Actuals</h2>
 
-                      </table>
+    @using(Html.BeginForm("projectActuals", "Project", FormMethod.Post))
+    {
+                <table class="table table-bordered">
+
+
+                    @for(int i = 0; i < Model.Count; i++)
+                    {
+                    if (Model[i].indicator != null)
+                    {
+                    <tr>
+                        @Html.HiddenFor(m => m[i].indicator.Id)
+                        @Html.HiddenFor(m => m[i].project.Id)
+                        @Html.HiddenFor(m => m[i].financialYear.Id)
+                        @Html.HiddenFor(m => m[i].monthlyTarget)
+                        <td>@Model[i].indicator.indicatorName</td>
+
+                        @if (Model[i].disaggregators != null)
+                        {
+                            for(int j = 0; j < Model[i].disaggregators.Count; j++)
+                            {
+                                if(@Model[i].disaggregators[j].disaggregator1 != null && @Model[i].disaggregators[j].disaggregator2 != null)
+                                {
+                                <tr>
+                                    <td>
+                                        @Html.HiddenFor(m => m[i].disaggregators[j].disaggregator1.Id)
+                                        @Model[i].disaggregators[j].disaggregator1.disaggregatorDescription
+                                    </td>
+                                    <td>
+                                        @Html.HiddenFor(m => m[i].disaggregators[j].disaggregator2.Id)
+                                        @Model[i].disaggregators[j].disaggregator2.disaggregatorDescription
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(m => m[i].disaggregators[j].ActualValue)
+                                    </td>
+                                </tr>
+                                }
+                                else
+                                if(@Model[i].disaggregators[j].disaggregator1 != null && @Model[i].disaggregators[j].disaggregator2 == null)
+                                {
+                                <tr>
+                                    <td>
+                                        @Html.HiddenFor(m => m[i].disaggregators[j].disaggregator1.Id)
+                                        @Model[i].disaggregators[j].disaggregator1.disaggregatorDescription
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(m => m[i].disaggregators[j].ActualValue)
+                                    </td>
+                                </tr>
+                                }
+                            }
+                        }
+                        else
+                        {
+                        <td>
+                            @Html.TextBoxFor(m => m[i].ActualValue)
+                        </td>
+                        }
+                    </tr>
+                    }
+                    else
+                    {
+                    <td></td>
+                    }
+
+                    }
+                    }
+                    <tr>
+                        <td><input type="submit" class="submit" value="Save" /></td>
+                    </tr>
+
+                </table>
+}
