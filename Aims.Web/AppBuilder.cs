@@ -14,7 +14,7 @@ namespace Aims.Web
     using SimpleInjector;
     using SimpleInjector.Integration.Web;
     using SimpleInjector.Integration.Web.Mvc;
-
+    
     #endregion
 
     public static class AppBuilder
@@ -80,6 +80,16 @@ namespace Aims.Web
                 Debug.WriteLine(ex.Message);
                 throw;
             }
+        }
+    }
+
+    internal class SimpleInjectorDependencyResolver : IDependencyResolver
+    {
+        private Container container;
+
+        public SimpleInjectorDependencyResolver(Container container)
+        {
+            this.container = container;
         }
     }
 }

@@ -2221,6 +2221,9 @@
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\DepartmentList.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditOfficeDetail.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgrammeList.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateTheme.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ThemeList.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditTheme.cshtml" />
     <None Include="Properties\PublishProfiles\AimsWeb.pubxml" />
     <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <None Include="Scripts\jquery-2.1.4.intellisense.js" />
@@ -2493,6 +2496,7 @@
     <Content Include="Views\Shared\Awesome\_ProgrammeLayout.cshtml" />
     <Content Include="Views\Shared\_Scripts.cshtml" />
     <Content Include="Views\Shared\_MonitoringLayout.cshtml" />
+    <Content Include="Views\Shared\_OfficeSettingLayout.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
