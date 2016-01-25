@@ -7,13 +7,13 @@ namespace Aims.Web.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddedPercentageComplete_ProjectActivity : IMigrationMetadata
+    public sealed partial class doubledisaggregator : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddedPercentageComplete_ProjectActivity));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(doubledisaggregator));
         
         string IMigrationMetadata.Id
         {
-            get { return "201601050610396_AddedPercentageComplete_ProjectActivity"; }
+            get { return "201601132138074_doubledisaggregator"; }
         }
         
         string IMigrationMetadata.Source

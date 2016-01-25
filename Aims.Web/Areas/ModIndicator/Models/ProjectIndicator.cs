@@ -36,15 +36,10 @@ namespace Aims.Areas.ModIndicator.Models
 
         [Display(Name="Second Disaggregator")]
         public Guid disaggregator2 { get; set; }
-
-
         public virtual Indicator Indicators { get; set; }
         public virtual IndicatorType IndicatorTypes { get; set; }
         public virtual Project Projects { get; set; }
         public virtual Aggregator Aggregators { get; set; }
-
-        public virtual Disaggregator firstDisaggregator { get; set; }
-        public virtual Disaggregator secondDisaggregator { get; set; }
 
     }
 }
