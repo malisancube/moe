@@ -678,17 +678,9 @@
     <Compile Include="Migrations\201601120527278_financialYearIdRectified.Designer.cs">
       <DependentUpon>201601120527278_financialYearIdRectified.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201601132138074_doubledisaggregator.cs" />
-    <Compile Include="Migrations\201601132138074_doubledisaggregator.Designer.cs">
-      <DependentUpon>201601132138074_doubledisaggregator.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601132218338_Aggregator_projectIndicator_disagreggators.cs" />
-    <Compile Include="Migrations\201601132218338_Aggregator_projectIndicator_disagreggators.Designer.cs">
-      <DependentUpon>201601132218338_Aggregator_projectIndicator_disagreggators.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601132304315_Aggregator_projectIndicator_disagreggator.cs" />
-    <Compile Include="Migrations\201601132304315_Aggregator_projectIndicator_disagreggator.Designer.cs">
-      <DependentUpon>201601132304315_Aggregator_projectIndicator_disagreggator.cs</DependentUpon>
+    <Compile Include="Migrations\201601250958094_ModelChanged.cs" />
+    <Compile Include="Migrations\201601250958094_ModelChanged.Designer.cs">
+      <DependentUpon>201601250958094_ModelChanged.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -2541,14 +2533,8 @@
     <EmbeddedResource Include="Migrations\201601120527278_financialYearIdRectified.resx">
       <DependentUpon>201601120527278_financialYearIdRectified.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601132138074_doubledisaggregator.resx">
-      <DependentUpon>201601132138074_doubledisaggregator.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601132218338_Aggregator_projectIndicator_disagreggators.resx">
-      <DependentUpon>201601132218338_Aggregator_projectIndicator_disagreggators.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601132304315_Aggregator_projectIndicator_disagreggator.resx">
-      <DependentUpon>201601132304315_Aggregator_projectIndicator_disagreggator.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201601250958094_ModelChanged.resx">
+      <DependentUpon>201601250958094_ModelChanged.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
