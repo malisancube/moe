@@ -114,6 +114,56 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         }
 
 
+        public ActionResult CreateTheme()
+        {
+
+            return View();
+        }
+
+
+        [HttpPost]
+        public ActionResult CreateTheme(Theme theme)
+        {
+            theme.Id = Guid.NewGuid();
+            _themeRepository.Add(theme);
+            _themeRepository.Save();
+
+
+            return RedirectToAction("ThemeList");
+        }
+        public ActionResult ThemeList()
+        {
+            IEnumerable<Theme> themes;
+            themes = _themeRepository.GetAll();
+            return View(themes);
+        }
+
+        public ActionResult EditTheme(Guid id)
+        {
+            Theme theme = new Theme();
+            theme = _themeRepository.GetById(id);
+            return View(theme);
+        }
+
+        [HttpPost]
+        public ActionResult EditTheme(Theme theme)
+        {
+            _themeRepository.Edit(theme, t => t.Id == theme.Id);
+            _themeRepository.Save();
+
+            return RedirectToAction("ThemeList");
+
+        }
+
+        [HttpPost]
+        public ActionResult CreateOfficeDepartment(OfficeDepartment officeDepartment, String departmentHead)
+        {
+            officeDepartment.Id = Guid.NewGuid();
+            officeDepartment.personId = _personRepository.FindBy(p => p.FullName == departmentHead).FirstOrDefault().Id;
+            _officeDepartmentRepository.Add(officeDepartment);
+            _officeDepartmentRepository.Save();
+            return RedirectToAction("EditOfficeDetail", "AmrefOffice", new { officeId = officeDepartment.amrefOfficeId });
+        }
 
         public ActionResult OfficeEvaluation()
         {
