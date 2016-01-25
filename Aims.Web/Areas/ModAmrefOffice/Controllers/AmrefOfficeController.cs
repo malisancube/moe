@@ -113,6 +113,56 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View();
         }
 
+        public ActionResult CreateTheme()
+        {
+
+            return View();
+        }
+
+
+        [HttpPost]
+        public ActionResult CreateTheme(Theme theme)
+        {
+            theme.Id = Guid.NewGuid();
+            _themeRepository.Add(theme);
+            _themeRepository.Save();
+
+
+            return RedirectToAction("ThemeList");
+        }
+        public ActionResult ThemeList()
+        {
+            IEnumerable<Theme> themes;
+            themes=_themeRepository.GetAll();
+            return View(themes);
+        }
+
+        public ActionResult EditTheme(Guid id)
+        {
+            Theme theme = new Theme();
+            theme = _themeRepository.GetById(id);
+            return View(theme);
+        }
+
+        [HttpPost]
+        public ActionResult EditTheme(Theme theme)
+        {
+            _themeRepository.Edit(theme,t=>t.Id==theme.Id);
+            _themeRepository.Save();
+
+            return RedirectToAction("ThemeList");
+
+        }
+
+        [HttpPost]
+        public ActionResult CreateOfficeDepartment(OfficeDepartment officeDepartment, String departmentHead)
+        {
+            officeDepartment.Id = Guid.NewGuid();
+            officeDepartment.personId = _personRepository.FindBy(p => p.FullName == departmentHead).FirstOrDefault().Id;
+            _officeDepartmentRepository.Add(officeDepartment);
+            _officeDepartmentRepository.Save();
+            return RedirectToAction("EditOfficeDetail", "AmrefOffice", new { officeId = officeDepartment.amrefOfficeId });
+        }
 
 
         public ActionResult OfficeEvaluation()
@@ -123,7 +173,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         public JsonResult LoadPerson(string term)
         {
             var personlist = (from p in db.People where p.FullName.ToLower().Contains(term.ToLower()) || p.FirstMidName.ToLower().Contains(term.ToLower()) ||p.LastName.ToLower().Contains(term.ToLower()) select new { FullName = p.FullName, Id = p.Id }).ToList();
-            return Json(personlist, JsonRequestBehavior.AllowGet);
+           return Json(personlist, JsonRequestBehavior.AllowGet);
         }
 
         public JsonResult LoadPersons(string term)
@@ -146,8 +196,9 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         }
 
         [HttpPost]
-        public ActionResult CreateOfficeProgram(OfficeProgram officeprogram)
+        public ActionResult CreateOfficeProgram(OfficeProgram officeprogram,  String FullName )
         {
+            officeprogram.personId = _personRepository.FindBy(p => p.FullName == FullName).FirstOrDefault().Id;
             officeprogram.Id = Guid.NewGuid();
             _officeProgramRepository.Add(officeprogram);
             _officeProgramRepository.Save();
