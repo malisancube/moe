@@ -82,14 +82,4 @@ namespace Aims.Web
             }
         }
     }
-
-    internal class SimpleInjectorDependencyResolver : IDependencyResolver
-    {
-        private Container container;
-
-        public SimpleInjectorDependencyResolver(Container container)
-        {
-            this.container = container;
-        }
-    }
 }

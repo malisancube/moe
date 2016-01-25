@@ -386,7 +386,7 @@
     <Compile Include="Areas\ModMonitoring\Models\Targets\WeeklyData.cs" />
     <Compile Include="Areas\ModMonitoring\Models\Targets\WeeklyTarget.cs" />
     <Compile Include="Areas\ModMonitoring\ModMonitoringAreaRegistration.cs" />
-    <Compile Include="Areas\ModMonitoring\ViewModel\DisaggregatorValue.cs" />
+    <Compile Include="Areas\ModMonitoring\ViewModel\DisaggregatorSet.cs" />
     <Compile Include="Areas\ModMonitoring\ViewModel\DoubleDisaggregator.cs" />
     <Compile Include="Areas\ModMonitoring\ViewModel\IndicatorActualSet.cs" />
     <Compile Include="Areas\ModMonitoring\ViewModel\IndicatorDataSet.cs" />
@@ -2230,6 +2230,9 @@
     <Content Include="Areas\ModProject\Views\Project\projectIndicatorActuals.cshtml" />
     <Content Include="Areas\ModIndicator\Views\Indicator\AggregatorList.cshtml" />
     <Content Include="Areas\ModIndicator\Views\Indicator\CreateAggregator.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\CreateMonthlyTarget.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\EditProjectActivity.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\projectActuals.cshtml" />
     <None Include="Properties\PublishProfiles\AimsWeb.pubxml" />
     <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <Content Include="lib\TwitterBootstrapMVC5.dll" />

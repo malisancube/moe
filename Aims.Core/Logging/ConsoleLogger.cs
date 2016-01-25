@@ -1,14 +1,10 @@
 ﻿using System;
+using System.Diagnostics;
 
 namespace Aims.Core
 {
     public class ConsoleLogger : ILogger
     {
-        public void Info(string message)
-        {
-            Console.WriteLine("[ERROR] {0}", message);
-        }
-
         public void LogError(string message)
         {
             Console.WriteLine("[ERROR] {0}", message);
