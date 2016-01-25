@@ -2233,6 +2233,9 @@
     <Content Include="Areas\ModProject\Views\Project\CreateMonthlyTarget.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\EditProjectActivity.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\projectActuals.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateTheme.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditTheme.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ThemeList.cshtml" />
     <None Include="Properties\PublishProfiles\AimsWeb.pubxml" />
     <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <Content Include="lib\TwitterBootstrapMVC5.dll" />
