@@ -46,6 +46,8 @@
             get { return entitiesContext; }
         }
 
+        public bool Audit { get; set; }
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="EntityRepository{T}" /> class.
         /// </summary>

@@ -26,6 +26,7 @@
         Database Database { get; }
 
         DbContext DbContext { get; }
+        bool Audit { get; set; }
 
         /// <summary>
         ///     The all including.

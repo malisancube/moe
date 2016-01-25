@@ -5,13 +5,16 @@ using System.Web;
 using System.ComponentModel.DataAnnotations;
 using Aims.Areas.ModProject.Models;
 using Aims.Areas.ModIndicator.Models;
+using System.ComponentModel.DataAnnotations.Schema;
+using Aims.Models;
 
 namespace Aims.Web.Areas.ModMonitoring.Models
 {
-    public class ProjectIndicatorValue
+    public class ProjectIndicatorValue : IEntity
     {
         [Key]
-        public Guid projectIndicatorValueId { get; set; }
+        [Column("projectIndicatorValueId")]
+        public Guid Id { get; set; }
 
         [Display(Name ="Project Title")]
         [Required(ErrorMessage ="Project Title is a mandatory field")]
@@ -41,7 +44,7 @@ namespace Aims.Web.Areas.ModMonitoring.Models
         public String month { get; set; }
 
         [Display(Name = "Value")]
-        public int value { get; set; }
+        public double? ActualValue { get; set; }
 
         public bool confirmed { get; set; }
         public bool approved { get; set; }
@@ -51,7 +54,6 @@ namespace Aims.Web.Areas.ModMonitoring.Models
         public virtual Indicator Indicators { get; set; }
 
         public Disaggregator Disaggregators { get; set; }
-
-
+        public string comments { get; internal set; }
     }
 }

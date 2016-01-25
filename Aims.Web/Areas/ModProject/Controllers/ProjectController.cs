@@ -27,6 +27,7 @@
     using Web.Areas.ModProject.Models;
     using System.Web.Mvc.Html;
     using ModMonitoring.ViewModel;
+    using Web.Areas.ModMonitoring.Models;
 
     public class ProjectController : Controller
     {
@@ -50,6 +51,7 @@
         private IEntityRepository<Indicator> _indicatorRepository;
         private IEntityRepository<ProjectIndicator> _projectIndicatorRepository;
         private IEntityRepository<AggregatorDisaggregator> _aggregatorDisaggregatorRepository;
+        private IEntityRepository<ProjectIndicatorValue> _projectIndicatorValueRepository;
 
         public ProjectController(
             IEntityRepository<Project> projectRepository, 
@@ -67,11 +69,14 @@
             IEntityRepository<Disaggregator> disaggregatorRepository,
             IEntityRepository<Indicator> indicatorRepository,
             IEntityRepository<ProjectIndicator> projectIndicatorRepository,
-            IEntityRepository<AggregatorDisaggregator> aggregatorDisaggregatorRepository  
-            
+            IEntityRepository<AggregatorDisaggregator> aggregatorDisaggregatorRepository,  
+            IEntityRepository<ProjectIndicatorValue> projectIndicatorValueRepository
+
             )
         {
             _projectRepository = projectRepository;
+            _projectRepository.Audit = true;
+
             _superAdminRepository = superAdminRepository;
             _hqAdminRepository = hqAdminRepository;
             _projectSecurityRepository = projectSecurityRepository;
@@ -88,6 +93,7 @@
             _indicatorRepository = indicatorRepository;
             _projectIndicatorRepository = projectIndicatorRepository;
             _aggregatorDisaggregatorRepository = aggregatorDisaggregatorRepository;
+            _projectIndicatorValueRepository = projectIndicatorValueRepository;
         }
 
 
@@ -218,15 +224,26 @@
         [HttpPost]
         public ActionResult projectActuals(List<IndicatorDataSet> dataset)
         {
-            foreach (var indicator in dataset)
+            foreach (var row in dataset)
             {
-                //indicator.IndicatorId
-                //indicator.ProjectId
-                //indicator.FinancialYearId
-                //indicator.MonthlyTargetId
-                //indicator.disaggregators
+                var indicatorRow = new ProjectIndicatorValue {
+                    Id = Guid.NewGuid(),
+                    indicatorId = row.indicator.Id,
+                    projectId = row.project.Id,
+                    ActualValue = row.ActualValue ?? row.disaggregators?[0]?.ActualValue,
+                    disaggregator1 = row.disaggregators?[0]?.disaggregator1.Id,
+                    disaggregator2 = row.disaggregators?[0]?.disaggregator2.Id,
+                    month = "Jan",
+                    dateReported = DateTime.Now,
+                    fincancialYearId = row.financialYear.Id,
+                    approved = false,
+                    confirmed = false,
+                    comments = string.Empty,
+                };
+                _projectIndicatorValueRepository.Add(indicatorRow);
+                _projectIndicatorValueRepository.Save();
             }
-            return View();
+            return RedirectToAction("Index"); //Todo:Change this
         }
 
 

@@ -663,10 +663,6 @@
     <Compile Include="Migrations\201601180856287_ProjectActivityModified.Designer.cs">
       <DependentUpon>201601180856287_ProjectActivityModified.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201601181310022_ProjectIndicatorValue.cs" />
-    <Compile Include="Migrations\201601181310022_ProjectIndicatorValue.Designer.cs">
-      <DependentUpon>201601181310022_ProjectIndicatorValue.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\201601190700123_ProjectIndicators.cs" />
     <Compile Include="Migrations\201601190700123_ProjectIndicators.Designer.cs">
       <DependentUpon>201601190700123_ProjectIndicators.cs</DependentUpon>
@@ -674,6 +670,14 @@
     <Compile Include="Migrations\201601201157506_ProjectIndicatorValue1.cs" />
     <Compile Include="Migrations\201601201157506_ProjectIndicatorValue1.Designer.cs">
       <DependentUpon>201601201157506_ProjectIndicatorValue1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201601220840090_projectindicatorvalue.cs" />
+    <Compile Include="Migrations\201601220840090_projectindicatorvalue.Designer.cs">
+      <DependentUpon>201601220840090_projectindicatorvalue.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201601220854182_morechangesprojectindicator.cs" />
+    <Compile Include="Migrations\201601220854182_morechangesprojectindicator.Designer.cs">
+      <DependentUpon>201601220854182_morechangesprojectindicator.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -2211,6 +2215,12 @@
     <Content Include="Areas\ModIndicator\Views\Indicator\CreateProjectIndicator.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\CreateMonthlyTarget.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\projectActuals.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateDepartment.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateDepartmentIndicator.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateProgramme.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\DepartmentList.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditOfficeDetail.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgrammeList.cshtml" />
     <None Include="Properties\PublishProfiles\AimsWeb.pubxml" />
     <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <None Include="Scripts\jquery-2.1.4.intellisense.js" />
@@ -2519,14 +2529,17 @@
     <EmbeddedResource Include="Migrations\201601180856287_ProjectActivityModified.resx">
       <DependentUpon>201601180856287_ProjectActivityModified.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601181310022_ProjectIndicatorValue.resx">
-      <DependentUpon>201601181310022_ProjectIndicatorValue.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201601190700123_ProjectIndicators.resx">
       <DependentUpon>201601190700123_ProjectIndicators.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201601201157506_ProjectIndicatorValue1.resx">
       <DependentUpon>201601201157506_ProjectIndicatorValue1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601220840090_projectindicatorvalue.resx">
+      <DependentUpon>201601220840090_projectindicatorvalue.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601220854182_morechangesprojectindicator.resx">
+      <DependentUpon>201601220854182_morechangesprojectindicator.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
