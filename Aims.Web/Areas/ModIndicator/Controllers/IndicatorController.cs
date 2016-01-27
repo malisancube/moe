@@ -16,6 +16,7 @@ using Rotativa;
 using Aims.Areas.ModMonitoring.Models.Actuals;
 using Aims.Areas.ModIndicator.ViewModel;
 using Aims.Core;
+using Aims.Areas.ModProject.Models;
 
 namespace Aims.Areas.ModIndicator.Controllers
 {
@@ -34,7 +35,7 @@ namespace Aims.Areas.ModIndicator.Controllers
         {
             _aggregatorRepository = aggregatorRepository;
         }
-
+        
         public ViewResult Index()
         {
             bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
@@ -56,10 +57,87 @@ namespace Aims.Areas.ModIndicator.Controllers
 
         public ActionResult AggregatorList()
         {
-            List<Aggregator> aggregator = _aggregatorRepository.GetAll().ToList();
+            List <Aggregator> aggregator= _aggregatorRepository.GetAll().ToList();
             return View(aggregator);
         }
 
+
+
+        public ActionResult ProjectIndicatorList(Guid projectId)
+        {
+            ViewBag.projectId = projectId;
+            List<ProjectIndicator> pi = new List<ProjectIndicator>();
+            pi = db.ProjectIndicators.Where(p => p.projectId == projectId).ToList();
+            foreach (var item in pi)
+            {
+                item.firstDisaggregator = db.Disaggregators.Find(item.disaggregator1);
+                item.secondDisaggregator = db.Disaggregators.Find(item.disaggregator2);
+            }
+            return View(pi);
+        }
+
+        public ActionResult CreateProjectIndicator(Guid projectIndicatorId)
+        {
+            List<ProjectIndicator> projectindicator = new List<ProjectIndicator>();
+            ProjectIndicator p = new ProjectIndicator();
+            p = db.ProjectIndicators.Find(projectIndicatorId);
+
+            projectindicator = db.ProjectIndicators.Where(pp => pp.projectId == p.projectId && pp.indicatorId == p.indicatorId).ToList();
+
+            foreach (var item in projectindicator)
+            {
+                if(item.disaggregator1!=null)
+                { 
+                item.firstDisaggregator = db.Disaggregators.Find(item.disaggregator1);
+                }
+                if(item.disaggregator2!=null)
+                { 
+                item.secondDisaggregator = db.Disaggregators.Find(item.disaggregator2);
+                }
+            }
+            ViewBag.projectId = p.projectId;
+            ViewBag.ProjectIndicator = p;
+            ViewBag.disaggregatorId = new SelectList(db.Disaggregators, "Id", "disaggregatorDescription");
+
+            return View(projectindicator);
+        }
+
+        [HttpPost]
+        public ActionResult CreateProjectIndicator(ProjectIndicator projectIndicator)
+        {
+            if (ModelState.IsValid)
+            {
+                projectIndicator.Id = Guid.NewGuid();
+                db.ProjectIndicators.Add(projectIndicator);
+                db.SaveChanges();
+                return RedirectToAction("CreateProjectIndicator", new { projectIndicatorId = projectIndicator.Id });
+            }
+        return View();
+        }
+
+        public ActionResult DeleteProjectIndicator(Guid projectIndicatorId)
+        {
+            ProjectIndicator projectindicator = new ProjectIndicator();
+            projectindicator = db.ProjectIndicators.Find(projectIndicatorId);
+
+            Guid projectId = Guid.NewGuid();
+            Guid indicatorId = Guid.NewGuid();
+            projectId = projectindicator.projectId;
+            indicatorId = projectindicator.indicatorId;
+            ProjectIndicator pi = new ProjectIndicator();
+            pi = db.ProjectIndicators.Where(p => p.projectId == projectId && p.indicatorId == indicatorId).FirstOrDefault();
+
+
+            db.ProjectIndicators.Remove(projectindicator);
+            db.SaveChanges();
+
+            if(pi.Id==Guid.Empty)
+            {
+                return RedirectToAction("ProjectIndicatorList", new { projectId = projectId });
+            }
+            return RedirectToAction("CreateProjectIndicator", new { projectIndicatorId = pi.Id });
+
+        }
         public ActionResult CreateAggregator()
         {
 
@@ -77,9 +155,63 @@ namespace Aims.Areas.ModIndicator.Controllers
         }
 
 
+        public ActionResult AggregatorDetail(Guid id)
+        {
+            List<AggregatorDisaggregator> ad = new List<AggregatorDisaggregator>();
+
+            ad = db.AggregatorDisaggregators.Where(g => g.aggregatorId == id).ToList();
+           // ViewBag.disaggregatorId=new SelectList("disaggregatorId",)
+            return View(ad);
+        }
+
+        [HttpPost]
+        public ActionResult EditAggregatorDetail(AggregatorDisaggregator aggregatorDisaggregator)
+        {
+            if (ModelState.IsValid)
+            {
+
+                db.Entry(aggregatorDisaggregator).State = EntityState.Modified;
+                db.SaveChanges();
+                ViewBag.disaggregatorId = new SelectList(db.Disaggregators, "disaggregatorId", "disaggregatorDescription");
+
+                return RedirectToAction("AggregatorDetail", "Indicator", new { id = aggregatorDisaggregator.aggregatorId });
+            }
+            return View();
+        }
+
+        public ActionResult MakeAggregatorDefault(Guid id)
+        {
+            List<Aggregator> aggregators = new List<Aggregator>();
+            Aggregator aggregator = new Aggregator();
+            aggregator = db.Aggregators.Find(id);
+
+            aggregators = db.Aggregators.ToList();
+            if (aggregators.Where(a => a.defaultAggregator == true).Count() > 1)
+            {
+                foreach (var item in aggregators)
+                {
+                    item.defaultAggregator = false;
+                    db.Entry(item).State = EntityState.Modified;
+                    db.SaveChanges();
+                }
+
+                aggregator.defaultAggregator = true;
+                db.Entry(aggregator).State = EntityState.Modified;
+                db.SaveChanges();
+            }
+            else if (aggregators.Where(a => a.defaultAggregator == true).Count() == 0)
+            {
+
+                aggregator.defaultAggregator = true;
+                db.Entry(aggregator).State = EntityState.Modified;
+                db.SaveChanges();
+            }
+            
+                 return RedirectToAction("AggregatorList");
+        }
 
 
-        //End of integrated indicator components
+       //End of integrated indicator components
 
 
 

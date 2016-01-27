@@ -251,11 +251,7 @@
 
 
     <p>
-        @Html.ActionLink("Back to View Page", "../ProjectDetail/Index", new { projectId = Model.project.Id }, new { style = "color:blue" }) |
-        @Html.ActionLink("Project Report Templates", "../ProjectIndicatorReportTemplate/Create", new { area = "ModMonitoring", projectId = Model.project.Id }, new { style = "color:blue" }) |
-        @Html.ActionLink("Enter Project Data", "../MonthlyActual/setTargets", new { area = "ModMonitoring", projectId = Model.project.Id }, new { style = "color:blue" })|
-        @Html.ActionLink("Project Documents", "../ProjectDocument/Index", new { projectId = Model.project.Id }, new { style = "color:blue" })
-
+      
     </p>
     <div class="panel panel-default">
         <div class="panel-heading"><strong>EDIT PROJECT PROFILE</strong></div>
@@ -409,8 +405,9 @@
                                         <tr>
 
                                             <td colspan="2">
-                                                <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
-                                               @Html.DropDownList("Id", (SelectList)ViewBag.fincancialYearId, "Financial Year", new { @class = "form-control", required = "required" })
+                                                <input type="hidden" name="projectId" id="projectId" value="@Model.project.Id" />
+                                                <input type="hidden" name="currencyType" value="@Model.project.currencyType" />
+                                               @Html.DropDownList("fincancialYearId", (SelectList)ViewBag.fincancialYearId, "Financial Year", new { @class = "form-control", required = "required" })
                                             </td>
                                             <td colspan="2">
                                                 <input type="number" name="amount" class="form-control" style="width:100%" placeholder="Amount.." />
@@ -861,25 +858,26 @@
                 </tr>
                 <tr>
                     <td>
-                        <form name="CreateProjectMember" action="CreateProjectMember" method="post">
+                        <form name="AddProjectMember" action="AddProjectMember" method="post">
 
                             <table class="table table-bordered">
                                 <tr>
                                     <th>Staff Name</th> <td>
-                                                            <select name="personId" id="personId">
+                                                            <select name="personId" id="personId" class="form-control">
                                                                 @foreach (var item in Model.People)
                                                                 {
                                                                     <option value="@item.Id">@item.FullName</option>
                                                                 }
                                                             </select>
                                      </td>
-                                    <th>Role</th><td>
-                                    
+                                    <th>Role</th>
+                                    <td>
+                                    <input type="hidden" name="projectId" value="@Model.project.Id" />
+                                        @Html.DropDownList("projectRoleId", (SelectList)ViewBag.projectRoleId, "Project Role", new { @class = "form-control", required = "required" })
                                     </td>
+                                    <td> <button type="submit" class="btnAdd" value="Add Project Member"></button></td>
                                 </tr>
-                                <tr>
-                                    <td></td>
-                                </tr>
+                               
                             </table>
                         </form>
 
@@ -890,6 +888,7 @@
 
                             @foreach (var item in Model.projectMembers)
                             {
+
                                 <tr>
                                     <td>@item.People.FullName</td>
                                     <td>@item.photo</td>
