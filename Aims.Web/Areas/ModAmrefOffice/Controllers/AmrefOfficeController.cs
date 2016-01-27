@@ -105,6 +105,16 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View(di);
         }
 
+
+        public ActionResult CreateDepartmentThemeIndicator(Guid officeDepartmentId)
+        {
+            DepartmentThemeIndicator dti = new DepartmentThemeIndicator();
+
+            dti.officeDepartmentId = officeDepartmentId;
+            ViewBag.ThemeId= new SelectList(_themeRepository.GetAll(),"Id","themeName");
+            
+            return View(dti);
+        }
         [HttpPost]
         public ActionResult CreateDepartmentIndicator(DepartmentThemeIndicator departmentThemeIndicator)
         {
@@ -113,6 +123,11 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View();
         }
 
+        public JsonResult LoadIndicators(string term)
+        {
+            var indicatorlist = (from i in db.Indicators where i.indicatorName.ToLower().Contains(term.ToLower()) || i.indicatorDescription.Contains(term) select new { indicatorName = i.indicatorName, indicatorId = i.Id }).Distinct().ToList();
+            return Json(indicatorlist, JsonRequestBehavior.AllowGet);
+        }
 
         public ActionResult CreateTheme()
         {

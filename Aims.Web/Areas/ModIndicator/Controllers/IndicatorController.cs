@@ -34,7 +34,7 @@ namespace Aims.Areas.ModIndicator.Controllers
         {
             _aggregatorRepository = aggregatorRepository;
         }
-        
+
         public ViewResult Index()
         {
             bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
@@ -56,7 +56,7 @@ namespace Aims.Areas.ModIndicator.Controllers
 
         public ActionResult AggregatorList()
         {
-            List <Aggregator> aggregator= _aggregatorRepository.GetAll().ToList();
+            List<Aggregator> aggregator = _aggregatorRepository.GetAll().ToList();
             return View(aggregator);
         }
 
@@ -79,7 +79,7 @@ namespace Aims.Areas.ModIndicator.Controllers
 
 
 
-       //End of integrated indicator components
+        //End of integrated indicator components
 
 
 

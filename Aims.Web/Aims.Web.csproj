@@ -295,6 +295,7 @@
     <Compile Include="Areas\ModIndicator\Models\Aggregator.cs" />
     <Compile Include="Areas\ModIndicator\Models\AggregatorDisaggregator.cs" />
     <Compile Include="Areas\ModIndicator\Models\DataFrequency.cs" />
+    <Compile Include="Areas\ModIndicator\Models\DepartmentIndicatorValue.cs" />
     <Compile Include="Areas\ModIndicator\Models\Disaggregator.cs" />
     <Compile Include="Areas\ModIndicator\Models\FocusAreaIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\HealthSystemBlockIndicator.cs" />
@@ -2228,6 +2229,7 @@
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateTheme.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditTheme.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ThemeList.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateDepartmentThemeIndicator.cshtml" />
     <None Include="Properties\PublishProfiles\AimsWeb.pubxml" />
     <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <Content Include="lib\TwitterBootstrapMVC5.dll" />
