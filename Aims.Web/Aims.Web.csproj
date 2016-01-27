@@ -683,6 +683,10 @@
     <Compile Include="Migrations\201601250958094_ModelChanged.Designer.cs">
       <DependentUpon>201601250958094_ModelChanged.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201601270901269_AddedDepartmentIndicatorValue.cs" />
+    <Compile Include="Migrations\201601270901269_AddedDepartmentIndicatorValue.Designer.cs">
+      <DependentUpon>201601270901269_AddedDepartmentIndicatorValue.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\MessageType.cs" />
     <Compile Include="Models\PersonNotification.cs" />
@@ -2540,6 +2544,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201601250958094_ModelChanged.resx">
       <DependentUpon>201601250958094_ModelChanged.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601270901269_AddedDepartmentIndicatorValue.resx">
+      <DependentUpon>201601270901269_AddedDepartmentIndicatorValue.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
