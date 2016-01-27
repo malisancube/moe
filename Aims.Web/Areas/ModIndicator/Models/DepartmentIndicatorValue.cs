@@ -24,7 +24,10 @@ namespace Aims.Web.Areas.ModIndicator.Models
 
         [Display(Name ="Disaggregator")]
         [Required(ErrorMessage ="Disaggregator is a mandatory field")]
+        public Guid disaggregatorId { get; set; }
 
-        public int MyProperty { get; set; }
+        [Display(Name ="Indicator Value")]
+        [Required(ErrorMessage ="Indicator Value is a mandatory field")]
+        public String indicatorValue { get; set; }
     }
 }
