@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Aims.Web.Areas.ModAmrefOffice.Models.DepartmentThemeIndicator>
+
+@{
+    ViewBag.Title = "ListDepartmentIndicators";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<h3>Indicators for @ViewBag.OfficeDepartment.AmrefOffices.amrefOfficeName,  @ViewBag.OfficeDepartment.Departments.DepartmentName department</h3>
+
+<p>
+    @Html.ActionLink("Create New", "CreateDepartmentThemeIndicator", new { officeDepartmentId = @ViewBag.officeDepartment.Id})
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Themes.themeName)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.Indicators.indicatorName)
+        </th>
+
+        <th></th>
+    </tr>
+
+@foreach (var item in Model)
+{
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Themes.themeName)
+        </td>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "EditDepartmentThemeIndicator", new { id = item.Id }) |
+            @Html.ActionLink("Details", "ThemeIndicatorDisaggregator", new { indicatorId = item.Indicators.Id }) |
+            @Html.ActionLink("Delete", "Delete", new { id = item.Id })
+        </td>
+    </tr>
+}
+
+</table>

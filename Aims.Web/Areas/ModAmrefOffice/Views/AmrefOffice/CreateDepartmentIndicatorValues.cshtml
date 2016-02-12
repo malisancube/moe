@@ -1,0 +1,68 @@
+﻿@model IEnumerable<Aims.Web.Areas.ModAmrefOffice.ViewModels.DepartmentIndicator>
+
+    @{
+        ViewBag.Title = "CreateDepartmentIndicatorValues";
+        Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+    }
+
+    <h3>Monthly Report for @ViewBag.department.AmrefOffices.amrefOfficeName - @ViewBag.department.Departments.DepartmentName Department</h3>
+    @{ int count = 0;}
+    <form name="CreateDepartmentIndicatorValues" action="CreateDepartmentIndicatorValues" method="post">
+        <table class="table-bordered">
+            <tr>
+                <th>Financial Year</th>
+                <td>
+                    @Html.DropDownList("fincancialYearId", (SelectList)ViewBag.fincancialYearId, "--Select Financial Year--", new { @class = "form-control", required = "required" })
+                </td>
+                <th>Month</th>
+                <td>
+                    <select name="month" class="form-control">
+                        @for (var i = 0; i < 12; i++)
+                        {
+
+                            <option value="@DateTime.Now.AddMonths(@i).ToString(" MMMM")">@DateTime.Now.AddMonths(@i).ToString("MMMM")</option>
+                        }
+                    </select>
+                </td>
+            </tr>
+        </table>
+        <p></p>
+        <table class="table table-bordered">
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td><b>@item.indicator.indicatorName</b></td>
+                    @if (@item.getDisaggregatorByIndicatorId(item.indicator.Id).Count <= 0)
+                    {
+                        <td>
+                            
+                            @{count += 1;}
+                            <input type="text" class="form-control" name="DepartmentIndicatorValue.indicatorValue[@count]" />
+                            <input type="hidden" name="DepartmentIndicatorValue.disaggregatorId[@count]" value="00000000-0000-0000-0000-000000000000" />
+                            <input type="hidden" name="DepartmentIndicatorValue.departmentThemeIndicatorId[@count]" value="@item.departmentThemeIndicatorId" />
+
+                        </td>
+                    }
+                </tr>
+
+                                foreach (var disaggregators in item.getDisaggregatorByIndicatorId(item.indicator.Id))
+                                {
+                                    {count += 1;}
+                    <tr>
+                        <td>
+                            @disaggregators.disaggregatorDescription<input type="hidden" name="DepartmentIndicatorValue.disaggregatorId[@count]" value="@disaggregators.Id" />
+                            <input type="hidden" name="DepartmentIndicatorValue.departmentThemeIndicatorId[@count]" value="@item.departmentThemeIndicatorId" />
+
+                        </td>
+                        <td><input type="text" class="form-control" name="DepartmentIndicatorValue.indicatorValue[@count]" /></td>
+                    </tr>
+                }
+            }
+
+            <tr>
+                <td colspan="2"><button type="submit" class="form-control">Save</button></td>
+            </tr>
+        </table>
+    </form>

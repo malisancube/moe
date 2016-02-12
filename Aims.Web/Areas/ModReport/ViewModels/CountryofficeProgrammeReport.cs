@@ -158,6 +158,18 @@ namespace Aims.Areas.ModReport.ViewModels
 
         }
 
+        public List<Project> projectsListEndedInPreviousFy(Guid financialYearId, Guid officeId)
+        {
+            ItemCount projectCount = new ItemCount();
+            FinancialYear fy = getPreviousFinancialYear(financialYearId);
+            List<Project> openProjects = new List<Project>();
+            List<Project> allProjects = new List<Project>();
+
+            allProjects = (from p in db.ProjectImplementingOffices where p.amrefOfficeId.Equals(officeId) select p.Projects).ToList();
+
+            return allProjects;
+        }
+
         public ItemCount OpenProjectsInSD(Guid strategicDirectionId, Guid financialYearId, Guid officeId)
         {
             StrategicDirection sdirection = new StrategicDirection();
@@ -517,6 +529,8 @@ namespace Aims.Areas.ModReport.ViewModels
             return openProjects;
         }
 
+
+        
 
         public ItemCount projectBudgetPerFinancialYear(Guid financialYearId, Guid officeId)
         {

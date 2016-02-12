@@ -48,6 +48,7 @@ namespace Aims.Areas.ModIndicator.Controllers
             ViewBag.indicatorId = new SelectList(db.Indicators, "indicatorId", "indicatorName");
             ViewBag.indicatorTypeId = new SelectList(db.IndicatorTypes, "indicatorTypeId", "indicatorTypeName");
             ViewBag.projectId = projectId;//new SelectList(db.Projects.Where(p=>p.Id.Equals(Id)), "Id", "projectShortTitle");
+            ViewBag.project = db.Projects.Find(projectId);
             ViewBag.projectTitle = db.Projects.Find(projectId).projectShortTitle;
             ViewBag.aggregatorId = new SelectList(db.Aggregators, "Id", "aggregatorDescription");
             return View();

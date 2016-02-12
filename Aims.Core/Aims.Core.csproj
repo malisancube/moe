@@ -316,9 +316,14 @@
     <Compile Include="Utility\PathHelper.cs" />
     <Compile Include="Utility\TypeHelper.cs" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Mail\Templates\ApprovalResponse\" />
+  </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="Mail\Templates\ApprovalRequest\Html.cshtml" />
+    <None Include="Mail\Templates\ApprovalRequest\PlainText.cshtml" />
+    <None Include="Mail\Templates\ApprovalRequest\Subject.cshtml" />
     <None Include="Mail\Templates\TaskNotificationEmail\Html.cshtml" />
     <None Include="Mail\Templates\TaskNotificationEmail\PlainText.cshtml" />
     <None Include="Mail\Templates\TaskNotificationEmail\Subject.cshtml" />

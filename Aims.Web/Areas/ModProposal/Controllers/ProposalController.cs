@@ -44,21 +44,164 @@ namespace Aims.Areas.ModProposal.Controllers
                 authorised = true;
                 ViewBag.authorised = authorised;
             }
-            var proposals = db.Proposals.Include(p => p.ProposalStatuses).Include(p => p.Persons).OrderBy(p=>p.proposalShortTitle);
+            var proposals = db.Proposals.Include(p => p.ProposalStatuses).Include(p => p.People).OrderBy(p=>p.proposalShortTitle);
             return View(proposals.ToList());
         }
 
         public ActionResult proposalPipeline() 
         {
             List<Proposal> Proposals = new List<Proposal>();
-                Proposals=db.Proposals.ToList();
+                Proposals=db.Proposals.Where(p=>p.receivedBy==(Guid.Empty)).ToList();
 
             return View(Proposals);
         }
 
+
+
+        public ActionResult ReceiveProposal(Guid proposalId)
+        {
+            Proposal proposal = new Proposal();
+            proposal = db.Proposals.Find(proposalId);
+
+            proposal.received = true;
+            proposal.dateReceived = DateTime.Today;
+            proposal.receivedBy = new Guid("17100CB6-B98A-4E2D-996F-ABEF4870F0B2");
+            db.Entry(proposal).State = EntityState.Modified;
+            db.SaveChanges();
+            return RedirectToAction("AssignReviewer");
+    }
+        public ActionResult AssignReviewer(Guid proposalId)
+        {
+            Proposal proposal = new Proposal();
+            ProposalReviewer apr = new ProposalReviewer();
+            proposal = db.Proposals.Find(proposalId);
+            ViewBag.proposalId = db.Proposals.Find(proposalId);
+            
+            apr.proposalId = proposalId;
+            
+           return View(apr);
+        }
+
+        [HttpPost]
+        public ActionResult AssignReviewer(ProposalReviewer apr, String reviewerId, String readerId)
+        {
+            apr.dateAssigned = DateTime.Today;
+            apr.readerId = db.People.Where(p => p.FullName == readerId).FirstOrDefault().Id;
+            apr.Id = Guid.NewGuid();
+            apr.reviewerId = db.People.Where(p => p.FullName == reviewerId).FirstOrDefault().Id;
+            
+                db.ProposalViewers.Add(apr);
+                db.SaveChanges();
+                return RedirectToAction("NewProposals");
+
+        }
+
+        public ActionResult EditAssignReviewer(Guid proposalReviewerId)
+        {
+            ProposalReviewer pr = db.ProposalViewers.Find(proposalReviewerId);
+
+            return View(pr);
+        }
+
+        [HttpPost]
+        public ActionResult EditAssignReviewer(ProposalReviewer proposalReviewer, String reviewerId, String readerId)
+        {
+            proposalReviewer.dateAssigned = DateTime.Today;
+            proposalReviewer.readerId = db.People.Where(p => p.FullName == readerId).FirstOrDefault().Id;
+
+            if (ModelState.IsValid)
+            {
+
+                db.Entry(proposalReviewer).State = EntityState.Modified;
+                db.SaveChanges();
+
+                return RedirectToAction("AssignedReviewersList");
+            }
+
+            return View();
+
+        }
+
+        public ActionResult AssignedReviewersList()
+        {
+
+
+            return View();
+        }
+
+
+        public ActionResult ProposalReviewerCommentList(Guid proposalId, Guid personId)
+        {
+            ReviewerViewModel rvm = new ReviewerViewModel();
+
+            rvm = rvm.getReviewerDetail(proposalId, personId);
+
+            return View(rvm);
+        }
+
+        public ActionResult CreateReviewComment()
+        {
+
+            return View();
+        }
+
+        public ActionResult NewProposals()
+        {
+            List<Proposal> proposals = new List<Proposal>();
+
+            proposals = db.Proposals.Where(p => p.received == false && p.dateReceived == null && p.receivedBy == null).ToList();
+
+            return View(proposals);
+        }
+
+        public ActionResult ReviewProposals(Guid personId)
+        {
+            List<ProposalReviewer> pr = new List<ProposalReviewer>();
+            pr = db.ProposalViewers.Where(p => p.reviewerId == personId && p.Proposals.received == false).ToList();
+            return View();
+        }
+
+
+        public ActionResult AddProposalReviewerComment(Guid proposalReviewerId)
+        {
+            ProposalReviewer pr = new ProposalReviewer();
+            pr = db.ProposalViewers.Find(proposalReviewerId);
+            ProposalReviewerComment prc = new ProposalReviewerComment();
+            prc.personId = pr.reviewerId;
+            prc.ProposalReviewers = pr;
+            prc.proposalReviewerId = pr.Id;
+
+            return View(prc);
+        }
+
+        [HttpPost]
+        public ActionResult AddProposalReviewerComment(ProposalReviewerComment proposalreviewerComment)
+        {
+            if (ModelState.IsValid)
+            {
+                proposalreviewerComment.Id = Guid.NewGuid();
+                db.ProposalReviewerComments.Add(proposalreviewerComment);
+                db.SaveChanges();
+                return RedirectToAction("ProposalReviewList", "Proposal", new { personId = proposalreviewerComment.personId });
+            }
+            return View();
+        }
+        public ActionResult SubmitToDonor(Guid proposalReviewerCommentId)
+        {
+            ProposalReviewerComment prc = new ProposalReviewerComment();
+            prc = db.ProposalReviewerComments.Find(proposalReviewerCommentId);
+            prc.submittedToDonor = true;
+            prc.dateSubmittedToDonor = DateTime.Today;
+            db.Entry(prc).State = EntityState.Modified;
+            db.SaveChanges();
+            return View();
+
+        }
+        
+
+
         public ActionResult ProposalDetail(Guid proposalId)
         {
-            proposalId = new Guid("1AA94E21-F882-4314-AD97-02316CB4D74E");
             ProposalDetail pd = new ProposalDetail();
             Proposal proposal = db.Proposals.Find(proposalId);
 
@@ -128,6 +271,12 @@ namespace Aims.Areas.ModProposal.Controllers
             }
         }
 
+        public JsonResult LoadPerson(string term)
+        {
+            var personlist = (from p in db.People where p.FullName.ToLower().Contains(term.ToLower()) || p.FirstMidName.ToLower().Contains(term.ToLower()) || p.LastName.ToLower().Contains(term.ToLower()) select new { FullName = p.FullName, Id = p.Id }).ToList();
+            return Json(personlist, JsonRequestBehavior.AllowGet);
+        }
+
         public void LoadAllProposalsToSession()
         {
             var customerRepo = new Dictionary<int, Proposal>();
@@ -157,7 +306,7 @@ namespace Aims.Areas.ModProposal.Controllers
             
                 ViewBag.proposalStatusId = new SelectList(db.ProposalStatus.OrderBy(p => p.proposalStatusName), "proposalStatusId", "proposalStatusName");
                 ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName");
-                ViewBag.fincancialYearId = new SelectList(db.FinancialYears.OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
+                ViewBag.fincancialYearId = new SelectList(db.FinancialYears.OrderBy(f => f.financialYearName), "Id", "financialYearName");
             return View();
         }
 
@@ -166,17 +315,22 @@ namespace Aims.Areas.ModProposal.Controllers
 
         public ActionResult NewProposal(Proposal proposal)
         {
-            if (ModelState.IsValid)
-            {
+            
                 proposal.proposalId = Guid.NewGuid();
                 db.Proposals.Add(proposal);
                 db.SaveChanges();
-
-            }
-
-            return RedirectToAction("EditProposalDetail");
+                return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposal.proposalId });
+            
         }
 
+
+        public ActionResult AssignedProposals()
+        {
+            List<Proposal> proposals = new List<Proposal>();
+            proposals = db.Proposals.Where(p => p.receivedBy != Guid.Empty).ToList();
+
+            return View(proposals);
+        }
 
         public ActionResult EditProposalDetail(Guid proposalId)
         {
@@ -318,7 +472,7 @@ namespace Aims.Areas.ModProposal.Controllers
                 authorised = true;
                 ViewBag.authorised = authorised;
             }
-            var proposals = db.Proposals.Include(p => p.ProposalStatuses).Include(p => p.Persons).OrderBy(p => p.proposalShortTitle);
+            var proposals = db.Proposals.Include(p => p.ProposalStatuses).Include(p => p.People).OrderBy(p => p.proposalShortTitle);
             return new ViewAsPdf(proposals.ToList());
         }
 
@@ -362,7 +516,7 @@ namespace Aims.Areas.ModProposal.Controllers
                 ViewBag.fileExtension = "doc";
                 ViewBag.contentType = "vnd.word";
             }
-            var proposals = db.Proposals.Include(p => p.ProposalStatuses).Include(p => p.Persons).OrderBy(p => p.proposalShortTitle);
+            var proposals = db.Proposals.Include(p => p.ProposalStatuses).Include(p => p.People).OrderBy(p => p.proposalShortTitle);
             return View(proposals.ToList());
         }
 
@@ -393,19 +547,10 @@ namespace Aims.Areas.ModProposal.Controllers
 
         public ActionResult Create()
         {
-            bool authorised = usermanager.authorizeCreateProp(HttpContext.User.Identity.Name.ToString());
-            if (authorised)
-            {
                 ViewBag.proposalStatusId = new SelectList(db.ProposalStatus.OrderBy(p=>p.proposalStatusName), "proposalStatusId", "proposalStatusName");
                 ViewBag.personId = new SelectList(db.People.OrderBy(p=>p.emailAddress), "Id", "FullName");
-                ViewBag.fincancialYearId = new SelectList(db.FinancialYears.OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName");
+                ViewBag.fincancialYearId = new SelectList(db.FinancialYears.OrderBy(f => f.financialYearName), "Id", "financialYearName");
                 return View();
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to add a project";
-                return View();
-            }
            
         }
 
@@ -433,7 +578,7 @@ namespace Aims.Areas.ModProposal.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposal.proposalId);
                     TempData["SuccessMessage"] = "Success!! Proposal Added Successfully";
-                    return RedirectToAction("Edit", "ProposalDetail", new { proposalId = proposal.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposal.proposalId });
                 }
                
             }

@@ -16,9 +16,12 @@ using Aims.Core;
 using Aims.Web.Areas.ModAmrefOffice.Models;
 using Aims.Areas.ModIndicator.Models;
 using Aims.Areas.ModBusinessPlan.Models;
+using Aims.Web.Areas.ModIndicator.Models;
+using Aims.Areas.ModReport.ViewModels;
+using Aims.Areas.ModProposal.Models;
 
 namespace Aims.Areas.ModAmrefOffice.Controllers
-{ 
+{
     public class AmrefOfficeController : Controller
     {
         private AimsDataContext db = new AimsDataContext();
@@ -39,7 +42,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         // GET: /ModAmrefOffice/AmrefOffice/
 
         public AmrefOfficeController(
-            IEntityRepository<AmrefOffice> amrefOfficeRepository, 
+            IEntityRepository<AmrefOffice> amrefOfficeRepository,
             IEntityRepository<OfficeProgram> officeProgramRepository,
             IEntityRepository<OfficeDepartment> officeDepartmentRepository,
             IEntityRepository<Programme> programmeRepository,
@@ -48,9 +51,9 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             IEntityRepository<DepartmentThemeIndicator> departmentThemeIndicatorRepository,
             IEntityRepository<Theme> themeRepository,
             IEntityRepository<Indicator> indicatorRepository,
-            IEntityRepository <FinancialYear>financialYearRepository)
-            
-        
+            IEntityRepository<FinancialYear> financialYearRepository)
+
+
         {
             _amrefOfficeRepository = amrefOfficeRepository;
             _officeProgramRepository = officeProgramRepository;
@@ -67,7 +70,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         public ViewResult Index()
         {
             bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            var amrefoffices = db.AmrefOffices.Include(a => a.Country).Include(a => a.AmrefOfficeType).OrderBy(a=>a.amrefOfficeName);
+            var amrefoffices = db.AmrefOffices.Include(a => a.Country).Include(a => a.AmrefOfficeType).OrderBy(a => a.amrefOfficeName);
             ViewBag.authorised = authorised;
             return View(amrefoffices.ToList());
         }
@@ -75,17 +78,152 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         //
         // GET: /ModAmrefOffice/AmrefOffice/Details/5
 
-        public ActionResult csa()
+        public ActionResult csa(Guid officeId)
         {
+            OfficeCSA ocs = new OfficeCSA();
+            ViewBag.officeId = officeId;
+            ocs.AmrefOffice = db.AmrefOffices.Find(officeId);
+
+
+            return View(ocs);
+        }
+
+        public ActionResult NewProposal(Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+
+            ViewBag.proposalStatusId = new SelectList(db.ProposalStatus.OrderBy(p => p.proposalStatusName), "proposalStatusId", "proposalStatusName");
+            ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName");
+            ViewBag.fincancialYearId = new SelectList(db.FinancialYears.OrderBy(f => f.financialYearName), "Id", "financialYearName");
 
             return View();
         }
 
-        public ActionResult Dashboard()
+        [HttpPost]
+        public ActionResult NewProposal(Proposal proposal, Guid officeId)
+
         {
-            ProjectDashBoardViewModel pdv = new ProjectDashBoardViewModel();
-             
-            return View(pdv);
+            AmrefOffice ao = new AmrefOffice();
+            ProposalSubmittingOffice pso = new ProposalSubmittingOffice();
+            ao = db.AmrefOffices.Find(officeId);
+            proposal.proposalId = Guid.NewGuid();
+            db.Proposals.Add(proposal);
+            db.SaveChanges();
+
+            pso.amrefOfficeId = officeId;
+            pso.proposalSubmittingOfficeId = Guid.NewGuid();
+            pso.proposalId = proposal.proposalId;
+
+            db.ProposalSubmittingOffices.Add(pso);
+            db.SaveChanges();
+
+            return RedirectToAction("OfficeProposal", "AmrefOffice", new { officeId = officeId });
+        }
+
+
+        public ActionResult AllOfficeProposals(Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+            ViewBag.office = db.AmrefOffices.Find(officeId);
+            
+            ReportUtils rutils = new ReportUtils();
+            FinancialYear fy = new FinancialYear();
+            fy = rutils.getCurrentFinancialYear();
+            ViewBag.financialYear = fy;
+            List<Proposal> proposals = new List<Proposal>();
+            List<Proposal> proposalsSupported = new List<Proposal>();
+            List<Proposal> proposalImplementing = new List<Proposal>();
+            List<Proposal> proposalSubmitting = new List<Proposal>();
+            proposalsSupported = db.ProposalSupportOffices.Where(o => o.amrefOfficeId == officeId&&o.Proposals.fincancialYearId==fy.Id).Select(p=>p.Proposals).ToList();
+            proposalImplementing = db.ProposalImplementingOffices.Where(i => i.amrefOfficeId == officeId&& i.Proposal.fincancialYearId == fy.Id).Select(p => p.Proposal).ToList();
+            proposalSubmitting = db.ProposalSubmittingOffices.Where(s => s.amrefOfficeId == officeId&&s.Proposals.fincancialYearId == fy.Id).Select(s => s.Proposals).ToList();
+              proposals.AddRange(proposalsSupported);
+            proposals.AddRange(proposalImplementing);
+            proposals.AddRange(proposalSubmitting);
+
+            proposals.Distinct();
+            return View(proposals);
+        }
+
+        public ActionResult Dashboard(String Office)
+        {
+            AmrefOffice amrefoffice = new AmrefOffice();
+            ViewBag.Office = Office;
+            switch (Office)
+            {
+                case "ke":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "kenya").FirstOrDefault();
+                break;
+
+                case "ug":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "uganda").FirstOrDefault();
+                    break;
+
+                case "tz":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "tanzania").FirstOrDefault();
+                    break;
+                case "et":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "ethiopia").FirstOrDefault();
+                    break;
+                case "ss":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "south sudan").FirstOrDefault();
+                    break;
+                case "sd":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "south sudan").FirstOrDefault();
+                    break;
+                case "mw":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "southern africa").FirstOrDefault();
+                    break;
+                case "za":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "southern africa").FirstOrDefault();
+                    break;
+                case "sn":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "west africa").FirstOrDefault();
+                    break;
+                case "nl":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "netherlands").FirstOrDefault();
+                    break;
+                case "fr":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "france").FirstOrDefault();
+                    break;
+                case "us":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "usa").FirstOrDefault();
+                    break;
+                case "gb":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "uk").FirstOrDefault();
+                    break;
+                case "at":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "austria").FirstOrDefault();
+                    break;
+                case "ca":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "canada").FirstOrDefault();
+                    break;
+                case "de":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "germany").FirstOrDefault();
+                    break;
+                case "dk":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "denmark").FirstOrDefault();
+                    break;
+                case "se":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "sweden").FirstOrDefault();
+                    break;
+                case "es":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "spain").FirstOrDefault();
+                    break;
+                case "it":
+                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "italy").FirstOrDefault();
+                    break;
+                default:
+                    ViewBag.noPresence = "Sorry, Amref does not have offices in the Country you selected";
+                    return RedirectToAction("../../Home/Index",new { noCountry=1});
+                    
+            }
+            
+
+            OfficeDashboard od = new OfficeDashboard();
+            od = od.getDashboardValues(amrefoffice.Id);
+
+            return View(od);
         }
 
 
@@ -95,15 +233,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View();
         }
 
-        public ActionResult CreateDepartmentIndicator(Guid officeDepartmentId)
-        {
-            DepartmentIndicator di = new DepartmentIndicator();
-            di.amrefOffice = _officeDepartmentRepository.FindBy(d => d.Id == officeDepartmentId).FirstOrDefault().AmrefOffices;
-            di.department=_officeDepartmentRepository.FindBy(d => d.Id == officeDepartmentId).FirstOrDefault().Departments;
-            di.financialYear = _financialYearRepository.FindBy(y => y.financialYearStatus == true).ToList();
-            di.theme = _themeRepository.GetAll().ToList();
-            return View(di);
-        }
+        
 
 
         public ActionResult CreateDepartmentThemeIndicator(Guid officeDepartmentId)
@@ -111,10 +241,133 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             DepartmentThemeIndicator dti = new DepartmentThemeIndicator();
 
             dti.officeDepartmentId = officeDepartmentId;
-            ViewBag.ThemeId= new SelectList(_themeRepository.GetAll(),"Id","themeName");
-            
+            ViewBag.ThemeId = new SelectList(_themeRepository.GetAll(), "Id", "themeName");
+
             return View(dti);
         }
+
+        [HttpPost]
+        public ActionResult CreateDepartmentThemeIndicator(DepartmentThemeIndicator departmentThemeIndicator, String indicatorName)
+        {
+            departmentThemeIndicator.Id = Guid.NewGuid();
+            departmentThemeIndicator.indicatorId = db.Indicators.Where(s => s.indicatorName == indicatorName).FirstOrDefault().Id;
+            db.DepartmentThemeIndicators.Add(departmentThemeIndicator);
+            db.SaveChanges();
+
+            return RedirectToAction("ListDepartmentIndicators","AmrefOffice",new { officeDepartmentId = departmentThemeIndicator.officeDepartmentId });
+        }
+
+        public ActionResult EditDepartmentThemeIndicator(Guid Id)
+        {
+            DepartmentThemeIndicator dti = new DepartmentThemeIndicator();
+            dti = db.DepartmentThemeIndicators.Find(Id);
+            ViewBag.ThemeId = _themeRepository.GetAll();
+
+            return View(dti);
+        }
+
+        [HttpPost]
+
+        public ActionResult EditDepartmentThemeIndicator(DepartmentThemeIndicator departmentThemeIndicator)
+        {
+            _departmentThemeIndicatorRepository.Edit(departmentThemeIndicator, t => t.Id == departmentThemeIndicator.Id);
+            _departmentThemeIndicatorRepository.Save();
+
+            return RedirectToAction("ListDepartmentIndicators","AmrefOffice",new { officeDepartmentId=departmentThemeIndicator.officeDepartmentId });
+                       
+        }
+
+
+        public ActionResult ListDepartmentIndicators (Guid officeDepartmentId)
+        {
+            ViewBag.OfficeDepartment = db.OfficeDepartments.Where(d => d.Id == officeDepartmentId).FirstOrDefault();
+            List<DepartmentThemeIndicator> dti = new List<DepartmentThemeIndicator>();
+            dti = db.DepartmentThemeIndicators.Where(d => d.officeDepartmentId == officeDepartmentId).ToList();
+            return View(dti);
+        }
+
+        public ActionResult DeleteDepartmentIndicator(Guid Id)
+        {
+            DepartmentThemeIndicator dti = new DepartmentThemeIndicator();
+            OfficeDepartment od = new OfficeDepartment();
+            dti = db.DepartmentThemeIndicators.Find(Id);
+            od = db.OfficeDepartments.Find(dti.officeDepartmentId);
+            db.DepartmentThemeIndicators.Remove(dti);
+
+            return RedirectToAction("ListDepartmentIndicators", "AmrefOffice", new { officeDepartmentId = od.Id });
+        }
+
+        public ActionResult ThemeIndicatorDisaggregator(Guid indicatorId)
+        {
+            ViewBag.indicator = db.Indicators.Find(indicatorId);
+            ViewBag.disaggregators = db.Disaggregators.ToList();
+            List<IndicatorDisaggregator> indicatorDisaggregator = db.IndicatorDisaggregators.Where(d=>d.indicatorId==indicatorId).ToList();
+
+            return View(indicatorDisaggregator);
+
+        }
+
+        [HttpPost]
+        public ActionResult ThemeIndicatorDisaggregator(IndicatorDisaggregator indicatorDisaggregator)
+        {
+            indicatorDisaggregator.indicatorDisaggregatorId = Guid.NewGuid();
+            db.IndicatorDisaggregators.Add(indicatorDisaggregator);
+            db.SaveChanges();
+
+            return RedirectToAction("ThemeIndicatorDisaggregator","AmrefOffice",new {indicatorId=indicatorDisaggregator.indicatorId });
+
+        }
+
+
+        public ActionResult DeleteThemeIndicatorDisaggregator(Guid indicatorDisaggregatorId)
+        {
+            IndicatorDisaggregator idd = new IndicatorDisaggregator();
+            idd = db.IndicatorDisaggregators.Find(indicatorDisaggregatorId);
+            Indicator indicator= db.Indicators.Find(idd.indicatorId);
+            db.IndicatorDisaggregators.Remove(idd);
+            db.SaveChanges();
+                        return RedirectToAction("ThemeIndicatorDisaggregator", "AmrefOffice", new { indicatorId = indicator.Id });
+
+        }
+
+        public ActionResult CreateDepartmentIndicatorValues(Guid officeDepartmentId)
+        {
+            OfficeDepartment od = db.OfficeDepartments.Find(officeDepartmentId);
+            ViewBag.department = od;
+            List<DepartmentIndicator> di = new List<DepartmentIndicator>();
+            List<DepartmentThemeIndicator> dti = new List<DepartmentThemeIndicator>();
+
+            dti = db.DepartmentThemeIndicators.Where(i => i.officeDepartmentId == officeDepartmentId).ToList();
+            foreach (var item in dti)
+            {
+                DepartmentIndicator d = new DepartmentIndicator();
+                ReportUtils ru = new ReportUtils();
+                ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "Id", "financialYearName");
+
+                Guid financialYearId = ru.getCurrentFinancialYear().Id;
+                d.indicator = item.Indicators;
+                d.officeDepartment = item.OfficeDepartments;
+                d.theme = item.Themes;
+                d.departmentThemeIndicatorId = item.Id;
+                d.disaggregators = db.IndicatorDisaggregators.Where(s => s.indicatorId == item.indicatorId).Select(r=>r.Disaggregators).ToList();
+                di.Add(d);
+            }
+            return View(di);
+        }
+
+        [HttpPost]
+        public ActionResult CreateDepartmentIndicatorValues(FormCollection departmentIndicatorValues)
+        {
+            foreach (var key in departmentIndicatorValues.AllKeys)
+            {
+                DepartmentIndicatorValue dval =new DepartmentIndicatorValue();
+                var disaggregatorId = departmentIndicatorValues.Get("disaggregatorId");
+                var departmentThemeIndicatorId = departmentIndicatorValues.Get("departmentThemeIndicatorId");
+                
+            }   
+            return View();
+        }
+
         [HttpPost]
         public ActionResult CreateDepartmentIndicator(DepartmentThemeIndicator departmentThemeIndicator)
         {
@@ -127,6 +380,26 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         {
             var indicatorlist = (from i in db.Indicators where i.indicatorName.ToLower().Contains(term.ToLower()) || i.indicatorDescription.Contains(term) select new { indicatorName = i.indicatorName, indicatorId = i.Id }).Distinct().ToList();
             return Json(indicatorlist, JsonRequestBehavior.AllowGet);
+        }
+
+
+        public ActionResult CreateDepartmentIndicatorValue()
+        {
+
+            return View();
+        }
+
+
+        public ActionResult DepartmentIndicatorValueList()
+        {
+
+
+            return View();
+        }
+
+        public ActionResult approveDepartmentIndicator()
+        {
+            return View();
         }
 
         public ActionResult CreateTheme()
@@ -170,6 +443,8 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
         }
 
+        
+
         [HttpPost]
         public ActionResult CreateOfficeDepartment(OfficeDepartment officeDepartment, String departmentHead)
         {
@@ -198,10 +473,21 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return Json(personlist, JsonRequestBehavior.AllowGet);
         }
 
-        public ActionResult EditOfficeDetail()
+
+        public ActionResult AllAmrefOffices()
         {
-            var officeId = new Guid("FC0484EF-E1FD-4BBC-AF67-27D380E8A84E");
-            var aod = new AmrefOfficeDetail();
+            List<AmrefOffice> offices = new List<AmrefOffice>();
+
+            offices = db.AmrefOffices.ToList();
+
+            return View(offices);
+        }
+
+
+
+        public ActionResult EditOfficeDetail(Guid officeId)
+        {
+           var aod = new AmrefOfficeDetail();
             aod.amrefOffice =_amrefOfficeRepository.GetById(officeId);
             aod.officePrograms = _officeProgramRepository.FindBy(o => o.amrefOfficeId == officeId);
             aod.officeDepartments = _officeDepartmentRepository.FindBy(o => o.amrefOfficeId == officeId);
@@ -280,10 +566,12 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return RedirectToAction("DepartmentList");
         }
 
-        public ActionResult OfficeProjects()
+        public ActionResult OfficeProjects(Guid officeId)
         {
+            ViewBag.officeId = officeId;
+            ViewBag.office = db.AmrefOffices.Find(officeId);
             List<Project> projects = new List<Project>();
-            projects = db.Projects.ToList();
+            projects = db.ProjectImplementingOffices.Where(o=>o.amrefOfficeId==officeId).Select(o=>o.Projects).ToList();
             return View(projects);
         }
 
@@ -367,7 +655,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
         public ActionResult ProgramCSA()
         {
-
+           
             return View();
         }
 
@@ -407,6 +695,13 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View(amrefoffice);
         }
 
+        public ActionResult OfficeDepartments(Guid officeId)
+        {
+            List<Department> officeDepartments = new List<Department>();
+            ViewBag.officeId = officeId;
+            officeDepartments = db.OfficeDepartments.Where(d => d.amrefOfficeId == officeId).Select(d => d.Departments).ToList();
+            return View(officeDepartments);
+        }
        
         //
         // GET: /ModAmrefOffice/AmrefOffice/Create

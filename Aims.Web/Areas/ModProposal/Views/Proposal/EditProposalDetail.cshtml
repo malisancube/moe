@@ -308,11 +308,11 @@
                 </tr>
                 
                    <tr>
-                       <th>Proposal Goal</th><td>@Model.proposal.proposalGoal</td><th>Financial Year</th><td></td>
+                       <th>Proposal Goal</th><td>@Model.proposal.proposalGoal</td><th>Financial Year</th><td>@Model.proposal.FinancialYears.financialYearName</td>
                    </tr>
 
                    <tr>
-                       <th>Manager</th> <td>@Model.proposal.Persons.FullName</td><th>Duration</th><td>@Model.proposal.projectDuration Months</td>
+                       <th>Manager</th> <td>@Model.proposal.People.FullName</td><th>Duration</th><td>@Model.proposal.projectDuration Months</td>
                    </tr>
 
                    <tr>

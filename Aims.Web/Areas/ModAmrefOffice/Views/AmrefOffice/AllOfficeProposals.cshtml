@@ -1,0 +1,74 @@
+﻿@model IEnumerable<Aims.Areas.ModProposal.Models.Proposal>
+
+@{
+    ViewBag.Title = "AllOfficeProposals";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<h2>Proposals for @ViewBag.office.amrefOfficeName</h2>
+
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.proposalLongTitle)
+        </th>
+
+        <th>
+            Proposal Lead
+        </th>
+        <th>
+            Status
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.projectDuration)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.proposedBudget)
+        </th>
+        <th>Received By PRC</th>
+        <th>
+            Received By 
+        </th>
+        <th>
+            Date Received
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.proposalLongTitle)
+        </td>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.People.FullName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ProposalStatuses.proposalStatusName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.projectDuration)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.proposedBudget) @Html.DisplayFor(modelItem => item.currencyType)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.received)
+        </td>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.Receiver.FullName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.dateReceived)
+        </td>
+        <td>        
+            @Html.ActionLink("Details", "#", new { id=item.proposalId }) 
+        </td>
+    </tr>
+}
+
+</table>

@@ -35,17 +35,19 @@
 
                 </td>
                 <td>
-                    <button type="submit" class="btnAdd"></button>
+                    <button type="submit" class="btnAdd">Add</button>
                 </td>
             </tr>
         </form>
         @foreach (var item in Model)
         {
+            if (item.disaggregator1 != null)
+                {
             <tr>
-             @if (item.disaggregator1 != Guid.Empty)
-             {
+                 @if (item.disaggregator1 != Guid.Empty)
+                 {
                     <td>
-                        @item.firstDisaggregator.disaggregatorDescription
+                        @(item.firstDisaggregator?.disaggregatorDescription)
                     </td>
                 }
                 else
@@ -55,16 +57,20 @@
                 @if (item.disaggregator2 != Guid.Empty)
                 {
                     <td>
-                        @item.secondDisaggregator.disaggregatorDescription
+                        @(item.secondDisaggregator?.disaggregatorDescription)
                     </td>
                 }
                 else
                 {
                     <td>-</td>
                 }
-            <td>@Html.ActionLink("Delete", "../Indicator/DeleteProjectIndicator", new { projectIndicatorId = @item.Id })</td>    
-            </tr>
 
+                <td>
+                    @Html.ActionLink("Delete", "../Indicator/DeleteProjectIndicator", new { projectIndicatorId = @item.Id })
+                </td>
+
+            </tr>
+            }
         }
     </table>
 

@@ -194,6 +194,7 @@
     <Compile Include="Areas\ModAmrefOffice\ModAmrefOfficeAreaRegistration.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\AmrefOffice.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\AmrefOfficeType.cs" />
+    <Compile Include="Areas\ModAmrefOffice\Models\ApproveDepartmentUpdate.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\Department.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\DepartmentThemeIndicator.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\OfficeDepartment.cs" />
@@ -203,6 +204,8 @@
     <Compile Include="Areas\ModAmrefOffice\Models\Theme.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\AmrefOfficeDetail.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\DepartmentIndicator.cs" />
+    <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeCSA.cs" />
+    <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeDashboard.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanController.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanDetailController.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanFocusAreaController.cs" />
@@ -422,6 +425,7 @@
     <Compile Include="Areas\ModProject\Controllers\ProjectStatusController.cs" />
     <Compile Include="Areas\ModProject\Controllers\ProjectStrategicDirectionController.cs" />
     <Compile Include="Areas\ModProject\Controllers\ProjectSupportOfficeController.cs" />
+    <Compile Include="Areas\ModProject\Models\ApproveProjectMonthlyActual.cs" />
     <Compile Include="Areas\ModProject\Models\Category.cs" />
     <Compile Include="Areas\ModProject\Models\Project.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectAchievement.cs" />
@@ -477,6 +481,7 @@
     <Compile Include="Areas\ModProposal\Controllers\ProposalSubmissionTypeController.cs" />
     <Compile Include="Areas\ModProposal\Controllers\ProposalSubmittingOfficeController.cs" />
     <Compile Include="Areas\ModProposal\Controllers\ProposalSupportOfficeController.cs" />
+    <Compile Include="Areas\ModProposal\Models\ProposalReviewer.cs" />
     <Compile Include="Areas\ModProposal\Models\Proposal.cs" />
     <Compile Include="Areas\ModProposal\Models\ProposalCorecepient.cs" />
     <Compile Include="Areas\ModProposal\Models\ProposalDonor.cs" />
@@ -484,6 +489,7 @@
     <Compile Include="Areas\ModProposal\Models\ProposalImplementingOffice.cs" />
     <Compile Include="Areas\ModProposal\Models\ProposalLocation.cs" />
     <Compile Include="Areas\ModProposal\Models\ProposalObjective.cs" />
+    <Compile Include="Areas\ModProposal\Models\ProposalReviewerComment.cs" />
     <Compile Include="Areas\ModProposal\Models\ProposalStatus.cs" />
     <Compile Include="Areas\ModProposal\Models\ProposalStrategicDirection.cs" />
     <Compile Include="Areas\ModProposal\Models\ProposalSubmission.cs" />
@@ -493,6 +499,7 @@
     <Compile Include="Areas\ModProposal\ModProposalAreaRegistration.cs" />
     <Compile Include="Areas\ModProposal\ViewModels\ProposalDashBoardViewModel.cs" />
     <Compile Include="Areas\ModProposal\ViewModels\ProposalDetail.cs" />
+    <Compile Include="Areas\ModProposal\ViewModels\ReviewerViewModel.cs" />
     <Compile Include="Areas\ModRAWBS\Controllers\AccountCategoryCodeController.cs" />
     <Compile Include="Areas\ModRAWBS\Controllers\AccountCategoryCodeTypeController.cs" />
     <Compile Include="Areas\ModRAWBS\Controllers\AccountCategoryController.cs" />
@@ -687,7 +694,48 @@
     <Compile Include="Migrations\201601270901269_AddedDepartmentIndicatorValue.Designer.cs">
       <DependentUpon>201601270901269_AddedDepartmentIndicatorValue.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201601271837509_DepartmentIndicatorValues.cs" />
+    <Compile Include="Migrations\201601271837509_DepartmentIndicatorValues.Designer.cs">
+      <DependentUpon>201601271837509_DepartmentIndicatorValues.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201601281331064_ApprovalTables.cs" />
+    <Compile Include="Migrations\201601281331064_ApprovalTables.Designer.cs">
+      <DependentUpon>201601281331064_ApprovalTables.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201601281403238_ProposalReviewerComments.cs" />
+    <Compile Include="Migrations\201601281403238_ProposalReviewerComments.Designer.cs">
+      <DependentUpon>201601281403238_ProposalReviewerComments.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201601290754517_ProposalReviewers.cs" />
+    <Compile Include="Migrations\201601290754517_ProposalReviewers.Designer.cs">
+      <DependentUpon>201601290754517_ProposalReviewers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201601290759485_AssignedPropsoals.cs" />
+    <Compile Include="Migrations\201601290759485_AssignedPropsoals.Designer.cs">
+      <DependentUpon>201601290759485_AssignedPropsoals.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201601290857433_ForeignKeyAddedToProposal.cs" />
+    <Compile Include="Migrations\201601290857433_ForeignKeyAddedToProposal.Designer.cs">
+      <DependentUpon>201601290857433_ForeignKeyAddedToProposal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201601290928265_ForeignKeyAddedToProposals.cs" />
+    <Compile Include="Migrations\201601290928265_ForeignKeyAddedToProposals.Designer.cs">
+      <DependentUpon>201601290928265_ForeignKeyAddedToProposals.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201601310139051_AddedProposalReviewerForeignKey.cs" />
+    <Compile Include="Migrations\201601310139051_AddedProposalReviewerForeignKey.Designer.cs">
+      <DependentUpon>201601310139051_AddedProposalReviewerForeignKey.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201601310615075_ReviewerCommentsModified.cs" />
+    <Compile Include="Migrations\201601310615075_ReviewerCommentsModified.Designer.cs">
+      <DependentUpon>201601310615075_ReviewerCommentsModified.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201601311358322_ProjectIndicatorRectified.cs" />
+    <Compile Include="Migrations\201601311358322_ProjectIndicatorRectified.Designer.cs">
+      <DependentUpon>201601311358322_ProjectIndicatorRectified.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="Models\GlobalSearch.cs" />
     <Compile Include="Models\MessageType.cs" />
     <Compile Include="Models\PersonNotification.cs" />
     <Compile Include="Models\ViewModels\UserProfileViewModel.cs" />
@@ -1759,7 +1807,6 @@
     <Content Include="Areas\ModProject\Views\Shared\_ModProjectLayout.cshtml" />
     <Content Include="Areas\ModProject\Views\Web.config" />
     <Content Include="Areas\ModProposal\Views\Home\Index.cshtml" />
-    <Content Include="Areas\ModProposal\Views\Proposal\Create.cshtml" />
     <Content Include="Areas\ModProposal\Views\Proposal\Dashboard.cshtml" />
     <Content Include="Areas\ModProposal\Views\Proposal\Delete.cshtml" />
     <Content Include="Areas\ModProposal\Views\Proposal\Details.cshtml" />
@@ -2148,7 +2195,6 @@
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\ProgramPerformance.cshtml" />
     <Content Include="Areas\ModProposal\Views\Proposal\GlobalProposalList.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\OfficeProgram\Index.cshtml" />
-    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\Dashboard.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\csa.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\OfficeProgram\OfficeProgram.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgramDashboard.cshtml" />
@@ -2172,7 +2218,6 @@
     <Content Include="Areas\ModAdmin\Views\Home\GlobalCSA.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeMonitoring.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeEvaluation.cshtml" />
-    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeDepartments.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeProjects.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeGrants.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeEnterprise.cshtml" />
@@ -2234,6 +2279,29 @@
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditTheme.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ThemeList.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateDepartmentThemeIndicator.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateDepartmentIndicatorValue.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\DepartmentIndicatorValueList.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\approveDepartmentIndicator.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\NewProposals.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\Create.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\AssignReviewer.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\EditAssignReviewer.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\ProposalReviewerCommentList.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\AddProposalReviewerComment.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\ProjectIndicatorList.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\CreateProjectIndicator.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\AggregatorDetail.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\AssignedProposals.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\AllAmrefOffices.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ListDepartmentIndicators.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditDepartmentThemeIndicator.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ThemeIndicatorDisaggregator.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateDepartmentIndicatorValues.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\Dashboard.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\NewProposal.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\AllOfficeProposals.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\ProjectDetail.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeDepartments.cshtml" />
     <None Include="Properties\PublishProfiles\AimsWeb.pubxml" />
     <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <Content Include="lib\TwitterBootstrapMVC5.dll" />
@@ -2506,6 +2574,7 @@
     <Content Include="Views\Shared\Awesome\_ProgrammeLayout.cshtml" />
     <Content Include="Views\Shared\_Scripts.cshtml" />
     <Content Include="Views\Shared\_MonitoringLayout.cshtml" />
+    <Content Include="Views\Shared\_GeneralLayout.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -2547,6 +2616,36 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201601270901269_AddedDepartmentIndicatorValue.resx">
       <DependentUpon>201601270901269_AddedDepartmentIndicatorValue.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601271837509_DepartmentIndicatorValues.resx">
+      <DependentUpon>201601271837509_DepartmentIndicatorValues.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601281331064_ApprovalTables.resx">
+      <DependentUpon>201601281331064_ApprovalTables.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601281403238_ProposalReviewerComments.resx">
+      <DependentUpon>201601281403238_ProposalReviewerComments.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601290754517_ProposalReviewers.resx">
+      <DependentUpon>201601290754517_ProposalReviewers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601290759485_AssignedPropsoals.resx">
+      <DependentUpon>201601290759485_AssignedPropsoals.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601290857433_ForeignKeyAddedToProposal.resx">
+      <DependentUpon>201601290857433_ForeignKeyAddedToProposal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601290928265_ForeignKeyAddedToProposals.resx">
+      <DependentUpon>201601290928265_ForeignKeyAddedToProposals.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601310139051_AddedProposalReviewerForeignKey.resx">
+      <DependentUpon>201601310139051_AddedProposalReviewerForeignKey.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601310615075_ReviewerCommentsModified.resx">
+      <DependentUpon>201601310615075_ReviewerCommentsModified.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601311358322_ProjectIndicatorRectified.resx">
+      <DependentUpon>201601311358322_ProjectIndicatorRectified.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

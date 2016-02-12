@@ -106,7 +106,11 @@
 
 </head>
 <body>
-     <h2><img src="~/Content/karmanta-lite/img/logo.png" > <span class="lite" style="align-content:center">AIMS Projects: Mama na Mtoto </span></h2>
+     <h2><img src="~/Content/karmanta-lite/img/logo.png" > <span class="lite" style="align-content:center">AIMS Projects: </span></h2>
+
+    @{
+    PageData["message"] = "Hello";
+    }
 
     <section id="container" class="">
   
@@ -375,14 +379,14 @@
               <!-- sidebar menu start-->
               <ul class="sidebar-menu">                
                   <li class="active">
-                      <a class="" href="~/ModProject/Project/Dashboard">
+                      <a class="" href="~/ModProject/Project/Dashboard?projectId=@ViewBag.projectId">
                           <i class="icon_house_alt"></i>
                           <span>Dashboard</span>
                       </a>
                   </li>
                   
                   <li class="sub-menu">
-                      <a href="~/ModProject/Project/projectSetup" class="">
+                      <a href="~/ModProject/Project/projectSetup?projectId=@ViewBag.projectId" class="">
                           <i class="icon_genius"></i>
                           <span>Setup</span>
                           
@@ -392,7 +396,7 @@
                   </li>
 
                   <li class="sub-menu">
-                      <a href="~/ModProject/Project/ProjectActivityList" class="">
+                      <a href="~/ModProject/Project/ProjectActivityList?projectId=@ViewBag.projectId" class="">
                           <i class="icon_genius"></i>
                           <span>Activities</span>
 
@@ -400,28 +404,35 @@
                   </li>
                 
                   <li class="sub-menu">
-                      <a href="~/ModProject/Project/CreateMonthlyTarget?projectId=a94f3e1e-dd83-41aa-a048-94ba74fbff12&fincancialYearId=3c663b79-18c2-4ff5-8d8c-c24512db1215" class="">
+                      <a href="~/ModProject/Project/CreateMonthlyTarget?projectId=@ViewBag.projectId" class="">
                           <i class="icon_genius"></i>
                           <span>Set Targets</span>
 
                       </a>
                   </li>
                   <li class="sub-menu">
-                      <a href="~/ModProject/Project/projectActuals?projectId=a94f3e1e-dd83-41aa-a048-94ba74fbff12&financialYearId=3c663b79-18c2-4ff5-8d8c-c24512db1215" class="">
+                      <a href="~/ModProject/Project/projectActuals?projectId=@ViewBag.projectId" class="">
                           <i class="icon_genius"></i>
                           <span>Enter Monthly Data</span>
 
                       </a>
                   </li>
                   <li class="sub-menu">
-                      <a href="../../ModIndicator/Indicator/ProjectIndicatorList?projectId=a94f3e1e-dd83-41aa-a048-94ba74fbff12" class="">
+                      <a href="../../ModIndicator/Indicator/ProjectIndicatorList?projectId=@ViewBag.projectId" class="">
                           <i class="icon_genius"></i>
                           <span>Project Indicators</span>
 
                       </a>
                   </li>
                   <li class="sub-menu">
-                      <a href="javascript:;" class="">
+                      <a href="~/Home/" class="">
+                          <i class="icon_genius"></i>
+                          <span>Amref Global</span>
+
+                      </a>
+                  </li>
+                  <li class="sub-menu">
+                      <a href="~/ModAmrefOffice/AmrefOffice/OfficeEvaluation" class="">
                           <i class="icon_table"></i>
                           <span>Evaluation</span>
                           <span class="menu-arrow arrow_carrot-right"></span>

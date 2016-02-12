@@ -1,0 +1,44 @@
+﻿@model Aims.Web.Areas.ModProposal.Models.ProposalReviewerComment
+
+@{
+    ViewBag.Title = "AddProposalReviewerComment";
+    Layout = "~/Views/Shared/_ProposalLayoutPage.cshtml";
+}
+
+<h2>Add Proposal Reviewer Comment</h2>
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+    <div class="form-horizontal">
+        <h4>Comment for: @Model.ProposalReviewers.Proposals.proposalShortTitle </h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+           <input type="hidden" name="proposalreviewerId" id="proposalReviewerId" value="@Model.proposalReviewerId"/>
+           <input type="hidden" name="dateCommented" id="dateCommented" value=@DateTime.Now />
+        <input type="hidden" name="personId" id="personId" value="@Model.personId" />
+      
+<table class="table table-bordered">
+    <tr>
+        <th>Comment</th>
+        <td><textarea name="comment" id="comment" class="form-control"></textarea></td>
+        <th>Sign Off</th>
+        <td><input type="checkbox" name="signedOff" id="signedOff" /></td>
+        <th>Mark as Submitted to Donor</th>
+        <td><input type="checkbox" name="submittedToDonor" id="submittedToDonor" /></td>
+        <td><input type="submit" value="Save" class="btn btn-default" />
+        </td>
+    </tr>
+</table>
+        
+    
+      
+       
+        
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

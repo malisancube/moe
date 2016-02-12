@@ -45,6 +45,7 @@ namespace Aims.Areas.ModProposal.Models
         [Required(ErrorMessage="The proposal Status is a mandatory field")]
         public Guid proposalStatusId { get; set; }
 
+        [ForeignKey("People")]
         [Display(Name = "AMREF Lead Person")]
         [Required(ErrorMessage = "AMREF Lead Person is a mandatory field")]
         public Guid personId { get; set; }
@@ -53,9 +54,26 @@ namespace Aims.Areas.ModProposal.Models
         [Required(ErrorMessage = "Financial Year is a mandatory field")]
         public Guid? fincancialYearId { get; set; }
 
+        [Display(Name = "Proposal Received")]
+        public bool received { get; set; }
+
+        [Display(Name = "Date Received")]
+        public DateTime? dateReceived { get; set; }
+
+        [Display(Name = "Received by")]
+        public Guid? receivedBy { get; set; }
+
+        [ForeignKey("fincancialYearId")]
         public virtual FinancialYear FinancialYears { get; set; }
+
+        [ForeignKey("proposalStatusId")]
          public virtual ProposalStatus ProposalStatuses { get; set; }
-        public virtual Person Persons { get; set; }
-      
+
+
+        [ForeignKey("personId")]
+        public virtual Person People { get; set; }
+
+        [ForeignKey("receivedBy")]
+        public virtual Person Receiver { get; set; }
     }
 }

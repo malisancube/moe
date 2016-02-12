@@ -9,7 +9,7 @@ using Aims.Models;
 
 namespace Aims.Areas.ModIndicator.Models
 {
-    public class ProjectIndicator:IEntity
+    public class ProjectIndicator : IEntity
     {
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [Key]
@@ -29,17 +29,22 @@ namespace Aims.Areas.ModIndicator.Models
         public Guid projectId { get; set; }
 
         [Display(Name = "Indicator Aggregator")]
-        public Guid aggregatorId { get; set; }
+        public Guid? aggregatorId { get; set; }
 
-        [Display(Name ="First Disaggregator")]
-        public Guid disaggregator1 { get; set; }
+        [Display(Name = "First Disaggregator")]
+        public Guid? disaggregator1 { get; set; }
 
-        [Display(Name="Second Disaggregator")]
-        public Guid disaggregator2 { get; set; }
+        [Display(Name = "Second Disaggregator")]
+        public Guid? disaggregator2 { get; set; }
+
+
         public virtual Indicator Indicators { get; set; }
         public virtual IndicatorType IndicatorTypes { get; set; }
         public virtual Project Projects { get; set; }
         public virtual Aggregator Aggregators { get; set; }
+
+        public virtual Disaggregator firstDisaggregator { get; set; }
+        public virtual Disaggregator secondDisaggregator { get; set; }
 
     }
 }

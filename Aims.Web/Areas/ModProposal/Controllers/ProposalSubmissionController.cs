@@ -194,7 +194,7 @@ namespace Aims.Areas.ModProposal.Controllers
                 db.SaveChanges();
 
                 al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalsubmission.proposalSubmissionId);
-                return RedirectToAction("Edit", "ProposalDetail", new { proposalId = proposalsubmission.proposalId });
+                return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalsubmission.proposalId });
             }
 
             ViewBag.proposalSubmissionTypeId = new SelectList(db.ProposalSubmissionTypes, "proposalSubmissionTypeId", "submissionTypeName", proposalsubmission.proposalSubmissionTypeId);

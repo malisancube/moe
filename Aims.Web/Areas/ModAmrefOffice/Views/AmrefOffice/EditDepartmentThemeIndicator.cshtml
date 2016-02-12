@@ -1,0 +1,43 @@
+﻿@model Aims.Web.Areas.ModAmrefOffice.Models.DepartmentThemeIndicator
+
+@{
+    ViewBag.Title = "EditDepartmentThemeIndicator";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<h3>Edit Department Theme for @Model.Indicators.indicatorName</h3>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.HiddenFor(model => model.Id)
+    <input type="hidden" value="@Model.officeDepartmentId" name="officeDepartmentId" />
+    <input type="hidden" value="@Model.indicatorId" name="indicatorId" />
+
+<table class="table table-bordered">
+<tr>
+    <th>Indicator</th><td>@Model.Indicators.indicatorName</td>
+    <th>Theme</th><td><select name="themeId" class="form-control">
+    @foreach (var item in @ViewBag.ThemeId)
+    {
+        if (item.Id == Model.themeId)
+        {
+            <option value="@item.Id" selected>@item.themeName</option>
+
+        }
+        else { 
+        <option value="@item.Id">@item.themeName</option>
+        }
+    }
+</select>
+</td>
+</tr>
+    <tr>
+        <td colspan="4"><input type="submit" value="Save" class="btn btn-default" />
+</td>
+    </tr>
+</table>
+}
+<div>
+    @Html.ActionLink("Back to List", "ListDepartmentIndicators", new { officeDepartmentId = Model.officeDepartmentId })
+</div>

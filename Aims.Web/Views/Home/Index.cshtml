@@ -1,4 +1,4 @@
-﻿
+﻿@model Aims.Web.Models.GlobalSearch
 @{
     ViewBag.Title = "Amref Information Management System";
     Layout = "~/Views/Shared/_LandingLayout.cshtml";
@@ -10,44 +10,20 @@
 
     <script type="text/javascript" src="~/Content/jqvmap/data/jquery.vmap.sampledata.js"></script>
 
-    
+
     <script>
         jQuery(document).ready(function () {
             jQuery('#vmap').vectorMap({
                 map: 'world_en',
-                backgroundColor: '#000000',
-                color: '#ffffff',
+                backgroundColor: '#99d8c9',
+                color: '#e5f5f9',
                 hoverOpacity: 0.7,
                 selectedColor: '#D21034',
                 enableZoom: true,
                 showTooltip: true,
 
                 onRegionClick: function (event, code, region) {
-                    switch (code) {
-                        case "ke":
-                            window.location.href = '@Url.Content("~/ModAmrefOffice/AmrefOffice/Dashboard")';
-                            break;
-                        case "ug":
-                            window.location.href = '@Url.Content("~/ModAmrefOffice/AmrefOffice/Dashboard")';
-
-                            break;
-                        case "tz":
-                            window.location.href = '@Url.Content("~/ModAmrefOffice/AmrefOffice/Dashboard")';
-                            break;
-                        case "mw":
-                            window.location.href = '@Url.Content("~/ModAmrefOffice/AmrefOffice/Dashboard")';
-                            break;
-                        case "za":
-                            window.location.href = '@Url.Content("~/ModAmrefOffice/AmrefOffice/Dashboard")';
-
-                            break;
-                        case "et":
-                            window.location.href = '@Url.Content("~/ModAmrefOffice/AmrefOffice/Dashboard")';
-                            break;
-                        case "sn":
-                            window.location.href = '@Url.Content("~/Home/PageSelect?id=")' + code;
-                            break;
-                    }
+                            window.location.href = '@Url.Content("~/ModAmrefOffice/AmrefOffice/Dashboard?office=")' + code;
 
                 },
 
@@ -68,11 +44,15 @@
             jQuery('#vmap').vectorMap('set', 'colors', { nl: '#D21034' });
             jQuery('#vmap').vectorMap('set', 'colors', { fr: '#D21034' });
             jQuery('#vmap').vectorMap('set', 'colors', { gb: '#D21034' });
-           jQuery('#vmap').vectorMap('set', 'colors', { de: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { de: '#D21034' });
             jQuery('#vmap').vectorMap('set', 'colors', { sd: '#D21034' });
-
-
-
+            jQuery('#vmap').vectorMap('set', 'colors', { at: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { sd: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { dk: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { se: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { es: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { it: '#D21034' });
+            jQuery('#vmap').vectorMap('set', 'colors', { mc: '#D21034' });
         });
     </script>
 
@@ -83,20 +63,23 @@
 <div class="value">
     <!--  search form start -->
 
-    <form class="navbar-form">
-        <input style="border-radius:5px;height:50px;width:78%;font-size:x-large" placeholder="Type to Start your Search..." type="text" />
-    </form>
+   
     <!--  search form end -->
 </div>
 <hr />
-<h4><a href="~/ModProject/Project/projectSetup">Projects</a> </h4>
+<h4>
+    
+    <div class="alert-danger">  @ViewBag.noPresence</div>
+      
+
+    
+</h4>
 
 <h4> Click on a Country map below to get Country-specific details</h4>
 
 <hr/>
-<div class="value">
 
-    <div id="vmap" style="width: 950px; height: 550px;"></div>
+    <div style="width:100%; margin:0 auto;">
+        <div id="vmap" style="width: 100%; height: 550px;"></div>
 
-
-</div>
+    </div>

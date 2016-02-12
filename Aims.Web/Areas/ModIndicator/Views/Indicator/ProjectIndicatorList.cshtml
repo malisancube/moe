@@ -5,7 +5,7 @@
                       Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
 }
 
-<h2>Project Indicator List</h2>
+<h2>Project Indicator List for: @ViewBag.projectTitle</h2>
 
 <p>
     @Html.ActionLink("Add New Indicator", "../ProjectIndicator/Create",new { projectId= @ViewBag.projectId })

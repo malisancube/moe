@@ -23,7 +23,10 @@ using Rotativa;
 
 namespace Aims.Web.Controllers
 {
+    using Aims.Areas.ModBusinessPlan.Models;
+    using Aims.Areas.ModDonor.Models;
     using Aims.Core;
+    using Models;
 
     public class HomeController : Controller
     {
@@ -35,8 +38,24 @@ namespace Aims.Web.Controllers
             _projectRepository = projectRepository;
         }
 
-        public ActionResult Index()
+        public ActionResult Index(int? noCountry)
         {
+            if (noCountry == 1)
+            {
+                ViewBag.noPresence = "Sorry, the Amref does not have an office in the Country you selected";
+            }
+            GlobalSearch gs = new GlobalSearch();
+            gs.projectImplementingOffices = new List<AmrefOffice>();
+            gs.projectSupportOffices = new List<AmrefOffice>();
+            gs.MainBusinessAreas = new List<StrategicDirection>();
+            gs.projectLeads = new List<Person>();
+            gs.financialYears = new List<FinancialYear>();
+            gs.Donors = new List<Donor>();
+
+           gs.projectImplementingOffices = db.ProjectImplementingOffices.Select(g => g.AmrefOffices).Distinct().ToList();
+           gs.projectSupportOffices = db.ProjectSupportOffices.Select(g => g.AmrefOffices).Distinct().ToList();
+           gs.projectLeads = db.Projects.Select(p => p.Persons).Distinct().ToList();
+           gs.financialYears = db.FinancialYears.ToList();
             /*    //Utility t = new Utility();
                 //t.createFolder("Projects","Test Folder");
                 UserManager usermanager = new UserManager();
@@ -240,7 +259,7 @@ namespace Aims.Web.Controllers
 
                 return View(pr);*/
 
-            return View();
+            return View(gs);
         }
 
 

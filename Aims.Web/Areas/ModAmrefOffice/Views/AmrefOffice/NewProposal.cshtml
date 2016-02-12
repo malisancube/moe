@@ -1,0 +1,221 @@
+﻿@model Aims.Areas.ModProposal.Models.Proposal
+
+@{
+    ViewBag.Title = "NewProposal";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<link href="~/Content/ui-lightness/jquery-ui-1.10.4.custom.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/jquery-ui-1.10.4.custom.min.js"></script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#startDate').datepicker({
+            dateFormat: "dd-mm-yy",
+            changeMonth: true,
+            changeYear: true,
+            showOtherMonths: true,
+
+            dayNamesMin: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            numberOfMonths: 1,
+            autoSize: true,
+            onSelect: function (selected) {
+                $('#endDate').datepicker("option", "minDate", selected);
+            }
+        }).draggable();
+
+
+        // $('#endDate').datepicker("option", "showOptions", { direction: "up" });
+
+        $('#endDate').datepicker({
+            dateFormat: "dd-mm-yy",
+            //  minDate: 0,
+            numberOfMonths: 1,
+            inline: true,
+            changeMonth: true,
+            changeYear: true,
+            showOtherMonths: true,
+            dayNamesMin: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            onSelect: function (selected) {
+                $('#startDate').datepicker("option", "maxDate", selected);
+            }
+
+        });
+    })
+</script>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $("#personName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../Proposal/LoadUsers",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.fullNames, value: item.fullNames, personId: item.personId, managerEmail: item.managerEmail };
+
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('input');
+                var index = inp.index("#personName");
+                $(inp[index + 1]).val(ui.item.personId);
+
+            }
+
+        });
+
+    })
+</script>
+
+
+<div class="panel panel-default">
+    <div class="panel-heading"><strong>CREATE NEW PROPOSAL</strong></div>
+    <div class="panel-body" style="font-size:small">
+        @if (TempData["UnAuthorised"] != null)
+        {
+        <div class="alert alert-danger alert-dismissable">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <strong>@TempData["UnAuthorised"]</strong>
+        </div>
+        }
+        else
+        //if (TempData["UnAuthorised"] == null)
+        {
+        if (TempData["FailMessage"]!=null)
+        {
+        <div class="alert alert-danger alert-dismissable">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <strong>@TempData["FailMessage"]</strong>
+        </div>
+        }
+        using(Html.BeginForm())
+        {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true)
+        <table style="width:100%">
+            <tr>
+                <td style="width:15%">
+                    <label for="name" style="width:auto"><b>PROPOSAL TITLE: </b></label>
+                </td>
+                <td style="width:85%">
+                    <table style="width:100%">
+                        <tr>
+                            <td style="width:30%">
+                                @Html.TextAreaFor(model => model.proposalShortTitle, new { @class="form-control", rows="1",placeholder="Proposal Short Title",required="required"})
+                                @Html.ValidationMessageFor(model => model.proposalShortTitle)
+
+                            </td>
+                            <td style="width:70%">
+                                @Html.TextAreaFor(model => model.proposalLongTitle, new { @class="form-control",rows="1",placeholder="Proposal Long Title",required="required"})
+                                @Html.ValidationMessageFor(model => model.proposalLongTitle)
+                            </td>
+                        </tr>
+                    </table>
+
+                </td>
+
+            </tr>
+        </table>
+        <table style="width:100%">
+            <tr>
+                <td style="width:15%">
+                    <label for="name" style="width:auto"><b>PROPOSAL GOAL: </b></label>
+                </td>
+                <td style="width:60%">
+
+                    @Html.TextAreaFor(model => model.proposalGoal, new { @class="form-control",rows="1",placeholder="Proposal Goal",required="required"})
+                    @Html.ValidationMessageFor(model => model.proposalGoal)
+
+                </td>
+                <td style="width:10%">
+                    <label for="name" style="width:auto"><b>Financial Year: </b></label>
+                </td>
+                <td>
+                    @Html.DropDownList("fincancialYearId",(SelectList)ViewBag.fincancialYearId,"Select Financial Year", new {@class="form-control",required="required"})
+                </td>
+
+            </tr>
+        </table>
+        <table style="width:100%">
+            <tr>
+                <td style="width:15%">
+                    <label for="name" style="width:auto"><b>AMREF LEAD PERSON: </b></label>
+                </td>
+                <td style="width:40%">
+                    @Html.DropDownList("personId", (SelectList)ViewBag.personId, "Select Amref Lead Person", new { @class="form-control",required="required"})
+                    @Html.ValidationMessageFor(model => model.personId)
+                </td>
+                <td style="text-align:right">
+                    <label for="name" style="width:auto"><b>PROJECT DURATION(In Months): </b></label>
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.projectDuration,new { @class="form-control",placeholder="Project Duration In Months",required="required"})
+                    @Html.ValidationMessageFor(model => model.projectDuration)
+                </td>
+            </tr>
+        </table>
+
+
+        <table style="width:100%">
+            <tr>
+                <td style="width:15%">
+                    <label for="name" style="width:auto"><b>PROPOSED BUDGET(USD): </b></label>
+                </td>
+                <td style="width:10%">
+
+                    @Html.DropDownList("currencyType", new List<SelectListItem>
+
+                        {
+                        new SelectListItem{ Text="United States Dollar", Value = "USD" },
+                        new SelectListItem{ Text="United Arab Emirates Dirham", Value = "AED" },
+                        new SelectListItem{ Text="Switzerland Franc", Value = "CHF" },
+                        new SelectListItem{ Text="Denmark Krone", Value = "DKK" },
+                        new SelectListItem{ Text="Egypt Pound", Value = "EGP" },
+                        new SelectListItem{ Text="Ethiopian Birr", Value = "ETB" },
+                        new SelectListItem{ Text="Euros", Value = "EUR" },
+                        new SelectListItem{ Text="United Kingdom Pound", Value = "GBP" },
+                        new SelectListItem{ Text="Sweden Krona", Value = "SEK" },
+                        new SelectListItem{ Text="Kenyan Shilling", Value = "KES" },
+                        new SelectListItem{ Text="Tanzania Shilling", Value = "TZS" },
+                        new SelectListItem{ Text="South African Rand", Value = "ZAR" },
+                        new SelectListItem{ Text="Ugandan Shilling", Value = "UGX" }
+                        }, "Currency Type", new { @class="form-control"})
+
+                </td>
+                <td style="width:25%">
+                    @Html.TextBoxFor(model => model.proposedBudget, new { @class="form-control",placeholder="Enter Value above 30,000 USD",required="required",type="number"})
+                    @Html.ValidationMessageFor(model => model.proposedBudget)
+                </td>
+                <td style="text-align:right;width:15%">
+                    <label for="name" style="width:auto"><b>PROPOSAL STATUS: </b></label>
+                </td>
+                <td style="width:35%">
+                    @Html.DropDownList("proposalStatusId", (SelectList)ViewBag.proposalStatusId, "Select Proposal Status", new { style="width:100%;border-radius:4px;height:34px"})
+                    @Html.ValidationMessageFor(model => model.proposalStatusId)
+                    <!-- <select id="proposalStatusId" name="proposalStatusId" style="width:100%" class="form-control" required="required"></select>-->
+                </td>
+            </tr>
+        </table>
+        <table style="width:100%">
+            <tr>
+                <td style="width:15%"></td>
+                <td>
+                    <button type="submit" class="btn btn-default" id="btnSubmit">Submit</button>
+                </td>
+
+            </tr>
+        </table>
+        }
+
+        }
+    </div>
+</div>

@@ -1,0 +1,73 @@
+﻿@model IEnumerable<Aims.Areas.ModProposal.Models.Proposal>
+
+@{
+    ViewBag.Title = "AssignedProposals";
+    Layout = "~/Views/Shared/_ProposalLayoutPage.cshtml";
+}
+
+<h2>Assigned Proposals</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            Proposal Title
+        </th>
+        <th>
+           Lead Person
+        </th>
+        <th>
+          Project Duration
+        </th>
+        <th>
+           Proposed Budget
+        </th>
+        <th>
+           Financial Year
+        </th>
+        <th>
+          Received By
+        </th>
+        <th>
+           Date Received
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.proposalShortTitle)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.People.FullName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.projectDuration)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.proposedBudget) @Html.DisplayFor(modelItem => item.currencyType)
+        </td>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.FinancialYears.financialYearName)
+        </td>
+       
+        
+        <td>
+            @Html.DisplayFor(modelItem => item.Receiver.FullName)
+        </td>
+       
+        <td>
+            @Html.DisplayFor(modelItem => item.dateReceived)
+        </td>
+        <td>
+            @Html.ActionLink("Details", "Details", new { id=item.proposalId }) |
+            
+        </td>
+    </tr>
+}
+
+</table>

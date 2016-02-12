@@ -1,0 +1,82 @@
+﻿@model Aims.Web.Areas.ModProposal.Models.ProposalReviewer
+
+@{
+    ViewBag.Title = "EditAssignReviewer";
+    Layout = "~/Views/Shared/_ProposalLayoutPage.cshtml";
+}
+<script>
+    $(document).ready(function () {
+        $("#reviewerId").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../../Proposal/LoadPerson",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.FullName, value: item.FullName };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('.personId');
+                var index = inp.index(".FullName");
+                $(inp[index + 1]).val(ui.item.Id);
+            }
+
+        });
+
+        $("#readerId").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../../Proposal/LoadPerson",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.FullName, value: item.FullName };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('.personId');
+                var index = inp.index(".FullName");
+                $(inp[index + 1]).val(ui.item.Id);
+            }
+
+        });
+    })
+</script>
+<h3> Edit Reviewers for @Model.Proposals.proposalShortTitle</h3>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+<input type="hidden" name=" proposalId" id="proposalId" value="@Model.proposalId" />
+<input type="hidden" name="Id" id="Id" value="@Model.Id" />
+<input type="hidden" name="assigner" id="assigner" value="@Model.assigner" />
+<input type="hidden" name="dateAssigned" id="dateAssigned" value="@Model.dateAssigned" />
+
+<table class="table table-bordered">
+    <tr>
+        <th>Lead Reviewer</th>
+        <td>
+            <input type="text" name="reviewerId" id="reviewerId" value="@Model.Reviewer.FullName" class="form-control" />
+        </td>
+        <th>Lead Reader</th>
+        <td><input type="text" name=" readerId" id="readerId" value="@Model.Reader.FullName" class="form-control" /></td>
+        <th>Comments</th>
+        <td>  @Html.EditorFor(model => model.comments, new { htmlAttributes = new { @class = "form-control" } })</td>
+<td><input type="submit" value="Save" class="btn btn-default" /></td>
+    </tr>
+
+</table>
+}

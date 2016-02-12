@@ -46,6 +46,14 @@
         public DbSet<StrategicDirectionObjectiveIndicator> StrategicDirectionObjectiveIndicators { get; set; }
         
 
+        public DbSet<ProposalReviewer> ProposalViewers { get; set; }
+
+        public DbSet<ApproveDepartmentUpdate> ApproveDepartmentUpdates { get; set; }
+
+        public DbSet<ApproveProjectMonthlyActual> ApproveProjectMonthlyActuals { get; set; }
+
+        public DbSet<ProposalReviewerComment> ProposalReviewerComments { get; set; }
+
         public DbSet<ProjectStrategicObjective> ProjectStrategicObjectives { get; set; }
 
         public DbSet<DepartmentIndicatorValue> DepartmentIndicatorValues { get; set; }

@@ -34,6 +34,7 @@
                                   <th>Lead Donor</th>
                                   <th>Lead Person</th>
                                     <th>Status</th>
+<th></th>
                                 </tr>
                               </thead>
                                 <tbody>
@@ -48,7 +49,7 @@
                                         <td></td>
                                         <td></td>
                                         <td>@item.ProposalStatuses.proposalStatusName</td>
-
+                                        <td> @Html.ActionLink("Assign Reviewer", "AssignReviewer", new { id=item.proposalId }) </td>
                                     </tr>
                                     }                          
                               </tbody>

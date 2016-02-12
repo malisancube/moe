@@ -4,7 +4,7 @@
         Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
     }
 
-    <h2>Office Projects</h2>
+    <h2>Projects in @ViewBag.office.amrefOfficeName </h2>
 
     <table table class="table table-striped table-advance table-hover">
         <tr>
@@ -21,9 +21,11 @@
                 Closing Date
             </th>
             <th>Programmatic Performance</th>
+
             <th>
                 Financial Performance
             </th>
+            <th></th>
         </tr>
 
         @foreach (var item in Model)
@@ -45,6 +47,7 @@
                 <td>
                    
                 </td>
+<td>  @Html.ActionLink("Project Setup", "../../ModProject/Project/projectSetup", new { projectId=item.Id })</td>
             </tr>
         }
     </table>

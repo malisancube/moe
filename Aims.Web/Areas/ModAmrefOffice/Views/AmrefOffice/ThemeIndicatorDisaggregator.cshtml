@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.IndicatorDisaggregator>
+
+@{
+    ViewBag.Title = "ThemeIndicatorDisaggregator";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<h3>Disaggregators for @ViewBag.indicator.indicatorName </h3>
+
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Disaggregators.disaggregatorDescription)
+        </th>
+       
+        <th></th>
+    </tr>
+    <tr>
+        <form name="ThemeIndicatorDisaggregator" action="ThemeIndicatorDisaggregator" method="post">
+            
+            <td><input type="hidden" name="indicatorId" value="@ViewBag.indicator.Id" class="form-control" />
+                <select name="disaggregatorId" class="form-control">
+                    @foreach (var item in @ViewBag.disaggregators)
+                    {
+                        <option value="@item.Id">@item.disaggregatorDescription</option>
+                    }
+                </select>
+            </td>
+            <td>
+                <button type="submit" class="btn-add">Add</button> 
+            </td>
+        </form> 
+    </tr>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Disaggregators.disaggregatorDescription)
+        </td>
+        <td>
+            @Html.ActionLink("Delete", "DeleteThemeIndicatorDisaggregator", new { indicatorDisaggregatorId = item.indicatorDisaggregatorId })
+        </td>
+    </tr>
+}
+
+</table>

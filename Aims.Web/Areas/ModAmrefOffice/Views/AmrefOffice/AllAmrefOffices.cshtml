@@ -1,0 +1,59 @@
+﻿@model IEnumerable<Aims.Areas.ModAmrefOffice.Models.AmrefOffice>
+
+@{
+    ViewBag.Title = "AllAmrefOffices";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<h2>AllAmrefOffices</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            Name of Office
+        </th>
+        <th>
+           Country
+        </th>
+
+        <th>
+          Office Type
+        </th>
+       <th>
+           Head of Office
+        </th>
+        <th>
+            Status
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.amrefOfficeName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Country.countryName)
+        </td>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.AmrefOfficeType.AmrefOfficeTypeName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.People.FullName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.amrefOfficeStatus)
+        </td>
+        <td>
+            @Html.ActionLink("Setup", "EditOfficeDetail", new { officeId=item.Id }) |
+            @Html.ActionLink("Reporting", "Details", new { id=item.Id }) |
+            @Html.ActionLink("Projects", "OfficeProjects", new { officeId=item.Id })
+        </td>
+    </tr>
+}
+
+</table>

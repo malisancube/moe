@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Aims.Web.Areas.ModIndicator.Models.DepartmentIndicatorValue>
+
+@{
+    ViewBag.Title = "DepartmentIndicatorValueList";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<h2>Department Indicator Value List</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.FinancialYears.financialYearName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Indicators.Id)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.month)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.disaggregatorId)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.indicatorValue)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.approved)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.datePosted)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.FinancialYears.financialYearName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Indicators.Id)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.month)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.disaggregatorId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.indicatorValue)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.approved)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.datePosted)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.Id }) |
+            @Html.ActionLink("Details", "Details", new { id=item.Id }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.Id })
+        </td>
+    </tr>
+}
+
+</table>

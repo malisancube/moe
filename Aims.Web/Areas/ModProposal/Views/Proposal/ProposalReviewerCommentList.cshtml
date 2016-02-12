@@ -1,0 +1,76 @@
+﻿@model Aims.Web.Areas.ModProposal.ViewModels.ReviewerViewModel
+
+@{
+    ViewBag.Title = "ProposalReviewerCommentList";
+    Layout = "~/Views/Shared/_ProposalLayoutPage.cshtml";
+}
+
+<h2>Reviewer Panel for @Model.proposal.proposalShortTitle</h2>
+<table class="table table-striped">
+    <tr><td><b>Proposal Summary</b></td></tr>
+<tr><td>
+    <table class="table table-bordered" style="width:100%">
+        <tr>
+            <th>Proposal Title</th>
+            <td colspan="3">@Model.proposal.proposalLongTitle</td>
+        </tr>
+
+        <tr>
+            <th>Proposal Goal</th>
+            <td>@Model.proposal.proposalGoal</td>
+            <th>Financial Year</th>
+            <td>@Model.proposal.FinancialYears.financialYearName</td>
+        </tr>
+
+        <tr>
+            <th>Manager</th>
+            <td>@Model.proposal.People.FullName</td>
+            <th>Duration</th>
+            <td>@Model.proposal.projectDuration Months</td>
+        </tr>
+
+        <tr>
+            <th>Proposed Budget</th>
+            <td>@Model.proposal.proposedBudget</td>
+            <th>Status</th>
+            <td>@Model.proposal.ProposalStatuses.proposalStatusName</td>
+        </tr>
+    </table>
+</td> </tr>
+<tr>
+<td><b>Assignment</b></td>
+</tr>
+<tr>
+<td>
+<table class="table table-bordered">
+<tr>
+<th>Lead Reviewer</th><td>@Model.reviewers.Reviewer.FullName</td><th>Lead Reader</th><td>@Model.reviewers.Reader.FullName</td><th>Date Assigned</th><td>@Model.reviewers.dateAssigned.ToShortDateString()</td><th>Assigned By:</th><td>@Model.reviewers.AssignedBy.FullName</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td><b>Review: Add Review Comments</b></td>
+</tr>
+<tr>
+<td>
+    <table class="table table-bordered">
+<tr>
+<th>Copy Uploaded</th><th>Comments</th>
+</tr>
+        @foreach(var item in Model.reviewerComments)
+        {
+        <tr>
+            <td>
+                if(@item.proposalSubmissionId!=null)
+                { <text>Yes</text> }
+                else { <text>No</text> }
+            </td>
+            <td>@item.comment</td>
+        </tr>
+        }
+    </table>
+</td>
+</tr>
+</table>
+

@@ -6,10 +6,11 @@
 }
 
 <h2>Activities for @ViewBag.projectTitle</h2>
-
+                      
 <p>
-    @Html.ActionLink("Create New Activity", "CreateProjectActivity")
+    @Html.ActionLink("Create New Activity", "CreateProjectActivity", new {projectId=@ViewBag.projectId})
 </p>
+                      <h2>@PageData["message"]</h2>
 <table class="table">
     <tr>
         <th>
