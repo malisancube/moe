@@ -242,3 +242,9 @@ C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.csproj.App.config
 C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.csprojResolveAssemblyReference.cache
 C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.dll
 C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.pdb
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Mail\Templates\ApprovalRequest\Html.cshtml
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Mail\Templates\ApprovalRequest\PlainText.cshtml
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Mail\Templates\ApprovalRequest\Subject.cshtml
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Mail\Templates\clean_template.html
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Mail\Templates\email.css
+C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Mail\Templates\_Layout.html.cshtml

@@ -85,6 +85,10 @@
       <HintPath>..\packages\Portable.Licensing.1.1.0\lib\portable-net40+sl4+wp7+win8\Portable.Licensing.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="RazorEngine, Version=3.7.6.0, Culture=neutral, PublicKeyToken=9ee697374c7e744a, processorArchitecture=MSIL">
+      <HintPath>..\packages\RazorEngine.3.7.6\lib\net45\RazorEngine.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="Rotativa, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Rotativa.1.6.4\lib\net40\Rotativa.dll</HintPath>
       <Private>True</Private>
@@ -663,7 +667,7 @@
     <Compile Include="Areas\ModTraining\ViewModels\TutorDetail.cs" />
     <Compile Include="Bootstrapper.cs" />
     <Compile Include="Controllers\CountryAdminController.cs" />
-    <Compile Include="Controllers\EmptyController.cs" />
+    <Compile Include="Controllers\TestServicesController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\HQAdminController.cs" />
     <Compile Include="Controllers\HrdAuthenticationController.cs" />
@@ -2564,7 +2568,6 @@
     <Content Include="Views\TrainingAdmin\Details.cshtml" />
     <Content Include="Views\TrainingAdmin\Edit.cshtml" />
     <Content Include="Views\TrainingAdmin\Index.cshtml" />
-    <Content Include="Views\Empty\Index.cshtml" />
     <Content Include="Views\Shared\_LandingLayout.cshtml" />
     <Content Include="Views\Home\Landing.cshtml" />
     <Content Include="Views\Home\CountryOfficeDashboard.cshtml" />
@@ -2580,6 +2583,7 @@
     <Content Include="Views\Shared\_Scripts.cshtml" />
     <Content Include="Views\Shared\_MonitoringLayout.cshtml" />
     <Content Include="Views\Shared\_GeneralLayout.cshtml" />
+    <Content Include="Views\TestServices\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

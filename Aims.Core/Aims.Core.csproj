@@ -321,21 +321,33 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
-    <None Include="Mail\Templates\ApprovalRequest\Html.cshtml" />
-    <None Include="Mail\Templates\ApprovalRequest\PlainText.cshtml" />
-    <None Include="Mail\Templates\ApprovalRequest\Subject.cshtml" />
+    <None Include="Mail\Templates\ApprovalRequest\Html.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ApprovalRequest\PlainText.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ApprovalRequest\Subject.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="Mail\Templates\TaskNotificationEmail\Html.cshtml" />
     <None Include="Mail\Templates\TaskNotificationEmail\PlainText.cshtml" />
     <None Include="Mail\Templates\TaskNotificationEmail\Subject.cshtml" />
     <None Include="Mail\Templates\VerifyEmail\Html.cshtml" />
     <None Include="Mail\Templates\VerifyEmail\PlainText.cshtml" />
     <None Include="Mail\Templates\VerifyEmail\Subject.cshtml" />
-    <None Include="Mail\Templates\_Layout.html.cshtml" />
+    <None Include="Mail\Templates\_Layout.html.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Mail\Templates\clean_template.html" />
-    <Content Include="Mail\Templates\email.css" />
+    <Content Include="Mail\Templates\clean_template.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mail\Templates\email.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="ParallelExtensionsExtras\LICENSE.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
