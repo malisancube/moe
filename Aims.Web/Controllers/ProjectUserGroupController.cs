@@ -173,7 +173,7 @@ namespace Aims.Controllers
                     foreach (var item in projectId)
                     {
                         var requestMade = db.ProjectUserGroups.Where(pu => pu.emailAddress == emailAddress && pu.projectId == item).Select(pu => pu).FirstOrDefault();
-                        var groupRoleId = db.GroupRoles.Where(gr => gr.userGroupId == userGroupId).Select(gr => gr.groupRoleId).FirstOrDefault();
+                        //var groupRoleId = db.GroupRoles.Where(gr => gr.userGroupId == userGroupId).Select(gr => gr.groupRoleId).FirstOrDefault();
                         var mailToAddress = db.Projects.Find(item).managerEmail;
                         if (requestMade != null)
                         {
@@ -185,7 +185,7 @@ namespace Aims.Controllers
                             ProjectUserGroup pug = new ProjectUserGroup();
                             pug.projectUserGroupId = Guid.NewGuid();
                             pug.emailAddress = emailAddress;
-                            pug.groupRoleId = groupRoleId;
+                            //pug.groupRoleId = groupRoleId;
                             pug.projectId = item;
                             db.ProjectUserGroups.Add(pug);
                             db.SaveChanges();
@@ -208,7 +208,7 @@ namespace Aims.Controllers
         public ActionResult RequestFromProjectProfile(Guid projectId, string emailAddress, Guid userGroupId)
         {
             var requestMade = db.ProjectUserGroups.Where(pu => pu.emailAddress == emailAddress && pu.projectId == projectId).Select(pu => pu).FirstOrDefault();
-            var groupRoleId = db.GroupRoles.Where(gr => gr.userGroupId == userGroupId).Select(gr => gr.groupRoleId).FirstOrDefault();
+            //var groupRoleId = db.GroupRoles.Where(gr => gr.userGroupId == userGroupId).Select(gr => gr.groupRoleId).FirstOrDefault();
             var mailToAddress = db.Projects.Find(projectId).managerEmail;
             if (requestMade != null)
             {
@@ -220,7 +220,7 @@ namespace Aims.Controllers
                 ProjectUserGroup pug = new ProjectUserGroup();
                 pug.projectUserGroupId = Guid.NewGuid();
                 pug.emailAddress = emailAddress;
-                pug.groupRoleId = groupRoleId;
+                //pug.groupRoleId = groupRoleId;
                 pug.projectId = projectId;
                 db.ProjectUserGroups.Add(pug);
                 db.SaveChanges();

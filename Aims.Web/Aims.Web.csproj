@@ -742,6 +742,10 @@
     <Compile Include="Migrations\201602120944442_addedNewDisaggregatorField.Designer.cs">
       <DependentUpon>201602120944442_addedNewDisaggregatorField.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201602122155509_DisableOldSecurityStuff.cs" />
+    <Compile Include="Migrations\201602122155509_DisableOldSecurityStuff.Designer.cs">
+      <DependentUpon>201602122155509_DisableOldSecurityStuff.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -755,7 +759,6 @@
     <Compile Include="Models\BrowserUpLevel.cs" />
     <Compile Include="Models\CountryAdmin.cs" />
     <Compile Include="Models\DbContextUtils.cs" />
-    <Compile Include="Models\GroupRole.cs" />
     <Compile Include="Models\HQAdmin.cs" />
     <Compile Include="Models\IndicatorManager.cs" />
     <Compile Include="Models\MailManager.cs" />
@@ -2658,6 +2661,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201602120944442_addedNewDisaggregatorField.resx">
       <DependentUpon>201602120944442_addedNewDisaggregatorField.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201602122155509_DisableOldSecurityStuff.resx">
+      <DependentUpon>201602122155509_DisableOldSecurityStuff.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

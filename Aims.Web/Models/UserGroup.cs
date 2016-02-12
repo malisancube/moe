@@ -15,6 +15,6 @@ namespace Aims.Models
         public String groupName { get; set; }
 
 
-        public virtual IList<GroupRole> GroupRoles { get; set; }
+        //public virtual IList<GroupRole> GroupRoles { get; set; }
     }
 }

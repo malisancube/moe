@@ -185,7 +185,6 @@
         public DbSet<BusinessPlanObjective> BusinessPlanObjectives { get; set; }
         public DbSet<UserGroup> UserGroup { get; set; }
         public DbSet<UserRole> UserRoles { get; set; }
-        public DbSet<GroupRole> GroupRoles { get; set; }
         public DbSet<Role> Roles { get; set; }
         public DbSet<IndicatorManager> IndicatorManagers { get; set; }
         public DbSet<HQAdmin> HQAdmins { get; set; }

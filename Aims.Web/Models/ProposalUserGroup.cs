@@ -26,6 +26,5 @@ namespace Aims.Models
         public bool approved { get; set; }
 
         public virtual Proposal Proposals { get; set; }
-        public virtual GroupRole GroupRoles { get; set; }
     }
 }

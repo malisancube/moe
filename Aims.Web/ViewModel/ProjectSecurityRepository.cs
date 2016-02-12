@@ -129,15 +129,15 @@
             }
             else if (pug != null)
             {
-                var r = new Guid();
-                r = (from g in db.ProjectUserGroups
-                    where g.projectUserGroupId.Equals(pug.projectUserGroupId) && g.approved.Equals(true)
-                    select g.GroupRoles.roleId).FirstOrDefault();
-                role = db.Roles.Find(r);
+                //var r = new Guid();
+                //r = (from g in db.ProjectUserGroups
+                //    where g.projectUserGroupId.Equals(pug.projectUserGroupId) && g.approved.Equals(true)
+                //    select g.GroupRoles.roleId).FirstOrDefault();
+                //role = db.Roles.Find(r);
 
-                role = db.Roles.Find(r);
+                //role = db.Roles.Find(r);
 
-                createRight = role.createRight;
+                //createRight = role.createRight;
             }
             return createRight;
         }
@@ -182,15 +182,15 @@
             }
             else if (pug != null)
             {
-                var r = new Guid();
-                r = (from g in db.ProjectUserGroups
-                    where g.projectUserGroupId.Equals(pug.projectUserGroupId) && g.approved.Equals(true)
-                    select g.GroupRoles.roleId).FirstOrDefault();
-                role = db.Roles.Find(r);
+                //var r = new Guid();
+                //r = (from g in db.ProjectUserGroups
+                //    where g.projectUserGroupId.Equals(pug.projectUserGroupId) && g.approved.Equals(true)
+                //    select g.GroupRoles.roleId).FirstOrDefault();
+                //role = db.Roles.Find(r);
 
-                role = db.Roles.Find(r);
-                //role = pug.GroupRoles.Roles.Where(r=>r.editRight.Equals(true)).FirstOrDefault();
-                editRight = role != null;
+                //role = db.Roles.Find(r);
+                ////role = pug.GroupRoles.Roles.Where(r=>r.editRight.Equals(true)).FirstOrDefault();
+                //editRight = role != null;
             }
             return editRight;
         }
@@ -207,14 +207,14 @@
 
             if (pug != null)
             {
-                var r = new Guid();
-                r = (from g in db.ProjectUserGroups
-                    where g.projectUserGroupId.Equals(pug.projectUserGroupId) && g.approved.Equals(true)
-                    select g.GroupRoles.roleId).FirstOrDefault();
-                role = db.Roles.Find(r);
+                //var r = new Guid();
+                //r = (from g in db.ProjectUserGroups
+                //    where g.projectUserGroupId.Equals(pug.projectUserGroupId) && g.approved.Equals(true)
+                //    select g.GroupRoles.roleId).FirstOrDefault();
+                //role = db.Roles.Find(r);
 
-                role = db.Roles.Find(r);
-                deleteRight = role.deleteRight;
+                //role = db.Roles.Find(r);
+                //deleteRight = role.deleteRight;
             }
             return deleteRight;
         }
