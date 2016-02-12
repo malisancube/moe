@@ -55,5 +55,6 @@ namespace Aims.Web.Areas.ModMonitoring.Models
 
         public Disaggregator Disaggregators { get; set; }
         public string comments { get; internal set; }
+        public string DisaggregatorValue { get; internal set; }
     }
 }

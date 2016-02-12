@@ -768,7 +768,7 @@ namespace Aims.Areas.ModIndicator.Controllers
 
             al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), p.Id);
             TempData["SuccessMessage"] = "Success!! Project Indicator Deleted Successfully";
-            return RedirectToAction("CreateProjectIndicator", new {projectIndicatorId = pi });
+            return RedirectToAction("CreateProjectIndicator", new {projectIndicatorId = pi.Id });
         }
 
 

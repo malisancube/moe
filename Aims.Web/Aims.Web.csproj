@@ -734,6 +734,10 @@
     <Compile Include="Migrations\201601311358322_ProjectIndicatorRectified.Designer.cs">
       <DependentUpon>201601311358322_ProjectIndicatorRectified.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201602120944442_addedNewDisaggregatorField.cs" />
+    <Compile Include="Migrations\201602120944442_addedNewDisaggregatorField.Designer.cs">
+      <DependentUpon>201602120944442_addedNewDisaggregatorField.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -2302,6 +2306,7 @@
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\AllOfficeProposals.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\ProjectDetail.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeDepartments.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\ReportingSummary.cshtml" />
     <None Include="Properties\PublishProfiles\AimsWeb.pubxml" />
     <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <Content Include="lib\TwitterBootstrapMVC5.dll" />
@@ -2646,6 +2651,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201601311358322_ProjectIndicatorRectified.resx">
       <DependentUpon>201601311358322_ProjectIndicatorRectified.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201602120944442_addedNewDisaggregatorField.resx">
+      <DependentUpon>201602120944442_addedNewDisaggregatorField.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

@@ -28,6 +28,7 @@
     using System.Web.Mvc.Html;
     using ModMonitoring.ViewModel;
     using Web.Areas.ModMonitoring.Models;
+    using Newtonsoft.Json;
 
     public class ProjectController : Controller
     {
@@ -265,7 +266,7 @@
 
 
         [HttpPost]
-        public ActionResult projectActuals(List<IndicatorDataSet> dataset)
+        public ActionResult projectActuals(List<IndicatorDataSet> dataset, Guid financialYearId, string month)
         {
             foreach (var row in dataset)
             {
@@ -274,11 +275,10 @@
                     indicatorId = row.indicator.Id,
                     projectId = row.project.Id,
                     ActualValue = row.ActualValue ?? row.disaggregators?[0]?.ActualValue,
-                    disaggregator1 = row.disaggregators?[0]?.disaggregator1.Id,
-                    disaggregator2 = row.disaggregators?[0]?.disaggregator2.Id,
-                    month = "Jan",
+                    DisaggregatorValue = JsonConvert.SerializeObject(row.disaggregators),
+                    month = month,
                     dateReported = DateTime.Now,
-                    fincancialYearId = row.financialYear.Id,
+                    fincancialYearId = financialYearId,
                     approved = false,
                     confirmed = false,
                     comments = string.Empty,
@@ -286,7 +286,13 @@
                 _projectIndicatorValueRepository.Add(indicatorRow);
                 _projectIndicatorValueRepository.Save();
             }
-            return RedirectToAction("Index"); //Todo:Change this
+            return RedirectToAction("ReportingSummary", new { projectId = dataset.First().project.Id, financialYearId = financialYearId });
+        }
+
+
+        public ActionResult ReportingSummary(Guid projectId, Guid financialYearId)
+        {
+            return View();
         }
 
 

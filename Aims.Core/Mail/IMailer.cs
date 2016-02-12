@@ -13,5 +13,7 @@ namespace Aims.Core.Mail
         void SendVerifyEmail(UserModel user);
 
         void SendNotificationEmail(UserModel user);
+
+
     }
 }

@@ -265,7 +265,7 @@
 
         Person IProjectSecurityRepository.GetPersonfromLoginName(string loginName)
         {
-            throw new NotImplementedException();
+            return null;
         }
     }
 }
