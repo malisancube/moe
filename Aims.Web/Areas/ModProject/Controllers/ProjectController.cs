@@ -29,6 +29,7 @@
     using ModMonitoring.ViewModel;
     using Web.Areas.ModMonitoring.Models;
     using Newtonsoft.Json;
+    using Web.Areas.ModAmrefOffice.ViewModels;
 
     public class ProjectController : Controller
     {
@@ -292,7 +293,13 @@
 
         public ActionResult ReportingSummary(Guid projectId, Guid financialYearId)
         {
-            return View();
+            ViewBag.projectId = projectId;
+            ViewBag.project = db.Projects.Find(projectId);
+            ViewBag.financialYear = db.FinancialYears.Find(financialYearId);
+            ProjectReportingSummary pr = new ProjectReportingSummary();
+            List<ProjectReportingSummary> prs = new List<ProjectReportingSummary>();
+            prs = pr.getSummaryReport(projectId, financialYearId);  
+                return View(prs);
         }
 
 

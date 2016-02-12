@@ -1,8 +1,49 @@
-﻿
-@{
-    ViewBag.Title = "ReportingSummary";
-    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
-}
+﻿@model IEnumerable<Aims.Web.Areas.ModAmrefOffice.ViewModels.ProjectReportingSummary>
 
-<h2>ReportingSummary</h2>
+    @{
+      ViewBag.Title = "ReportingSummary";
+      Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+     }
+    <h3>Reporting Summary for @ViewBag.project.projectShortTitle for the @ViewBag.financialYear.financialYearName FY</h3>
 
+                      <table class="table table-bordered">
+                          <tr>
+                              <td>Month</td>
+                              <td>
+                                  Data Presence
+                              </td>
+                              <td>Approved</td>
+                              <td>Date Approved</td>
+                              <td>Approved By</td>
+                              <td>Comments</td>
+                              <td></td>
+                          </tr>
+
+                          @foreach (var item in Model)
+                          {
+                            <tr>
+                                <td>@item.month</td>
+                                <td>@item.dataPresent</td>
+
+                                @if (item.approval != null)
+                                {
+                                    <td>Yes</td>
+                                    <td>@item.approval.approvalDate.ToShortDateString()</td>
+                                    <td>@item.approval.People.FullName</td>
+                                    <td>@item.approval.comments</td>
+                                }
+                                else
+                                {
+                                    <td>No</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>Edit</td>
+                                }
+
+                                
+
+                            </tr>
+
+                          }
+                      </table>
