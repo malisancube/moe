@@ -2308,6 +2308,7 @@
     <Content Include="Areas\ModProject\Views\Project\ProjectDetail.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeDepartments.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\ReportingSummary.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\EditProjectActuals.cshtml" />
     <None Include="Properties\PublishProfiles\AimsWeb.pubxml" />
     <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <Content Include="lib\TwitterBootstrapMVC5.dll" />

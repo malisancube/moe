@@ -291,6 +291,18 @@
         }
 
 
+        public ActionResult EditProjectActuals(Guid projectId, Guid financialYearId, String month)
+        {
+            List<ProjectIndicatorValue> projectIndicatorValues = new List<ProjectIndicatorValue>();
+            List<IndicatorDataSet> ids = new List<IndicatorDataSet>();
+            ViewBag.projectId = projectId;
+            ViewBag.project = db.Projects.Find(projectId);
+
+            projectIndicatorValues = db.ProjectIndicatorValues.Where(piv => piv.projectId == projectId && piv.fincancialYearId == financialYearId && piv.month == month).ToList();
+
+            return View();
+        }
+
         public ActionResult ReportingSummary(Guid projectId, Guid financialYearId)
         {
             ViewBag.projectId = projectId;
