@@ -1,0 +1,63 @@
+﻿@model Aims.Web.Areas.ModAmrefOffice.Models.DepartmentThemeIndicator
+<script type="text/javascript">
+    $(document).ready(function () {
+
+          $("#indicatorName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../../AmrefOffice/LoadIndicators",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.indicatorName, value: item.indicatorName, indicatorId: item.indicatorId };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('#indicatorId');
+                var index = inp.index("#indicatorName");
+                $(inp[index + 1]).val(ui.item.countryId);
+            }
+        });
+    })
+</script>
+
+@{
+    ViewBag.Title = "Create Department Theme Indicator";
+    Layout = "~/Views/Shared/_OfficeSettingLayout.cshtml";
+}
+
+<h2>Create Department Theme Indicator</h2>
+
+<form name="CreateDepartmentThemeIndicator" action="CreateDepartmentThemeIndicator" method="post">
+    <table class="table table-bordered">
+        <tr>
+            <th>Theme</th>
+            <td>
+                <input type="hidden" name="officeDepartmentId" value="@Model.officeDepartmentId" required>@Html.DropDownList("themeId", (SelectList)ViewBag.themeId, "--Select Theme--", new { @class = "form-control", required = "required" })
+                @Html.ValidationMessageFor(model => model.themeId, "", new { @class = "text-danger" })
+
+            </td>
+        </tr>
+        <tr>
+            <th>Indicator</th>
+            <td>
+                Indicator
+                <input type="text" name="indicatorName" id="indicatorName" class="form-control">
+                @Html.ValidationMessageFor(model => model.indicatorId, "", new { @class = "text-danger" })
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2"><button type="submit" class="btn btn-default">Add Indicator</button></td>
+        </tr>
+    </table>
+</form>
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
