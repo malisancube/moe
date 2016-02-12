@@ -1,0 +1,11 @@
+﻿@inherits RazorSharpEmail.EmailTemplate<Aims.Core.Mail.Models.ProjectApprovalModel>
+
+Hello @Model.User
+
+The project @Model.ProjectName (@Model.Month, @Model.FinancialYear) status has been changed.
+
+Kindly go to @Model.ProjectUrl to view mode details.
+
+Regards
+
+AIMS

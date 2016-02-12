@@ -1,0 +1,35 @@
+﻿@{ Layout = "_Layout.html.cshtml"; }
+
+<!-- BODY -->
+<table class="body-wrap" style="font-family: 'Open Sans', arial, sans-serif; margin: 0; padding: 0; width: 100%;">
+    <tr style="font-family: 'Open Sans', arial, sans-serif; margin: 0; padding: 0;">
+        <td style="font-family: 'Open Sans', arial, sans-serif; margin: 0; padding: 0;"></td>
+        <td class="container" bgcolor="#F7F7F7" style="clear: both; display: block; font-family: 'Open Sans', arial, sans-serif; margin: 0 auto; max-width: 600px; padding: 0;">
+
+            <div class="content" style="display: block; font-family: 'Open Sans', arial, sans-serif; margin: 0 auto; max-width: 600px; padding: 15px;">
+                <table style="font-family: 'Open Sans', arial, sans-serif; margin: 0; padding: 0; width: 100%;">
+                    <tr style="font-family: 'Open Sans', arial, sans-serif; margin: 0; padding: 0;">
+                        <td style="font-family: 'Open Sans', arial, sans-serif; margin: 0; padding: 0;">
+                            <h1 style="color: #333; font-family: 'Open Sans', arial, sans-serif; font-size: 20px; margin-bottom: 10px;">Hello @Model.User,</h1>
+                            <p class="lead" style="font-family: 'Open Sans', arial, sans-serif; font-size: 17px; font-weight: normal; line-height: 1.6; margin: 0; margin-bottom: 10px; padding: 0;">
+                                The project @Model.ProjectName (@Model.Month, @Model.FinancialYear) status has been changed.
+                            </p>
+
+                            <!-- Button -->
+                            <p class="center" style="font-family: 'Open Sans', arial, sans-serif; font-size: 14px; font-weight: normal; line-height: 1.6; margin: 10px auto 0 auto; margin-bottom: 10px; padding: 0; text-align: center;">
+                                <a class="btn" href="@Model.ProjectUrl" rel="notrack" target="_blank" style="background-color: #6b991c; border-radius: 3px; color: #FFF; cursor: pointer; display: inline-block; font-family: 'Open Sans', arial, sans-serif; font-weight: bold; margin: 10px auto 24px; margin-right: 10px; min-width: 300px; padding: 10px 15px; text-align: center; text-decoration: none;">View Details</a>
+                            </p>
+
+                            <p style="color: #939393; font: 15px/19px 'Open Sans', arial, sans-serif; font-family: 'Open Sans', arial, sans-serif; margin-bottom: 0;">
+                                Regards
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <!-- /content -->
+        </td>
+        <td style="font-family: 'Open Sans', arial, sans-serif; margin: 0; padding: 0;"></td>
+    </tr>
+</table>
+<!-- /BODY -->

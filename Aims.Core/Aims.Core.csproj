@@ -316,9 +316,7 @@
     <Compile Include="Utility\PathHelper.cs" />
     <Compile Include="Utility\TypeHelper.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Mail\Templates\ApprovalResponse\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <None Include="App.config" />
     <None Include="Mail\Templates\ApprovalRequest\Html.cshtml">
@@ -328,6 +326,15 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Mail\Templates\ApprovalRequest\Subject.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ApprovalResponse\Html.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ApprovalResponse\PlainText.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ApprovalResponse\Subject.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Mail\Templates\TaskNotificationEmail\Html.cshtml" />

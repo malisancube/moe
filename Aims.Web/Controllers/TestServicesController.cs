@@ -89,6 +89,23 @@ namespace Aims.Web.Controllers
             return RedirectToAction("Index");
         }
 
+        public ActionResult SendApprovalResponseMail()
+        {
+            Guid projectId = Guid.NewGuid();
+            var approvalResponse = new ProjectApprovalModel
+            {
+                User = "Oliver Mwalo",
+                FinancialYear = "2015/2016",
+                Month = "February",
+                ProjectName = "Polio Vaccination (Machakos)",
+                ProjectUrl = $"/projectActuals/approval?projectId={projectId}",
+                EmailAddress = "oliver.mwalo@amref.org",
+                BaseUrl = "http://aims:89/"
+            };
+            _mailer.SendApprovalResponse(approvalResponse);
+            return RedirectToAction("Index");
+        }
+
         [HttpGet]
         public ActionResult NotifyAndSendMail()
         {
