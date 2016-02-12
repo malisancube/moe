@@ -746,6 +746,10 @@
     <Compile Include="Migrations\201602122155509_DisableOldSecurityStuff.Designer.cs">
       <DependentUpon>201602122155509_DisableOldSecurityStuff.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201602122302225_MigrationAttemptForSecurity.cs" />
+    <Compile Include="Migrations\201602122302225_MigrationAttemptForSecurity.Designer.cs">
+      <DependentUpon>201602122302225_MigrationAttemptForSecurity.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -2664,6 +2668,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201602122155509_DisableOldSecurityStuff.resx">
       <DependentUpon>201602122155509_DisableOldSecurityStuff.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201602122302225_MigrationAttemptForSecurity.resx">
+      <DependentUpon>201602122302225_MigrationAttemptForSecurity.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
