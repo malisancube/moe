@@ -74,15 +74,16 @@ namespace Aims.Web.Controllers
 
         public ActionResult SendApprovalRequestMail()
         {
+            Guid projectId = Guid.NewGuid();
             var approvalRequest = new ProjectApprovalModel
             {
                 User = "Oliver Mwalo",
                 FinancialYear = "2015/2016",
                 Month = "February",
                 ProjectName = "Polio Vaccination (Machakos)",
-                ProjectUrl = "/projectActuals/approval?project={}",
+                ProjectUrl = $"/projectActuals/approval?projectId={projectId}",
                 EmailAddress = "oliver.mwalo@amref.org",
-                BaseUrl = "http://localhost:11685/"
+                BaseUrl = "http://aims:89/"
             };
             _mailer.SendApprovalRequest(approvalRequest);
             return RedirectToAction("Index");
