@@ -53,6 +53,7 @@
         private IEntityRepository<ProjectIndicator> _projectIndicatorRepository;
         private IEntityRepository<AggregatorDisaggregator> _aggregatorDisaggregatorRepository;
         private IEntityRepository<ProjectIndicatorValue> _projectIndicatorValueRepository;
+        private readonly ISecurityManager _securityManager;
 
         public ProjectController(
             IEntityRepository<Project> projectRepository, 
@@ -71,7 +72,8 @@
             IEntityRepository<Indicator> indicatorRepository,
             IEntityRepository<ProjectIndicator> projectIndicatorRepository,
             IEntityRepository<AggregatorDisaggregator> aggregatorDisaggregatorRepository,  
-            IEntityRepository<ProjectIndicatorValue> projectIndicatorValueRepository
+            IEntityRepository<ProjectIndicatorValue> projectIndicatorValueRepository,
+            ISecurityManager securityManager
 
             )
         {
@@ -95,6 +97,7 @@
             _projectIndicatorRepository = projectIndicatorRepository;
             _aggregatorDisaggregatorRepository = aggregatorDisaggregatorRepository;
             _projectIndicatorValueRepository = projectIndicatorValueRepository;
+            _securityManager = securityManager;
         }
 
 
@@ -156,6 +159,9 @@
         //This code will be moved to the projectAdmin controller.
         public ActionResult ProjectDetail(Guid projectId)
         {
+            //User.Identity.Name
+            //if (_securityManager.UserHasRole())
+
             ViewBag.projectId = projectId;
             ViewBag.project = db.Projects.Find(projectId);
             //   bool authorised = projectSecurityRepository.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
@@ -197,6 +203,7 @@
 
         public ActionResult projectSetup(Guid projectId)
         {
+
             ViewBag.projectId = projectId;
             ViewBag.project = db.Projects.Find(projectId);
             //   bool authorised = projectSecurityRepository.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);

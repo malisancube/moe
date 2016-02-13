@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Principal;
 using Aims.Core;
 using Aims.Models;
 
@@ -27,6 +28,22 @@ namespace Aims.Web
                 .Where(r => r.Person == person)
                 .Select(r => r.Role).ToList();
         }
+
+        public IList<Role> UserRoles(IPrincipal user)
+        {
+            return _userRoleRepository
+                .AllIncluding(r => r.Role)
+                .Where(r => r.Person.FullName == user.Identity.Name)
+                .Select(r => r.Role).ToList();
+        }
+
+        public bool UserHasRole(IPrincipal user, string role)
+        {
+            return _userRoleRepository
+                .AllIncluding(r => r.Role, r => r.Person)
+                .Any(r => r.Person.FullName == user.Identity.Name && r.Role.roleName == role);
+        }
+
         public bool UserHasRole(Person person, string role)
         {
             return _userRoleRepository.AllIncluding(r => r.Role)
