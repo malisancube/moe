@@ -56,4 +56,8 @@ namespace Aims.Web
                 .Any(r => r.Person == person && r.Role.roleName == role);
         }
     }
+
+    //if(SecurityContext.AuthorizedFor(i =>  i.Object == i.Proposal && i.ObjectId == proposalId))
+    //{
+    //}
 }
