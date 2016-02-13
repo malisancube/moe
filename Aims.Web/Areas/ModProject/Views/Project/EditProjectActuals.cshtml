@@ -1,18 +1,101 @@
-﻿@model IEnumerable<Aims.Web.Areas.ModMonitoring.Models.ProjectIndicatorValue>
+﻿@model IList<Aims.Web.Areas.ModMonitoring.Models.ProjectIndicatorValue>
+
+
     @{
-        ViewBag.Title = "EditProjectActuals";
-        Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+    ViewBag.Title = "projectActuals";
+    Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+    int indicatorRow = 0;
     }
 
-    <h2>Edit Project Actuals</h2>
 
-                      <table>
-                          @foreach (var item in Model)
-                          {
-                              <tr>
-                                  <td>
-                                     
-                                  </td>
-                              </tr>
-                          }
-                      </table>
+    <h2>project Actuals</h2>
+
+
+    @using (Html.BeginForm("EditProjectActuals", "Project", FormMethod.Post))
+    {
+    <table class="table table-bordered">
+        <tr>
+            <th>Financial Year</th>
+            <td>
+                @Model.First().fincancialYearId
+            </td>
+            <th>Month</th>
+            <td>
+                @Model.First().month
+            </td>
+        </tr>
+    </table>
+
+    <table class="table table-bordered">
+
+        @for (int i = 0; i < Model.Count; i++)
+        {
+        if (Model[i].Indicators != null)
+        {
+        <tr>
+            @Html.HiddenFor(m => m[i].Indicators.Id)
+            @Html.HiddenFor(m => m[i].Projects.Id)
+            @Html.HiddenFor(m => m[i].fincancialYearId)
+            @Html.HiddenFor(m => m[i].Id)
+            <td><b>@Model[i].Indicators.indicatorName</b></td>
+
+            @if (Model[i].Disaggregators != null)
+            {
+            for (int j = 0; j < Model[i].Disaggregators.Count; j++)
+            {
+            if (@Model[i].Disaggregators[j].disaggregator1 != null && @Model[i].Disaggregators[j].disaggregator2 != null)
+            {
+        <tr>
+            <td>
+                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator1.Id)
+                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator1.disaggregatorDescription)
+                @Model[i].Disaggregators[j].disaggregator1.disaggregatorDescription
+            </td>
+            <td>
+                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator2.Id)
+                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator2.disaggregatorDescription)
+                @Model[i].Disaggregators[j].disaggregator2.disaggregatorDescription
+            </td>
+            <td>
+                @Html.TextBoxFor(m => m[i].Disaggregators[j].ActualValue)
+            </td>
+        </tr>
+        }
+        else
+        if (@Model[i].Disaggregators[j].disaggregator1 != null && @Model[i].Disaggregators[j].disaggregator2 == null)
+        {
+        <tr>
+            <td>
+                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator1.Id)
+                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator1.disaggregatorDescription)
+                @Model[i].Disaggregators[j].disaggregator1.disaggregatorDescription
+            </td>
+            <td>
+                @Html.TextBoxFor(m => m[i].Disaggregators[j].ActualValue)
+            </td>
+        </tr>
+        }
+        }
+        }
+        else
+        {
+        <td>
+            @Html.TextBoxFor(m => m[i].ActualValue)
+        </td>
+        }
+        </tr>
+        }
+        else
+        {
+        <td></td>
+        }
+
+
+        }
+        <tr>
+            <td><input type="submit" class="submit" value="Save" /></td>
+        </tr>
+
+    </table>
+    }
+

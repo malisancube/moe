@@ -6,6 +6,7 @@ using System.ComponentModel.DataAnnotations;
 using Aims.Areas.ModProject.Models;
 using Aims.Areas.ModIndicator.Models;
 using System.ComponentModel.DataAnnotations.Schema;
+using Aims.Areas.ModMonitoring.ViewModel;
 using Aims.Models;
 
 namespace Aims.Web.Areas.ModMonitoring.Models
@@ -53,7 +54,8 @@ namespace Aims.Web.Areas.ModMonitoring.Models
 
         public virtual Indicator Indicators { get; set; }
 
-        public Disaggregator Disaggregators { get; set; }
+        public virtual List<DisaggregatorSet> Disaggregators { get; set; }
+
         public string comments { get; internal set; }
         public string DisaggregatorValue { get; internal set; }
     }

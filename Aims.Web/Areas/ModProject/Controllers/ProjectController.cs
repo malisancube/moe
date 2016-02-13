@@ -276,6 +276,21 @@
         [HttpPost]
         public ActionResult projectActuals(List<IndicatorDataSet> dataset, Guid financialYearId, string month)
         {
+            var projectId = dataset.First().project.Id;
+            var indicatorsExist = _projectIndicatorValueRepository
+                                .GetAll()
+                                .Any(i => i.projectId == projectId && i.fincancialYearId == financialYearId && i.month == month);
+            if (indicatorsExist)
+            {
+                return RedirectToAction("EditProjectActuals",
+                    new
+                    {
+                        projectId = projectId,
+                        financialYearId = financialYearId,
+                        month = month
+                    });
+            }
+
             foreach (var row in dataset)
             {
                 var indicatorRow = new ProjectIndicatorValue {
@@ -300,14 +315,42 @@
 
         public ActionResult EditProjectActuals(Guid projectId, Guid financialYearId, String month)
         {
-            List<ProjectIndicatorValue> projectIndicatorValues = new List<ProjectIndicatorValue>();
-            List<IndicatorDataSet> ids = new List<IndicatorDataSet>();
+            var indicators = _projectIndicatorValueRepository
+                            .AllIncluding(i => i.Projects)
+                            .Where(i => i.projectId == projectId && i.fincancialYearId == financialYearId && i.month == month)
+                            .ToList();
+            indicators.ForEach(i =>
+            {
+                i.Disaggregators = JsonConvert.DeserializeObject<List<DisaggregatorSet>>(i.DisaggregatorValue);
+            });
+
             ViewBag.projectId = projectId;
-            ViewBag.project = db.Projects.Find(projectId);
+            ViewBag.project = indicators.First();
+            ViewBag.fincancialYearId = financialYearId;
+            return View(indicators);
+        }
 
-            projectIndicatorValues = db.ProjectIndicatorValues.Where(piv => piv.projectId == projectId && piv.fincancialYearId == financialYearId && piv.month == month).ToList();
+        [HttpPost]
+        public ActionResult EditProjectActuals(List<ProjectIndicatorValue> projectIndicatorValue)
+        {
+            foreach (var row in projectIndicatorValue)
+            {
+                var indicatorRow = _projectIndicatorValueRepository.GetById(row.Id);
+                indicatorRow.ActualValue = !string.IsNullOrEmpty(row.ActualValue) ? row.ActualValue : null;
+                indicatorRow.DisaggregatorValue = JsonConvert.SerializeObject(row.Disaggregators);
+                indicatorRow.month = row.month;
+                indicatorRow.ActualValue = row.ActualValue;
+                indicatorRow.approved = false;
+                indicatorRow.projectId = row.projectId;
+                indicatorRow.DisaggregatorValue = JsonConvert.SerializeObject(row.Disaggregators);
+                indicatorRow.dateReported = DateTime.Now;
+                indicatorRow.fincancialYearId = row.fincancialYearId;
+                indicatorRow.confirmed = false;
+                indicatorRow.comments = string.Empty;
 
-            return View();
+                _projectIndicatorValueRepository.Edit(indicatorRow, i => i.Id == row.Id);
+            }
+            return RedirectToAction("ReportingSummary", new { projectId = projectIndicatorValue.First().Projects.Id, financialYearId = projectIndicatorValue.First().fincancialYearId });
         }
 
         public ActionResult ReportingSummary(Guid projectId, Guid financialYearId)
