@@ -363,6 +363,21 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         [HttpPost]
         public ActionResult CreateDepartmentIndicatorValues(List<DepartmentIndicator> departmentIndicatorValue, Guid financialYearId, string month)
         {
+            var officeDepartmentId = departmentIndicatorValue.First().officeDepartment.Id;
+            var indicatorsExist = _departmentIndicatorRepository
+                                .GetAll()
+                                .Any(i => i.OfficeDepartmentId == officeDepartmentId && i.financialYearId == financialYearId && i.month == month);
+            if (indicatorsExist)
+            {
+                return RedirectToAction("EditDepartmentIndicatorValues", 
+                    new
+                    {
+                        officeDepartmentId = officeDepartmentId,
+                        financialYearId = financialYearId,
+                        month = month
+                    });
+            }
+
             foreach (var row in departmentIndicatorValue)
             {
                 var indicatorRow = new DepartmentIndicatorValue
@@ -371,7 +386,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
                     indicatorId = row.indicator.Id,
                     ActualValue = !string.IsNullOrEmpty(row.ActualValue) ? row.ActualValue : row.disaggregators?[0]?.ActualValue,
                     DisaggregatorValue = JsonConvert.SerializeObject(row.disaggregators),
-                    month = month,
+                    month = month.Trim(),
                     departmentThemeIndicatorId = row.departmentThemeIndicatorId,
                     datePosted = DateTime.Now,
                     indicatorValue = row.ActualValue,
@@ -384,6 +399,46 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             }
             return RedirectToAction("DepartmentReportSummary");
         }
+
+
+        public ActionResult EditDepartmentIndicatorValues(Guid officeDepartmentId, Guid financialYearId,  string month)
+        {
+            var indicators = _departmentIndicatorRepository
+                .AllIncluding(i => i.OfficeDepartments, i => i.FinancialYears)
+                .Where(i => i.OfficeDepartmentId == officeDepartmentId && i.financialYearId == financialYearId && i.month == month)
+                .ToList();
+            indicators.ForEach(i =>
+            {
+                i.Disaggregators = JsonConvert.DeserializeObject<List<Disaggregator>>(i.DisaggregatorValue);
+            });
+
+            ViewBag.department = indicators.First().OfficeDepartments;
+            return View(indicators);
+        }
+
+
+        [HttpPost]
+        public ActionResult EditDepartmentIndicatorValues(List<DepartmentIndicator> departmentIndicatorValue)
+        {
+            foreach (var row in departmentIndicatorValue)
+            {
+                var indicatorRow = _departmentIndicatorRepository.GetById(row.Id);
+                indicatorRow.ActualValue = !string.IsNullOrEmpty(row.ActualValue) ? row.ActualValue : row.disaggregators?[0]?.ActualValue;
+                indicatorRow.DisaggregatorValue = JsonConvert.SerializeObject(row.disaggregators);
+                indicatorRow.month = row.month;
+                indicatorRow.departmentThemeIndicatorId = row.departmentThemeIndicatorId;
+                indicatorRow.datePosted = DateTime.Now;
+                indicatorRow.indicatorValue = row.ActualValue;
+                indicatorRow.financialYearId = row.financialYear.Id;
+                indicatorRow.OfficeDepartmentId = row.officeDepartment.Id;
+                indicatorRow.approved = false;
+
+                _departmentIndicatorRepository.Edit(indicatorRow, i => i.Id == row.Id);
+            }
+            return RedirectToAction("DepartmentReportSummary");
+        }
+
+
 
         public ActionResult DepartmentReportSummary()
         {

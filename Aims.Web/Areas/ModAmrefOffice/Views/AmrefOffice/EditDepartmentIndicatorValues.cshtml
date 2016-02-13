@@ -1,0 +1,72 @@
+﻿@model List<Aims.Web.Areas.ModIndicator.Models.DepartmentIndicatorValue>
+
+    @{
+        ViewBag.Title = "CreatedepartmentIndicatorValues";
+        Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+    }
+
+    <h3>Monthly Report for @ViewBag.department.AmrefOffices.amrefOfficeName - @ViewBag.department.Departments.DepartmentName Department</h3>
+    @{ int count = 0;}
+    <form name="EditDepartmentIndicatorValues" action="EditDepartmentIndicatorValues" method="post">
+
+        <table class="table-bordered">
+            <tr>
+                <th>Financial Year</th>
+                <td>
+                    @Model.First().FinancialYears.financialYearName
+                </td>
+                <th>Month</th>
+                <td>
+                    @Model.First().month
+                </td>
+            </tr>
+        </table>
+        <p></p>
+        <table class="table table-bordered">
+            @for (int i = 0; i < Model.Count(); ++i)
+            {
+                <tr>
+                    <td>
+                        <b>
+                            @Html.HiddenFor(m => m[i].Id)
+                            @Html.HiddenFor(m => m[i].indicator.Id)
+                            @Html.HiddenFor(m => m[i].FinancialYears.Id)
+
+                            @Html.HiddenFor(m => m[i].departmentThemeIndicatorId)
+                            @Html.HiddenFor(m => m[i].month)
+                            <input data-val="true" name="[@i].FinancialYear.Id" type="hidden" value="@Model[i].FinancialYears.Id" />
+                            <input data-val="true" name="[@i].officeDepartment.Id" type="hidden" value="@Model[i].OfficeDepartments.Id" />
+                        </b>
+                    </td>
+
+                    @if (Model[i].Disaggregators != null && Model[i].Disaggregators.Any())
+                    {
+                        for (int j = 0; j < Model[i].Disaggregators.Count; j++)
+                        {
+                        <tr>
+                            <td>
+                                @Html.HiddenFor(m => m[i].Disaggregators[j].Id)
+                                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregatorDescription)
+                                @Model[i].Disaggregators[j].disaggregatorDescription
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(m => m[i].Disaggregators[j].ActualValue)
+                            </td>
+                        </tr>
+                        }
+                    }
+                    else
+                    {
+                        <td>
+                            @Html.TextBoxFor(m => m[i].ActualValue)
+                        </td>
+                    }
+
+                    </tr>
+            }
+
+            <tr>
+                <td colspan="2"><button type="submit" class="form-control">Save</button></td>
+            </tr>
+        </table>
+    </form>
