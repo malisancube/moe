@@ -210,6 +210,7 @@
     <Compile Include="Areas\ModAmrefOffice\ViewModels\DepartmentIndicator.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeCSA.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeDashboard.cs" />
+    <Compile Include="Areas\ModAmrefOffice\ViewModels\ProjectReportingSummary.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanController.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanDetailController.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanFocusAreaController.cs" />
