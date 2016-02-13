@@ -1,4 +1,6 @@
-﻿using Aims.Core;
+﻿using System.Threading.Tasks;
+using Aims.Core;
+using Aims.Core.Jobs;
 
 namespace Aims.Web
 {
@@ -40,7 +42,7 @@ namespace Aims.Web
             {
                 container.GetInstance<ILogger>().Info("Starting background processes...");
                 //Task.Factory.StartNew(() => container.GetInstance<EventProjectsJob>().RunContinuousAsync(token: token), token, TaskCreationOptions.LongRunning, TaskScheduler.Default).IgnoreExceptions();
-                //Task.Factory.StartNew(() => container.GetInstance<MailMessageJob>().RunContinuousAsync(token: token), token, TaskCreationOptions.LongRunning, TaskScheduler.Default).IgnoreExceptions();
+                Task.Factory.StartNew(() => container.GetInstance<MailMessageJob>().RunContinuousAsync(), token, TaskCreationOptions.LongRunning, TaskScheduler.Default).IgnoreExceptions();
                 //Task.Factory.StartNew(() => container.GetInstance<EventNotificationsJob>().RunContinuousAsync(token: token), token, TaskCreationOptions.LongRunning, TaskScheduler.Default).IgnoreExceptions();
             }
         }

@@ -38,7 +38,7 @@ namespace Aims.Core
             // Email construction and sending
             container.Register<IEmailGenerator>(() => new RazorEmailGenerator(@"Mail\Templates"));
             container.Register<IMailer, Mailer>();
-            container.Register<IMailSender>(() => new InMemoryMailSender());
+            container.Register<IMailSender>(() => new SmtpMailSender());
 
             // Logging
             container.Register<ILogger, ConsoleLogger>();

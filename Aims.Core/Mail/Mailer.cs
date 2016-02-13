@@ -73,6 +73,20 @@ namespace Aims.Core.Mail
             QueueMessage(msg);
         }
 
+        public void SendApprovalRequest(ProjectApprovalModel projectApproval)
+        {
+            var msg = _emailGenerator.GenerateMessage(projectApproval, "ApprovalRequest");
+            msg.To.Add(projectApproval.EmailAddress);
+            QueueMessage(msg);
+        }
+
+        public void SendApprovalResponse(ProjectApprovalModel projectApproval)
+        {
+            var msg = _emailGenerator.GenerateMessage(projectApproval, "ApprovalResponse");
+            msg.To.Add(projectApproval.EmailAddress);
+            QueueMessage(msg);
+        }
+
         private void QueueMessage(System.Net.Mail.MailMessage message)
         {
             CleanAddresses(message);

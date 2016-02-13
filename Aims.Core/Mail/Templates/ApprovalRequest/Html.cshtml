@@ -10,18 +10,18 @@
                 <table style="font-family: 'Open Sans', arial, sans-serif; margin: 0; padding: 0; width: 100%;">
                     <tr style="font-family: 'Open Sans', arial, sans-serif; margin: 0; padding: 0;">
                         <td style="font-family: 'Open Sans', arial, sans-serif; margin: 0; padding: 0;">
-                            <h1 style="color: #333; font-family: 'Open Sans', arial, sans-serif; font-size: 20px; margin-bottom: 10px;">Hello @Model.User.FullName,</h1>
+                            <h1 style="color: #333; font-family: 'Open Sans', arial, sans-serif; font-size: 20px; margin-bottom: 10px;">Hello @Model.User,</h1>
                             <p class="lead" style="font-family: 'Open Sans', arial, sans-serif; font-size: 17px; font-weight: normal; line-height: 1.6; margin: 0; margin-bottom: 10px; padding: 0;">
-                                The project [project] has submitted data for the [month], [financialyear].
+                                The project @Model.ProjectName has submitted data for the @Model.Month, @Model.FinancialYear.
                             </p>
 
                             <!-- Button -->
                             <p class="center" style="font-family: 'Open Sans', arial, sans-serif; font-size: 14px; font-weight: normal; line-height: 1.6; margin: 10px auto 0 auto; margin-bottom: 10px; padding: 0; text-align: center;">
-                                <a class="btn" href="/account/verify?token=" rel="notrack" target="_blank" style="background-color: #6b991c; border-radius: 3px; color: #FFF; cursor: pointer; display: inline-block; font-family: 'Open Sans', arial, sans-serif; font-weight: bold; margin: 10px auto 24px; margin-right: 10px; min-width: 200px; padding: 10px 15px; text-align: center; text-decoration: none;">Verify Address</a>
+                                <a class="btn" href="@Model.ProjectUrl" rel="notrack" target="_blank" style="background-color: #6b991c; border-radius: 3px; color: #FFF; cursor: pointer; display: inline-block; font-family: 'Open Sans', arial, sans-serif; font-weight: bold; margin: 10px auto 24px; margin-right: 10px; min-width: 300px; padding: 10px 15px; text-align: center; text-decoration: none;">Approve Project</a>
                             </p>
 
                             <p style="color: #939393; font: 15px/19px 'Open Sans', arial, sans-serif; font-family: 'Open Sans', arial, sans-serif; margin-bottom: 0;">
-                                Kindly go to [link] to approve.
+                                Regards
                             </p>
                         </td>
                     </tr>

@@ -16,7 +16,7 @@ namespace Aims.Web.Controllers
     using Queues;
     using Storage;
 
-    public class EmptyController : Controller
+    public class TestServicesController : Controller
     {
         private readonly IEntityRepository<Project> _projectRepository;
         private readonly IFileStorage _storage;
@@ -37,7 +37,7 @@ namespace Aims.Web.Controllers
 
         // GET: Empty
 
-        public EmptyController(
+        public TestServicesController(
             IEntityRepository<Project> projectRepository, 
             IFileStorage storage,
             IMailer mailer,
@@ -53,16 +53,57 @@ namespace Aims.Web.Controllers
             _cacheClient = cacheClient;
             _projectCommandQueue = projectCommandQueue;
             _mailQueue = mailQueue;
+            _mailer = mailer;
             _logger = logger;
         }
 
-        public ActionResult Index(Project project)
+        public ActionResult Index()
         {
-            // this adds new project to database and caches it
-            _projectRepository.Add(project, true);
-            _projectRepository.Save();
-            Logger.Info("Saving Project");
             return View();
+        }
+
+
+        //public ActionResult Index(Project project)
+        //{
+        //    // this adds new project to database and caches it
+        //    _projectRepository.Add(project, true);
+        //    _projectRepository.Save();
+        //    Logger.Info("Saving Project");
+        //    return View();
+        //}
+
+        public ActionResult SendApprovalRequestMail()
+        {
+            Guid projectId = Guid.NewGuid();
+            var approvalRequest = new ProjectApprovalModel
+            {
+                User = "Oliver Mwalo",
+                FinancialYear = "2015/2016",
+                Month = "February",
+                ProjectName = "Polio Vaccination (Machakos)",
+                ProjectUrl = $"/projectActuals/approval?projectId={projectId}",
+                EmailAddress = "oliver.mwalo@amref.org",
+                BaseUrl = "http://aims:89/"
+            };
+            _mailer.SendApprovalRequest(approvalRequest);
+            return RedirectToAction("Index");
+        }
+
+        public ActionResult SendApprovalResponseMail()
+        {
+            Guid projectId = Guid.NewGuid();
+            var approvalResponse = new ProjectApprovalModel
+            {
+                User = "Oliver Mwalo",
+                FinancialYear = "2015/2016",
+                Month = "February",
+                ProjectName = "Polio Vaccination (Machakos)",
+                ProjectUrl = $"/projectActuals/approval?projectId={projectId}",
+                EmailAddress = "oliver.mwalo@amref.org",
+                BaseUrl = "http://aims:89/"
+            };
+            _mailer.SendApprovalResponse(approvalResponse);
+            return RedirectToAction("Index");
         }
 
         [HttpGet]

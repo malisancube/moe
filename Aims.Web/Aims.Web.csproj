@@ -85,6 +85,10 @@
       <HintPath>..\packages\Portable.Licensing.1.1.0\lib\portable-net40+sl4+wp7+win8\Portable.Licensing.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="RazorEngine, Version=3.7.6.0, Culture=neutral, PublicKeyToken=9ee697374c7e744a, processorArchitecture=MSIL">
+      <HintPath>..\packages\RazorEngine.3.7.6\lib\net45\RazorEngine.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="Rotativa, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Rotativa.1.6.4\lib\net40\Rotativa.dll</HintPath>
       <Private>True</Private>
@@ -664,7 +668,7 @@
     <Compile Include="Areas\ModTraining\ViewModels\TutorDetail.cs" />
     <Compile Include="Bootstrapper.cs" />
     <Compile Include="Controllers\CountryAdminController.cs" />
-    <Compile Include="Controllers\EmptyController.cs" />
+    <Compile Include="Controllers\TestServicesController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\HQAdminController.cs" />
     <Compile Include="Controllers\HrdAuthenticationController.cs" />
@@ -739,6 +743,14 @@
     <Compile Include="Migrations\201602120944442_addedNewDisaggregatorField.Designer.cs">
       <DependentUpon>201602120944442_addedNewDisaggregatorField.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201602122155509_DisableOldSecurityStuff.cs" />
+    <Compile Include="Migrations\201602122155509_DisableOldSecurityStuff.Designer.cs">
+      <DependentUpon>201602122155509_DisableOldSecurityStuff.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201602122302225_MigrationAttemptForSecurity.cs" />
+    <Compile Include="Migrations\201602122302225_MigrationAttemptForSecurity.Designer.cs">
+      <DependentUpon>201602122302225_MigrationAttemptForSecurity.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -752,7 +764,6 @@
     <Compile Include="Models\BrowserUpLevel.cs" />
     <Compile Include="Models\CountryAdmin.cs" />
     <Compile Include="Models\DbContextUtils.cs" />
-    <Compile Include="Models\GroupRole.cs" />
     <Compile Include="Models\HQAdmin.cs" />
     <Compile Include="Models\IndicatorManager.cs" />
     <Compile Include="Models\MailManager.cs" />
@@ -770,6 +781,10 @@
     <Compile Include="Models\UserRole.cs" />
     <Compile Include="Models\Utility.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Security\ISecurityManager.cs" />
+    <Compile Include="Security\RoleConstants.cs" />
+    <Compile Include="Security\RoleObject.cs" />
+    <Compile Include="Security\SecurityManager.cs" />
     <Compile Include="Startup.cs" />
     <Compile Include="ViewModel\ActivityLogManager.cs" />
     <Compile Include="ViewModel\ProjectSecurityRepository.cs" />
@@ -2566,7 +2581,6 @@
     <Content Include="Views\TrainingAdmin\Details.cshtml" />
     <Content Include="Views\TrainingAdmin\Edit.cshtml" />
     <Content Include="Views\TrainingAdmin\Index.cshtml" />
-    <Content Include="Views\Empty\Index.cshtml" />
     <Content Include="Views\Shared\_LandingLayout.cshtml" />
     <Content Include="Views\Home\Landing.cshtml" />
     <Content Include="Views\Home\CountryOfficeDashboard.cshtml" />
@@ -2582,6 +2596,7 @@
     <Content Include="Views\Shared\_Scripts.cshtml" />
     <Content Include="Views\Shared\_MonitoringLayout.cshtml" />
     <Content Include="Views\Shared\_GeneralLayout.cshtml" />
+    <Content Include="Views\TestServices\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -2656,6 +2671,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201602120944442_addedNewDisaggregatorField.resx">
       <DependentUpon>201602120944442_addedNewDisaggregatorField.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201602122155509_DisableOldSecurityStuff.resx">
+      <DependentUpon>201602122155509_DisableOldSecurityStuff.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201602122302225_MigrationAttemptForSecurity.resx">
+      <DependentUpon>201602122302225_MigrationAttemptForSecurity.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

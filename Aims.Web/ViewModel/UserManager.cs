@@ -143,9 +143,9 @@
     public void addUserToGroup(Guid personId)
     {
         UserRole userRole = new UserRole();
-        userRole.userRoleId = Guid.NewGuid();
+        //userRole.userRoleId = Guid.NewGuid();
         userRole.personId = personId;
-        userRole.groupRoleId = Guid.Parse("6139DAD6-BE74-4193-9A10-8B3E54D98161");
+        //userRole.groupRoleId = Guid.Parse("6139DAD6-BE74-4193-9A10-8B3E54D98161");
         db.UserRoles.Add(userRole);
         db.SaveChanges();
     }
@@ -231,12 +231,12 @@
         }
         return false;
     }
-    public GroupRole getUserGroupRoleByPersonId(Guid personId)
-    {
-        GroupRole grpRole = db.UserRoles.Where(ur => ur.personId == personId).Select(ur => ur.GroupRoles).FirstOrDefault();
-        return grpRole;
+    //public GroupRole getUserGroupRoleByPersonId(Guid personId)
+    //{
+    //    GroupRole grpRole = db.UserRoles.Where(ur => ur.personId == personId).Select(ur => ur.GroupRoles).FirstOrDefault();
+    //    return grpRole;
 
-    }
+    //}
 
     public Role getRoleByGroupId(Guid groupRoleId)
     {
@@ -247,41 +247,41 @@
     public bool actionAuthorised(String actionType, Role role)
     {
         bool value=new bool();
-        if (actionType.Equals("Edit"))
-        {
-            if (role.editRight == true)
-            {
-                value = true;
-            }
-            else if (role.editRight == false)
-            {
-                value = false;
-            }
-        }
+        //if (actionType.Equals("Edit"))
+        //{
+        //    if (role.editRight == true)
+        //    {
+        //        value = true;
+        //    }
+        //    else if (role.editRight == false)
+        //    {
+        //        value = false;
+        //    }
+        //}
 
-        else if (actionType.Equals("Create"))
-        {
-            if (role.createRight == true)
-            {
-                value = true;
-            }
-            else if (role.createRight == false)
-            {
-                value = false;
-            }
-        }
+        //else if (actionType.Equals("Create"))
+        //{
+        //    if (role.createRight == true)
+        //    {
+        //        value = true;
+        //    }
+        //    else if (role.createRight == false)
+        //    {
+        //        value = false;
+        //    }
+        //}
 
-        if (actionType.Equals("Delete"))
-        {
-            if (role.deleteRight == true)
-            {
-                value = true;
-            }
-            else if (role.deleteRight == false)
-            {
-                value = false;
-            }
-        }
+        //if (actionType.Equals("Delete"))
+        //{
+        //    if (role.deleteRight == true)
+        //    {
+        //        value = true;
+        //    }
+        //    else if (role.deleteRight == false)
+        //    {
+        //        value = false;
+        //    }
+        //}
 
 
         return value;
@@ -330,33 +330,33 @@
         }
         
     }
-    public GroupRole getProposalGroupRole(string emailAddress, Guid? id)
-    {
-        GroupRole pug = new GroupRole();
-        if (id != null)
-        {
-            pug = db.ProposalUserGroups.Where(pu => pu.emailAddress == emailAddress && pu.proposalId == id && pu.approved == true).Select(pu => pu.GroupRoles).FirstOrDefault();
-        }
-        else
-        {
-            pug = db.ProposalUserGroups.Where(pu => pu.emailAddress == emailAddress && pu.approved == true).Select(pu => pu.GroupRoles).FirstOrDefault();
-        }
+    //public GroupRole getProposalGroupRole(string emailAddress, Guid? id)
+    //{
+    //    GroupRole pug = new GroupRole();
+    //    if (id != null)
+    //    {
+    //        pug = db.ProposalUserGroups.Where(pu => pu.emailAddress == emailAddress && pu.proposalId == id && pu.approved == true).Select(pu => pu.GroupRoles).FirstOrDefault();
+    //    }
+    //    else
+    //    {
+    //        pug = db.ProposalUserGroups.Where(pu => pu.emailAddress == emailAddress && pu.approved == true).Select(pu => pu.GroupRoles).FirstOrDefault();
+    //    }
         
-        return pug;
-    }
-    public GroupRole getProjectGroupRole(string emailAddress,Guid? id)
-    {
-        GroupRole pug = new GroupRole();
-        if (id != null)
-        {
-            pug = db.ProjectUserGroups.Where(pu => pu.emailAddress == emailAddress && pu.projectId == id && pu.approved == true).Select(pu => pu.GroupRoles).FirstOrDefault();
-        }
-        else
-        {
-            pug = db.ProjectUserGroups.Where(pu => pu.emailAddress == emailAddress && pu.approved == true).Select(pu => pu.GroupRoles).FirstOrDefault();
-        }
-        return pug;
-    }
+    //    return pug;
+    //}
+    //public GroupRole getProjectGroupRole(string emailAddress,Guid? id)
+    //{
+    //    GroupRole pug = new GroupRole();
+    //    if (id != null)
+    //    {
+    //        pug = db.ProjectUserGroups.Where(pu => pu.emailAddress == emailAddress && pu.projectId == id && pu.approved == true).Select(pu => pu.GroupRoles).FirstOrDefault();
+    //    }
+    //    else
+    //    {
+    //        pug = db.ProjectUserGroups.Where(pu => pu.emailAddress == emailAddress && pu.approved == true).Select(pu => pu.GroupRoles).FirstOrDefault();
+    //    }
+    //    return pug;
+    //}
     public bool userProjectAdmin(Guid personId)
     {
         bool projectTrue;
@@ -443,34 +443,34 @@
             }
             if (projectUser == true)
             {
-                GroupRole grpRole = getProjectGroupRole(person.emailAddress, id);
-                if (grpRole.groupRoleId == Guid.Parse("317B4F59-3E24-409D-A70D-E59266FA0F35") || grpRole.groupRoleId == Guid.Parse("CD90CB38-B064-4233-8FA1-CE4B5924EAFE"))
-                {
-                    if (moduleName == "IndicatorReportTemplateController" || moduleName == "ReportTemplateIndicatorController")
-                    {
-                        authorised = true;
-                    }
-                    else
-                        if (moduleName == "ProjectIndicatorReportTemplateController")
-                        {
-                            var projects = db.ProjectUserGroups.Where(pu => pu.emailAddress == person.emailAddress).Select(pu => pu.projectId).ToList();
-                            foreach (var item in projects)
-                            {
+                //GroupRole grpRole = getProjectGroupRole(person.emailAddress, id);
+                //if (grpRole.groupRoleId == Guid.Parse("317B4F59-3E24-409D-A70D-E59266FA0F35") || grpRole.groupRoleId == Guid.Parse("CD90CB38-B064-4233-8FA1-CE4B5924EAFE"))
+                //{
+                //    if (moduleName == "IndicatorReportTemplateController" || moduleName == "ReportTemplateIndicatorController")
+                //    {
+                //        authorised = true;
+                //    }
+                //    else
+                //        if (moduleName == "ProjectIndicatorReportTemplateController")
+                //        {
+                //            var projects = db.ProjectUserGroups.Where(pu => pu.emailAddress == person.emailAddress).Select(pu => pu.projectId).ToList();
+                //            foreach (var item in projects)
+                //            {
 
-                                if (item == id)
-                                {
-                                    authorised = true;
-                                }
+                //                if (item == id)
+                //                {
+                //                    authorised = true;
+                //                }
                   
-                                else
-                                {
-                                    authorised = false;
+                //                else
+                //                {
+                //                    authorised = false;
 
-                                }
-                            }
-                        }
+                //                }
+                //            }
+                //        }
 
-                }
+                //}
             }
            
        
@@ -635,20 +635,20 @@
                         foreach (var item in pro)
                         {
 
-                            GroupRole grpRole = db.GroupRoles.Find(Guid.Parse("CD90CB38-B064-4233-8FA1-CE4B5924EAFE"));
-                            Role projectRole = db.Roles.Find(grpRole.roleId);
-                            authorized = this.actionAuthorised(actionType, projectRole);
+                            //GroupRole grpRole = db.GroupRoles.Find(Guid.Parse("CD90CB38-B064-4233-8FA1-CE4B5924EAFE"));
+                            //Role projectRole = db.Roles.Find(grpRole.roleId);
+                            //authorized = this.actionAuthorised(actionType, projectRole);
                         }
                     
                 }
                 else if (pug != null)
                 {
-                    foreach (var item in pug)
-                    {
-                        GroupRole grpRole = db.ProjectUserGroups.Where(pu => pu.emailAddress == persn.emailAddress && pu.projectId == item.Id).Select(pu => pu.GroupRoles).FirstOrDefault();
-                        Role projectRole = db.Roles.Find(grpRole.roleId);
-                        authorized = this.actionAuthorised(actionType, projectRole);
-                    }
+                    //foreach (var item in pug)
+                    //{
+                    //    GroupRole grpRole = db.ProjectUserGroups.Where(pu => pu.emailAddress == persn.emailAddress && pu.projectId == item.Id).Select(pu => pu.GroupRoles).FirstOrDefault();
+                    //    Role projectRole = db.Roles.Find(grpRole.roleId);
+                    //    authorized = this.actionAuthorised(actionType, projectRole);
+                    //}
                 }
                
                 
@@ -794,17 +794,17 @@
     }
     public bool checkGuest(Guid personId)
     {
-        bool guest;
-         Guid grpRoleId=Guid.Parse("6139DAD6-BE74-4193-9A10-8B3E54D98161");
-         UserRole user = db.UserRoles.Where(u => u.personId == personId && u.groupRoleId == grpRoleId).FirstOrDefault();
-         if (user != null)
-         {
-             guest = true;
-         }
-         else
-         {
-             guest = false;
-         }
+        bool guest = false;
+         //Guid grpRoleId=Guid.Parse("6139DAD6-BE74-4193-9A10-8B3E54D98161");
+         //UserRole user = db.UserRoles.Where(u => u.personId == personId && u.groupRoleId == grpRoleId).FirstOrDefault();
+         //if (user != null)
+         //{
+         //    guest = true;
+         //}
+         //else
+         //{
+         //    guest = false;
+         //}
          return guest;
     }
     public void deleteFromGuest(Guid personId)
