@@ -506,10 +506,10 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return RedirectToAction("EditOfficeDetail", new { officeId=officeprogram.amrefOfficeId});
         }
 
-        public ActionResult ProgrammeList()
+        public ActionResult ProgrammeList(Guid officeId)
         {
-            IEnumerable<Programme> p = new List<Programme>();
-            p = _programmeRepostory.GetAll();
+            IEnumerable<OfficeProgram> p = new List<OfficeProgram>();
+            p = _officeProgramRepository.FindBy(pp => pp.amrefOfficeId == officeId);
             return View(p);
         }
         public ActionResult CreateProgramme()
@@ -607,7 +607,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
         //Office Program Actions
 
-        public ActionResult ProgramDashboard()
+        public ActionResult ProgramDashboard(Guid officeProgramId)
         {
 
 
@@ -639,9 +639,9 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         }
 
 
-        public ActionResult ProgramProjectList()
+        public ActionResult ProgramProjectList(Guid officeProgramId)
         {
-
+          
 
             return View();
         }

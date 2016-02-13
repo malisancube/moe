@@ -2270,7 +2270,6 @@
     <Content Include="Content\bootstrap-theme.min.css.map" />
     <Content Include="Content\bootstrap-theme.css.map" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateProgramme.cshtml" />
-    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgrammeList.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\DepartmentList.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateDepartment.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateDepartmentIndicator.cshtml" />
@@ -2309,6 +2308,7 @@
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeDepartments.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\ReportingSummary.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\EditProjectActuals.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgrammeList.cshtml" />
     <None Include="Properties\PublishProfiles\AimsWeb.pubxml" />
     <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <Content Include="lib\TwitterBootstrapMVC5.dll" />
