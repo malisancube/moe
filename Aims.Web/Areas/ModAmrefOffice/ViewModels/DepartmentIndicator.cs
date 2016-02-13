@@ -5,27 +5,34 @@ using Aims.Models;
 using Aims.Web.Areas.ModAmrefOffice.Models;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
 
 namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
 {
-    public class DepartmentIndicator
+    public class DepartmentIndicator : IEntity
     {
+        [Key]
+        public Guid Id { get; set; }
 
         private AimsDataContext db = new AimsDataContext();
+
         public Indicator indicator { get; set; }
+
         public  Theme theme { get; set; }
 
         public List<Disaggregator> disaggregators { get; set; }
 
         public Guid departmentThemeIndicatorId { get; set; }
+
         public OfficeDepartment officeDepartment { get; set; }
 
         public String month { get; set; }
 
         public FinancialYear financialYear { get; set; }
 
+        public string ActualValue { get; set; }
 
         public List<Disaggregator> getDisaggregatorByIndicatorId(Guid indicatorId)
         {

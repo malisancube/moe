@@ -44,7 +44,7 @@ namespace Aims.Web.Areas.ModMonitoring.Models
         public String month { get; set; }
 
         [Display(Name = "Value")]
-        public double? ActualValue { get; set; }
+        public string ActualValue { get; set; }
 
         public bool confirmed { get; set; }
         public bool approved { get; set; }

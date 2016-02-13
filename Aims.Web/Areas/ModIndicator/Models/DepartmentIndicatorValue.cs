@@ -11,7 +11,7 @@ using Aims.Areas.ModBusinessPlan.Models;
 
 namespace Aims.Web.Areas.ModIndicator.Models
 {
-    public class DepartmentIndicatorValue:IEntity
+    public class DepartmentIndicatorValue : IEntity
     {
         [Key]
         [Column("departmentIndicatorValueId")]
@@ -29,15 +29,12 @@ namespace Aims.Web.Areas.ModIndicator.Models
         [Required(ErrorMessage ="Month is a mandatory field")]
         public String month { get; set; }
 
-        
         [Display(Name ="Disaggregator")]
         [Required(ErrorMessage ="Disaggregator is a mandatory field")]
         public Guid disaggregatorId { get; set; }
 
         [Display(Name = "Indicator Value")]
-        [Required(ErrorMessage = "Indicator Value is a mandatory field")]
         public String indicatorValue { get; set; }
-        // public Offi AmrefOfficeDepartments { get; set; }
 
         [Display(Name ="Approve value")]
         public bool approved { get; set; }
@@ -51,5 +48,15 @@ namespace Aims.Web.Areas.ModIndicator.Models
         public virtual OfficeDepartment OfficeDepartments { get; set; }
 
         public virtual List<Disaggregator> Disaggregators { get; set; }
+
+        public string ActualValue { get; set; }
+
+        public Guid indicatorId { get; set; }
+
+        public virtual Indicator indicator { get; set; }
+
+        public string DisaggregatorValue { get; set; }
+
+        public Guid OfficeDepartmentId { get; set; }
     }
 }

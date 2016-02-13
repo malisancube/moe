@@ -19,6 +19,7 @@ using Aims.Areas.ModBusinessPlan.Models;
 using Aims.Web.Areas.ModIndicator.Models;
 using Aims.Areas.ModReport.ViewModels;
 using Aims.Areas.ModProposal.Models;
+using Newtonsoft.Json;
 
 namespace Aims.Areas.ModAmrefOffice.Controllers
 {
@@ -37,6 +38,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         private IEntityRepository<Theme> _themeRepository;
         private IEntityRepository<Indicator> _indicatorRepository;
         private IEntityRepository<FinancialYear> _financialYearRepository;
+        private readonly IEntityRepository<DepartmentIndicatorValue> _departmentIndicatorRepository;
 
         //
         // GET: /ModAmrefOffice/AmrefOffice/
@@ -51,7 +53,8 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             IEntityRepository<DepartmentThemeIndicator> departmentThemeIndicatorRepository,
             IEntityRepository<Theme> themeRepository,
             IEntityRepository<Indicator> indicatorRepository,
-            IEntityRepository<FinancialYear> financialYearRepository)
+            IEntityRepository<FinancialYear> financialYearRepository,
+            IEntityRepository<DepartmentIndicatorValue> departmentIndicatorRepository)
 
 
         {
@@ -65,6 +68,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             _themeRepository = themeRepository;
             _indicatorRepository = indicatorRepository;
             _financialYearRepository = financialYearRepository;
+            _departmentIndicatorRepository = departmentIndicatorRepository;
         }
 
         public ViewResult Index()
@@ -346,6 +350,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
                 Guid financialYearId = ru.getCurrentFinancialYear().Id;
                 d.indicator = item.Indicators;
+                d.departmentThemeIndicatorId = item.themeId;
                 d.officeDepartment = item.OfficeDepartments;
                 d.theme = item.Themes;
                 d.departmentThemeIndicatorId = item.Id;
@@ -356,15 +361,32 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         }
 
         [HttpPost]
-        public ActionResult CreateDepartmentIndicatorValues(FormCollection departmentIndicatorValues)
+        public ActionResult CreateDepartmentIndicatorValues(List<DepartmentIndicator> departmentIndicatorValue, Guid financialYearId, string month)
         {
-            foreach (var key in departmentIndicatorValues.AllKeys)
+            foreach (var row in departmentIndicatorValue)
             {
-                DepartmentIndicatorValue dval =new DepartmentIndicatorValue();
-                var disaggregatorId = departmentIndicatorValues.Get("disaggregatorId");
-                var departmentThemeIndicatorId = departmentIndicatorValues.Get("departmentThemeIndicatorId");
-                
-            }   
+                var indicatorRow = new DepartmentIndicatorValue
+                {
+                    Id = Guid.NewGuid(),
+                    indicatorId = row.indicator.Id,
+                    ActualValue = !string.IsNullOrEmpty(row.ActualValue) ? row.ActualValue : row.disaggregators?[0]?.ActualValue,
+                    DisaggregatorValue = JsonConvert.SerializeObject(row.disaggregators),
+                    month = month,
+                    departmentThemeIndicatorId = row.departmentThemeIndicatorId,
+                    datePosted = DateTime.Now,
+                    indicatorValue = row.ActualValue,
+                    financialYearId = financialYearId,
+                    OfficeDepartmentId = row.officeDepartment.Id,
+                    approved = false,
+                };
+                _departmentIndicatorRepository.Add(indicatorRow);
+                _departmentIndicatorRepository.Save();
+            }
+            return RedirectToAction("DepartmentReportSummary");
+        }
+
+        public ActionResult DepartmentReportSummary()
+        {
             return View();
         }
 
