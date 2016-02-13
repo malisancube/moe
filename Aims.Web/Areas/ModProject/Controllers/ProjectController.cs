@@ -282,7 +282,7 @@
                     Id = Guid.NewGuid(),
                     indicatorId = row.indicator.Id,
                     projectId = row.project.Id,
-                    ActualValue = row.ActualValue ?? row.disaggregators?[0]?.ActualValue,
+                    ActualValue = !string.IsNullOrEmpty(row.ActualValue) ? row.ActualValue : row.disaggregators?[0]?.ActualValue,
                     DisaggregatorValue = JsonConvert.SerializeObject(row.disaggregators),
                     month = month,
                     dateReported = DateTime.Now,

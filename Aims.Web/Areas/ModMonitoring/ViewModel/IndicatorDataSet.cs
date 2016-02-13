@@ -26,7 +26,7 @@ namespace Aims.Areas.ModMonitoring.ViewModel
 
        public  FinancialYear financialYear { get; set; }
 
-        public double? ActualValue { get; set; }
+        public string ActualValue { get; set; }
 
         public IndicatorDataSet(Guid projectId, Guid financialYearId, Guid indicatorId)
         {

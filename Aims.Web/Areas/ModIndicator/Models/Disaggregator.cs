@@ -15,14 +15,10 @@ namespace Aims.Areas.ModIndicator.Models
         [Column("disaggregatorId")]
         public Guid Id { get; set; }
 
-        //[Display(Name = "Aggregator")]
-        //[Required(ErrorMessage = "Aggregator is a mandatory field")]
-        //public Guid aggregatorId { get; set; }
-
         [Display(Name = "Disaggregator")]
         [Required(ErrorMessage = "Disaggregator Description is a mandatory field")]
         public String disaggregatorDescription { get; set; }
 
-        //public virtual Aggregator Aggregators { get; set; }
+        public string ActualValue { get; set; }
     }
 }
