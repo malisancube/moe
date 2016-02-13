@@ -17,6 +17,8 @@ namespace Aims.Areas.ModProposal.Controllers
     using Web.Areas.ModProposal.Models;
     using ViewModel;
     using Web.Areas.ModProposal.ViewModels;
+    using ModReport.ViewModels;
+    using ModBusinessPlan.Models;
 
     public class ProposalController : Controller
     {
@@ -56,7 +58,35 @@ namespace Aims.Areas.ModProposal.Controllers
             return View(Proposals);
         }
 
+        public ActionResult SignedOffproposals()
+        {
+            List<Proposal> proposals = new List<Proposal>();
+            ReportUtils ru = new ReportUtils();
+            FinancialYear fy = new FinancialYear();
+            fy = ru.getCurrentFinancialYear();
 
+            proposals = db.ProposalReviewerComments.Where(r => r.signedOff == true&& r.ProposalReviewers.Proposals.fincancialYearId==fy.Id).Select(p => p.ProposalReviewers.Proposals).ToList();
+
+            return View(proposals);
+        }
+
+        public ActionResult SuccessfulProposals()
+        {
+            List<Proposal> proposals = new List<Proposal>();
+
+            proposals = db.Proposals.Where(p => p.ProposalStatuses.proposalStatusName == "SUCCESSFUL").ToList();
+
+            return View(proposals);
+        }
+
+        public ActionResult DeclinedProposals()
+        {
+            List<Proposal> proposals = new List<Proposal>();
+
+            proposals = db.Proposals.Where(p => p.ProposalStatuses.proposalStatusName == "DECLINED").ToList();
+
+            return View(proposals);
+        }
 
         public ActionResult ReceiveProposal(Guid proposalId)
         {

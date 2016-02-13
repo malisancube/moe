@@ -204,12 +204,15 @@
     <Compile Include="Areas\ModAmrefOffice\Models\OfficeDepartment.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\OfficeProgram.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\Programme.cs" />
+    <Compile Include="Areas\ModAmrefOffice\Models\ProgramProject.cs" />
+    <Compile Include="Areas\ModAmrefOffice\Models\ProgramProposal.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\ThematicReport.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\Theme.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\AmrefOfficeDetail.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\DepartmentIndicator.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeCSA.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeDashboard.cs" />
+    <Compile Include="Areas\ModAmrefOffice\ViewModels\ProgramDashboard.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\ProjectReportingSummary.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanController.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanDetailController.cs" />
@@ -750,6 +753,10 @@
     <Compile Include="Migrations\201602122302225_MigrationAttemptForSecurity.cs" />
     <Compile Include="Migrations\201602122302225_MigrationAttemptForSecurity.Designer.cs">
       <DependentUpon>201602122302225_MigrationAttemptForSecurity.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201602131154094_ProgramProjects_programProposal.cs" />
+    <Compile Include="Migrations\201602131154094_ProgramProjects_programProposal.Designer.cs">
+      <DependentUpon>201602131154094_ProgramProjects_programProposal.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
@@ -2324,6 +2331,9 @@
     <Content Include="Areas\ModProject\Views\Project\ReportingSummary.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\EditProjectActuals.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgrammeList.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\SignedOffproposals.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\SuccessfulProposals.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\DeclinedProposals.cshtml" />
     <None Include="Properties\PublishProfiles\AimsWeb.pubxml" />
     <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <Content Include="lib\TwitterBootstrapMVC5.dll" />
@@ -2677,6 +2687,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201602122302225_MigrationAttemptForSecurity.resx">
       <DependentUpon>201602122302225_MigrationAttemptForSecurity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201602131154094_ProgramProjects_programProposal.resx">
+      <DependentUpon>201602131154094_ProgramProjects_programProposal.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

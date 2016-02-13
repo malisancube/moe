@@ -239,6 +239,11 @@
 
         //    public DbSet<StudentCourseAdmission> StudentCourseAdmissions { get; set; }
 
+        
+
+        public DbSet<ProgramProposal> ProgramProposals { get; set; }
+
+        public DbSet<ProgramProject> ProgramProjects { get; set; }
         public DbSet<FeeItem> FeeItems { get; set; }
         public DbSet<SponsorAddress> SponsorAddresses { get; set; }
         public DbSet<SponsorAttribute> SponsorAttributes { get; set; }

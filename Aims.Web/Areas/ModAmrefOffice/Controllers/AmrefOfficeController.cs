@@ -609,9 +609,9 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
         public ActionResult ProgramDashboard(Guid officeProgramId)
         {
+            ProgramDashboard pd = new ProgramDashboard();
 
-
-            return View();
+            return View(pd);
         }
 
 
