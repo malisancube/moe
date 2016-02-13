@@ -6,6 +6,7 @@ using System.ComponentModel.DataAnnotations;
 using Aims.Areas.ModProject.Models;
 using Aims.Areas.ModIndicator.Models;
 using System.ComponentModel.DataAnnotations.Schema;
+using Aims.Areas.ModBusinessPlan.Models;
 using Aims.Areas.ModMonitoring.ViewModel;
 using Aims.Models;
 
@@ -24,6 +25,8 @@ namespace Aims.Web.Areas.ModMonitoring.Models
         [Display(Name ="Financial Year")]
         [Required(ErrorMessage ="Financial Year is a mandatory field")]
         public Guid fincancialYearId { get; set; }
+
+        public string FinancialYearName { get; set; }
 
         [Display(Name ="Date Reported")]
         [Required(ErrorMessage ="Date reported is a mandatory field")]

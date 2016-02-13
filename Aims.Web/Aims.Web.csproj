@@ -775,6 +775,10 @@
     <Compile Include="Migrations\201602131241086_NotSureAboutThisMigrationEither.Designer.cs">
       <DependentUpon>201602131241086_NotSureAboutThisMigrationEither.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201602131726425_AddedFinancialYearName.cs" />
+    <Compile Include="Migrations\201602131726425_AddedFinancialYearName.Designer.cs">
+      <DependentUpon>201602131726425_AddedFinancialYearName.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -2725,6 +2729,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201602131241086_NotSureAboutThisMigrationEither.resx">
       <DependentUpon>201602131241086_NotSureAboutThisMigrationEither.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201602131726425_AddedFinancialYearName.resx">
+      <DependentUpon>201602131726425_AddedFinancialYearName.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
