@@ -754,10 +754,6 @@
     <Compile Include="Migrations\201602122302225_MigrationAttemptForSecurity.Designer.cs">
       <DependentUpon>201602122302225_MigrationAttemptForSecurity.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201602131640081_Disaggregators.cs" />
-    <Compile Include="Migrations\201602131640081_Disaggregators.Designer.cs">
-      <DependentUpon>201602131640081_Disaggregators.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -1471,7 +1467,6 @@
     <Content Include="Scripts\DataTables-1.9.4\DataTables-1.9.4\package.json" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgramProjectList.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficePrograms.cshtml" />
-    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateProgramProposal.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
@@ -2689,9 +2684,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201602122302225_MigrationAttemptForSecurity.resx">
       <DependentUpon>201602122302225_MigrationAttemptForSecurity.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201602131640081_Disaggregators.resx">
-      <DependentUpon>201602131640081_Disaggregators.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
