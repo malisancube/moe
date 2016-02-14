@@ -1,11 +1,11 @@
 ﻿@model IEnumerable<Aims.Web.Areas.ModAmrefOffice.Models.ProgramProposal>
 
 @{
-    ViewBag.Title = "ProgramProposalList";
+    ViewBag.Title = "Program Proposas";
     Layout = "~/Views/Shared/_OfficeProgramLayout.cshtml";
 }
 
-<h2>Proposals in @ViewBag.OfficeProgram.Programmes.programme</h2>
+<h2>Proposals in @ViewBag.OfficeProgram.Programmes.programme, @ViewBag.OfficeProgram.AmrefOffices.amrefOfficeName</h2>
 
 <p>
     @Html.ActionLink("Create New", "Create")
@@ -16,8 +16,12 @@
            Proposal Title
         </th>
         <th>
-
+           Proposal Lead
         </th>
+        <th>
+            Receiced By PRC
+        </th>
+        <th>Date Received By PRC</th>
         <th></th>
     </tr>
 
@@ -28,7 +32,18 @@
             @Html.DisplayFor(modelItem => item.Proposals.proposalShortTitle)
         </td>
         <td>
-            @Html.ActionLink("Details", "#", new { id=item.Id }) |
+            @Html.DisplayFor(modelItem=>item.Proposals.People.FullName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Proposals.received)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Proposals.dateReceived)
+        </td>
+        <td></td>
+
+        <td>
+            @Html.ActionLink("EditProposalDetail", "AmrefOffice", new { proposalId=item.Id }) |
         </td>
     </tr>
 }
