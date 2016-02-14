@@ -1,3 +1,5 @@
+using Aims.Utility;
+
 namespace Aims.Core
 {
     #region References
@@ -18,6 +20,8 @@ namespace Aims.Core
         public void RegisterServices(Container container)
         {
             ServiceProvider.Current = container;
+ 
+            container.RegisterSingleton<System.Web.Mvc.IDependencyResolver>(() => new SimpleInjectorCoreDependencyResolver(container));
 
             // Generic Entity repository
             container.Register(typeof (IEntityRepository<>), typeof (EntityRepository<>), Lifestyle.Singleton);

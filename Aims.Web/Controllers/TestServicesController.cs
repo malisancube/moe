@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Principal;
 using System.Web;
 using System.Web.Mvc;
+using Aims.Models;
+using Aims.Utility;
 
 namespace Aims.Web.Controllers
 {
@@ -16,7 +19,7 @@ namespace Aims.Web.Controllers
     using Queues;
     using Storage;
 
-    public class TestServicesController : Controller
+    public class TestServicesController : AimsController
     {
         private readonly IEntityRepository<Project> _projectRepository;
         private readonly IFileStorage _storage;
@@ -106,6 +109,18 @@ namespace Aims.Web.Controllers
             return RedirectToAction("Index");
         }
 
+        public ActionResult SecurityContextProbe()
+        {
+            if (GetSecurityContext().IsAuthorisedFor(u => true))
+            {
+                
+            }
+
+            var context = GetSecurityContext();
+            var test = Resolver;
+            return RedirectToAction("Index");
+        }
+
         [HttpGet]
         public ActionResult NotifyAndSendMail()
         {
@@ -146,6 +161,72 @@ namespace Aims.Web.Controllers
             return RedirectToAction("Index");
         }
 
+    }
+
+    public class AimsController : Controller
+    {
+
+        [Inject]
+        public IDependencyResolver Resolver { get; set; }
+
+        [Inject]
+        public IEntityRepository<UserRole> UserRoleRepository { get; set; }
+
+        public SecurityContext GetSecurityContext()
+        {
+            var context = new SecurityContext();
+            var user = User.Identity.Name;
+            if (string.IsNullOrEmpty(user))
+            {
+                context.UserName = "anonymous";
+                context.LoggedIn = false;
+                return context;
+            }
+
+            //var roles = UserRoleRepository
+            //    .AllIncluding(p => p.Role)
+            //    .Where(p => p.Person.emailAddress == user)
+            //    .Select(p => new
+            //    {
+            //        RoleName = p.Role.roleName,
+            //        ObjectId = p.TargetObjectId
+            //    })
+            //    .ToList();
+
+            //context.Roles = roles
+            //    .Select(p => p.RoleName)
+            //    .Distinct().ToList();
+
+
+
+            return context;
+        }
+
+        protected bool TryCreatePrincipal(string emailAddress, string password, out IPrincipal principal)
+        {
+            principal = null;
+
+            var userRepository = Resolver.GetService<IEntityRepository<Person>>();
+            if (userRepository == null)
+            {
+                return false;
+            }
+
+            return true;
+        }
+    }
+
+
+    public class SecurityContext
+    {
+        public bool IsAuthorisedFor(Func<object, bool> func)
+        {
+            return true;
+        }
+
+        public string UserName { get; set; }
+        public bool LoggedIn { get; set; }
+        public List<string> Roles { get; set; }
     }
 
     public class ProjectCommand

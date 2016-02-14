@@ -147,6 +147,8 @@
     <Compile Include="Repositories\PaginatedList.cs" />
     <Compile Include="IoC\ServiceProvider.cs" />
     <Compile Include="Utility\EnumerableExtensions.cs" />
+    <Compile Include="Utility\InjectAttribute.cs" />
+    <Compile Include="Utility\InjectAttributePropertySelectionBehavior.cs" />
     <Compile Include="Utility\TaskHelper.cs" />
     <Compile Include="DateTime\BusinessDay.cs" />
     <Compile Include="DateTime\BusinessWeek.cs" />

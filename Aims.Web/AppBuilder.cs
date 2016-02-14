@@ -1,6 +1,7 @@
 ﻿using System.Threading.Tasks;
 using Aims.Core;
 using Aims.Core.Jobs;
+using Aims.Utility;
 
 namespace Aims.Web
 {
@@ -30,6 +31,7 @@ namespace Aims.Web
         {
             if (container == null)
                 throw new ArgumentNullException(nameof(container));
+
             DependencyResolver.SetResolver(new SimpleInjectorDependencyResolver(container));
 
             container.RegisterMvcIntegratedFilterProvider();
@@ -52,6 +54,7 @@ namespace Aims.Web
             var container = new Container();
             container.Options.AllowOverridingRegistrations = true;
             container.Options.DefaultScopedLifestyle = new WebRequestLifestyle();
+            container.Options.PropertySelectionBehavior = new InjectAttributePropertySelectionBehavior();
             container.RegisterPackages();
             return container;
         }
