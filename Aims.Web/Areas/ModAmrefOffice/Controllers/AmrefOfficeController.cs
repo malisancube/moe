@@ -121,7 +121,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             db.ProposalSubmittingOffices.Add(pso);
             db.SaveChanges();
 
-            return RedirectToAction("OfficeProposal", "AmrefOffice", new { officeId = officeId });
+            return RedirectToAction("AllOfficeProposals", "AmrefOffice", new { officeId = officeId });
         }
 
 
@@ -564,6 +564,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
         public ActionResult EditOfficeDetail(Guid officeId)
         {
+            ViewBag.officeId = officeId;
            var aod = new AmrefOfficeDetail();
             aod.amrefOffice =_amrefOfficeRepository.GetById(officeId);
             aod.officePrograms = _officeProgramRepository.FindBy(o => o.amrefOfficeId == officeId);
@@ -718,18 +719,53 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
         public ActionResult ProgramProjectList(Guid officeProgramId)
         {
+            ViewBag.officeProgramId = officeProgramId;
+            ViewBag.officeId = db.OfficePrograms.Find(officeProgramId).amrefOfficeId;
+            ViewBag.OfficeProgram = db.OfficePrograms.Find(officeProgramId);
+
+            List<ProgramProject> programProjects = new List<ProgramProject>();
+
+            programProjects = db.ProgramProjects.Where(pp => pp.officeProgramId == officeProgramId).ToList();
           
 
-            return View();
+            return View(programProjects);
         }
 
-        public ActionResult ProgramProposalList()
+        public ActionResult ProgramProposalList(Guid officeProgramId)
         {
+            ViewBag.officeProgramId = officeProgramId;
+            ViewBag.officeId = db.OfficePrograms.Find(officeProgramId).amrefOfficeId;
+            ViewBag.OfficeProgram = db.OfficePrograms.Find(officeProgramId);
 
 
-            return View();
+            List<ProgramProposal> programProposals = new List<ProgramProposal>();
+
+            programProposals = db.ProgramProposals.Where(pp => pp.officeProgramId == officeProgramId).ToList();
+
+            return View(programProposals);
         }
 
+
+        public ActionResult OfficePrograms(Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+
+            List<OfficeProgram> officeProgram = new List<OfficeProgram>();
+
+            officeProgram = db.OfficePrograms.Where(p => p.amrefOfficeId == officeId).ToList();
+
+
+            return View(officeProgram);
+        }
+
+        public ActionResult OfficeDepartments(Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+            List<OfficeDepartment> officeDepartments = new List<OfficeDepartment>();
+
+            officeDepartments = db.OfficeDepartments.Where(d => d.amrefOfficeId == officeId).ToList();
+            return View(officeDepartments);
+        }
         public ActionResult ProgramCSA()
         {
            
@@ -772,13 +808,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View(amrefoffice);
         }
 
-        public ActionResult OfficeDepartments(Guid officeId)
-        {
-            List<Department> officeDepartments = new List<Department>();
-            ViewBag.officeId = officeId;
-            officeDepartments = db.OfficeDepartments.Where(d => d.amrefOfficeId == officeId).Select(d => d.Departments).ToList();
-            return View(officeDepartments);
-        }
+       
        
         //
         // GET: /ModAmrefOffice/AmrefOffice/Create

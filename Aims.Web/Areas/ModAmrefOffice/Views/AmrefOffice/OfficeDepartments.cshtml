@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Aims.Web.Areas.ModAmrefOffice.Models.Department>
+﻿@model IEnumerable<Aims.Web.Areas.ModAmrefOffice.Models.OfficeDepartment>
 
 @{
     ViewBag.Title = "OfficeDepartments";
@@ -13,7 +13,7 @@
 <table class="table">
     <tr>
         <th>
-            @Html.DisplayNameFor(model => model.DepartmentName)
+          Department
         </th>
         <th></th>
     </tr>
@@ -21,7 +21,7 @@
 @foreach (var item in Model) {
     <tr>
         <td>
-            @Html.DisplayFor(modelItem => item.DepartmentName)
+            @Html.DisplayFor(modelItem => item.Departments.DepartmentName)
         </td>
         <td>
             @Html.ActionLink("Edit", "Edit", new { id=item.Id }) |

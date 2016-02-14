@@ -1,53 +1,50 @@
-﻿
+﻿@model IEnumerable<Aims.Web.Areas.ModAmrefOffice.Models.ProgramProject>
+
 @{
-    ViewBag.Title = "Program Projects";
+    ViewBag.Title = "ProgramProjectList";
     Layout = "~/Views/Shared/_OfficeProgramLayout.cshtml";
 }
 
-<h2>Program Projects</h2>
+<h2>Projects in @ViewBag.OfficeProgram.Programmes.programme</h2>
 
-<table class="table table-striped table-advance table-hover">
-    <thead>
-        <tr>
-            <th>Project Title</th>
-            <th>Project Manager</th>
-            <th>Start Date</th>
-            <th>Close Date</th>
-            <th>Cost Centre</th>
-            <th>Programmatic Performance(%)</th>
-            <th>Financial Performance(%)</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
+<p>
+    @Html.ActionLink("Add Project To Program", "#")
+</p>
+<table class="table">
+    <tr>
+        <th>
+           Project 
+        <th>Project Manager</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Programmatic Performance</th>
+        <th>Financial Performance</th>
 
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
+    </tr>
 
-        </tr>
-    </tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Projects.projectShortTitle)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem=>item.Projects.Persons.FullName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem=>item.Projects.startDate.ToShortDateString())
+        </td>
+        <td>
+        @Html.DisplayFor(modelItem=>item.Projects.endDate.ToShortDateString())
+        </td>
+        <td></td>
+        <td>
+
+        </td>
+        <td>
+            @Html.ActionLink("ProjectDetail", "Project", new { projectId=item.Projects.Id }) |
+            
+        </td>
+    </tr>
+}
 
 </table>

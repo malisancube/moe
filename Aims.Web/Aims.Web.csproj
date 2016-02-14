@@ -754,34 +754,6 @@
     <Compile Include="Migrations\201602122302225_MigrationAttemptForSecurity.Designer.cs">
       <DependentUpon>201602122302225_MigrationAttemptForSecurity.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201602131021529_AddedActualValueOnDisaggregators.cs" />
-    <Compile Include="Migrations\201602131021529_AddedActualValueOnDisaggregators.Designer.cs">
-      <DependentUpon>201602131021529_AddedActualValueOnDisaggregators.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201602131024273_UpdatedActualValueOnDisaggregators.cs" />
-    <Compile Include="Migrations\201602131024273_UpdatedActualValueOnDisaggregators.Designer.cs">
-      <DependentUpon>201602131024273_UpdatedActualValueOnDisaggregators.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201602131118153_OfficeIndicatorValueChange1.cs" />
-    <Compile Include="Migrations\201602131118153_OfficeIndicatorValueChange1.Designer.cs">
-      <DependentUpon>201602131118153_OfficeIndicatorValueChange1.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201602131140333_AllIndicatorValuesToString.cs" />
-    <Compile Include="Migrations\201602131140333_AllIndicatorValuesToString.Designer.cs">
-      <DependentUpon>201602131140333_AllIndicatorValuesToString.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201602131232400_NotSureAboutThisMigration.cs" />
-    <Compile Include="Migrations\201602131232400_NotSureAboutThisMigration.Designer.cs">
-      <DependentUpon>201602131232400_NotSureAboutThisMigration.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201602131241086_NotSureAboutThisMigrationEither.cs" />
-    <Compile Include="Migrations\201602131241086_NotSureAboutThisMigrationEither.Designer.cs">
-      <DependentUpon>201602131241086_NotSureAboutThisMigrationEither.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201602140735251_AnotherUnknownMigration.cs" />
-    <Compile Include="Migrations\201602140735251_AnotherUnknownMigration.Designer.cs">
-      <DependentUpon>201602140735251_AnotherUnknownMigration.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -1493,8 +1465,6 @@
     <Content Include="Scripts\DataTables-1.9.4\DataTables-1.9.4\component.json" />
     <Content Include="Scripts\DataTables-1.9.4\DataTables-1.9.4\media\images\Sorting icons.psd" />
     <Content Include="Scripts\DataTables-1.9.4\DataTables-1.9.4\package.json" />
-    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\DepartmentReportSummary.cshtml" />
-    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditDepartmentIndicatorValues.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
@@ -2254,7 +2224,6 @@
     <Content Include="Areas\ModAmrefOffice\Views\OfficeProgram\OfficeProgram.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgramDashboard.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeSummary.cshtml" />
-    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgramProjectList.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgramProposalList.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgramCSA.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgramMonitoring.cshtml" />
@@ -2713,27 +2682,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201602122302225_MigrationAttemptForSecurity.resx">
       <DependentUpon>201602122302225_MigrationAttemptForSecurity.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201602131021529_AddedActualValueOnDisaggregators.resx">
-      <DependentUpon>201602131021529_AddedActualValueOnDisaggregators.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201602131024273_UpdatedActualValueOnDisaggregators.resx">
-      <DependentUpon>201602131024273_UpdatedActualValueOnDisaggregators.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201602131118153_OfficeIndicatorValueChange1.resx">
-      <DependentUpon>201602131118153_OfficeIndicatorValueChange1.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201602131140333_AllIndicatorValuesToString.resx">
-      <DependentUpon>201602131140333_AllIndicatorValuesToString.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201602131232400_NotSureAboutThisMigration.resx">
-      <DependentUpon>201602131232400_NotSureAboutThisMigration.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201602131241086_NotSureAboutThisMigrationEither.resx">
-      <DependentUpon>201602131241086_NotSureAboutThisMigrationEither.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201602140735251_AnotherUnknownMigration.resx">
-      <DependentUpon>201602140735251_AnotherUnknownMigration.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
