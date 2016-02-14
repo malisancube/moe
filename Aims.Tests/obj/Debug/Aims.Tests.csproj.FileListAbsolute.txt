@@ -251,3 +251,12 @@ C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Mail\Templates\_Layout.html.cshtml
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Mail\Templates\ApprovalResponse\Html.cshtml
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Mail\Templates\ApprovalResponse\PlainText.cshtml
 C:\Dev\CS5\AIMS\Aims.Tests\bin\Debug\Mail\Templates\ApprovalResponse\Subject.cshtml
+C:\aimsdev\Aims.Tests\bin\Debug\Mail\Templates\clean_template.html
+C:\aimsdev\Aims.Tests\bin\Debug\Mail\Templates\email.css
+C:\aimsdev\Aims.Tests\bin\Debug\Mail\Templates\ApprovalRequest\Html.cshtml
+C:\aimsdev\Aims.Tests\bin\Debug\Mail\Templates\ApprovalRequest\PlainText.cshtml
+C:\aimsdev\Aims.Tests\bin\Debug\Mail\Templates\ApprovalRequest\Subject.cshtml
+C:\aimsdev\Aims.Tests\bin\Debug\Mail\Templates\ApprovalResponse\Html.cshtml
+C:\aimsdev\Aims.Tests\bin\Debug\Mail\Templates\ApprovalResponse\PlainText.cshtml
+C:\aimsdev\Aims.Tests\bin\Debug\Mail\Templates\ApprovalResponse\Subject.cshtml
+C:\aimsdev\Aims.Tests\bin\Debug\Mail\Templates\_Layout.html.cshtml

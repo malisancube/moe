@@ -204,12 +204,15 @@
     <Compile Include="Areas\ModAmrefOffice\Models\OfficeDepartment.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\OfficeProgram.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\Programme.cs" />
+    <Compile Include="Areas\ModAmrefOffice\Models\ProgramProject.cs" />
+    <Compile Include="Areas\ModAmrefOffice\Models\ProgramProposal.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\ThematicReport.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\Theme.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\AmrefOfficeDetail.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\DepartmentIndicator.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeCSA.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeDashboard.cs" />
+    <Compile Include="Areas\ModAmrefOffice\ViewModels\ProgramDashboard.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\ProjectReportingSummary.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanController.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanDetailController.cs" />
@@ -774,10 +777,6 @@
     <Compile Include="Migrations\201602131241086_NotSureAboutThisMigrationEither.cs" />
     <Compile Include="Migrations\201602131241086_NotSureAboutThisMigrationEither.Designer.cs">
       <DependentUpon>201602131241086_NotSureAboutThisMigrationEither.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201602131726425_AddedFinancialYearName.cs" />
-    <Compile Include="Migrations\201602131726425_AddedFinancialYearName.Designer.cs">
-      <DependentUpon>201602131726425_AddedFinancialYearName.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
@@ -2354,10 +2353,8 @@
     <Content Include="Areas\ModProject\Views\Project\ProjectDetail.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeDepartments.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\ReportingSummary.cshtml" />
-    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\DepartmentReportSummary.cshtml" />
-    <Content Include="Areas\ModAmrefOffice\Views\_ViewStart.cshtml" />
-    <Content Include="Areas\ModAmrefOffice\Views\Shared\_Layout.cshtml" />
-    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditDepartmentIndicatorValues.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\EditProjectActuals.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgrammeList.cshtml" />
     <None Include="Properties\PublishProfiles\AimsWeb.pubxml" />
     <None Include="Properties\PublishProfiles\desktop.pubxml" />
     <Content Include="lib\TwitterBootstrapMVC5.dll" />
@@ -2729,9 +2726,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201602131241086_NotSureAboutThisMigrationEither.resx">
       <DependentUpon>201602131241086_NotSureAboutThisMigrationEither.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201602131726425_AddedFinancialYearName.resx">
-      <DependentUpon>201602131726425_AddedFinancialYearName.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
