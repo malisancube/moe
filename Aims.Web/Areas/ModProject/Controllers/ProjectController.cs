@@ -316,11 +316,12 @@
         public ActionResult EditProjectActuals(Guid projectId, Guid financialYearId, String month)
         {
             var indicators = _projectIndicatorValueRepository
-                            .AllIncluding(i => i.Projects)
+                            .GetAll()
                             .Where(i => i.projectId == projectId && i.fincancialYearId == financialYearId && i.month == month)
                             .ToList();
             indicators.ForEach(i =>
             {
+                i.Projects = _projectRepository.GetById(i.projectId);
                 i.Disaggregators = JsonConvert.DeserializeObject<List<DisaggregatorSet>>(i.DisaggregatorValue);
             });
 
@@ -342,7 +343,6 @@
                 indicatorRow.ActualValue = row.ActualValue;
                 indicatorRow.approved = false;
                 indicatorRow.projectId = row.projectId;
-                indicatorRow.DisaggregatorValue = JsonConvert.SerializeObject(row.Disaggregators);
                 indicatorRow.dateReported = DateTime.Now;
                 indicatorRow.fincancialYearId = row.fincancialYearId;
                 indicatorRow.confirmed = false;

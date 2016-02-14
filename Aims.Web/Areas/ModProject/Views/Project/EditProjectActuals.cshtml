@@ -35,6 +35,8 @@
         <tr>
             @Html.HiddenFor(m => m[i].Indicators.Id)
             @Html.HiddenFor(m => m[i].Projects.Id)
+            <input data-val="true" name="[@i].projectId" type="hidden" value="@Model[i].Projects.Id" />
+            <input data-val="true" name="[@i].month" type="hidden" value="@Model[i].month" />
             @Html.HiddenFor(m => m[i].fincancialYearId)
             @Html.HiddenFor(m => m[i].Id)
             <td><b>@Model[i].Indicators.indicatorName</b></td>
