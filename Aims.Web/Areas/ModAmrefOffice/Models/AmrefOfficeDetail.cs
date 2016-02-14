@@ -14,6 +14,7 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
     {
         public AmrefOffice amrefOffice { get; set; }
         public IEnumerable<OfficeDepartment> officeDepartments { get; set; }
+
         public IEnumerable<OfficeProgram> officePrograms { get; set; }
 
         public IEnumerable<Programme> program { get; set; }
