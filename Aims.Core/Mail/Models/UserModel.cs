@@ -17,6 +17,7 @@
 
         public string Month { get; set; }
 
+        public string Status { get; set; }
     }
 
     public class ProposalEmailModel : UserModel

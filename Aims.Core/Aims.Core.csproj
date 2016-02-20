@@ -318,73 +318,104 @@
     <Compile Include="Utility\PathHelper.cs" />
     <Compile Include="Utility\TypeHelper.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Mail\Templates\CreateProjectIndicatorValue\" />
-    <Folder Include="Mail\Templates\CreateTarget\" />
-    <Folder Include="Mail\Templates\EditProjectIndicatorValue\" />
-    <Folder Include="Mail\Templates\EditTarget\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <None Include="App.config" />
-    <None Include="Mail\Templates\AddReviewerComment\Html.cshtml" />
-    <None Include="Mail\Templates\AddReviewerComment\PlainText.cshtml">
+    <None Include="Mail\Templates\ProjectIndicatorValueCreate\Html.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\AddReviewerComment\Subject.cshtml">
+    <None Include="Mail\Templates\ProjectIndicatorValueCreate\PlainText.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\ApprovalRequest\Html.cshtml">
+    <None Include="Mail\Templates\ProjectIndicatorValueCreate\Subject.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\ApprovalRequest\PlainText.cshtml">
+    <None Include="Mail\Templates\ProjectIndicatorValueEdit\Html.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\ApprovalRequest\Subject.cshtml">
+    <None Include="Mail\Templates\ProjectIndicatorValueEdit\PlainText.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\ApprovalResponse\Html.cshtml">
+    <None Include="Mail\Templates\ProjectIndicatorValueEdit\Subject.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\ApprovalResponse\PlainText.cshtml">
+    <None Include="Mail\Templates\ProposalAddReviewerComment\Html.cshtml" />
+    <None Include="Mail\Templates\ProposalAddReviewerComment\PlainText.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\ApprovalResponse\Subject.cshtml">
+    <None Include="Mail\Templates\ProposalAddReviewerComment\Subject.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\AssignReviewer\Html.cshtml">
+    <None Include="Mail\Templates\ProjectEditTarget\Html.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\AssignReviewer\PlainText.cshtml">
+    <None Include="Mail\Templates\ProjectEditTarget\PlainText.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\AssignReviewer\Subject.cshtml">
+    <None Include="Mail\Templates\ProjectEditTarget\Subject.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\CreateProposal\Html.cshtml">
+    <None Include="Mail\Templates\ProjectApprovalRequest\Html.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\CreateProposal\PlainText.cshtml">
+    <None Include="Mail\Templates\ProjectApprovalRequest\PlainText.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\CreateProposal\Subject.cshtml">
+    <None Include="Mail\Templates\ProjectApprovalRequest\Subject.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\SignOffProposal\Html.cshtml">
+    <None Include="Mail\Templates\ProjectApprovalResponse\Html.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\SignOffProposal\PlainText.cshtml">
+    <None Include="Mail\Templates\ProjectApprovalResponse\PlainText.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\SignOffProposal\Subject.cshtml">
+    <None Include="Mail\Templates\ProjectApprovalResponse\Subject.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\SubmitProposal\Html.cshtml">
+    <None Include="Mail\Templates\ProposalAssignReviewer\Html.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\SubmitProposal\PlainText.cshtml">
+    <None Include="Mail\Templates\ProposalAssignReviewer\PlainText.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Mail\Templates\SubmitProposal\Subject.cshtml">
+    <None Include="Mail\Templates\ProposalAssignReviewer\Subject.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ProposalCreate\Html.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ProposalCreate\PlainText.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ProposalCreate\Subject.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ProjectCreateTarget\Html.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ProjectCreateTarget\PlainText.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ProjectCreateTarget\Subject.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ProposalSignOff\Html.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ProposalSignOff\PlainText.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ProposalSignOff\Subject.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ProposalSubmit\Html.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ProposalSubmit\PlainText.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\ProposalSubmit\Subject.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Mail\Templates\TaskNotificationEmail\Html.cshtml" />

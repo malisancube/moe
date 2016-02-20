@@ -14,8 +14,8 @@ namespace Aims.Core.Mail
 
         void SendNotificationEmail(UserModel user);
 
-        void SendApprovalRequest(ProjectEmailModel projectEmail);
+        void SendProjectApprovalRequest(ProjectEmailModel projectEmail);
 
-        void SendApprovalResponse(ProjectEmailModel projectEmail);
+        void SendProjectApprovalResponse(ProjectEmailModel projectEmail);
     }
 }

@@ -88,7 +88,7 @@ namespace Aims.Web.Controllers
                 EmailAddress = "oliver.mwalo@amref.org",
                 BaseUrl = "http://aims:89/"
             };
-            _mailer.SendApprovalRequest(approvalRequest);
+            _mailer.SendProjectApprovalRequest(approvalRequest);
             return RedirectToAction("Index");
         }
 
@@ -105,7 +105,7 @@ namespace Aims.Web.Controllers
                 EmailAddress = "oliver.mwalo@amref.org",
                 BaseUrl = "http://aims:89/"
             };
-            _mailer.SendApprovalResponse(approvalResponse);
+            _mailer.SendProjectApprovalResponse(approvalResponse);
             return RedirectToAction("Index");
         }
 
