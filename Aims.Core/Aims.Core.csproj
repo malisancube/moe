@@ -324,7 +324,6 @@
     <Folder Include="Mail\Templates\EditProjectIndicatorValue\" />
     <Folder Include="Mail\Templates\EditTarget\" />
     <Folder Include="Mail\Templates\SignOffProposal\" />
-    <Folder Include="Mail\Templates\SubmitProposal\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -369,6 +368,15 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Mail\Templates\CreateProposal\Subject.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\SubmitProposal\Html.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\SubmitProposal\PlainText.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Mail\Templates\SubmitProposal\Subject.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Mail\Templates\TaskNotificationEmail\Html.cshtml" />
