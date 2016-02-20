@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Security.Principal;
+using System.Text.RegularExpressions;
 using System.Web;
 using System.Web.Mvc;
 using Aims.Models;
@@ -102,8 +104,7 @@ namespace Aims.Web.Controllers
                 Month = "February",
                 ProjectName = "Polio Vaccination (Machakos)",
                 ProjectUrl = $"/projectActuals/approval?projectId={projectId}",
-                EmailAddress = "oliver.mwalo@amref.org",
-                BaseUrl = "http://aims:89/"
+                EmailAddress = "oliver.mwalo@amref.org"
             };
             _mailer.SendProjectApprovalResponse(approvalResponse);
             return RedirectToAction("Index");
@@ -165,6 +166,7 @@ namespace Aims.Web.Controllers
 
     public class AimsController : Controller
     {
+        private const string userPattern = @"(?<domain>[a-zA-Z0-9]*)[/\\/](?<firstname>[a-zA-Z0-9]*).(?<lastname>[a-zA-Z0-9]*)";
 
         [Inject]
         public IDependencyResolver Resolver { get; set; }
@@ -182,6 +184,14 @@ namespace Aims.Web.Controllers
                 context.LoggedIn = false;
                 return context;
             }
+
+            Debugger.Break();
+
+            var regex = new Regex(userPattern);
+            var match = regex.Match(user);
+            context.Domain = match.Groups["domain"].Value;
+            context.FirstName = match.Groups["firstname"].Value;
+            context.LastName = match.Groups["lastname"].Value;
 
             //var roles = UserRoleRepository
             //    .AllIncluding(p => p.Role)
@@ -227,6 +237,9 @@ namespace Aims.Web.Controllers
         public string UserName { get; set; }
         public bool LoggedIn { get; set; }
         public List<string> Roles { get; set; }
+        public string Domain { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
     }
 
     public class ProjectCommand
