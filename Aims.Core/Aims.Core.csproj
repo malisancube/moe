@@ -86,6 +86,7 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Drawing" />
@@ -146,9 +147,13 @@
     <Compile Include="IoC\ActivatorServiceProvider.cs" />
     <Compile Include="Repositories\PaginatedList.cs" />
     <Compile Include="IoC\ServiceProvider.cs" />
+    <Compile Include="Settings.cs" />
     <Compile Include="Utility\EnumerableExtensions.cs" />
     <Compile Include="Utility\InjectAttribute.cs" />
     <Compile Include="Utility\InjectAttributePropertySelectionBehavior.cs" />
+    <Compile Include="Utility\NameValueCollectionExtensions.cs" />
+    <Compile Include="Utility\SettingsBase.cs" />
+    <Compile Include="Utility\SingletonBase.cs" />
     <Compile Include="Utility\TaskHelper.cs" />
     <Compile Include="DateTime\BusinessDay.cs" />
     <Compile Include="DateTime\BusinessWeek.cs" />

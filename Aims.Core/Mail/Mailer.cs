@@ -33,9 +33,9 @@ namespace Aims.Core.Mail
             var msg = _emailGenerator.GenerateMessage(
                 new UserModel
                 {
-                    User = user
+                    User = user,
 
-                    // BaseUrl = Settings.Current.BaseURL
+                     BaseUrl = Settings.Current.BaseURL
                 },
                 "PasswordReset");
             msg.To.Add(user.EmailAddress);
@@ -85,6 +85,46 @@ namespace Aims.Core.Mail
             var msg = _emailGenerator.GenerateMessage(projectEmail, "ProjectApprovalResponse");
             msg.To.Add(projectEmail.EmailAddress);
             QueueMessage(msg);
+        }
+
+        public void SendProjectCreateTarget(ProjectEmailModel projectEmail)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void SendProjectEditTarget(ProjectEmailModel projectEmail)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void SendProjectIndicatorValueCreate(ProjectEmailModel projectEmail)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void SendProjectIndicatorValueEdit(ProjectEmailModel projectEmail)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void SendProposalAddReviewerComment(ProposalEmailModel proposalEmail)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void SendProposalCreate(ProposalEmailModel proposalEmail)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void SendProposalSignOff(ProposalEmailModel proposalEmail)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void SendProposalSubmit(ProposalEmailModel proposalEmail)
+        {
+            throw new System.NotImplementedException();
         }
 
         private void QueueMessage(System.Net.Mail.MailMessage message)
