@@ -73,17 +73,17 @@ namespace Aims.Core.Mail
             QueueMessage(msg);
         }
 
-        public void SendApprovalRequest(ProjectApprovalModel projectApproval)
+        public void SendApprovalRequest(ProjectEmailModel projectEmail)
         {
-            var msg = _emailGenerator.GenerateMessage(projectApproval, "ApprovalRequest");
-            msg.To.Add(projectApproval.EmailAddress);
+            var msg = _emailGenerator.GenerateMessage(projectEmail, "ApprovalRequest");
+            msg.To.Add(projectEmail.EmailAddress);
             QueueMessage(msg);
         }
 
-        public void SendApprovalResponse(ProjectApprovalModel projectApproval)
+        public void SendApprovalResponse(ProjectEmailModel projectEmail)
         {
-            var msg = _emailGenerator.GenerateMessage(projectApproval, "ApprovalResponse");
-            msg.To.Add(projectApproval.EmailAddress);
+            var msg = _emailGenerator.GenerateMessage(projectEmail, "ApprovalResponse");
+            msg.To.Add(projectEmail.EmailAddress);
             QueueMessage(msg);
         }
 

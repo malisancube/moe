@@ -78,7 +78,7 @@ namespace Aims.Web.Controllers
         public ActionResult SendApprovalRequestMail()
         {
             Guid projectId = Guid.NewGuid();
-            var approvalRequest = new ProjectApprovalModel
+            var approvalRequest = new ProjectEmailModel
             {
                 User = "Oliver Mwalo",
                 FinancialYear = "2015/2016",
@@ -95,7 +95,7 @@ namespace Aims.Web.Controllers
         public ActionResult SendApprovalResponseMail()
         {
             Guid projectId = Guid.NewGuid();
-            var approvalResponse = new ProjectApprovalModel
+            var approvalResponse = new ProjectEmailModel
             {
                 User = "Oliver Mwalo",
                 FinancialYear = "2015/2016",
