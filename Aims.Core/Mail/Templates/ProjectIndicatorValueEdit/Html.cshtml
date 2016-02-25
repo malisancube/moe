@@ -1,0 +1,45 @@
+@{ Layout = "_Layout.html.cshtml"; }
+
+<!-- BODY -->
+<table class="body-wrap" style="margin: 0pt; padding: 0pt; font-family: 'Open Sans', arial, sans-serif; width: 100%;">
+    <tbody><tr style="margin: 0pt; padding: 0pt; font-family: 'Open Sans', arial, sans-serif;">
+        <td style="margin: 0pt; padding: 0pt; font-family: 'Open Sans', arial, sans-serif;"><br></td>
+        <td class="container" style="margin: 0pt auto; padding: 0pt; clear: both; display: block; font-family: 'Open Sans', arial, sans-serif; max-width: 600px;" bgcolor="#f7f7f7">
+
+            <div class="content" style="margin: 0pt auto; padding: 15px; display: block; font-family: 'Open Sans', arial, sans-serif; max-width: 600px;">
+                <table style="margin: 0pt; padding: 0pt; font-family: 'Open Sans', arial, sans-serif; width: 100%;">
+                    <tbody><tr style="margin: 0pt; padding: 0pt; font-family: 'Open Sans', arial, sans-serif;">
+                        <td style="margin: 0pt; padding: 0pt; font-family: 'Open Sans', arial, sans-serif;">
+                            <h1 style="color: rgb(51, 51, 51); font-family: 'Open Sans', arial, sans-serif; font-size: 18px; margin-bottom: 10px;">Hello @Model.User,</h1>
+                            <p class="lead" style="margin: 0pt 0pt 10px; padding: 0pt; font-family: 'Open Sans', arial, sans-serif; font-size: 17px; font-weight: normal; line-height: 1.6;">
+                                This is to inform you that a project titled @Model.ProjectName has indicator values changed for the month of @model.Month for @Model.FinancialYear.
+                            </p>
+
+                            <!-- Button -->
+                            <p class="center" style="margin: 10px auto; padding: 0pt; font-family: 'Open Sans', arial, sans-serif; font-size: 14px; font-weight: normal; line-height: 1.6; text-align: center;">
+                                <a class="btn" href="@Model.ProjectUrl" rel="notrack" target="_blank" style="margin: 10px 10px 24px auto; padding: 10px 15px; background-color: rgb(107, 153, 28); color: rgb(255, 255, 255); cursor: pointer; font-family: 'Open Sans', arial, sans-serif; font-weight: bold; min-width: 300px; text-align: center; text-decoration: none;">Approve</a>
+
+                            </p>
+                            <p class="lead" style="margin: 10pt 0pt 10px; padding: 0pt; font-family: 'Open Sans', arial, sans-serif; font-size: 17px; font-weight: normal; line-height: 1.6;">
+                                You can also login on the AIMS portal and view details using the following link @Model.BaseUrl
+                                <br>
+                            </p>
+                            <p class="center" style="margin: 10px auto; padding: 0pt; font-family: 'Open Sans', arial, sans-serif; font-size: 14px; font-weight: normal; line-height: 1.6; text-align: center;">
+                            </p>
+                            <p style="font-style: normal; font-variant: normal; font-weight: normal; font-size: 17px; line-height: 19px; font-size-adjust: none; font-stretch: normal; font-family: 'Open Sans', arial, sans-serif; margin-bottom: 10pt;">
+                                Regards,
+                            </p>
+
+                            <p style="font-style: normal; font-variant: normal; font-weight: normal; font-size: 17px; line-height: 19px; font-size-adjust: none; font-stretch: normal; font-family: 'Open Sans', arial, sans-serif; margin-bottom: 10pt;">
+                                AIMS Team
+                            </p></td>
+                    </tr>
+                    </tbody></table>
+            </div>
+            <!-- /content -->
+        </td>
+        <td style="margin: 0pt; padding: 0pt; font-family: 'Open Sans', arial, sans-serif;"><br></td>
+    </tr>
+    </tbody></table>
+
+<!-- /BODY -->

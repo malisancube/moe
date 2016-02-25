@@ -1,0 +1,13 @@
+﻿@inherits RazorSharpEmail.EmailTemplate<Aims.Core.Mail.Models.ProjectEmailModel>
+
+Hello @Model.User
+
+This is to inform you that a project titled @Model.ProjectName has indicator values changed for the month of @model.Month for @Model.FinancialYear.
+
+To approve go to @Model.ProjectUrl
+
+You can also login on the AIMS portal and view details using the following link @Model.BaseUrl
+
+Regards,
+
+AIMS Team

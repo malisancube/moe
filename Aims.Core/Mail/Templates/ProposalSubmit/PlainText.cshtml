@@ -1,0 +1,13 @@
+﻿@inherits RazorSharpEmail.EmailTemplate<Aims.Core.Mail.Models.ProposalEmailModel>
+
+Hello @Model.User
+
+This is to inform you that a proposal titled @Model.ProposalTitle has been uploaded to AIMS.
+
+To download visit @Model.ProposalUrl
+
+You can also login on the AIMS portal and view details using the following link @Model.BaseUrl
+
+Regards,
+
+AIMS Team

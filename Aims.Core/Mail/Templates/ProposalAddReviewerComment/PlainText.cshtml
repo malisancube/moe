@@ -1,0 +1,16 @@
+﻿@inherits RazorSharpEmail.EmailTemplate<Aims.Core.Mail.Models.ProposalEmailModel>
+
+Hello @Model.User
+
+The lead reviewer @Model.ReviewerName has given a comment on your proposal @Model.ProposalTitle
+
+Comment:
+ @Model.Comments
+
+View proposal details from @Model.ProposalUrl
+
+You can also login on the AIMS portal and view details using the following link @Model.BaseUrl
+
+Regards,
+
+AIMS Team

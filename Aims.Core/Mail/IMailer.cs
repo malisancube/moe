@@ -8,14 +8,33 @@ namespace Aims.Core.Mail
 
     public interface IMailer
     {
+        #region NOT Currently Used
         void SendPasswordReset(UserModel user);
 
         void SendVerifyEmail(UserModel user);
 
-        void SendNotificationEmail(UserModel user);
+        void SendNotificationEmail(UserModel user); 
+        #endregion
 
-        void SendApprovalRequest(ProjectApprovalModel projectApproval);
+        void SendProjectApprovalRequest(ProjectEmailModel projectEmail);
 
-        void SendApprovalResponse(ProjectApprovalModel projectApproval);
+        void SendProjectApprovalResponse(ProjectEmailModel projectEmail);
+
+        void SendProjectCreateTarget(ProjectEmailModel projectEmail);
+
+        void SendProjectEditTarget(ProjectEmailModel projectEmail);
+
+        void SendProjectIndicatorValueCreate(ProjectEmailModel projectEmail);
+
+        void SendProjectIndicatorValueEdit(ProjectEmailModel projectEmail);
+
+        void SendProposalAddReviewerComment(ProposalEmailModel proposalEmail);
+
+        void SendProposalCreate(ProposalEmailModel proposalEmail);
+
+        void SendProposalSignOff(ProposalEmailModel proposalEmail);
+
+        void SendProposalSubmit(ProposalEmailModel proposalEmail);
+
     }
 }

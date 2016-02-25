@@ -1,0 +1,14 @@
+﻿@inherits RazorSharpEmail.EmailTemplate<Aims.Core.Mail.Models.ProposalEmailModel>
+
+Hello @Model.User
+
+This is to inform you that the proposal @Model.ProposalTitle led by you has been assigned to @Model.ReviewerName 
+as lead reviewer and @Model.LeadReader as reader.
+
+View proposal details from @Model.ProposalUrl
+
+You can also login on the AIMS portal and view details using the following link @Model.BaseUrl
+
+Regards,
+
+AIMS Team
