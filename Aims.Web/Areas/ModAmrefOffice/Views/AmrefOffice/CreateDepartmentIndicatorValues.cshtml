@@ -11,6 +11,11 @@
     
     <table class="table-bordered">
         <tr>
+            <td colspan="4">
+                @Html.ActionLink("Add Indicator", "CreateDepartmentThemeIndicator", new { officeDepartmentId=@ViewBag.department.Id })
+            </td>
+        </tr>
+        <tr>
             <th>Financial Year</th>
             <td>
                 @Html.DropDownList("financialYearId", (SelectList) ViewBag.fincancialYearId, "--Select Financial Year--", new {@class = "form-control", required = "required"})

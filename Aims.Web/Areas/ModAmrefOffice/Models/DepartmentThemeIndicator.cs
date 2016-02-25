@@ -24,9 +24,13 @@
         [Required(ErrorMessage = ("Indicator is a mandatory field"))]
         public Guid indicatorId { get; set; }
 
+        [ForeignKey("officeDepartmentId")]
         public virtual OfficeDepartment OfficeDepartments { get; set; }
+
+        [ForeignKey("themeId")]
         public virtual Theme Themes { get; set; }
 
+        [ForeignKey("indicatorId")]
         public virtual Indicator Indicators { get; set; }
     }
 }
