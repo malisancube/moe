@@ -149,83 +149,98 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View(proposals);
         }
 
-        public ActionResult Dashboard(String Office)
+        public ActionResult Dashboard(String Office, Guid? officeId)
         {
+            OfficeDashboard od = new OfficeDashboard();
             AmrefOffice amrefoffice = new AmrefOffice();
             ViewBag.Office = Office;
-            switch (Office)
+
+            if (Office != null)
             {
-                case "ke":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "kenya").FirstOrDefault();
-                    break;
+                switch (Office)
+                {
+                    case "ke":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "kenya").FirstOrDefault();
+                        break;
 
-                case "ug":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "uganda").FirstOrDefault();
-                    break;
+                    case "ug":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "uganda").FirstOrDefault();
+                        break;
 
-                case "tz":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "tanzania").FirstOrDefault();
-                    break;
-                case "et":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "ethiopia").FirstOrDefault();
-                    break;
-                case "ss":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "south sudan").FirstOrDefault();
-                    break;
-                case "sd":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "south sudan").FirstOrDefault();
-                    break;
-                case "mw":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "southern africa").FirstOrDefault();
-                    break;
-                case "za":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "southern africa").FirstOrDefault();
-                    break;
-                case "sn":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "west africa").FirstOrDefault();
-                    break;
-                case "nl":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "netherlands").FirstOrDefault();
-                    break;
-                case "fr":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "france").FirstOrDefault();
-                    break;
-                case "us":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "usa").FirstOrDefault();
-                    break;
-                case "gb":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "uk").FirstOrDefault();
-                    break;
-                case "at":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "austria").FirstOrDefault();
-                    break;
-                case "ca":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "canada").FirstOrDefault();
-                    break;
-                case "de":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "germany").FirstOrDefault();
-                    break;
-                case "dk":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "denmark").FirstOrDefault();
-                    break;
-                case "se":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "sweden").FirstOrDefault();
-                    break;
-                case "es":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "spain").FirstOrDefault();
-                    break;
-                case "it":
-                    amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "italy").FirstOrDefault();
-                    break;
-                default:
-                    ViewBag.noPresence = "Sorry, Amref does not have offices in the Country you selected";
-                    return RedirectToAction("../../Home/Index", new { noCountry = 1 });
+                    case "tz":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "tanzania").FirstOrDefault();
+                        break;
+                    case "et":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "ethiopia").FirstOrDefault();
+                        break;
+                    case "ss":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "south sudan").FirstOrDefault();
+                        break;
+                    case "sd":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "south sudan").FirstOrDefault();
+                        break;
+                    case "mw":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "southern africa").FirstOrDefault();
+                        break;
+                    case "za":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "southern africa").FirstOrDefault();
+                        break;
+                    case "sn":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "west africa").FirstOrDefault();
+                        break;
+                    case "nl":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "netherlands").FirstOrDefault();
+                        break;
+                    case "fr":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "france").FirstOrDefault();
+                        break;
+                    case "us":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "usa").FirstOrDefault();
+                        break;
+                    case "gb":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "uk").FirstOrDefault();
+                        break;
+                    case "at":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "austria").FirstOrDefault();
+                        break;
+                    case "ca":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "canada").FirstOrDefault();
+                        break;
+                    case "de":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "germany").FirstOrDefault();
+                        break;
+                    case "dk":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "denmark").FirstOrDefault();
+                        break;
+                    case "se":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "sweden").FirstOrDefault();
+                        break;
+                    case "es":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "spain").FirstOrDefault();
+                        break;
+                    case "it":
+                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "italy").FirstOrDefault();
+                        break;
+                    
+                       
+                }
+
+                od = od.getDashboardValues(amrefoffice.Id);
 
             }
 
+            else if (officeId!=new Guid("00000000-0000-0000-0000-000000000000"))
+            {
+                amrefoffice = db.AmrefOffices.Find(officeId);
+                od = od.getDashboardValues(amrefoffice.Id);
 
-            OfficeDashboard od = new OfficeDashboard();
-            od = od.getDashboardValues(amrefoffice.Id);
+            }
+            else
+            {
+                ViewBag.noPresence = "Sorry, Amref does not have offices in the Country you selected";
+                return RedirectToAction("../../Home/Index", new { noCountry = 1 });
+
+            }
 
             return View(od);
         }
@@ -246,7 +261,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
             dti.officeDepartmentId = officeDepartmentId;
             ViewBag.ThemeId = new SelectList(_themeRepository.GetAll(), "Id", "themeName");
-
+            ViewBag.officeDepartment = db.OfficeDepartments.Find(officeDepartmentId);
             return View(dti);
         }
 
@@ -787,7 +802,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             List<OfficeProgram> officeProgram = new List<OfficeProgram>();
 
             officeProgram = db.OfficePrograms.Where(p => p.amrefOfficeId == officeId).ToList();
-
+            ViewBag.Office = db.AmrefOffices.Find(officeId);
 
             return View(officeProgram);
         }

@@ -25,8 +25,11 @@
         [Required(ErrorMessage ="Head of department is a mandatory field")]
         public Guid personId { get; set; }
 
+        [ForeignKey("departmentId")]
         public virtual Department Departments { get; set; }
+        [ForeignKey("amrefOfficeId")]
         public virtual AmrefOffice AmrefOffices { get; set; }
+        [ForeignKey("personId")]
         public virtual Person People { get; set; }
     }
 }
