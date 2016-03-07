@@ -670,7 +670,10 @@
     <Compile Include="Areas\ModTraining\ViewModels\StudentDetail.cs" />
     <Compile Include="Areas\ModTraining\ViewModels\TutorDetail.cs" />
     <Compile Include="Bootstrapper.cs" />
+    <Compile Include="Controllers\AimsController.cs" />
     <Compile Include="Controllers\CountryAdminController.cs" />
+    <Compile Include="Controllers\ProjectCommand.cs" />
+    <Compile Include="Controllers\SecurityContext.cs" />
     <Compile Include="Controllers\TestServicesController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\HQAdminController.cs" />
