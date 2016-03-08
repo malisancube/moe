@@ -1,13 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
-using System.Security.Principal;
-using System.Text.RegularExpressions;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Models;
-using Aims.Utility;
 
 namespace Aims.Web.Controllers
 {
@@ -164,93 +158,6 @@ namespace Aims.Web.Controllers
 
     }
 
-    public class AimsController : Controller
-    {
-        private const string userPattern = @"(?<domain>[a-zA-Z0-9]*)[/\\/](?<firstname>[a-zA-Z0-9]*).(?<lastname>[a-zA-Z0-9]*)";
-
-        [Inject]
-        public IDependencyResolver Resolver { get; set; }
-
-        [Inject]
-        public IEntityRepository<UserRole> UserRoleRepository { get; set; }
-
-        public SecurityContext GetSecurityContext()
-        {
-            var context = new SecurityContext();
-            var user = User.Identity.Name;
-            if (string.IsNullOrEmpty(user))
-            {
-                context.UserName = "anonymous";
-                context.LoggedIn = false;
-                return context;
-            }
-
-            Debugger.Break();
-
-            var regex = new Regex(userPattern);
-            var match = regex.Match(user);
-            context.Domain = match.Groups["domain"].Value;
-            context.FirstName = match.Groups["firstname"].Value;
-            context.LastName = match.Groups["lastname"].Value;
-
-            //var roles = UserRoleRepository
-            //    .AllIncluding(p => p.Role)
-            //    .Where(p => p.Person.emailAddress == user)
-            //    .Select(p => new
-            //    {
-            //        RoleName = p.Role.roleName,
-            //        ObjectId = p.TargetObjectId
-            //    })
-            //    .ToList();
-
-            //context.Roles = roles
-            //    .Select(p => p.RoleName)
-            //    .Distinct().ToList();
-
-
-
-            return context;
-        }
-
-        protected bool TryCreatePrincipal(string emailAddress, string password, out IPrincipal principal)
-        {
-            principal = null;
-
-            var userRepository = Resolver.GetService<IEntityRepository<Person>>();
-            if (userRepository == null)
-            {
-                return false;
-            }
-
-            return true;
-        }
-    }
-
-
-    public class SecurityContext
-    {
-        public bool IsAuthorisedFor(Func<object, bool> func)
-        {
-            return true;
-        }
-
-        public string UserName { get; set; }
-        public bool LoggedIn { get; set; }
-        public List<string> Roles { get; set; }
-        public string Domain { get; set; }
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
-    }
-
-    public class ProjectCommand
-    {
-        private readonly Project _project;
-
-        public ProjectCommand(Project project)
-        {
-            _project = project;
-        }
-    }
 
     public class TaskNotification
     {
