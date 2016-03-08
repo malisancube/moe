@@ -13,15 +13,15 @@ namespace Aims.Areas.ModBusinessPlan.Models
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         public Guid strategicDirectionId { get; set; }
 
-        [Display(Name="Name of Strategic Direction")]
+        [Display(Name="Main business Area")]
         [Required(ErrorMessage="Name of the strategic Direction is a Mandatory field")]
         public String strategicDirectionName { get; set; }
 
-        [Display(Name="Strategic Direction priority")]
+        [Display(Name="Main Business Area Code")]
         [Required(ErrorMessage="The strategic direction number is a mandatory field")]
         public String StrategicDirectionNumber { get; set; }
 
-        [Display(Name="Status of the strategic Direction(check if Active)")]
+        [Display(Name="Status (check if Active)")]
         public bool strategicDirectionStatus { get; set; }
 
 

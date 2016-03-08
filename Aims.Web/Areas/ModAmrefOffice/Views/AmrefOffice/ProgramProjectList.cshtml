@@ -5,10 +5,10 @@
     Layout = "~/Views/Shared/_OfficeProgramLayout.cshtml";
 }
 
-<h2>Projects in @ViewBag.OfficeProgram.Programmes.programme</h2>
+<h2>Projects in @ViewBag.OfficeProgram.Programmes.programme - @ViewBag.OfficeProgram.AmrefOffices.amrefOfficeName</h2>
 
 <p>
-    @Html.ActionLink("Add Project To Program", "#")
+    @Html.ActionLink("Add Project To Program", "CreateProgramProject", new {officeProgramId = @ViewBag.officeProgramId})
 </p>
 <table class="table">
     <tr>
@@ -31,17 +31,17 @@
             @Html.DisplayFor(modelItem=>item.Projects.Persons.FullName)
         </td>
         <td>
-            @Html.DisplayFor(modelItem=>item.Projects.startDate.ToShortDateString())
+            @Html.DisplayFor(modelItem=>item.Projects.startDate)
         </td>
         <td>
-        @Html.DisplayFor(modelItem=>item.Projects.endDate.ToShortDateString())
+        @Html.DisplayFor(modelItem=>item.Projects.endDate)
         </td>
         <td></td>
         <td>
 
         </td>
         <td>
-            @Html.ActionLink("ProjectDetail", "Project", new { projectId=item.Projects.Id }) |
+            @Html.ActionLink("ProjectDetail", "../../ModProject/Project/ProjectDetail", new { projectId=item.Projects.Id }) 
             
         </td>
     </tr>

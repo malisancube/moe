@@ -252,6 +252,10 @@
     <Compile Include="Areas\ModBusinessPlan\ViewModels\BusinessPlanDetail.cs" />
     <Compile Include="Areas\ModBusinessPlan\ViewModels\BusinessPlanViewModel.cs" />
     <Compile Include="Areas\ModBusinessPlan\ViewModels\RowspanValues.cs" />
+    <Compile Include="Areas\ModBusinessPlan\ViewModels\TBP\BusinessPlanVm.cs" />
+    <Compile Include="Areas\ModBusinessPlan\ViewModels\TBP\KeyResultVm.cs" />
+    <Compile Include="Areas\ModBusinessPlan\ViewModels\TBP\MainBusinessAreaVm.cs" />
+    <Compile Include="Areas\ModBusinessPlan\ViewModels\TBP\StrategicObjectiveVm.cs" />
     <Compile Include="Areas\ModDonor\Controllers\DonorCategoryTypeController.cs" />
     <Compile Include="Areas\ModDonor\Controllers\DonorController.cs" />
     <Compile Include="Areas\ModDonor\ModDonorAreaRegistration.cs" />
@@ -1471,6 +1475,7 @@
     <Content Include="Scripts\DataTables-1.9.4\DataTables-1.9.4\package.json" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgramProjectList.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficePrograms.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateProgramProject.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />

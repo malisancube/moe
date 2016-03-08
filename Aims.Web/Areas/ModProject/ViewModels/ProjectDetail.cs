@@ -11,6 +11,7 @@ using Aims.Areas.ModBusinessPlan.Models;
 using Aims.Models;
 using Aims.Areas.ModReport.ViewModels.Projects;
 using Aims.Web.Areas.ModProject.Models;
+using Aims.Web.Areas.ModAmrefOffice.Models;
 
 namespace Aims.Areas.ModProject.ViewModels
 {
@@ -46,6 +47,8 @@ namespace Aims.Areas.ModProject.ViewModels
         public List<ProjectMember> projectMembers { get; set; }
         public IEnumerable<ProjectCoRecepient> projectCoRecepients { get; set; }
 
+        public List<Programme> projecProgrammes { get; set; }
+
         public List<ProjectRole> projectRoles { get; set; }
         public IEnumerable<FinancialYear> financialYears { get; set; }
         public List<Person> getAllPeople()
@@ -58,6 +61,14 @@ namespace Aims.Areas.ModProject.ViewModels
         }
 
 
+        public List<Programme> getProjectOfficeProgrammes(Guid amrefOfficeId, Guid projectId)
+        {
+            projecProgrammes = new List<Programme>();
+
+            projecProgrammes = db.ProgramProjects.Where(p => p.OfficePrograms.amrefOfficeId == amrefOfficeId && p.projectId == projectId).Select(p=>p.OfficePrograms.Programmes).ToList();
+
+            return projecProgrammes;
+        }
 
         public List<ProjectRole> getAllProjectRoles()
         {

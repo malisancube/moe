@@ -561,7 +561,7 @@
                                                                     OFFICE NAME
                                                                 </th>
 
-                                                                <th></th>
+                                                                <th>Programme</th>
 
 
                                                             </tr>
@@ -574,7 +574,12 @@
                                                                             @item.AmrefOffices.amrefOfficeName
                                                                         </td>
 
-                                                                        <td style="width:5%">
+                                                                        <td style="width:5%"><ol>
+                                                                            @foreach (var prog in Model.getProjectOfficeProgrammes(@item.AmrefOffices.Id, Model.project.Id))
+                                                                            {
+                                                                                <li>@prog.programme</li>
+                                                                            }
+                                                                            </ol>
                                                                         </td>
                                                                 </tr>
                                                             }
@@ -617,8 +622,12 @@
                                                                             @item.AmrefOffices.amrefOfficeName
                                                                         </td>
 
-                                                                        <td style="width:5%">
-                                
+                                                                        <td style="width:5%"><ol>
+                                                                        @foreach (var prog in Model.getProjectOfficeProgrammes(@item.AmrefOffices.Id, @Model.project.Id))
+                                                                        {
+                                                                            <li>@prog.programme</li>
+                                                                        }
+                                                                            </ol>
 
                                                                         </td>
                                                                 </tr>

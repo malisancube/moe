@@ -12,6 +12,8 @@ using Aims.ViewModel;
 using Aims.Areas.ModBusinessPlan.ViewModels;
 using Aims.Web.Areas.ModBusinessPlan.ViewModels;
 using Aims.Web.Areas.ModBusinessPlan.Models;
+using Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP;
+using Aims.Areas.ModReport.ViewModels;
 
 namespace Aims.Areas.ModBusinessPlan.Controllers
 { 
@@ -20,6 +22,8 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();
         private UserManager usermanager = new UserManager();
+        private int b;
+
         //
         // GET: /ModBusinessPlan/BusinessPlan/
 
@@ -66,7 +70,9 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
            // int pageNumber = (page ?? 1);
             return View(businessplans.ToList());
         }
-       
+
+
+        
         public JsonResult GetBusinessPlanStatus()
         {
             var statuslist = db.BusinessPlanStatus.Where(bs => bs.statusActive == true).ToList();
@@ -255,21 +261,15 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
 
         public ActionResult TransitionBusinessPlan()
         {
-            BusinessPlanViewModel bp = new BusinessPlanViewModel();
-            bp.businessPlanKeyInterventions = new List<BusinessPlanKeyIntervention>();
-            bp.businessPlanKeyResults = new List<BusinessPlanKeyResult>();
-            bp.businessPlanStrategicDirections = new List<BusinessPlanStrategicDirection>();
-            bp.strategicDirections = new List<StrategicDirection>();   
-            
-            bp.businessPlan = new BusinessPlan();
-            bp.strategicDirections = bp.getActiveStrategicDirections();
-            bp.resetToCurrentBusinessPlan();
-            bp.businessPlan = db.BusinessPlans.Where(b => b.closed == false).FirstOrDefault();
-         //   bp.businessPlanKeyInterventions=bp.getBusinessPlanKeyIntervention(bp.businessPlan.businessPlanId);
-         //   bp.businessPlanKeyResults=bp.getBusinessPlanKeyResults(bp.businessPlan.businessPlanId);
-            bp.businessPlanStrategicDirections=bp.getBusinessPlanStrategicDirections(bp.businessPlan.businessPlanId);
-           // bp.strategicDirectionObjectives=bp.getStrategicObjectives(bp.businessPlan.businessPlanId);
-            return View(bp);
+            BusinessPlanVm bvm = new BusinessPlanVm();
+            ReportUtils ru = new ReportUtils();
+            FinancialYear fy = new FinancialYear();
+            fy = ru.getCurrentFinancialYear();
+            bvm.businessPlan = new BusinessPlan();
+            bvm.businessPlan = db.BusinessPlans.Where(b => b.closed == false).FirstOrDefault();
+
+           
+            return View(bvm);
         }
         
 

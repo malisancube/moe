@@ -104,7 +104,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         }
 
         [HttpPost]
-        public ActionResult NewProposal(Proposal proposal, Guid officeId)
+        public ActionResult NewProposal(Proposal proposal, Guid officeId, Guid? officeProgramId)
 
         {
             AmrefOffice ao = new AmrefOffice();
@@ -120,6 +120,16 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
             db.ProposalSubmittingOffices.Add(pso);
             db.SaveChanges();
+
+            //if (officeProgramId==Guid.Empty)
+            //{
+            //    ProgramProposal pp = new ProgramProposal();
+            //    pp.Id = Guid.NewGuid();
+            //    pp.proposalId = proposal.proposalId;
+            //    pp.officeProgramId = officeProgramId;
+            //    db.ProgramProposals.Add(pp);
+            //    db.SaveChanges();
+            //}
 
             return RedirectToAction("AllOfficeProposals", "AmrefOffice", new { officeId = officeId });
         }
@@ -779,6 +789,37 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
             return View(programProjects);
         }
+
+
+        public ActionResult CreateProgramProject(Guid officeProgramId)
+        {
+            CountryofficeProgrammeReport copr = new CountryofficeProgrammeReport();
+            copr.financialYear = copr.getCurrentFinancialYear();
+            OfficeProgram op = new OfficeProgram();
+            op = db.OfficePrograms.Find(officeProgramId);
+            List<Project> projects = new List<Project>();
+
+            projects = copr.getOpenProjectsInCurrentFinancialYear(copr.financialYear.Id, op.amrefOfficeId);
+
+            ViewBag.officeProgramId = officeProgramId;
+            ViewBag.officeId = db.OfficePrograms.Find(officeProgramId).amrefOfficeId;
+            ViewBag.OfficeProgram = op;
+            ViewBag.projectId = new SelectList(projects,"Id","projectShortTitle");
+
+                  return View();
+        }
+
+        [HttpPost]
+        public ActionResult CreateProgramProject(ProgramProject programProject)
+        {
+            programProject.Id = Guid.NewGuid();
+            db.ProgramProjects.Add(programProject);
+            db.SaveChanges();
+
+            return RedirectToAction("ProgramProjectList","AmrefOffice",new {officeProgramId=programProject.officeProgramId });
+        }
+        
+
 
         public ActionResult ProgramProposalList(Guid officeProgramId)
         {

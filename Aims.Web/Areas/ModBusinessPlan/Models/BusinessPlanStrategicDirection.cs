@@ -22,14 +22,14 @@ namespace Aims.Areas.ModBusinessPlan.Models
         [Required(ErrorMessage = "The business plan is a mandatory field")]
         public Guid businessPlanId { get; set; }
 
-        [Display(Name = "Strategic Direction Name")]
+        [Display(Name = "Main Business Area")]
         public String StrategicDirectionName { get; set; }
 
-        [Display(Name = "Strategic Direction")]
+        [Display(Name = "Main Business Area Id")]
         public Guid strategicDirectionId { get; set; }
 
 
-        [Display(Name ="Strategic Direction Code")]
+        [Display(Name ="Main business Area Code")]
         public String strategicDirectionCode { get; set; }
      
         public virtual BusinessPlan BusinessPlans { get; set; }
