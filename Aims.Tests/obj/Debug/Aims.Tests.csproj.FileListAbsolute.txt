@@ -312,3 +312,7 @@ C:\aimsdev\Aims.Tests\bin\Debug\Mail\Templates\ProposalSignOff\Subject.cshtml
 C:\aimsdev\Aims.Tests\bin\Debug\Mail\Templates\ProposalSubmit\Html.cshtml
 C:\aimsdev\Aims.Tests\bin\Debug\Mail\Templates\ProposalSubmit\PlainText.cshtml
 C:\aimsdev\Aims.Tests\bin\Debug\Mail\Templates\ProposalSubmit\Subject.cshtml
+C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.initiallMigration.resources
+C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.csproj.GenerateResource.Cache
+C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.addedKeyInterventionArea.resources
+C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.dbUpdate.resources

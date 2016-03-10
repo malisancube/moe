@@ -192,8 +192,9 @@ namespace Aims.Areas.ModIndicator.Controllers
 
 
 
-        public ActionResult EditIndicatorDetail(Guid indicatorId)
+        public ActionResult EditIndicatorDetail(Guid indicatorId, Guid officeId)
         {
+            ViewBag.officeId = officeId;
 
             IndicatorDetail indicatorDetail = new IndicatorDetail();
             indicatorDetail.indicator = indicatorDetail.getIndicatorById(indicatorId);

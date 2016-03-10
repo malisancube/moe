@@ -693,78 +693,6 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201601120516304_departmentIndicators.cs" />
-    <Compile Include="Migrations\201601120516304_departmentIndicators.Designer.cs">
-      <DependentUpon>201601120516304_departmentIndicators.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601120527278_financialYearIdRectified.cs" />
-    <Compile Include="Migrations\201601120527278_financialYearIdRectified.Designer.cs">
-      <DependentUpon>201601120527278_financialYearIdRectified.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601250958094_ModelChanged.cs" />
-    <Compile Include="Migrations\201601250958094_ModelChanged.Designer.cs">
-      <DependentUpon>201601250958094_ModelChanged.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601270901269_AddedDepartmentIndicatorValue.cs" />
-    <Compile Include="Migrations\201601270901269_AddedDepartmentIndicatorValue.Designer.cs">
-      <DependentUpon>201601270901269_AddedDepartmentIndicatorValue.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601271837509_DepartmentIndicatorValues.cs" />
-    <Compile Include="Migrations\201601271837509_DepartmentIndicatorValues.Designer.cs">
-      <DependentUpon>201601271837509_DepartmentIndicatorValues.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601281331064_ApprovalTables.cs" />
-    <Compile Include="Migrations\201601281331064_ApprovalTables.Designer.cs">
-      <DependentUpon>201601281331064_ApprovalTables.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601281403238_ProposalReviewerComments.cs" />
-    <Compile Include="Migrations\201601281403238_ProposalReviewerComments.Designer.cs">
-      <DependentUpon>201601281403238_ProposalReviewerComments.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601290754517_ProposalReviewers.cs" />
-    <Compile Include="Migrations\201601290754517_ProposalReviewers.Designer.cs">
-      <DependentUpon>201601290754517_ProposalReviewers.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601290759485_AssignedPropsoals.cs" />
-    <Compile Include="Migrations\201601290759485_AssignedPropsoals.Designer.cs">
-      <DependentUpon>201601290759485_AssignedPropsoals.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601290857433_ForeignKeyAddedToProposal.cs" />
-    <Compile Include="Migrations\201601290857433_ForeignKeyAddedToProposal.Designer.cs">
-      <DependentUpon>201601290857433_ForeignKeyAddedToProposal.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601290928265_ForeignKeyAddedToProposals.cs" />
-    <Compile Include="Migrations\201601290928265_ForeignKeyAddedToProposals.Designer.cs">
-      <DependentUpon>201601290928265_ForeignKeyAddedToProposals.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601310139051_AddedProposalReviewerForeignKey.cs" />
-    <Compile Include="Migrations\201601310139051_AddedProposalReviewerForeignKey.Designer.cs">
-      <DependentUpon>201601310139051_AddedProposalReviewerForeignKey.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601310615075_ReviewerCommentsModified.cs" />
-    <Compile Include="Migrations\201601310615075_ReviewerCommentsModified.Designer.cs">
-      <DependentUpon>201601310615075_ReviewerCommentsModified.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201601311358322_ProjectIndicatorRectified.cs" />
-    <Compile Include="Migrations\201601311358322_ProjectIndicatorRectified.Designer.cs">
-      <DependentUpon>201601311358322_ProjectIndicatorRectified.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201602120944442_addedNewDisaggregatorField.cs" />
-    <Compile Include="Migrations\201602120944442_addedNewDisaggregatorField.Designer.cs">
-      <DependentUpon>201602120944442_addedNewDisaggregatorField.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201602122155509_DisableOldSecurityStuff.cs" />
-    <Compile Include="Migrations\201602122155509_DisableOldSecurityStuff.Designer.cs">
-      <DependentUpon>201602122155509_DisableOldSecurityStuff.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201602122302225_MigrationAttemptForSecurity.cs" />
-    <Compile Include="Migrations\201602122302225_MigrationAttemptForSecurity.Designer.cs">
-      <DependentUpon>201602122302225_MigrationAttemptForSecurity.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201602141009294_Project.cs" />
-    <Compile Include="Migrations\201602141009294_Project.Designer.cs">
-      <DependentUpon>201602141009294_Project.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -1479,6 +1407,7 @@
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProgramProjectList.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficePrograms.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateProgramProject.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\countryAdmin.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
@@ -2644,62 +2573,6 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Migrations\201601120516304_departmentIndicators.resx">
-      <DependentUpon>201601120516304_departmentIndicators.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601120527278_financialYearIdRectified.resx">
-      <DependentUpon>201601120527278_financialYearIdRectified.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601250958094_ModelChanged.resx">
-      <DependentUpon>201601250958094_ModelChanged.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601270901269_AddedDepartmentIndicatorValue.resx">
-      <DependentUpon>201601270901269_AddedDepartmentIndicatorValue.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601271837509_DepartmentIndicatorValues.resx">
-      <DependentUpon>201601271837509_DepartmentIndicatorValues.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601281331064_ApprovalTables.resx">
-      <DependentUpon>201601281331064_ApprovalTables.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601281403238_ProposalReviewerComments.resx">
-      <DependentUpon>201601281403238_ProposalReviewerComments.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601290754517_ProposalReviewers.resx">
-      <DependentUpon>201601290754517_ProposalReviewers.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601290759485_AssignedPropsoals.resx">
-      <DependentUpon>201601290759485_AssignedPropsoals.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601290857433_ForeignKeyAddedToProposal.resx">
-      <DependentUpon>201601290857433_ForeignKeyAddedToProposal.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601290928265_ForeignKeyAddedToProposals.resx">
-      <DependentUpon>201601290928265_ForeignKeyAddedToProposals.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601310139051_AddedProposalReviewerForeignKey.resx">
-      <DependentUpon>201601310139051_AddedProposalReviewerForeignKey.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601310615075_ReviewerCommentsModified.resx">
-      <DependentUpon>201601310615075_ReviewerCommentsModified.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201601311358322_ProjectIndicatorRectified.resx">
-      <DependentUpon>201601311358322_ProjectIndicatorRectified.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201602120944442_addedNewDisaggregatorField.resx">
-      <DependentUpon>201602120944442_addedNewDisaggregatorField.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201602122155509_DisableOldSecurityStuff.resx">
-      <DependentUpon>201602122155509_DisableOldSecurityStuff.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201602122302225_MigrationAttemptForSecurity.resx">
-      <DependentUpon>201602122302225_MigrationAttemptForSecurity.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201602141009294_Project.resx">
-      <DependentUpon>201602141009294_Project.cs</DependentUpon>
-    </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

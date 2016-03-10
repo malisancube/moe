@@ -29,7 +29,7 @@
                 @Html.LabelFor(model => model.active, htmlAttributes: new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
                     <div class="checkbox">
-                        @Html.EditorFor(model => model.active)
+                        @Html.EditorFor(model => model.active)<input type="hidden" name="officeId" value="@ViewBag.officeId" />
                         @Html.ValidationMessageFor(model => model.active, "", new { @class = "text-danger" })
                     </div>
                 </div>
@@ -43,6 +43,3 @@
         </div>
     }
 
-    <div>
-        @Html.ActionLink("Back to List", "Index")
-    </div>

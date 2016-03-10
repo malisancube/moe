@@ -3,4 +3,59 @@
     Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
 }
 
-@Model.businessPlan.businessPlanName
+<h3>@Model.businessPlan.businessPlanName</h3>
+
+<panel>
+    <table width="100%">
+        <form name="newBusinessArea" action="CreateBusinessArea" method="post">
+            <tr>
+                <td><input type="hidden" name="businessPlanId" value="@Model.businessPlan.businessPlanId" class="form-control" /></td>
+                <th>Main Business Area</th>
+                <td width="40%">
+                    <input type="text" name="StrategicDirectionName" class="form-control" />
+                </td>
+                <th>Code</th>
+                <td>
+                    <input type="text" name="strategicDirectionCode" class="form-control" />
+                </td>
+                <td><button type="submit" class="btn-default">Add Main Business Area</button></td>
+            </tr>
+        </form>
+    </table>
+</panel>
+<p></p>
+<table class="table table-bordered">
+    <tr>
+        <th>Main Business Area</th>
+        <th>Strategic Objective</th>
+        <th>Key Result Area</th>
+        <th>Key Intervention Area</th>
+    </tr>
+    @foreach (var mba in Model.mainBusinessAreas)
+    {
+        <tr>
+            <td rowspan="@Model.getmbaspan(mba.Id)">@mba.StrategicDirectionName</td>
+            @foreach (var sobjective in @Model.getStrategicObjectives(mba.Id))
+            {
+                <td rowspan="@Model.getsobjectiveSpan(sobjective.strategicDirectionObjectiveId)">@sobjective.strategicDirectionObjective</td>
+
+                foreach (var kresult in @Model.getKeyResults(sobjective.strategicDirectionObjectiveId))
+                {
+                    <td rowspan="@Model.getKeyResultSpan(kresult.focusAreaId)">
+                        @kresult.focusAreaName
+                    </td>
+                    foreach (var intervention in @Model.getInternentionAreas(kresult.focusAreaId))
+                    {
+                        <td>
+                            @intervention.keyInterventionCode @intervention.keyInterventionAreaName
+                        </td>
+                    }
+                }
+            }
+        </tr>
+    }
+
+
+
+
+</table>

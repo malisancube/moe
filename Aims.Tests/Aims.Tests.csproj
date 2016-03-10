@@ -156,6 +156,19 @@
   <ItemGroup>
     <Compile Include="CachingTests\CachingTests.cs" />
     <Compile Include="CachingTests\UnitTest2.cs" />
+    <Compile Include="Migrations\201603080556539_initiallMigration.cs" />
+    <Compile Include="Migrations\201603080556539_initiallMigration.Designer.cs">
+      <DependentUpon>201603080556539_initiallMigration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603080558333_addedKeyInterventionArea.cs" />
+    <Compile Include="Migrations\201603080558333_addedKeyInterventionArea.Designer.cs">
+      <DependentUpon>201603080558333_addedKeyInterventionArea.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603090608071_dbUpdate.cs" />
+    <Compile Include="Migrations\201603090608071_dbUpdate.Designer.cs">
+      <DependentUpon>201603090608071_dbUpdate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -172,6 +185,17 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Controllers\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\201603080556539_initiallMigration.resx">
+      <DependentUpon>201603080556539_initiallMigration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603080558333_addedKeyInterventionArea.resx">
+      <DependentUpon>201603080558333_addedKeyInterventionArea.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603090608071_dbUpdate.resx">
+      <DependentUpon>201603090608071_dbUpdate.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets" Condition="Exists('..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets')" />

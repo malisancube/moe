@@ -1,0 +1,21 @@
+﻿
+@{
+    ViewBag.Title = "countryAdmin";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<h2>Country Admin</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <td>
+            @Html.ActionLink("Add Programme", "CreateProgramme", new { officeId = @ViewBag.officeId }, new { style = "color:blue" })</td>
+    </tr>
+    <tr>
+        <td>@Html.ActionLink("Add Department", "CreateDepartment", new { officeId = @ViewBag.officeId }, new { style = "color:blue" })</td>
+    </tr>
+    <tr>
+        <td>Add Indicator</td>
+    </tr>
+</table>
+

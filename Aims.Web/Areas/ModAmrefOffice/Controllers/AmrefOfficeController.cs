@@ -612,28 +612,39 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
         public ActionResult ProgrammeList(Guid officeId)
         {
+            ViewBag.officeId = officeId;
+
             IEnumerable<OfficeProgram> p = new List<OfficeProgram>();
             p = _officeProgramRepository.FindBy(pp => pp.amrefOfficeId == officeId);
             return View(p);
         }
-        public ActionResult CreateProgramme()
+        public ActionResult CreateProgramme(Guid officeId)
         {
+            ViewBag.officeId = officeId;
 
 
             return View();
         }
 
         [HttpPost]
-        public ActionResult CreateProgramme(Programme p)
+        public ActionResult CreateProgramme(Programme p,Guid officeId)
         {
+            ViewBag.officeId = officeId;
             p.Id = Guid.NewGuid();
             _programmeRepostory.Add(p);
             _programmeRepostory.Save();
 
-            return RedirectToAction("ProgrammeList");
+            return RedirectToAction("ProgrammeList", "AmrefOffice", new {officeId=officeId});
 
         }
 
+        public ActionResult countryAdmin(Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+
+
+            return View();
+        }
 
         public ActionResult CreateProgramProposal(Guid officeProgramId)
         {
@@ -685,22 +696,22 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View(departments);
         }
 
-        public ActionResult CreateDepartment()
+        public ActionResult CreateDepartment(Guid officeId)
         {
-
+            ViewBag.officeId = officeId;
             return View();
         }
 
         
 
         [HttpPost]
-        public ActionResult CreateDepartment(Department department)
+        public ActionResult CreateDepartment(Department department, Guid officeId)
         {
             department.Id = Guid.NewGuid();
             _departmentRepository.Add(department);
             _departmentRepository.Save();
 
-            return RedirectToAction("DepartmentList");
+            return RedirectToAction("countryAdmin","AmrefOffice", new { officeId=officeId});
         }
 
         public ActionResult OfficeProjects(Guid officeId)

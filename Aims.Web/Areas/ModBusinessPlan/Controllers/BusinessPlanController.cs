@@ -267,7 +267,7 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
             fy = ru.getCurrentFinancialYear();
             bvm.businessPlan = new BusinessPlan();
             bvm.businessPlan = db.BusinessPlans.Where(b => b.closed == false).FirstOrDefault();
-
+            bvm.mainBusinessAreas=bvm.getMainBusinessAreas(bvm.businessPlan.businessPlanId);
            
             return View(bvm);
         }
@@ -301,13 +301,28 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
         [HttpPost]
         public ActionResult CreateBusinessArea(BusinessPlanStrategicDirection businessPlanStrategicDirection)
         {
+            StrategicDirection sd = new StrategicDirection();
 
-           businessPlanStrategicDirection.Id = Guid.NewGuid();
-            businessPlanStrategicDirection.StrategicDirectionName = db.StrategicDirections.Where(s => s.strategicDirectionId == businessPlanStrategicDirection.strategicDirectionId).FirstOrDefault().strategicDirectionName;
+            sd.strategicDirectionId = Guid.NewGuid();
+            sd.strategicDirectionName = businessPlanStrategicDirection.StrategicDirectionName;
+            sd.StrategicDirectionNumber = businessPlanStrategicDirection.strategicDirectionCode;
+            sd.strategicDirectionStatus = true;
+            db.StrategicDirections.Add(sd);
+            db.SaveChanges();
 
+            businessPlanStrategicDirection.strategicDirectionId = sd.strategicDirectionId;
+            businessPlanStrategicDirection.Id = Guid.NewGuid();
             db.BusinessPlanStrategicDirections.Add(businessPlanStrategicDirection);
-           db.SaveChanges();
-            return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+            db.SaveChanges();
+
+
+
+           //businessPlanStrategicDirection.Id = Guid.NewGuid();
+           // businessPlanStrategicDirection.StrategicDirectionName = db.StrategicDirections.Where(s => s.strategicDirectionId == businessPlanStrategicDirection.strategicDirectionId).FirstOrDefault().strategicDirectionName;
+
+           // db.BusinessPlanStrategicDirections.Add(businessPlanStrategicDirection);
+           //db.SaveChanges();
+           return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
         }
 
        

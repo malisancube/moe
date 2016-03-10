@@ -44,7 +44,7 @@
         public DbSet<Simulator> Simulators { get; set; }
 
         public DbSet<StrategicDirectionObjectiveIndicator> StrategicDirectionObjectiveIndicators { get; set; }
-        
+
 
         public DbSet<ProposalReviewer> ProposalViewers { get; set; }
 
@@ -121,6 +121,8 @@
         public DbSet<BusinessPlanKeyResult> BusinessPlanKeyResults { get; set; }
 
         public DbSet<BusinessPlanKeyIntervention> BusinessPlanKeyInterventions { get; set; }
+
+        public DbSet<KeyInterventionArea> KeyInterventionAreas { get; set; }
 
         public DbSet<Programme> Programmes { get; set; }
 

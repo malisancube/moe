@@ -115,6 +115,9 @@
 
             <table class="table table-bordered">
                 <tr>
+                    <th colspan="5" style="text-align:center">Add Programme </th>
+                </tr>
+                <tr>
                     <th>Programme</th><th>Status</th><th>Programme Head</th>
                 </tr>
                 <form action="../AmrefOffice/CreateOfficeProgram" method="post">
@@ -134,11 +137,13 @@
                         <td>
                             <input type="text" name="FullName" id="FullName" style="width:100%;border-radius:4px;height:34px" placeholder="Programme Lead" required="required" />
                             
-                        <td><button type="submit" value="Add"></button> </td>
+                        <td><button type="submit" value="Add" class="btn-default">Add</button> </td>
                         <td></td>
                     </tr>
                 </form>
-
+                <tr>
+                    <th colspan="5" style="text-align:center">Edit Programmes</th>
+                </tr>
                 @foreach (var item in Model.officePrograms)
                 {
                     <form action="../AmrefOffice/EditOfficeProgram"  method="post">
@@ -165,7 +170,7 @@
                                 <input type="text" name="personId" id="personId" class="FullName" style="width:100%;border-radius:4px;height:34px" placeholder="Programme Lead" required="required" value="@item.People.FullName" />
                               
                             </td>
-                            <td><button type="submit" class="btnedit"></button> </td>
+                            <td><button type="submit" class="btn-default">Edit</button> </td>
                             <td>@Html.ActionLink("Delete", "../AmrefOffice/DeleteOfficeProgram", new { id = item.Id }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Office Program" })</td>
                         </tr>
                     </form>
@@ -188,6 +193,9 @@
         <td>
             <table class="table table-bordered">
                 <tr>
+                    <th colspan="4" style="text-align:center">Add Department</th>
+                </tr>
+                <tr>
                     <th>Department</th><th>Head of Department</th><th></th>
                 </tr>
                 <form name="officeDepartment" action="../AmrefOffice/CreateOfficeDepartment" method="post">
@@ -205,10 +213,14 @@
                             <input type="text" name="departmentHead" class="FullName" id="departmentHead" style="width:100%;border-radius:4px;height:34px" placeholder="Head of Department" required="required" " />
 
                         </td>
-                        <td><button type="submit" value="Create Department"></button> </td>
+                        <td><button type="submit" value="Create Department" class="btn-default">Add</button> </td>
                     </tr>
                 </form>
-
+                <tr>
+                    <th colspan="4" style="text-align:center">
+                        Edit Departments
+                    </th>
+                </tr>
                 @foreach (var dept in Model.officeDepartments)
                 {
                     <form name="officeDepartment" action="../AmrefOffice/EditOfficeDepartment" method="post">
@@ -232,7 +244,7 @@
                                 <input type="text" name="FullName" class="FullName" value="@dept.People.FullName" style="width:100%;border-radius:4px;height:34px" placeholder="Head of Department" required="required" />
                                 <input type="hidden" name="personId" id="personId" value="dept.personId" />
                             </td>
-                            <td><button type="submit" value="Edit Department"></button> </td>
+                            <td><button type="submit" value="Edit Department" class="btn-default">Edit</button> </td>
                             <td>@Html.ActionLink("Delete", "../AmrefOffice/DeleteOfficeDepartment", new { id = dept.Id }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Office Program" })</td>
 
                         </tr>
