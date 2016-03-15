@@ -8,7 +8,7 @@
 <h2>Proposals in @ViewBag.OfficeProgram.Programmes.programme, @ViewBag.OfficeProgram.AmrefOffices.amrefOfficeName</h2>
 
 <p>
-    @Html.ActionLink("Create New", "Create")
+    @Html.ActionLink("Create New", "../../ModProposal/Proposal/CreateProgramProposal", new { officeProgramId= @ViewBag.officeProgramId })
 </p>
 <table class="table">
     <tr>
@@ -43,7 +43,7 @@
         <td></td>
 
         <td>
-            @Html.ActionLink("EditProposalDetail", "AmrefOffice", new { proposalId=item.Id }) |
+            @Html.ActionLink("Proposal Detail", "../../ModProposal/Proposal/EditProposalDetail", new { proposalId=item.proposalId }) |
         </td>
     </tr>
 }

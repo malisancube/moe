@@ -493,6 +493,7 @@
     <Compile Include="Areas\ModProposal\Controllers\ProposalSubmissionTypeController.cs" />
     <Compile Include="Areas\ModProposal\Controllers\ProposalSubmittingOfficeController.cs" />
     <Compile Include="Areas\ModProposal\Controllers\ProposalSupportOfficeController.cs" />
+    <Compile Include="Areas\ModProposal\Models\ProposalAssistantReviewer.cs" />
     <Compile Include="Areas\ModProposal\Models\ProposalReviewer.cs" />
     <Compile Include="Areas\ModProposal\Models\Proposal.cs" />
     <Compile Include="Areas\ModProposal\Models\ProposalCorecepient.cs" />
@@ -692,6 +693,14 @@
     <Compile Include="Controllers\TrainingAdminController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603150454384_AimsInitial.cs" />
+    <Compile Include="Migrations\201603150454384_AimsInitial.Designer.cs">
+      <DependentUpon>201603150454384_AimsInitial.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603150532577_AddProposalAssistantReviewer.cs" />
+    <Compile Include="Migrations\201603150532577_AddProposalAssistantReviewer.Designer.cs">
+      <DependentUpon>201603150532577_AddProposalAssistantReviewer.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
@@ -1408,6 +1417,9 @@
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficePrograms.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateProgramProject.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\countryAdmin.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\CreateProgramProposal.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\AssignedReviewersList.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\CreateAssistantReviewer.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
@@ -2573,6 +2585,14 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\201603150454384_AimsInitial.resx">
+      <DependentUpon>201603150454384_AimsInitial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603150532577_AddProposalAssistantReviewer.resx">
+      <DependentUpon>201603150532577_AddProposalAssistantReviewer.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

@@ -19,6 +19,8 @@ namespace Aims.Areas.ModProposal.Controllers
     using Web.Areas.ModProposal.ViewModels;
     using ModReport.ViewModels;
     using ModBusinessPlan.Models;
+    using ModAmrefOffice.Models;
+    using Web.Areas.ModAmrefOffice.Models;
 
     public class ProposalController : Controller
     {
@@ -98,7 +100,7 @@ namespace Aims.Areas.ModProposal.Controllers
             proposal.receivedBy = new Guid("17100CB6-B98A-4E2D-996F-ABEF4870F0B2");
             db.Entry(proposal).State = EntityState.Modified;
             db.SaveChanges();
-            return RedirectToAction("AssignReviewer");
+            return RedirectToAction("AssignReviewer","Proposal", new {proposalId=proposalId });
     }
         public ActionResult AssignReviewer(Guid proposalId)
         {
@@ -106,7 +108,9 @@ namespace Aims.Areas.ModProposal.Controllers
             ProposalReviewer apr = new ProposalReviewer();
             proposal = db.Proposals.Find(proposalId);
             ViewBag.proposalId = db.Proposals.Find(proposalId);
-            
+            ViewBag.proposal = proposal;
+            ViewBag.ProposalReviews = db.ProposalReviewerComments.Where(r => r.ProposalReviewers.proposalId == proposalId).ToList();
+
             apr.proposalId = proposalId;
             
            return View(apr);
@@ -122,7 +126,7 @@ namespace Aims.Areas.ModProposal.Controllers
             
                 db.ProposalViewers.Add(apr);
                 db.SaveChanges();
-                return RedirectToAction("NewProposals");
+                return RedirectToAction("AssignedReviewersList", "Proposal",new {proposalId=apr.proposalId });
 
         }
 
@@ -145,19 +149,27 @@ namespace Aims.Areas.ModProposal.Controllers
                 db.Entry(proposalReviewer).State = EntityState.Modified;
                 db.SaveChanges();
 
-                return RedirectToAction("AssignedReviewersList");
+                return RedirectToAction("AssignedReviewersList", "Proposal", new { proposalId = proposalReviewer.proposalId });
             }
 
             return View();
 
         }
 
-        public ActionResult AssignedReviewersList()
+        public ActionResult AssignedReviewersList(Guid proposalId)
         {
+            List<ProposalAssistantReviewer> proposals = new List<ProposalAssistantReviewer>();
+            proposals = db.ProposalAssistantReviewers.Where(ar => ar.proposalId == proposalId).ToList();
+            ViewBag.proposalId = proposalId;
+            return View(proposals);
+        }
 
-
+        public ActionResult CreateAssistantReviewer(Guid proposalId)
+        {
+            ViewBag.proposal = db.Proposals.Find(proposalId);
             return View();
         }
+
 
 
         public ActionResult ProposalReviewerCommentList(Guid proposalId, Guid personId)
@@ -388,7 +400,7 @@ namespace Aims.Areas.ModProposal.Controllers
 
 
         [HttpPost]
-        public ActionResult CreateSubmittingOffice(ProposalSubmittingOffice proposalsubmittingoffice, string officeName)
+        public ActionResult CreateSubmittingOffice(ProposalSubmittingOffice proposalsubmittingoffice, Guid proposalId, string officeName)
         {
             
             string name1 = db.AmrefOffices.Where(a => a.amrefOfficeName == officeName && a.amrefOfficeStatus == true).Select(a => a.amrefOfficeName).FirstOrDefault();
@@ -457,16 +469,27 @@ namespace Aims.Areas.ModProposal.Controllers
             return View(proposalsubmittingoffice);
         }
 
+        public ActionResult Deleteproposalsubmittingoffice(Guid id, Guid proposalId)
+        {
+            ProposalSubmittingOffice proposalSubmittingOffice = new ProposalSubmittingOffice();
+            proposalSubmittingOffice = db.ProposalSubmittingOffices.Find(id);
+            
+            db.ProposalSubmittingOffices.Remove(proposalSubmittingOffice);
+            db.SaveChanges();
+
+            return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalId });
+        }
 
         [HttpPost]
         public ActionResult AddProposalCorecepient(ProposalCorecepient proposalCorecepient)
         {
             if (ModelState.IsValid)
             {
+                proposalCorecepient.proposalCorecepientId = Guid.NewGuid();
                 db.ProposalCorecepients.Add(proposalCorecepient);
                 db.SaveChanges();
             }
-            return RedirectToAction("EditProposalCorecepient", "Proposal", new { proposalId = proposalCorecepient.proposalId });
+            return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalCorecepient.proposalId });
         }
 
 
@@ -483,6 +506,52 @@ namespace Aims.Areas.ModProposal.Controllers
         }
 
 
+        public ActionResult CreateProgramProposal(Guid officeProgramId)
+        {
+            AmrefOffice office = new AmrefOffice();
+
+            office = db.OfficePrograms.Find(officeProgramId).AmrefOffices;
+            ViewBag.officeId = office.Id;
+            ViewBag.proposalStatusId = new SelectList(db.ProposalStatus.OrderBy(p => p.proposalStatusName), "proposalStatusId", "proposalStatusName");
+            ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName");
+            ViewBag.fincancialYearId = db.FinancialYears.ToList();
+            ViewBag.officeProgram = db.OfficePrograms.Find(officeProgramId);
+            
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult CreateProgramProposal(Proposal proposal, Guid officeProgramId)
+        {
+            proposal.proposalId = Guid.NewGuid();
+            
+            ProgramProposal programProposal = new ProgramProposal();
+            OfficeProgram op = new OfficeProgram();
+            ProposalImplementingOffice pio = new ProposalImplementingOffice();
+            op = db.OfficePrograms.Find(officeProgramId);
+            ViewBag.officeId = op.amrefOfficeId;
+
+
+            ReportUtils ru = new ReportUtils();
+            ViewBag.fincancialYearId = ru.getCurrentFinancialYear();
+            db.Proposals.Add(proposal);
+            db.SaveChanges();
+
+            programProposal.Id = Guid.NewGuid();
+            programProposal.proposalId = proposal.proposalId;
+            programProposal.officeProgramId = officeProgramId;
+            db.ProgramProposals.Add(programProposal);
+            db.SaveChanges();
+
+            pio.amrefOfficeId = op.amrefOfficeId;
+            pio.proposalId = proposal.proposalId;
+            pio.proposalImplementingOfficeId = Guid.NewGuid();
+            db.ProposalImplementingOffices.Add(pio);
+            db.SaveChanges();
+
+
+            return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposal.proposalId, officeProgramId = officeProgramId });
+        }
 
 
         public ActionResult ProposalToPdf()
@@ -628,20 +697,12 @@ namespace Aims.Areas.ModProposal.Controllers
             {
                 return HttpNotFound();
             }
-             bool authorised = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(),id);
-             if (authorised)
-             {
                  ViewBag.proposalStatusId = new SelectList(db.ProposalStatus.OrderBy(p => p.proposalStatusName), "proposalStatusId", "proposalStatusName", proposal.proposalStatusId);
                  ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", proposal.personId);
-                 ViewBag.fincancialYearId = new SelectList(db.FinancialYears.OrderBy(f => f.financialYearName), "fincancialYearId", "financialYearName", proposal.fincancialYearId);
+                 ViewBag.fincancialYearId = new SelectList(db.FinancialYears.OrderBy(f => f.financialYearName), "Id", "financialYearName", proposal.fincancialYearId);
               
                  return View(proposal);
-             }
-             else
-             {
-                 TempData["UnAuthorised"] = "You are not Authorised to edit this project";
-                 return View();
-             }
+             
         }
 
         //
@@ -667,7 +728,7 @@ namespace Aims.Areas.ModProposal.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposal.proposalId);
                     TempData["SuccessMessage"] = "Success!! Proposal Added Successfully";
-                    return RedirectToAction("Index");
+                    return RedirectToAction("EditProposalDetail","Proposal",new {proposalId=proposal.proposalId });
                 }
                 
             }
@@ -686,16 +747,12 @@ namespace Aims.Areas.ModProposal.Controllers
             {
                 return HttpNotFound();
             }
-            bool authorised = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(),id);
-            if (authorised)
-            {
-                return View(proposal);
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to delete this proposal";
-                return View();
-            }
+
+            db.Proposals.Remove(proposal);
+            db.SaveChanges();
+
+            return RedirectToAction("Dashboard","Proposal");
+           
         }
 
         //

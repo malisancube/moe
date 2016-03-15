@@ -244,8 +244,9 @@ namespace Aims.Areas.ModIndicator.Controllers
         //
         // GET: /ModIndicator/Indicator/Create
 
-        public ActionResult Create()
+        public ActionResult Create(Guid officeId)
         {
+            ViewBag.officeId = officeId;
             bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
 
             ViewBag.indicatorStatusId = new SelectList(db.IndicatorStatus, "indicatorStatusId", "indicatorStatusName");

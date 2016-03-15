@@ -57,7 +57,7 @@
         public DbSet<ProjectStrategicObjective> ProjectStrategicObjectives { get; set; }
 
         public DbSet<DepartmentIndicatorValue> DepartmentIndicatorValues { get; set; }
-
+        public DbSet<ProposalAssistantReviewer> ProposalAssistantReviewers { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<SuperAdmin> SuperAdmins { get; set; }
         public DbSet<CountryAdmin> CountryAdmins { get; set; }
@@ -90,6 +90,7 @@
             //   .HasRequired(id => id.IndicatorDisaggregators)
             //   .WithRequiredDependent()
             //   .WillCascadeOnDelete(false);
+           
         }
 
 

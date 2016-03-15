@@ -2,7 +2,7 @@
 @using Aims.Models;
 @{
     ViewBag.Title = "Add Aggregator";
-    Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorLayout.cshtml";
+    Layout = "~/Views/Shared/_MonitoringLayout.cshtml";
 }
 @if (TempData["UnAuthorised"] != null)
 {
@@ -27,7 +27,7 @@ else
 
 @using (Html.BeginForm()) {
     @Html.ValidationSummary(true)
-     @Html.HiddenFor(model => model.aggregatorId)
+     @Html.HiddenFor(model => model.Id)
     <table style="width:100%" class="table table-striped table-hover table-condensed">
     <tr>
         
@@ -49,7 +49,7 @@ else
            <table>
                @foreach (var item in Model.getDisaggregators())
                {
-                   var d = db.AggregatorDisaggregators.Where(a => a.aggregatorId == Model.aggregatorId && a.disaggregatorId == item.disaggregatorId).FirstOrDefault();
+                   var d = db.AggregatorDisaggregators.Where(a => a.Id == Model.Id && a.Id == item.Id).FirstOrDefault();
                    <tr>
                        <td>@item.disaggregatorDescription</td>
                        <td>
@@ -59,12 +59,12 @@ else
                        @if (d!=null)
                        {
                            
-                          <input type="checkbox" name="disaggregatorId" value="@item.disaggregatorId" checked="checked"/>
+                          <input type="checkbox" name="disaggregatorId" value="@item.Id" checked="checked"/>
                        }
                        else
                        {
                            
-                           <input type="checkbox" name="disaggregatorId" value="@item.disaggregatorId"/>
+                           <input type="checkbox" name="disaggregatorId" value="@item.Id"/>
                        }
                         
                

@@ -55,6 +55,39 @@
         });
     })
 </script>
+
+<table class="table table-bordered" style="width:100%">
+    <tr>
+        <th>Proposal Title</th>
+        <td colspan="3">@ViewBag.proposal.proposalLongTitle</td>
+    </tr>
+
+    <tr>
+        <th>Proposal Goal</th>
+        <td>@ViewBag.proposal.proposalGoal</td>
+        <th>Financial Year</th>
+        <td>@ViewBag.proposal.FinancialYears.financialYearName</td>
+    </tr>
+
+    <tr>
+        <th>Manager</th>
+        <td>@ViewBag.proposal.People.FullName</td>
+        <th>Duration</th>
+        <td>@ViewBag.proposal.projectDuration Months</td>
+    </tr>
+
+    <tr>
+        <th>Proposed Budget</th>
+        <td>@ViewBag.proposal.proposedBudget</td>
+        <th>Status</th>
+        <td>@ViewBag.proposal.ProposalStatuses.proposalStatusName</td>
+    </tr>
+    <tr>
+        <td colspan="4"> @Html.ActionLink("Update Proposal", "Edit", new { id = @ViewBag.proposal.proposalId })</td>
+       
+    </tr>
+</table>
+
 <h2>Assign Reviewer</h2>
 
 @using (Html.BeginForm())
@@ -67,9 +100,15 @@
     <input type="text" name="reviewerId" id="reviewerId" class="form-control" /><input type="hidden" name="proposalId" value=@ViewBag.proposalId.proposalId /><input type="hidden" name="assigner" value=@ViewBag.proposalId.receivedBy />
 </td>
 <th>Lead Reader</th><td><input type="text" name="readerId" id="readerId" class="form-control" /></td>
-<th>Comments</th><td><textarea rows="4" cols="50" name="comments" class="form-control"></textarea></td><td><button type="submit">Assign</button></td>
 </tr>
 <tr>
+    <th>Comments</th>
+    <td colspan="3"><textarea rows="4" cols="50" name="comments" class="form-control"></textarea></td>
+
 </tr>
+    <tr>
+        <td colspan="4"><button class="form-control" type="submit">Assign</button></td>
+
+    </tr>
 </table>
 }

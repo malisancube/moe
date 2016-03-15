@@ -591,19 +591,55 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         public ActionResult EditOfficeDetail(Guid officeId)
         {
             ViewBag.officeId = officeId;
-            var aod = new AmrefOfficeDetail();
-            aod.amrefOffice = _amrefOfficeRepository.GetById(officeId);
-            aod.officePrograms = _officeProgramRepository.FindBy(o => o.amrefOfficeId == officeId);
-            aod.officeDepartments = _officeDepartmentRepository.FindBy(o => o.amrefOfficeId == officeId);
-            aod.department = _departmentRepository.GetAll();
-            aod.program = _programmeRepostory.GetAll();
-            aod.people = _personRepository.GetAll();
+
+            AmrefOfficeDetail aod = new AmrefOfficeDetail();
+            /* aod.amrefOffice = _amrefOfficeRepository.GetById(officeId);
+             aod.officePrograms = _officeProgramRepository.FindBy(o => o.amrefOfficeId == officeId);
+             aod.officeDepartments = _officeDepartmentRepository.FindBy(o => o.amrefOfficeId == officeId);
+             aod.department = _departmentRepository.GetAll();
+             aod.program = _programmeRepostory.GetAll();
+             aod.people = _personRepository.GetAll();*/
+
+            aod.amrefOffice = db.AmrefOffices.Find(officeId);
+            aod.officePrograms = db.OfficePrograms.Where(p => p.amrefOfficeId == officeId).ToList();
+            aod.officeDepartments = db.OfficeDepartments.Where(d => d.amrefOfficeId == officeId).ToList();
+            aod.department = db.Departments.ToList();
+            aod.program = db.Programmes.ToList();
+            aod.people = db.People.ToList();
             return View(aod);
         }
 
-        [HttpPost]
-        public ActionResult CreateOfficeProgram(OfficeProgram officeprogram)
+
+        public ActionResult DeleteOfficeProgram(Guid Id)
         {
+            AmrefOffice amrefOffice = new AmrefOffice();
+            
+           OfficeProgram officeProgram = new OfficeProgram();
+            officeProgram = db.OfficePrograms.Find(Id);
+            amrefOffice = db.AmrefOffices.Find(officeProgram.amrefOfficeId);
+            db.OfficePrograms.Remove(officeProgram);
+            db.SaveChanges();
+
+            return RedirectToAction("EditOfficeDetails", "AmrefOffice", new { officeId = amrefOffice.Id });
+            
+
+        }
+
+
+        [HttpPost]
+        public ActionResult EditOfficeProgram(OfficeProgram officeProgram, String EditProgHead)
+        {
+            officeProgram.personId = db.People.Where(p => p.FullName == EditProgHead).FirstOrDefault().Id;
+            db.Entry(officeProgram).State = EntityState.Modified;
+            db.SaveChanges();
+
+            return RedirectToAction("EditOfficeDetail", "AmrefOffice", new { officeId = officeProgram.amrefOfficeId });
+        }
+
+        [HttpPost]
+        public ActionResult CreateOfficeProgram(OfficeProgram officeprogram, String FullName)
+        {
+            officeprogram.personId = db.People.Where(p => p.FullName == FullName).FirstOrDefault().Id;
             officeprogram.Id = Guid.NewGuid();
             _officeProgramRepository.Add(officeprogram);
             _officeProgramRepository.Save();
@@ -675,7 +711,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             db.ProgramProposals.Add(pp);
             db.SaveChanges(); 
 
-            return RedirectToAction("ProgramProposalList", "ÄmrefOffice", new { officeProgramId = officeProgramId });
+            return RedirectToAction("ProgramProposalList", "AmrefOffice", new { officeProgramId = officeProgramId });
         }
 
         [HttpPost]
@@ -874,8 +910,10 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         }
 
 
-        public ActionResult ProgramMonitoring()
+        public ActionResult ProgramMonitoring(Guid officeId)
         {
+
+            ViewBag.officeId = officeId;
 
             return View();
         }

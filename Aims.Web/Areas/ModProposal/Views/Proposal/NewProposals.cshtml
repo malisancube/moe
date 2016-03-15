@@ -5,7 +5,7 @@
     Layout = "~/Views/Shared/_ProposalLayoutPage.cshtml";
 }
 
-<h2>NewProposals</h2>
+<h2>New Proposals</h2>
 
 <p>
     @Html.ActionLink("Create New", "Create")
@@ -48,8 +48,8 @@
             @Html.DisplayFor(modelItem => item.FinancialYears.financialYearName)
         </td>
         <td>
-            @Html.ActionLink("Receive", "ReceiveProposal", new { proposalId=item.proposalId }) |
-            @Html.ActionLink("Details", "EditProposalDetail", new { proposalId=item.proposalId }) |
+            @Html.ActionLink("Receive", "../Proposal/ReceiveProposal", new { proposalId=@item.proposalId }) |
+            @Html.ActionLink("Profile", "EditProposalDetail", new { proposalId=@item.proposalId }) |
         </td>
     </tr>
 }

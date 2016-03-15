@@ -72,7 +72,7 @@ namespace Aims.Areas.ModProposal.Controllers
                 if (!String.IsNullOrEmpty(pd))
                 {
                     TempData["FailMessage"] = "Failed!! proposal Donor with name [" + pd + "] Exists";
-                    return RedirectToAction("Edit", "proposalDetail", new { proposalId = proposaldonor.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposaldonor.proposalId });
                 }
                 else
                 {
@@ -82,18 +82,18 @@ namespace Aims.Areas.ModProposal.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposaldonor.proposalDonorId);
                     TempData["SuccessMessage"] = "Success!!  proposal Donor Added Successfully";
-                    return RedirectToAction("Edit", "proposalDetail", new { proposalId = proposaldonor.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposaldonor.proposalId });
                 }
             }
             if (!String.IsNullOrEmpty(name2) && emp == null)
             {
                 TempData["WarningMessage"] = "Failed!! The donor is inactive";
-                return RedirectToAction("Edit", "proposalDetail", new { proposalId = proposaldonor.proposalId });
+                return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposaldonor.proposalId });
             }
             if (String.IsNullOrEmpty(name1) && String.IsNullOrEmpty(name2) && emp == null)
             {
                 TempData["FailMessage"] = "Failed!! The donor entered is not existing in the database";
-                return RedirectToAction("Edit", "proposalDetail", new { proposalId = proposaldonor.proposalId });
+                return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposaldonor.proposalId });
             }
             if (emp != null)
             {
@@ -104,12 +104,12 @@ namespace Aims.Areas.ModProposal.Controllers
                 if (!String.IsNullOrEmpty(proposalDonorName))
                 {
                     TempData["FailMessage"] = "Failed!! proposal Donor with name [" + proposalDonorName + "] Exists";
-                    return RedirectToAction("Edit", "proposalDetail", new { proposalId = proposaldonor.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposaldonor.proposalId });
                 }
                 if (!String.IsNullOrEmpty(activeDonor))
                 {
                     TempData["WarningMessage"] = "Donor with name [" + activeDonor + "] is unavailable";
-                    return RedirectToAction("Edit", "proposalDetail", new { proposalId = proposaldonor.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposaldonor.proposalId });
                 }
                 else
                 {
@@ -119,7 +119,7 @@ namespace Aims.Areas.ModProposal.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposaldonor.proposalDonorId);
                     TempData["SuccessMessage"] = "Success!!  proposal Donor Added Successfully";
-                    return RedirectToAction("Edit", "proposalDetail", new { proposalId = proposaldonor.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposaldonor.proposalId });
                 }
 
             }
@@ -227,7 +227,7 @@ namespace Aims.Areas.ModProposal.Controllers
             db.SaveChanges();
             al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposaldonor.proposalDonorId);
             TempData["SuccessMessage"] = "Success!!  Proposal Donor Deleted Successfully";
-            return RedirectToAction("Edit", "ProposalDetail", new { proposalId=proposaldonor.proposalId});
+            return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId=proposaldonor.proposalId});
         }
 
         protected override void Dispose(bool disposing)

@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "Index";
-    Layout = "~/Areas/ModIndicator/Views/Shared/_IndicatorLayout.cshtml";
+    Layout = "~/Views/Shared/_MonitoringLayout.cshtml";
 }
 
 
@@ -47,7 +47,7 @@
                    <tr> <td>@disagg.disaggregatorDescription </td>
                        @if (ViewBag.authorized == true)
                        {<td>
-                            @Html.ActionLink("Remove", "../AggregatorDisaggregator/Delete", new { aggregatorId=item.aggregatorId,disaggregatorId=disagg.disaggregatorId },new { style="color:blue"})
+                            @Html.ActionLink("Remove", "../AggregatorDisaggregator/Delete", new { aggregatorId=item.Id,disaggregatorId=disagg.Id },new { style="color:blue"})
 
                      </td>  }
                       
@@ -61,19 +61,17 @@
             @Html.DisplayFor(modelItem => item.aggregatorStatus)
         </td>
      <td>
-                @if (ViewBag.authorized == true)
-{
+ 
     
-            @Html.ActionLink("Edit", "Edit", new { id = item.aggregatorId }, new { style="color:blue"}) <label>|</label>
-             if (item.aggregatorStatus == true)
+            @Html.ActionLink("Edit", "Edit", new { aggregatorId = item.Id, officeId=@ViewBag.officeId }, new { style="color:blue"}) <label>|</label>
+             @if (item.aggregatorStatus == true)
              {
-                 @Html.ActionLink("Deactivate", "Deactivate", new { aggregatorId = item.aggregatorId }, new { style = "color:red" })
+                 @Html.ActionLink("Deactivate", "Deactivate", new { aggregatorId = item.Id, officeId=@ViewBag.officeId }, new { style = "color:red" })
              }
              else
              {
-                 @Html.ActionLink("Activate", "Activate", new { aggregatorId = item.aggregatorId }, new { style = "color:green" })
+                 @Html.ActionLink("Activate", "Activate", new { aggregatorId = item.Id, officeId = @ViewBag.officeId }, new { style = "color:green" })
              } 
-         }
         </td>
        
     </tr>

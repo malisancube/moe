@@ -229,14 +229,14 @@ namespace Aims.Areas.ModProposal.Controllers
         // POST: /ModProposal/ProposalImplementingOffice/Delete/5
 
         [HttpPost, ActionName("Delete")]
-        public ActionResult DeleteConfirmed(Guid id)
+        public ActionResult DeleteConfirmed(Guid id, Guid proposalId)
         {            
             ProposalImplementingOffice proposalimplementingoffice = db.ProposalImplementingOffices.Find(id);
             db.ProposalImplementingOffices.Remove(proposalimplementingoffice);
             db.SaveChanges();
             al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalimplementingoffice.proposalImplementingOfficeId);
             TempData["SuccessMessage"] = "Success!!  Proposal Implementing Office Deleted Successfully";
-            return RedirectToAction("Edit", "ProposalDetail", new { proposalId = proposalimplementingoffice.proposalId }); 
+            return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalId }); 
         }
 
         protected override void Dispose(bool disposing)

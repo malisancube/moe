@@ -15,7 +15,7 @@
         <td>@Html.ActionLink("Add Department", "CreateDepartment", new { officeId = @ViewBag.officeId }, new { style = "color:blue" })</td>
     </tr>
     <tr>
-        <td>Add Indicator</td>
+        <td>@Html.ActionLink("New Indicator", "Create","../ModIndicator/Indicator", new { officeId = @ViewBag.officeId }, new { style = "color:blue" })</td>
     </tr>
 </table>
 

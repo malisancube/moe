@@ -78,7 +78,7 @@ namespace Aims.Areas.ModProposal.Controllers
                 db.SaveChanges();
                 al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalsubmission.proposalSubmissionId);
                 ViewBag.docUrl = docfilename.FileName;
-                return RedirectToAction("Edit", "ProposalDetail", new { proposalId=proposalsubmission.proposalId});  
+                return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId=proposalsubmission.proposalId});  
             }
 
             ViewBag.proposalSubmissionTypeId = new SelectList(db.ProposalSubmissionTypes, "proposalSubmissionTypeId", "submissionTypeName", proposalsubmission.proposalSubmissionTypeId);
@@ -265,7 +265,7 @@ namespace Aims.Areas.ModProposal.Controllers
             db.ProposalSubmissions.Remove(proposalsubmission);
             db.SaveChanges();
             al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalsubmission.proposalSubmissionId);
-            return RedirectToAction("Edit", "ProposalDetail", new { proposalId = proposalsubmission.proposalId }); 
+            return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalsubmission.proposalId }); 
         }
 
         protected override void Dispose(bool disposing)

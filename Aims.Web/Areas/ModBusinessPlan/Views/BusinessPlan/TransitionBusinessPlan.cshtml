@@ -34,7 +34,13 @@
     @foreach (var mba in Model.mainBusinessAreas)
     {
         <tr>
-            <td rowspan="@Model.getmbaspan(mba.Id)">@mba.StrategicDirectionName</td>
+            <td rowspan="@Model.getmbaspan(mba.Id)">@mba.StrategicDirectionName<form name="createStrategicObjective" action="createStrategicObjective" method="post">
+                <table>
+                    <tr>
+                        <th>Strategic Objective</th><td><input type="text" class="form-control" name="strategicObjectiveId" /></td><th>Code</th><td><input type="text" name="strategicObjectiveCode" class="form-control" value="@mba.strategicDirectionCode"/></td><td><button type="submit">Add Strategic Objective</button></td>
+                    </tr>
+                </table>
+                </form></td>
             @foreach (var sobjective in @Model.getStrategicObjectives(mba.Id))
             {
                 <td rowspan="@Model.getsobjectiveSpan(sobjective.strategicDirectionObjectiveId)">@sobjective.strategicDirectionObjective</td>

@@ -9,7 +9,7 @@ namespace Aims.Web.Migrations
     {
         public Configuration()
         {
-            AutomaticMigrationsEnabled = true;
+            AutomaticMigrationsEnabled = false;
         }
 
         protected override void Seed(Aims.Models.AimsDataContext context)

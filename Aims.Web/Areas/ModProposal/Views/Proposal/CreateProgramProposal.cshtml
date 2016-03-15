@@ -1,0 +1,100 @@
+﻿@model Aims.Areas.ModProposal.Models.Proposal
+
+@{
+    ViewBag.Title = "NewProposal";
+    Layout = "~/Views/Shared/_ProposalLayoutPage.cshtml";
+}
+
+<h2>New Proposal for @ViewBag.officeProgram.Programmes.programme</h2>
+<div class="panel panel-default">
+    <div class="panel-body" style="font-size:small">
+
+
+        <table class="table table-bordered">
+            @using (Html.BeginForm())
+            {
+                <tr>
+                    <th>Proposal Title</th>
+                    <td>
+                        @Html.TextAreaFor(model => model.proposalShortTitle, new { @class = "form-control", rows = "1", placeholder = "Short Title", required = "required" })
+                        @Html.ValidationMessageFor(model => model.proposalShortTitle)
+                    </td>
+
+                    <td colspan="3">
+                        @Html.TextAreaFor(model => model.proposalLongTitle, new { @class = "form-control", rows = "1", placeholder = "Long Title", required = "required" })
+                    @Html.ValidationMessageFor(model => model.proposalLongTitle) <input type="hidden" name="officeProgramId" value="@ViewBag.officeProgram.Id" />
+                </td>
+            </tr>
+
+           <tr>
+               <th>Proposal Goal</th>
+               <td colspan="2">
+                   @Html.TextAreaFor(model => model.proposalGoal, new { @class = "form-control", rows = "1", placeholder = "Proposal Goal", required = "required" })
+                   @Html.ValidationMessageFor(model => model.proposalGoal)
+               </td>
+
+               <th>Financial Year</th>
+               <td>
+                   <select name="fincancialYearId" class="form-control">
+                       @foreach (var item in @ViewBag.fincancialYearId)
+                       {
+                           <option value="@item.Id">@item.financialYearName</option>
+                       }
+                   </select>
+               </td>
+
+           </tr>
+
+        <tr>
+            <th colspan="2">Amref Lead Person</th>
+            <td>
+                @Html.DropDownList("personId", (SelectList)ViewBag.personId, "Select Amref Lead Person", new { @class = "form-control", required = "required" })
+                @Html.ValidationMessageFor(model => model.personId)
+            </td>
+
+            <th>Project Duration(In Months)</th>
+            <td>
+                @Html.TextBoxFor(model => model.projectDuration, new { @class = "form-control", placeholder = "Project Duration In Months", required = "required" })
+                @Html.ValidationMessageFor(model => model.projectDuration)
+            </td>
+        </tr>
+
+
+        <tr>
+            <th>Proposed Budget</th>
+            <td>
+                @Html.DropDownList("currencyType", new List<SelectListItem>
+
+    {
+    new SelectListItem{ Text="United States Dollar", Value = "USD" },
+    new SelectListItem{ Text="United Arab Emirates Dirham", Value = "AED" },
+    new SelectListItem{ Text="Switzerland Franc", Value = "CHF" },
+    new SelectListItem{ Text="Denmark Krone", Value = "DKK" },
+    new SelectListItem{ Text="Egypt Pound", Value = "EGP" },
+    new SelectListItem{ Text="Ethiopian Birr", Value = "ETB" },
+    new SelectListItem{ Text="Euros", Value = "EUR" },
+    new SelectListItem{ Text="United Kingdom Pound", Value = "GBP" },
+    new SelectListItem{ Text="Sweden Krona", Value = "SEK" },
+    new SelectListItem{ Text="Kenyan Shilling", Value = "KES" },
+    new SelectListItem{ Text="Tanzania Shilling", Value = "TZS" },
+    new SelectListItem{ Text="South African Rand", Value = "ZAR" },
+    new SelectListItem{ Text="Ugandan Shilling", Value = "UGX" }
+    }, "Currency Type", new { @class = "form-control" })
+            </td>
+            <td>
+                @Html.TextBoxFor(model => model.proposedBudget, new { @class = "form-control", placeholder = "Enter Value above 30,000 USD", required = "required", type = "number" })
+                @Html.ValidationMessageFor(model => model.proposedBudget)
+            </td>
+
+            <th>Proposal Status</th>
+            <td>
+                @Html.DropDownList("proposalStatusId", (SelectList)ViewBag.proposalStatusId, "Select Proposal Status", new { style = "width:100%;border-radius:4px;height:34px" })
+                @Html.ValidationMessageFor(model => model.proposalStatusId)
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="5"><button type="submit" class="btn btn-default" id="btnSubmit">Submit</button></td>
+        </tr>
+            }
+        </table>

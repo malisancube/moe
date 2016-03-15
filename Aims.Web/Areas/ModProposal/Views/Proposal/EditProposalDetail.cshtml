@@ -1,6 +1,6 @@
 ﻿@model Aims.Areas.ModProposal.ViewModel.ProposalDetail
 @{
-    ViewBag.Title = "EditProposalDetail";
+    ViewBag.Title = "Edit Proposal Detail";
     Layout = "~/Views/Shared/_ProposalLayoutPage.cshtml";
 }
 
@@ -318,6 +318,9 @@
                    <tr>
                        <th>Proposed Budget</th><td>@Model.proposal.proposedBudget</td><th>Status</th><td>@Model.proposal.ProposalStatuses.proposalStatusName</td>
                    </tr>
+                   <tr>
+                       <td colspan="2"> @Html.ActionLink("Update Proposal","Edit",new {id=Model.proposal.proposalId})</td> <td>@Html.ActionLink("Delete Proposal","Delete",new {id=Model.proposal.proposalId})</td>
+                   </tr>
                </table>
 
             </td>
@@ -426,11 +429,11 @@
 
                 <table class="table table-bordered">
                     
-                    <form name="CreateProposalSubmittingOffice" action="../Proposal/CreateSubmittingOffice" method="post">
+                    <form name="CreateSubmittingOffice" action="../Proposal/CreateSubmittingOffice" method="post">
                             <tr>
 
                                 <td style="width:95%">
-                                    <input type="hidden" name="proposalId" id="proposalId" value="@Model.proposal.proposalId)" />
+                                    <input type="hidden" name="proposalId" id="proposalId" value="@Model.proposal.proposalId" />
                                     <input type="text" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Submitting Office" />
                                     <input type="hidden" class="amrefOfficeId" name="Id" />
                                 </td>
@@ -447,11 +450,11 @@
                         <tr>
 
                             <th>
-                                OFFICE NAME
+                                Submitting Offices
                             </th>
 
                             <th></th>
-                            <th></th>
+                            <th>Delete</th>
 
                         </tr>
                         @foreach (var item in Model.submittingOfficeList)
@@ -471,7 +474,7 @@
 
                                                         </td>
                                                         <td style="width:5%">
-                                                            @Html.ActionLink("Delete", "../ProposalSubmittingOffice/Delete", new { id = item.proposalSubmittingOfficeId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Submitting Office" })
+                                                            @Html.ActionLink("Delete", "../ProposalSubmittingOffice/Delete", new { id = item.proposalSubmittingOfficeId, proposalId=Model.proposal.proposalId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Submitting Office" })
                                                         </td>
                                 }
                             </tr>
@@ -509,13 +512,13 @@
                         <tr>
 
                             <th>
-                                OFFICE NAME
+                                Implementing Offices
                             </th>
 
                             <th>
 
                             </th>
-                            <th></th>
+                            <th>Delete</th>
 
                         </tr>
                         @foreach (var item in Model.implementingOfficeList)
@@ -531,10 +534,10 @@
                                         @item.AmrefOffices.amrefOfficeName
                                     </td>
                                                         <td style="width:5%">
-                                                             <button type="submit" class="btnEdit"></button> 
+                                                          
                                                         </td>
                                                         <td style="width:5%">
-                                                            @Html.ActionLink("Delete", "../ProposalImplementingOffice/Delete", new { id = item.proposalImplementingOfficeId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Implementing Office" })
+                                                            @Html.ActionLink("Delete", "../ProposalImplementingOffice/Delete", new { id = item.proposalImplementingOfficeId, proposalId=Model.proposal.proposalId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Implementing Office" })
                                                         </td>
                                 }
                             </tr>
@@ -551,7 +554,7 @@
                            <tr>
 
                                 <td style="width:95%">
-                                    <input type="hidden" name="proposalId" value="@Model.proposal.proposalId)" />
+                                    <input type="hidden" name="proposalId" id="proposalId" value="@Model.proposal.proposalId" />
                                     <input type="text" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Supporting Office" />
                                     <input type="hidden" class="amrefOfficeId" name="Id" />
                                 </td>
@@ -562,6 +565,11 @@
                             </tr>
                         
                     }
+                    <tr>
+                        <th>Supporting Offices</th>
+                        <td></td>
+                        <th>Delete</th>
+                    </tr>
                     @foreach (var item in Model.supportOfficeList)
                     {
                         <tr>
@@ -672,7 +680,6 @@
                                         @item.Donors.donorName
                                     </td>
                                                     <td style="width:5%">
-                                                       <button type="submit" class="btnEdit"></button> 
                                                     </td>
                                                     <td style="width:5%">
                                                         @Html.ActionLink("Delete", "../ProposalDonor/Delete", new { id = item.proposalDonorId }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Proposal Donor" })
@@ -742,7 +749,7 @@
                                                 <td style="width:90%">
                                                     <input type="hidden" name="proposalCorecepientId" value="@item.proposalCorecepientId" />
                                                     <input type="hidden" name="proposalId" value="@Html.DisplayFor(modelItem => Model.proposal.proposalId)" />
-                                                    <input type="hidden" name="corecepientName" class="corecepientName" style="width:100%;border-radius:4px;height:34px" placeholder="Co-Recepient Name" required="required" value="@item.corecepientName" />
+                                                    <input type="text"  name="corecepientName" class="corecepientName" style="width:100%;border-radius:4px;height:34px" placeholder="Co-Recepient Name" required="required" value="@item.corecepientName" />
                                                    
                                                 </td>
                                                 <td style="width:5%">

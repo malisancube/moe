@@ -49,6 +49,8 @@ namespace Aims.Areas.ModProposal.Controllers
         [HttpPost]
         public ActionResult Create(ProposalSupportOffice proposalsupportoffice, string officeName)
         {
+            Guid proposalId = proposalsupportoffice.proposalId;
+            
             string name1 = db.AmrefOffices.Where(a => a.amrefOfficeName == officeName && a.amrefOfficeStatus == true).Select(a => a.amrefOfficeName).FirstOrDefault();
             string name2 = db.AmrefOffices.Where(a => a.amrefOfficeName == officeName && a.amrefOfficeStatus == false).Select(a => a.amrefOfficeName).FirstOrDefault();
             var emp = db.AmrefOffices.Find(proposalsupportoffice.amrefOfficeId);
@@ -60,7 +62,7 @@ namespace Aims.Areas.ModProposal.Controllers
                 if (!String.IsNullOrEmpty(office))
                 {
                     TempData["FailMessage"] = "Failed!! proposal Implementing Office with name [" + office + "] Exists";
-                    return RedirectToAction("Edit", "proposalDetail", new { proposalId = proposalsupportoffice.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalId });
                 }
                 else
                 {
@@ -70,19 +72,19 @@ namespace Aims.Areas.ModProposal.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalsupportoffice.proposalSupportOfficeId);
                     TempData["SuccessMessage"] = "Success!!  proposal Implementing Office Added Successfully";
-                    return RedirectToAction("Edit", "proposalDetail", new { proposalId = proposalsupportoffice.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalId });
                 }
             }
             if (!String.IsNullOrEmpty(name2) && emp == null)
             {
 
                 TempData["WarningMessage"] = "Amref Office with name [" + name2 + "] is Unavailable";
-                return RedirectToAction("Edit", "proposalDetail", new { proposalId = proposalsupportoffice.proposalId });
+                return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalsupportoffice.proposalId });
             }
             if (String.IsNullOrEmpty(name1) && String.IsNullOrEmpty(name2) && emp == null)
             {
                 TempData["FailMessage"] = "Failed!! Amref Office [" + officeName + "] is not available in the database";
-                return RedirectToAction("Edit", "proposalDetail", new { proposalId = proposalsupportoffice.proposalId });
+                return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalId });
             }
             if (emp != null)
             {
@@ -93,12 +95,12 @@ namespace Aims.Areas.ModProposal.Controllers
                 if (!String.IsNullOrEmpty(proposalOffice))
                 {
                     TempData["FailMessage"] = "Failed!! proposal Implementing Office with name [" + proposalOffice + "] Exists";
-                    return RedirectToAction("Edit", "proposalDetail", new { proposalId = proposalsupportoffice.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId =proposalId });
                 }
                 if (!String.IsNullOrEmpty(activeOffice))
                 {
                     TempData["WarningMessage"] = "Amref Office with name [" + activeOffice + "] is Unavailable";
-                    return RedirectToAction("Edit", "proposalDetail", new { proposalId = proposalsupportoffice.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId =proposalId });
                 }
                 else
                 {
@@ -108,7 +110,7 @@ namespace Aims.Areas.ModProposal.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalsupportoffice.proposalSupportOfficeId);
                     TempData["SuccessMessage"] = "Success!!  proposal Implementing Office Added Successfully";
-                    return RedirectToAction("Edit", "proposalDetail", new { proposalId = proposalsupportoffice.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalId });
                 }
 
             }
@@ -228,7 +230,7 @@ namespace Aims.Areas.ModProposal.Controllers
             db.SaveChanges();
             al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalsupportoffice.proposalSupportOfficeId);
             TempData["SuccessMessage"] = "Success!!  Proposal Support Office Deleted Successfully";
-            return RedirectToAction("Edit", "ProposalDetail", new { proposalId = proposalsupportoffice.proposalId }); 
+            return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalsupportoffice.proposalId }); 
         }
 
         protected override void Dispose(bool disposing)

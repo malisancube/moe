@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "GeneralHpcReport";
-    Layout = "~/Areas/ModReport/Views/Shared/_ModReportLayout.cshtml";
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
 }
 
 
@@ -18,11 +18,11 @@
         <tr>
             @foreach (var item in Model.allFinancialYears().OrderBy(f=>f.financialYearName))
             {
-                if (item.fincancialYearId.Equals(Model.financialYear.fincancialYearId))
+                if (item.Id.Equals(Model.financialYear.Id))
                 { 
                     <th>@item.financialYearName</th>
                 } 
-            <td>@Html.ActionLink(@item.financialYearName,"../FyProgrammeReport/GeneralHpcReport",new {financialYearId=item.fincancialYearId}, new { style="color:blue"})</td>
+            <td>@Html.ActionLink(@item.financialYearName,"../FyProgrammeReport/GeneralHpcReport",new {financialYearId=item.Id}, new { style="color:blue"})</td>
             }
         </tr>
     </table>
@@ -32,7 +32,6 @@
     @using (Html.BeginForm()) {
      @Html.ValidationSummary(true)
      <td style="width:40%;border:hidden">
-                 @Html.DropDownList("Id",null, new { @class="form-control",required="required"})
     </td>
         <td>@Html.DropDownList("fincancialYearId",null, new {@class="form-control",required="required"})</td>
         <td style="border:hidden"> <button type="submit" class="btn btn-default">Go</button></td>
@@ -45,36 +44,36 @@
 </div>
 
 <h4> General Hpc Report for @Model.financialYear.financialYearName FY | 
-    <a href="GeneralHpcReportPdf?financialYearId=@Model.financialYear.fincancialYearId" target="_blank"><img class="responsive-image" src="~/Content/images/pdf.png" width="32" height="32" /></a> |
-    <a href="GeneralHpcReportExcel?financialYearId=@Model.financialYear.fincancialYearId&exportTo=CSV"><img class="responsive-image" src="~/Content/images/excel.png" width="32" height="32" /></a> |
-    <a href="GeneralHpcReportExcel?financialYearId=@Model.financialYear.fincancialYearId&exportTo=DOC"><img class="responsive-image" src="~/Content/images/word.png" width="32" height="32" /></a>
+    <a href="GeneralHpcReportPdf?financialYearId=@Model.financialYear.Id" target="_blank"><img class="responsive-image" src="~/Content/images/pdf.png" width="32" height="32" /></a> |
+    <a href="GeneralHpcReportExcel?financialYearId=@Model.financialYear.Id&exportTo=CSV"><img class="responsive-image" src="~/Content/images/excel.png" width="32" height="32" /></a> |
+    <a href="GeneralHpcReportExcel?financialYearId=@Model.financialYear.Id&exportTo=DOC"><img class="responsive-image" src="~/Content/images/word.png" width="32" height="32" /></a>
     @*Html.ActionLink("Download Report", "GeneralHpcReportExcel", new { financialYearId = Model.financialYear.fincancialYearId }, new { style = "color:blue" })*@
 </h4>    
 
 <div class="panel-body" style="font-size:small">
 <table>
     <tr><th></th>
-        <th>Current Year(@Model.CurrentOpenProjects(Model.financialYear.fincancialYearId).itemName) </th>
-        <th>Previous Year(@Model.PreviousOpenProjects(Model.financialYear.fincancialYearId).itemName)</th>
-        <th>Budget in (@Model.CurrentOpenProjects(Model.financialYear.fincancialYearId).itemName) FY</th>
-        <th>Budget in (@Model.PreviousOpenProjects(Model.financialYear.fincancialYearId).itemName) FY</th>
+        <th>Current Year(@Model.CurrentOpenProjects(Model.financialYear.Id).itemName) </th>
+        <th>Previous Year(@Model.PreviousOpenProjects(Model.financialYear.Id).itemName)</th>
+        <th>Budget in (@Model.CurrentOpenProjects(Model.financialYear.Id).itemName) FY</th>
+        <th>Budget in (@Model.PreviousOpenProjects(Model.financialYear.Id).itemName) FY</th>
     </tr>
     
     <tr style="text-align:center;">
      <td>Total Active Projects</td> 
      <td>
          <label class="label label-danger">
-         @Html.ActionLink(@Model.CurrentOpenProjects(Model.financialYear.fincancialYearId).itemNumber.ToString(), "../ProgrammeReport/currentOpenProjects", new { financialYearId= Model.financialYear.fincancialYearId }, new { style="color:white"})
+         @Html.ActionLink(@Model.CurrentOpenProjects(Model.financialYear.Id).itemNumber.ToString(), "../ProgrammeReport/currentOpenProjects", new { financialYearId= Model.financialYear.Id }, new { style="color:white"})
          </label>
      </td>
      <td>
          <label class="label label-danger">
-         @Html.ActionLink(@Model.PreviousOpenProjects(Model.financialYear.fincancialYearId).itemNumber.ToString(),"../ProgrammeReport/currentOpenProjects",new {financialYearId=Model.getPreviousFinancialYear(Model.financialYear.fincancialYearId).fincancialYearId},new {style="color:white;"})
+         @Html.ActionLink(@Model.PreviousOpenProjects(Model.financialYear.Id).itemNumber.ToString(),"../ProgrammeReport/currentOpenProjects",new {financialYearId=Model.getPreviousFinancialYear(Model.financialYear.Id).Id},new {style="color:white;"})
          </label>         
     </td>
     <td rowspan="3">
         <table>
-            @foreach (var item in Model.projectBudgetPerFinancialYear(Model.financialYear.fincancialYearId).budget)
+            @foreach (var item in Model.projectBudgetPerFinancialYear(Model.financialYear.Id).budget)
             { 
             <tr>
                 <td>@item.currencyType</td>
@@ -85,7 +84,7 @@
     </td>
         <td rowspan="3">
         <table>
-            @foreach (var item in Model.projectBudgetPerFinancialYear(Model.getPreviousFinancialYear(Model.financialYear.fincancialYearId).fincancialYearId).budget)
+            @foreach (var item in Model.projectBudgetPerFinancialYear(Model.getPreviousFinancialYear(Model.financialYear.Id).Id).budget)
             { 
             <tr>
                 <td>@item.currencyType</td>
@@ -99,12 +98,12 @@
         <td style="text-align:right">Projects Started</td>
         <td>
             <label class="label label-danger">
-            @Html.ActionLink(@Model.projectStartedInCurrentFy(Model.financialYear.fincancialYearId).itemNumber.ToString(),"../ProgrammeReport/projectStartedInFinancialYear",new {financialYearId=Model.financialYear.fincancialYearId},new{style="color:white"})
+            @Html.ActionLink(@Model.projectStartedInCurrentFy(Model.financialYear.Id).itemNumber.ToString(),"../ProgrammeReport/projectStartedInFinancialYear",new {financialYearId=Model.financialYear.Id},new{style="color:white"})
             </label>    
         </td>
         <td>
             <label class="label label-danger">
-            @Html.ActionLink(@Model.projectStartedInPreviousFy(Model.financialYear.fincancialYearId).itemNumber.ToString(),"../ProgrammeReport/projectStartedInFinancialYear",new {financialYearId=Model.getPreviousFinancialYear(Model.financialYear.fincancialYearId).fincancialYearId}, new {style="color:white"})
+            @Html.ActionLink(@Model.projectStartedInPreviousFy(Model.financialYear.Id).itemNumber.ToString(),"../ProgrammeReport/projectStartedInFinancialYear",new {financialYearId=Model.getPreviousFinancialYear(Model.financialYear.Id).Id}, new {style="color:white"})
             </label>
         </td>
         
@@ -113,12 +112,12 @@
         <td>Projects Ended</td>
         <td>
             <label class="label label-danger">
-            @Html.ActionLink(@Model.projectEndedInCurrentFy(Model.financialYear.fincancialYearId).itemNumber.ToString(),"../ProgrammeReport/projectsEndedInFinancialYear",new {financialYearId=Model.financialYear.fincancialYearId}, new {style="color:white"})
+            @Html.ActionLink(@Model.projectEndedInCurrentFy(Model.financialYear.Id).itemNumber.ToString(),"../ProgrammeReport/projectsEndedInFinancialYear",new {financialYearId=Model.financialYear.Id}, new {style="color:white"})
             </label>    
         </td>
         <td>
             <label class="label label-danger">
-            @Html.ActionLink(@Model.projectEndedInPreviousFy(Model.financialYear.fincancialYearId).itemNumber.ToString(),"../ProgrammeReport/projectsEndedInFinancialYear", new {financialYearId=Model.financialYear.fincancialYearId},new {style="color:white"})
+            @Html.ActionLink(@Model.projectEndedInPreviousFy(Model.financialYear.Id).itemNumber.ToString(),"../ProgrammeReport/projectsEndedInFinancialYear", new {financialYearId=Model.financialYear.Id},new {style="color:white"})
             </label>    
         </td>
     
@@ -143,7 +142,7 @@
             
              @foreach (var hsb in Model.allHealthSystemBlocks().OrderBy(h => h.healthSystemBlockName))
             { 
-            <td colspan="2">@Html.ActionLink(@hsb.healthSystemBlockName,"../FyProgrammeReport/projectPerHSB",new {healthsystemBlockId=hsb.healthSystemBlockId,financialYearId=Model.financialYear.fincancialYearId}, new { style = "color:blue" })</td>
+            <td colspan="2">@Html.ActionLink(@hsb.healthSystemBlockName,"../FyProgrammeReport/projectPerHSB",new {healthsystemBlockId=hsb.healthSystemBlockId,financialYearId=Model.financialYear.Id}, new { style = "color:blue" })</td>
             }
             <th colspan="2">Total</th>
         </tr>
@@ -160,20 +159,20 @@
     { 
     <tr>
         <td style="text-align:right">
-            @Html.ActionLink(@item.strategicDirectionName,"../FyProgrammeReport/projectPerSD",new {strategicDirectionId=item.strategicDirectionId, financialyearId=Model.financialYear.fincancialYearId}, new { style = "color:blue" })   
+            @Html.ActionLink(@item.strategicDirectionName,"../FyProgrammeReport/projectPerSD",new {strategicDirectionId=item.strategicDirectionId, financialyearId=Model.financialYear.Id}, new { style = "color:blue" })   
         </td>
         @foreach (var hsb in Model.allHealthSystemBlocks().OrderBy(h=>h.healthSystemBlockName))
         { 
         <td style="text-align:center">
             <label class="label label-danger">
-            @Html.ActionLink(Model.ListopenProjectsBySdandHsb(item.strategicDirectionId,hsb.healthSystemBlockId,Model.financialYear.fincancialYearId).Distinct().Count().ToString(), "../FyProgrammeReport/projectsPerSdAndHsB", new {strategicDirectionId=item.strategicDirectionId,healthSystemBlockId=hsb.healthSystemBlockId,financialYearId=Model.financialYear.fincancialYearId},new { style = "color:white" })
+            @Html.ActionLink(Model.ListopenProjectsBySdandHsb(item.strategicDirectionId,hsb.healthSystemBlockId,Model.financialYear.Id).Distinct().Count().ToString(), "../FyProgrammeReport/projectsPerSdAndHsB", new {strategicDirectionId=item.strategicDirectionId,healthSystemBlockId=hsb.healthSystemBlockId,financialYearId=Model.financialYear.Id},new { style = "color:white" })
             </label>
           </td>
-            <td style="text-align:center;font-weight:200;">@Model.getPercentage(Model.ListopenProjectsBySdandHsb(item.strategicDirectionId, hsb.healthSystemBlockId,Model.financialYear.fincancialYearId).Distinct().Count(), Model.OpenProjectsInSD(item.strategicDirectionId,Model.financialYear.fincancialYearId).itemNumber) %</td>
+            <td style="text-align:center;font-weight:200;">@Model.getPercentage(Model.ListopenProjectsBySdandHsb(item.strategicDirectionId, hsb.healthSystemBlockId,Model.financialYear.Id).Distinct().Count(), Model.OpenProjectsInSD(item.strategicDirectionId,Model.financialYear.Id).itemNumber) %</td>
         }
-        <td style="width:5%;">@Model.OpenProjectsInSD(item.strategicDirectionId,Model.financialYear.fincancialYearId).itemNumber</td>
+        <td style="width:5%;">@Model.OpenProjectsInSD(item.strategicDirectionId,Model.financialYear.Id).itemNumber</td>
         <td style="width:5%;font-weight:200;">
-         @Model.getPercentage(Model.OpenProjectsInSD(item.strategicDirectionId,Model.financialYear.fincancialYearId).itemNumber,@Model.CurrentOpenProjects(Model.financialYear.fincancialYearId).itemNumber) %
+         @Model.getPercentage(Model.OpenProjectsInSD(item.strategicDirectionId,Model.financialYear.Id).itemNumber,@Model.CurrentOpenProjects(Model.financialYear.Id).itemNumber) %
         </td>
     </tr>
     }
@@ -181,9 +180,9 @@
          <th style="text-align:right">Total</th>
          @foreach (var item in Model.allHealthSystemBlocks().OrderBy(h => h.healthSystemBlockName))
          { 
-            <th style="text-align:center">@Model.openProjectsInHsb(item.healthSystemBlockId,Model.financialYear.fincancialYearId).itemNumber</th><th></th>
+            <th style="text-align:center">@Model.openProjectsInHsb(item.healthSystemBlockId,Model.financialYear.Id).itemNumber</th><th></th>
          }
-         <th>@Model.CurrentOpenProjects(Model.financialYear.fincancialYearId).itemNumber</th>
+         <th>@Model.CurrentOpenProjects(Model.financialYear.Id).itemNumber</th>
          <th>100%</th>
      </tr>   
 </table>
@@ -200,14 +199,14 @@
         <td>@item.indicatorName</td>
         <td>
             <table><tr>
-        @foreach (var dis in Model.globalIndicatorValues(item.indicatorId,Model.financialYear.fincancialYearId).OrderBy(d=>d.itemName))
+        @foreach (var dis in Model.globalIndicatorValues(item.Id,Model.financialYear.Id).OrderBy(d=>d.itemName))
         {
             
                 <td>@dis.itemName</td>
                
         }</tr>
                 <tr>
-        @foreach (var dis in Model.globalIndicatorValues(item.indicatorId,Model.financialYear.fincancialYearId).OrderBy(d => d.itemName))
+        @foreach (var dis in Model.globalIndicatorValues(item.Id,Model.financialYear.Id).OrderBy(d => d.itemName))
         {
             
                 <td>@dis.itemNumber</td>

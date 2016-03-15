@@ -33,30 +33,6 @@
 
         });
 
-        $("#departmentHead").autocomplete({
-            source: function (request, response) {
-                $.ajax({
-                    url: "../AmrefOffice/LoadPerson",
-                    type: "POST",
-                    dataType: "json",
-                    data: { term: request.term },
-                    success: function (data) {
-                        response($.map(data, function (item) {
-                            return { label: item.FullName, value: item.FullName };
-                        }))
-
-                    }
-                })
-            },
-            minLength: 3,
-            select: function (event, ui) {
-                var inp = $('.personId');
-                var index = inp.index(".FullName");
-                $(inp[index + 1]).val(ui.item.Id);
-            }
-
-        });
-
     })
 </Script>
 
@@ -135,7 +111,7 @@
                             <input type="checkbox" name="status" id="status" />
                         </td>
                         <td>
-                            <input type="text" name="FullName" id="FullName" style="width:100%;border-radius:4px;height:34px" placeholder="Programme Lead" required="required" />
+                            <input type="text" class="FullName" style="width:100%;border-radius:4px;height:34px" placeholder="Programme Lead" required="required" />
                             
                         <td><button type="submit" value="Add" class="btn-default">Add</button> </td>
                         <td></td>
@@ -165,9 +141,10 @@
                             </td>
                             <td>
                                 <input type="checkbox" name="status" id="status" value="@item.status" />
+                                <input type="hidden" name="Id" id="Id" value="@item.Id" />
                             </td>
                             <td>
-                                <input type="text" name="personId" id="personId" class="FullName" style="width:100%;border-radius:4px;height:34px" placeholder="Programme Lead" required="required" value="@item.People.FullName" />
+                                <input type="text" name="EditProgHead" id="EditProgHead" class="FullName" style="width:100%;border-radius:4px;height:34px" placeholder="Programme Lead" required="required" value="@item.People.FullName" />
                               
                             </td>
                             <td><button type="submit" class="btn-default">Edit</button> </td>

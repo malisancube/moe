@@ -1,0 +1,99 @@
+﻿@model Aims.Web.Areas.ModProposal.Models.ProposalAssistantReviewer
+
+@{
+    ViewBag.Title = "Add Proposal Reviewer";
+    Layout = "~/Views/Shared/_ProposalLayoutPage.cshtml";
+}
+<script>
+    $(document).ready(function () {
+        $("#reviewerId").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../../Proposal/LoadPerson",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.FullName, value: item.FullName };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('.personId');
+                var index = inp.index(".FullName");
+                $(inp[index + 1]).val(ui.item.Id);
+            }
+
+        });
+
+        $("#readerId").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../../Proposal/LoadPerson",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.FullName, value: item.FullName };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('.personId');
+                var index = inp.index(".FullName");
+                $(inp[index + 1]).val(ui.item.Id);
+            }
+
+        });
+    })
+</script>
+
+<table class="table table-bordered" style="width:100%">
+    <tr>
+        <th>Proposal Title</th>
+        <td colspan="3">@ViewBag.proposal.proposalLongTitle</td>
+    </tr>
+
+    <tr>
+        <th>Proposal Goal</th>
+        <td>@ViewBag.proposal.proposalGoal</td>
+        <th>Financial Year</th>
+        <td>@ViewBag.proposal.FinancialYears.financialYearName</td>
+    </tr>
+
+    <tr>
+        <th>Manager</th>
+        <td>@ViewBag.proposal.People.FullName</td>
+        <th>Duration</th>
+        <td>@ViewBag.proposal.projectDuration Months</td>
+    </tr>
+
+    <tr>
+        <th>Proposed Budget</th>
+        <td>@ViewBag.proposal.proposedBudget</td>
+        <th>Status</th>
+        <td>@ViewBag.proposal.ProposalStatuses.proposalStatusName</td>
+    </tr>
+    <tr>
+        <td colspan="4"> @Html.ActionLink("Update Proposal", "Edit", new { id = @ViewBag.proposal.proposalId })</td>
+
+    </tr>
+</table>
+
+<h2>Add Proposal Reviewer</h2>
+
+<form name="CreateAssitantReviewer" action="CreateAssistantReviewer" method="post">
+    
+    <input type="text" name="reviewerId" id="reviewerId" />
+    <input type="text" name="proposalId" id="proposalId" value="@ViewBag.proposalId" />
+
+
+</form>

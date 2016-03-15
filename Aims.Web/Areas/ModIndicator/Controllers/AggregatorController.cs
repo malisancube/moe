@@ -20,16 +20,15 @@ namespace Aims.Areas.ModIndicator.Controllers
         //
         // GET: /ModIndicator/Aggregator/
 
-        public ViewResult Index()
+        public ViewResult Index(Guid officeId)
         {
-            bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
+            ViewBag.officeId = officeId;
                 List<Aggregator> a = new List<Aggregator>();
                 a = db.Aggregators.ToList();
                 foreach (var item in a)
                 {
                     item.Disaggregators = (from ad in db.AggregatorDisaggregators where ad.aggregatorId.Equals(item.Id) select ad.Disaggregators).ToList();
                 }
-                ViewBag.authorized = authorized;
                 return View(a);
             
             
@@ -114,25 +113,19 @@ namespace Aims.Areas.ModIndicator.Controllers
 
             return View(aggregator);
         }
-        public ActionResult Deactivate(Guid aggregatorId)
+        public ActionResult Deactivate(Guid aggregatorId, Guid officeId)
         {
-            bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
-            if (authorized == true)
-            {
+            ViewBag.officeId = officeId;
+           
                 Aggregator aggregator = db.Aggregators.Find(aggregatorId);
                 aggregator.aggregatorStatus = false;
                 db.Entry(aggregator).State = EntityState.Modified;
                 db.SaveChanges();
                 return RedirectToAction("Index");
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to deactivate this resource";
-                return RedirectToAction("Index");
-            }
+           
             
         }
-        public ActionResult Activate(Guid aggregatorId)
+        public ActionResult Activate(Guid aggregatorId, Guid officeId)
         {
             bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
             if (authorized == true)
@@ -153,21 +146,15 @@ namespace Aims.Areas.ModIndicator.Controllers
         //
         // GET: /ModIndicator/Aggregator/Edit/5
  
-        public ActionResult Edit(Guid id)
+        public ActionResult Edit(Guid aggregatorId, Guid officeId)
         {
-            bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
-            if (authorized == true)
-            {
-                Aggregator aggregator = db.Aggregators.Find(id);
+            ViewBag.officeId = officeId;
+
+            
+                Aggregator aggregator = db.Aggregators.Find(aggregatorId);
                 aggregator.Disaggregators = (from d in db.Disaggregators select d).ToList();
                 aggregator.Disaggregators.Distinct();
                 return View(aggregator);
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this resource";
-                return RedirectToAction("Index");
-            }
             
         }
 

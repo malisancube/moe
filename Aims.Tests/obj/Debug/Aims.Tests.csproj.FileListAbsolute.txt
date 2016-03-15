@@ -316,3 +316,4 @@ C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.initiallMigration.resource
 C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.csproj.GenerateResource.Cache
 C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.addedKeyInterventionArea.resources
 C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.dbUpdate.resources
+C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.ProposalAssistantReviewer.resources

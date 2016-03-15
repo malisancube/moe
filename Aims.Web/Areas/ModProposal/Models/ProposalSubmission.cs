@@ -33,6 +33,8 @@ namespace Aims.Areas.ModProposal.Models
         [Required(ErrorMessage="The submission type is a mandatory field")]
         public Guid proposalSubmissionTypeId { get; set; }
 
+        public bool reviewerSubmission { get; set; } 
+
         public virtual ProposalSubmissionType ProposalSubmissionTypes { get; set; }
         public virtual Proposal Proposals { get; set; }
     }
