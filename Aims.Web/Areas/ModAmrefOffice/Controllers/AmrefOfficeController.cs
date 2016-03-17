@@ -366,14 +366,15 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             ViewBag.department = od;
             List<DepartmentIndicator> di = new List<DepartmentIndicator>();
             List<DepartmentThemeIndicator> dti = new List<DepartmentThemeIndicator>();
-
+            ViewBag.financialYearId = db.FinancialYears.ToList();
+            ViewBag.currentFyId=
             dti = db.DepartmentThemeIndicators.Where(i => i.officeDepartmentId == officeDepartmentId).ToList();
+
             foreach (var item in dti)
             {
                 DepartmentIndicator d = new DepartmentIndicator();
                 ReportUtils ru = new ReportUtils();
-                ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "Id", "financialYearName");
-
+            
                 Guid financialYearId = ru.getCurrentFinancialYear().Id;
                 d.indicator = item.Indicators;
                 d.departmentThemeIndicatorId = item.themeId;
@@ -620,7 +621,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             db.OfficePrograms.Remove(officeProgram);
             db.SaveChanges();
 
-            return RedirectToAction("EditOfficeDetails", "AmrefOffice", new { officeId = amrefOffice.Id });
+            return RedirectToAction("EditOfficeDetail", "AmrefOffice", new { officeId = amrefOffice.Id });
             
 
         }
@@ -752,10 +753,13 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
         public ActionResult OfficeProjects(Guid officeId)
         {
+            CountryofficeProgrammeReport copr = new CountryofficeProgrammeReport();
+            copr.financialYear = copr.getCurrentFinancialYear();
+            
             ViewBag.officeId = officeId;
             ViewBag.office = db.AmrefOffices.Find(officeId);
             List<Project> projects = new List<Project>();
-            projects = db.ProjectImplementingOffices.Where(o=>o.amrefOfficeId==officeId).Select(o=>o.Projects).ToList();
+            projects = copr.getOpenProjectsInCurrentFinancialYear(copr.financialYear.Id, officeId);
             return View(projects);
         }
 

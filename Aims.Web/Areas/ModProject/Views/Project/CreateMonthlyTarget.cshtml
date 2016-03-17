@@ -7,7 +7,7 @@
 @ViewBag.noIndicatorTemplate
 
 <div class="panel panel-default">
-    SET INDICATOR TARGETS
+    SET INDICATOR TARGETS for @ViewBag.financialYearId.financialYearName Financial Year
 
     
     <div class="panel-body" style="font-size:small">
@@ -22,21 +22,18 @@
         }
         else
         {
-        using (Html.BeginForm())
-        {
+            using (Html.BeginForm("CreateMonthlyTarget", "Project", FormMethod.Post))
+            {
 
 
         @Html.Hidden("Id", Model.projectId)
-        @Html.Hidden("fincancialYearId", Model.fincancialYearId)
+       <input type="hidden" name="financialYearId" value="@ViewBag.financialYearId.Id" />
+                int i = 0;
+        <input type="hidden" name="projectId" id="@ViewBag.projectId" value="@ViewBag.projectId" />
+                foreach (var item in Model.Indicators)
+                {
 
-
-
-        int i = 0;
-
-        foreach (var item in Model.Indicators)
-        {
-
-        <table style="width:100%">
+        <table class="table table-bordered" style="width:100%">
 
 
             <tr><td style="column-span:all;width:100%;color:white;background-color:maroon"><strong> @item.indicatorName</strong></td></tr>
@@ -53,11 +50,11 @@
 
         </table>
         <table style="width:100%"><tr></tr></table>
-        i++;
-        }
+                    i++;
+                }
 
         <input type="submit" value="Save Changes" />
-        }
+            }
         }
     </div>
 </div>

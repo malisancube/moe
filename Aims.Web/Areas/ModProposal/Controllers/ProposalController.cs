@@ -21,6 +21,7 @@ namespace Aims.Areas.ModProposal.Controllers
     using ModBusinessPlan.Models;
     using ModAmrefOffice.Models;
     using Web.Areas.ModAmrefOffice.Models;
+    using System.IO;
 
     public class ProposalController : Controller
     {
@@ -124,7 +125,7 @@ namespace Aims.Areas.ModProposal.Controllers
             apr.Id = Guid.NewGuid();
             apr.reviewerId = db.People.Where(p => p.FullName == reviewerId).FirstOrDefault().Id;
             
-                db.ProposalViewers.Add(apr);
+                db.ProposalReviewers.Add(apr);
                 db.SaveChanges();
                 return RedirectToAction("AssignedReviewersList", "Proposal",new {proposalId=apr.proposalId });
 
@@ -132,7 +133,7 @@ namespace Aims.Areas.ModProposal.Controllers
 
         public ActionResult EditAssignReviewer(Guid proposalReviewerId)
         {
-            ProposalReviewer pr = db.ProposalViewers.Find(proposalReviewerId);
+            ProposalReviewer pr = db.ProposalReviewers.Find(proposalReviewerId);
 
             return View(pr);
         }
@@ -166,11 +167,43 @@ namespace Aims.Areas.ModProposal.Controllers
 
         public ActionResult CreateAssistantReviewer(Guid proposalId)
         {
-            ViewBag.proposal = db.Proposals.Find(proposalId);
-            return View();
+            ProposalDetail pd = new ProposalDetail();
+            Proposal proposal = db.Proposals.Find(proposalId);
+
+            pd.proposal = pd.getProposal(proposalId);
+            pd.donorList = pd.getDonorsById(proposalId);
+            pd.implementingOfficeList = pd.getImplementingOfficesById(proposalId);
+            pd.locationList = pd.getLocationsById(proposalId);
+            pd.objectiveList = pd.getObjectivesById(proposalId);
+            pd.strategicDirectionList = pd.getStrategicDirectionById(proposalId);
+            pd.submissionList = pd.getSubmissionsById(proposalId);
+            pd.submittingOfficeList = pd.getSubmittingOfficesById(proposalId);
+            pd.supportOfficeList = pd.getSupportOfficeById(proposalId);
+            pd.proposalFeedbacks = pd.getFeedbacksById(proposalId);
+            pd.proposalCorecepients = pd.getProposalCorecepients(proposalId);
+            pd.proposalReviewers = pd.getProposalReviewers(proposalId);
+            pd.proposalAssistantReviewers = pd.getProposalAssistantReviewer(proposalId);
+
+            ViewBag.proposalSubmissionTypeId = new SelectList(db.ProposalSubmissionTypes, "proposalSubmissionTypeId", "submissionTypeName");
+
+            return View(pd);
         }
 
+        [HttpPost]
+        public ActionResult CreateAssistantReviewer(ProposalAssistantReviewer proposalAssistantReviewer, String reviewerId)
+        {
+            Person person = new Person();
 
+            person = db.People.Where(p => p.FullName == reviewerId).FirstOrDefault();
+            proposalAssistantReviewer.Id = Guid.NewGuid();
+            proposalAssistantReviewer.personId = person.Id;
+            proposalAssistantReviewer.active = true;
+
+            db.ProposalAssistantReviewers.Add(proposalAssistantReviewer);
+            db.SaveChanges();
+
+            return RedirectToAction("CreateAssistantReviewer", "Proposal",new {proposalId=proposalAssistantReviewer.proposalId });
+        }
 
         public ActionResult ProposalReviewerCommentList(Guid proposalId, Guid personId)
         {
@@ -181,10 +214,56 @@ namespace Aims.Areas.ModProposal.Controllers
             return View(rvm);
         }
 
-        public ActionResult CreateReviewComment()
+        public ActionResult SubmitReviewComment(Guid proposalId)
         {
+            ProposalDetail pd = new ProposalDetail();
+            Proposal proposal = db.Proposals.Find(proposalId);
 
-            return View();
+            pd.proposal = pd.getProposal(proposalId);
+            pd.donorList = pd.getDonorsById(proposalId);
+            pd.implementingOfficeList = pd.getImplementingOfficesById(proposalId);
+            pd.locationList = pd.getLocationsById(proposalId);
+            pd.objectiveList = pd.getObjectivesById(proposalId);
+            pd.strategicDirectionList = pd.getStrategicDirectionById(proposalId);
+            pd.submissionList = pd.getSubmissionsById(proposalId);
+            pd.submittingOfficeList = pd.getSubmittingOfficesById(proposalId);
+            pd.supportOfficeList = pd.getSupportOfficeById(proposalId);
+            pd.proposalFeedbacks = pd.getFeedbacksById(proposalId);
+            pd.proposalCorecepients = pd.getProposalCorecepients(proposalId);
+
+            ViewBag.proposalSubmissionTypeId = new SelectList(db.ProposalSubmissionTypes, "proposalSubmissionTypeId", "submissionTypeName");
+
+
+
+            return View(pd);
+        }
+
+        [HttpPost]
+        public ActionResult UploadSubmittedReview(ProposalSubmission proposalsubmission, HttpPostedFileBase file)
+        {
+            if (ModelState.IsValid)
+            {
+                proposalsubmission.proposalSubmissionId = Guid.NewGuid();
+
+                // Verify that the user selected a file
+                if (file != null && file.ContentLength > 0)
+                {
+                    var fileName = Path.GetFileName(file.FileName);
+                    proposalsubmission.docfilename = fileName;
+                    var path = Path.Combine(Server.MapPath("~/App_Data/uploads/proposals/"), proposalsubmission.proposalSubmissionId.ToString() + "-" + fileName);
+                    file.SaveAs(path);
+
+                }
+                db.ProposalSubmissions.Add(proposalsubmission);
+                db.SaveChanges();
+
+                al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalsubmission.proposalSubmissionId);
+                return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalsubmission.proposalId });
+            }
+
+            ViewBag.proposalSubmissionTypeId = new SelectList(db.ProposalSubmissionTypes, "proposalSubmissionTypeId", "submissionTypeName", proposalsubmission.proposalSubmissionTypeId);
+            ViewBag.proposalId = new SelectList(db.Proposals, "proposalId", "proposalTitle", proposalsubmission.proposalId);
+            return View(proposalsubmission);
         }
 
         public ActionResult NewProposals()
@@ -199,7 +278,7 @@ namespace Aims.Areas.ModProposal.Controllers
         public ActionResult ReviewProposals(Guid personId)
         {
             List<ProposalReviewer> pr = new List<ProposalReviewer>();
-            pr = db.ProposalViewers.Where(p => p.reviewerId == personId && p.Proposals.received == false).ToList();
+            pr = db.ProposalReviewers.Where(p => p.reviewerId == personId && p.Proposals.received == false).ToList();
             return View();
         }
 
@@ -207,7 +286,7 @@ namespace Aims.Areas.ModProposal.Controllers
         public ActionResult AddProposalReviewerComment(Guid proposalReviewerId)
         {
             ProposalReviewer pr = new ProposalReviewer();
-            pr = db.ProposalViewers.Find(proposalReviewerId);
+            pr = db.ProposalReviewers.Find(proposalReviewerId);
             ProposalReviewerComment prc = new ProposalReviewerComment();
             prc.personId = pr.reviewerId;
             prc.ProposalReviewers = pr;
@@ -369,8 +448,10 @@ namespace Aims.Areas.ModProposal.Controllers
         public ActionResult AssignedProposals()
         {
             List<Proposal> proposals = new List<Proposal>();
-            proposals = db.Proposals.Where(p => p.receivedBy != Guid.Empty).ToList();
+            proposals = db.Proposals.Where(p => p.received==true).ToList();
+            ProposalDetail pd = new ViewModel.ProposalDetail();
 
+            
             return View(proposals);
         }
 

@@ -46,7 +46,7 @@
         public DbSet<StrategicDirectionObjectiveIndicator> StrategicDirectionObjectiveIndicators { get; set; }
 
 
-        public DbSet<ProposalReviewer> ProposalViewers { get; set; }
+        public DbSet<ProposalReviewer> ProposalReviewers { get; set; }
 
         public DbSet<ApproveDepartmentUpdate> ApproveDepartmentUpdates { get; set; }
 

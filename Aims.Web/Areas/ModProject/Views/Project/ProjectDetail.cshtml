@@ -363,10 +363,6 @@
                                            @item.projectObjectiveName
 
                                         </td>
-                                        <td></td>
-                                        <td style="width:3%">
-                                            
-                                        </td>
                                     </tr>
 
                                 
@@ -395,8 +391,7 @@
                                         <th colspan="2">
                                             AMOUNT
                                         </th>
-                                        <th></th>
-
+                            
                                     </tr>
 
                                     @foreach (var item in Model.annualBudgets)
@@ -414,11 +409,7 @@
                                                     <input type="number" name="amount" class="form-control" style="width:100%" placeholder="Amount.." value="@item.amount" />
                                                  
                                                 </td>
-                                                <td style="width:5%">
-                                                </td>
-                                                <td style="width:5%">
-                                               </td>
-
+                            
 
                                             }
                                         </tr>
@@ -444,7 +435,7 @@
                                                 DONOR NAME
                                             </b>
                                         </td>
-                                        <td colspan="2"><b>Donor Type</b></td>
+                                        <td style="width:30%"><b>Donor Type</b></td>
 
                                     </tr>
 
@@ -456,8 +447,6 @@
                                                 </td>
                                                 <td style="width:5%">
                                                     @item.Donors.DonorCategoryTypes.categoryName
-                                                </td>
-                                                <td style="width:5%">
                                                 </td>
                                         </tr>
                                     }
@@ -475,9 +464,7 @@
                                         <td><b>Amount Received</b></td>
                                         <td><b>Type of Recepient</b></td>
                                         <td><b>Currency</b></td>
-                                        <td></td>
-                                        <td></td>
-                                    </tr>
+                                                                            </tr>
                                     @foreach (var item in Model.projectCoRecepients)
                                     {
                                        
@@ -487,12 +474,6 @@
                                                 </td>
                                                 <td>@item.AmountReceived</td>
                                                 <td>@Html.DropDownList("projectRecepientTypeId", (SelectList)ViewBag.projectRecepientTypeId, "Recepient Type", new { @class = "form-control", required = "required" })</td>
-                                                <td>
-                                            
-                                                </td>
-                                                <td>
-                                                </td>
-                                                <td></td>
                                             </tr>
                                         }
                                     
@@ -514,8 +495,7 @@
                             <td>
                                 <b> Partner Name</b>
                             </td>
-                            <th></th>
-                            <th></th>
+                            
                         </tr>
 
                         @foreach (var item in Model.projectPartners)
@@ -525,12 +505,7 @@
                                 @item.partnerName
 
                                     </td>
-                                    <td style="width:3%">
-                                    </td>
-     
-                                <td style="width:3%">
-                                </td>
-
+                            
                             </tr>
                         }
                         </table>

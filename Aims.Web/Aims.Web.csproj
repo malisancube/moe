@@ -694,13 +694,13 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201603150454384_AimsInitial.cs" />
-    <Compile Include="Migrations\201603150454384_AimsInitial.Designer.cs">
-      <DependentUpon>201603150454384_AimsInitial.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\201603150532577_AddProposalAssistantReviewer.cs" />
     <Compile Include="Migrations\201603150532577_AddProposalAssistantReviewer.Designer.cs">
       <DependentUpon>201603150532577_AddProposalAssistantReviewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603151456463_ProposalTableModified.cs" />
+    <Compile Include="Migrations\201603151456463_ProposalTableModified.Designer.cs">
+      <DependentUpon>201603151456463_ProposalTableModified.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
@@ -1420,6 +1420,7 @@
     <Content Include="Areas\ModProposal\Views\Proposal\CreateProgramProposal.cshtml" />
     <Content Include="Areas\ModProposal\Views\Proposal\AssignedReviewersList.cshtml" />
     <Content Include="Areas\ModProposal\Views\Proposal\CreateAssistantReviewer.cshtml" />
+    <Content Include="Areas\ModProposal\Views\Proposal\SubmitReviewComment.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
@@ -2552,11 +2553,12 @@
     <Content Include="Views\Home\Dashboard.cshtml" />
     <Content Include="Views\Shared\_OfficeProgramLayout.cshtml" />
     <Content Include="Views\Shared\_CountryOfficeLayout.cshtml" />
-    <Content Include="Views\Shared\Awesome\_ProgrammeLayout.cshtml" />
+    <Content Include="Views\Shared\_ProgrammeLayout.cshtml" />
     <Content Include="Views\Shared\_Scripts.cshtml" />
     <Content Include="Views\Shared\_MonitoringLayout.cshtml" />
     <Content Include="Views\Shared\_GeneralLayout.cshtml" />
     <Content Include="Views\TestServices\Index.cshtml" />
+    <Content Include="Views\Shared\_NorthernOfficeLayout.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -2587,11 +2589,11 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\201603150454384_AimsInitial.resx">
-      <DependentUpon>201603150454384_AimsInitial.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603150532577_AddProposalAssistantReviewer.resx">
       <DependentUpon>201603150532577_AddProposalAssistantReviewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603151456463_ProposalTableModified.resx">
+      <DependentUpon>201603151456463_ProposalTableModified.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

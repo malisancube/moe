@@ -29,6 +29,39 @@ namespace Aims.Areas.ModProposal.ViewModel
 
         public IEnumerable<ProposalCorecepient> proposalCorecepients { get; set; }
 
+        public IEnumerable<ProposalReviewer> proposalReviewers { get; set; }
+
+        public IEnumerable<ProposalAssistantReviewer> proposalAssistantReviewers { get; set; }
+
+        public int reviewsDone { get; set; }
+
+
+        public int getReviewsDone(Guid proposalId)
+        {
+            int reviews = db.ProposalSubmissions.Where(s => s.proposalId == proposalId && s.reviewerSubmission == true).Count();
+
+            return reviews;
+
+        }
+        public IEnumerable<ProposalReviewer> getProposalReviewers (Guid proposalId)
+        {
+
+            IEnumerable<ProposalReviewer> proposalReviewer;
+
+            proposalReviewer = db.ProposalReviewers.Where(p => p.proposalId == proposalId).AsEnumerable();
+
+            return proposalReviewer;
+        }
+
+        public IEnumerable<ProposalAssistantReviewer> getProposalAssistantReviewer(Guid proposalId)
+        {
+            IEnumerable<ProposalAssistantReviewer> proposalAssistantReviewers;
+
+            proposalAssistantReviewers = db.ProposalAssistantReviewers.Where(ar => ar.proposalId == proposalId).AsEnumerable();
+
+            return proposalAssistantReviewers;
+        }
+
 
         public Proposal getProposal(Guid proposalId) 
         

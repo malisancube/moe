@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Aims.Models;
 
 namespace Aims.Areas.ModProposal.Models
 {
@@ -35,7 +36,16 @@ namespace Aims.Areas.ModProposal.Models
 
         public bool reviewerSubmission { get; set; } 
 
+        [Display(Name ="Comments")]
+        public String comments { get; set; }
+
+        [Display(Name = "Submitted By")]
+        public Guid? personId { get; set; }
+
+
         public virtual ProposalSubmissionType ProposalSubmissionTypes { get; set; }
         public virtual Proposal Proposals { get; set; }
+
+        public virtual Person submitter { get; set; }
     }
 }

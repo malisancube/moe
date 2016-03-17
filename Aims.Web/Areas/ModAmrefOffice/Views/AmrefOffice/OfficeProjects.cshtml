@@ -32,7 +32,7 @@
         {
             <tr>
                 <td>
-                  @item.projectShortTitle
+                 @Html.ActionLink(@item.projectShortTitle,"../../ModProject/Project/ProjectDetail", new {projectId=@item.Id})
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.Persons.FullName)

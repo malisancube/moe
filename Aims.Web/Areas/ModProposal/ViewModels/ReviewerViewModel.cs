@@ -24,7 +24,7 @@ namespace Aims.Web.Areas.ModProposal.ViewModels
             rvm.reviewers = new ProposalReviewer();
             rvm.reviewerComments = new List<ProposalReviewerComment>();
             rvm.proposal = db.Proposals.Find(proposalId);
-            rvm.reviewers=db.ProposalViewers.Where(v=>v.proposalId==proposalId).FirstOrDefault();
+            rvm.reviewers=db.ProposalReviewers.Where(v=>v.proposalId==proposalId).FirstOrDefault();
             rvm.reviewerComments = db.ProposalReviewerComments.Where(c => c.ProposalReviewers.proposalId == proposalId&&c.signedOff==false).ToList();
             return rvm;
         }
@@ -36,7 +36,7 @@ namespace Aims.Web.Areas.ModProposal.ViewModels
             rvm.reviewers = new ProposalReviewer();
             rvm.reviewerComments = new List<ProposalReviewerComment>();
             rvm.proposal = db.Proposals.Find(proposalId);
-            rvm.reviewers = db.ProposalViewers.Where(v => v.proposalId == proposalId&&v.reviewerId==personId).FirstOrDefault();
+            rvm.reviewers = db.ProposalReviewers.Where(v => v.proposalId == proposalId&&v.reviewerId==personId).FirstOrDefault();
             rvm.reviewerComments = db.ProposalReviewerComments.Where(c => c.ProposalReviewers.proposalId == proposalId &&c.personId==personId && c.signedOff == false).ToList();
             return rvm;
         }

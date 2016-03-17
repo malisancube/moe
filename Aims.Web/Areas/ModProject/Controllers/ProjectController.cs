@@ -444,9 +444,10 @@
 
         public ActionResult CreateMonthlyTarget(Guid projectId)
         {
+            ReportUtils ru = new ReportUtils();
             ViewBag.projectId=projectId;
             ViewBag.project = db.Projects.Find(projectId);
-
+            ViewBag.financialYearId = ru.getCurrentFinancialYear();
             MonthlyTarget mt = new MonthlyTarget();
             mt.Indicators = db.ProjectIndicators.Where(i => i.projectId == projectId).Select(i => i.Indicators).Distinct().ToList();
             if (mt.Indicators.Count() <= 0)
@@ -454,14 +455,16 @@
                 TempData["NoTemplate"] = "There are no indicators available for this project.  Please adopt an indicator template";
                 ViewBag.noIndicatorTemplates = "There are no indicator templates selected.  Please adopt an indicator template";
             }
-            ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "Id", "financialYearName");
-           // ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle");
+            // ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "Id", "financialYearName");
+
+        //    ViewBag.financialYearId = db.FinancialYears.ToList();
+            // ViewBag.projectId = new SelectList(db.Projects, "Id", "projectShortTitle");
             return View(mt);
         }
 
 
         [HttpPost]
-        public ActionResult CreateMonthlyTarget(List<MonthlyTarget> monthlytarget, Guid fincancialYearId, Guid projectId)
+        public ActionResult CreateMonthlyTarget(List<MonthlyTarget> monthlytarget, Guid financialYearId, Guid projectId)
         {
 
             if (ModelState.IsValid)
@@ -471,12 +474,12 @@
                     if (!(mt.October.Equals(null) && mt.November.Equals(null) && mt.December.Equals(null) && mt.January.Equals(null) && mt.February.Equals(null) && mt.February.Equals(null) && mt.March.Equals(null) && mt.April.Equals(null) && mt.May.Equals(null) && mt.June.Equals(null) && mt.July.Equals(null) && mt.August.Equals(null) && mt.September.Equals(null)))
                     {
                         mt.monthlyTargetId = Guid.NewGuid();
-                        mt.fincancialYearId = fincancialYearId;
+                        mt.fincancialYearId = financialYearId;
                         db.MonthlyTargets.Add(mt);
                         db.SaveChanges();
                     }
                 }
-                return RedirectToAction("monthlyTarget", "Project", new { projectId = projectId, fincancialYearId = fincancialYearId });
+                return RedirectToAction("monthlyTarget", "Project", new { projectId = projectId, fincancialYearId = financialYearId });
             }
 
             //ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName", monthlytarget.fincancialYearId);

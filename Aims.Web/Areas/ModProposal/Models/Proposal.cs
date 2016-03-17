@@ -63,6 +63,9 @@ namespace Aims.Areas.ModProposal.Models
         [Display(Name = "Received by")]
         public Guid? receivedBy { get; set; }
 
+        [Display(Name ="Is the proposal Closed?")]
+        public bool closed { get; set; }
+
         [ForeignKey("fincancialYearId")]
         public virtual FinancialYear FinancialYears { get; set; }
 

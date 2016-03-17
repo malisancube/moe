@@ -91,10 +91,10 @@
 
             <table class="table table-bordered">
                 <tr>
-                    <th colspan="5" style="text-align:center">Add Programme </th>
+                    <th colspan="5" style="text-align:center">Add Program </th>
                 </tr>
                 <tr>
-                    <th>Programme</th><th>Status</th><th>Programme Head</th>
+                    <th>Programme</th><th>Status</th><th>Program Manager</th>
                 </tr>
                 <form action="../AmrefOffice/CreateOfficeProgram" method="post">
                     <tr>
@@ -118,7 +118,7 @@
                     </tr>
                 </form>
                 <tr>
-                    <th colspan="5" style="text-align:center">Edit Programmes</th>
+                    <th colspan="5" style="text-align:center">Edit Programs</th>
                 </tr>
                 @foreach (var item in Model.officePrograms)
                 {
@@ -162,7 +162,7 @@
 
     <tr>
         <th>
-            Departments
+            Service Units
         </th>
     </tr>
 
@@ -170,10 +170,10 @@
         <td>
             <table class="table table-bordered">
                 <tr>
-                    <th colspan="4" style="text-align:center">Add Department</th>
+                    <th colspan="4" style="text-align:center">Add Service Unit</th>
                 </tr>
                 <tr>
-                    <th>Department</th><th>Head of Department</th><th></th>
+                    <th>Service Unit</th><th>Head of Service Unit</th><th></th>
                 </tr>
                 <form name="officeDepartment" action="../AmrefOffice/CreateOfficeDepartment" method="post">
                     <tr>
@@ -195,7 +195,7 @@
                 </form>
                 <tr>
                     <th colspan="4" style="text-align:center">
-                        Edit Departments
+                        Edit Service Units
                     </th>
                 </tr>
                 @foreach (var dept in Model.officeDepartments)
@@ -218,10 +218,10 @@
                                 </select>
                             </td>
                             <td>
-                                <input type="text" name="FullName" class="FullName" value="@dept.People.FullName" style="width:100%;border-radius:4px;height:34px" placeholder="Head of Department" required="required" />
+                                <input type="text" name="FullName" class="FullName" value="@dept.People.FullName" style="width:100%;border-radius:4px;height:34px" placeholder="Head of Service Unit" required="required" />
                                 <input type="hidden" name="personId" id="personId" value="dept.personId" />
                             </td>
-                            <td><button type="submit" value="Edit Department" class="btn-default">Edit</button> </td>
+                            <td><button type="submit" value="Edit Service Unit" class="btn-default">Edit</button> </td>
                             <td>@Html.ActionLink("Delete", "../AmrefOffice/DeleteOfficeDepartment", new { id = dept.Id }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Delete Office Program" })</td>
 
                         </tr>

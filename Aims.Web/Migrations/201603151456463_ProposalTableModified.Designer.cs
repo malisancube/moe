@@ -7,13 +7,13 @@ namespace Aims.Web.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AimsInitial : IMigrationMetadata
+    public sealed partial class ProposalTableModified : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AimsInitial));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(ProposalTableModified));
         
         string IMigrationMetadata.Id
         {
-            get { return "201603150454384_AimsInitial"; }
+            get { return "201603151456463_ProposalTableModified"; }
         }
         
         string IMigrationMetadata.Source

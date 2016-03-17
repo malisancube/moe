@@ -1,21 +1,21 @@
 ﻿@model IEnumerable<Aims.Web.Areas.ModAmrefOffice.Models.OfficeDepartment>
 
 @{
-    ViewBag.Title = "OfficeDepartments";
+    ViewBag.Title = "Office Service Units";
     Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
 }
 
-<h2>Office Departments</h2>
+<h2>Office Service Units</h2>
 
 <p>
-    @Html.ActionLink("Create New", "EditOfficeDetail",new {officeId= @ViewBag.officeId })
+    @Html.ActionLink("Create Service Unit", "EditOfficeDetail",new {officeId= @ViewBag.officeId })
 </p>
 <table class="table">
     <tr>
         <th>
-          Department
+          Service Unit
         </th>
-            <th>Head of Department</th>
+            <th>Head of Service Unit</th>
         <th></th>
     </tr>
 
@@ -29,7 +29,7 @@
         </td>
         <td>
             @Html.ActionLink("Enter Monthly Report", "CreateDepartmentIndicatorValues", new { officeDepartmentId = item.Id }) |
-            @Html.ActionLink("View Department Reports", "#", new { id=item.Id }) 
+            @Html.ActionLink("View unit Reports", "#", new { id=item.Id }) 
           
         </td>
     </tr>
