@@ -1,11 +1,11 @@
 ﻿@model IEnumerable<Aims.Areas.ModProposal.Models.Proposal>
 
 @{
-    ViewBag.Title = "SuccessfulProposals";
+    ViewBag.Title = "Successful Proposals";
     Layout = "~/Views/Shared/_ProposalLayoutPage.cshtml";
 }
 
-<h2>SuccessfulProposals</h2>
+<h2>Successful Proposals</h2>
 
 <p>
     @Html.ActionLink("Create New", "Create")
@@ -13,63 +13,36 @@
 <table class="table">
     <tr>
         <th>
-            @Html.DisplayNameFor(model => model.FinancialYears.financialYearName)
+           Financial Year
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.People.LastName)
+           Proposal Title
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.ProposalStatuses.proposalStatusName)
+           Duration(Months)
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.Receiver.LastName)
+            Proposed Budget
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.proposalShortTitle)
+           Proposal Lead
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.proposalLongTitle)
+           Received By
         </th>
         <th>
-            @Html.DisplayNameFor(model => model.projectDuration)
+           Date Received
         </th>
-        <th>
-            @Html.DisplayNameFor(model => model.proposedBudget)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.currencyType)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.proposalGoal)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.received)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.dateReceived)
-        </th>
-        <th></th>
-    </tr>
+       
+         </tr>
 
 @foreach (var item in Model) {
     <tr>
         <td>
-            @Html.DisplayFor(modelItem => item.FinancialYears.financialYearName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.People.LastName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.ProposalStatuses.proposalStatusName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Receiver.LastName)
+            @Html.ActionLink(@item.FinancialYears.financialYearName,"../Proposal/ProposalDetail",new { proposalId=@item.proposalId})
         </td>
         <td>
             @Html.DisplayFor(modelItem => item.proposalShortTitle)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.proposalLongTitle)
         </td>
         <td>
             @Html.DisplayFor(modelItem => item.projectDuration)
@@ -78,22 +51,15 @@
             @Html.DisplayFor(modelItem => item.proposedBudget)
         </td>
         <td>
-            @Html.DisplayFor(modelItem => item.currencyType)
+            @Html.DisplayFor(modelItem => item.People.FullName)
         </td>
         <td>
-            @Html.DisplayFor(modelItem => item.proposalGoal)
+            @Html.DisplayFor(modelItem => item.Receiver.FullName)
         </td>
         <td>
-            @Html.DisplayFor(modelItem => item.received)
+            @String.Format("{0:d}", @item.dateReceived)
         </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.dateReceived)
-        </td>
-        <td>
-            @Html.ActionLink("Edit", "Edit", new { id=item.proposalId }) |
-            @Html.ActionLink("Details", "Details", new { id=item.proposalId }) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.proposalId })
-        </td>
+       
     </tr>
 }
 

@@ -13,7 +13,7 @@
 <table class="table">
     <tr>
         <th>
-            Proposal Title
+            Proposal Title(Click to View Profile)
         </th>
         <th>
            Lead Person
@@ -39,7 +39,7 @@
 @foreach (var item in Model) {
     <tr>
         <td>
-            @Html.DisplayFor(modelItem => item.proposalShortTitle)
+            @Html.ActionLink(@item.proposalShortTitle,"../Proposal/ProposalDetail",new { proposalId=@item.proposalId})
         </td>
         <td>
             @Html.DisplayFor(modelItem => item.People.FullName)
@@ -61,11 +61,11 @@
         </td>
        
         <td>
-            @Html.DisplayFor(modelItem => item.dateReceived)
+        @String.Format("{0:d}", @item.dateReceived)
         </td>
         
         <td>
-            @Html.ActionLink("Profile", "Details", new { id=item.proposalId }) |@Html.ActionLink("Submit Review", "SubmitReviewComment",new { proposalId=item.proposalId})
+            @Html.ActionLink("Submit Review", "SubmitReviewComment",new { proposalId=item.proposalId})
             
         </td>
     </tr>

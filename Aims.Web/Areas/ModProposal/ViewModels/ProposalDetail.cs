@@ -36,6 +36,8 @@ namespace Aims.Areas.ModProposal.ViewModel
         public int reviewsDone { get; set; }
 
 
+
+
         public int getReviewsDone(Guid proposalId)
         {
             int reviews = db.ProposalSubmissions.Where(s => s.proposalId == proposalId && s.reviewerSubmission == true).Count();

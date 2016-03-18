@@ -68,9 +68,27 @@ namespace Aims.Areas.ModProposal.Controllers
             FinancialYear fy = new FinancialYear();
             fy = ru.getCurrentFinancialYear();
 
-            proposals = db.ProposalReviewerComments.Where(r => r.signedOff == true&& r.ProposalReviewers.Proposals.fincancialYearId==fy.Id).Select(p => p.ProposalReviewers.Proposals).ToList();
+            proposals = db.Proposals.Where(p => p.closed == false&& p.received==true).ToList();
+            ViewBag.proposalStatus = db.ProposalStatus.ToList();
 
             return View(proposals);
+        }
+
+        [HttpPost]
+        public ActionResult SignedOffproposals(Guid proposalId, Guid proposalStatusId, string closed)
+        {
+            Proposal proposal = new Proposal();
+            proposal = db.Proposals.Find(proposalId);
+            proposal.proposalStatusId = proposalStatusId;
+            if (closed != null)
+            {
+                proposal.closed = true;
+            }
+
+            db.Entry(proposal).State = EntityState.Modified;
+            db.SaveChanges();
+
+            return RedirectToAction("SignedOffProposals","Proposal");
         }
 
         public ActionResult SuccessfulProposals()
@@ -127,7 +145,7 @@ namespace Aims.Areas.ModProposal.Controllers
             
                 db.ProposalReviewers.Add(apr);
                 db.SaveChanges();
-                return RedirectToAction("AssignedReviewersList", "Proposal",new {proposalId=apr.proposalId });
+                return RedirectToAction("CreateAssistantReviewer", "Proposal",new {proposalId=apr.proposalId });
 
         }
 
@@ -244,7 +262,7 @@ namespace Aims.Areas.ModProposal.Controllers
             if (ModelState.IsValid)
             {
                 proposalsubmission.proposalSubmissionId = Guid.NewGuid();
-
+                proposalsubmission.reviewerSubmission = true;
                 // Verify that the user selected a file
                 if (file != null && file.ContentLength > 0)
                 {
@@ -258,7 +276,7 @@ namespace Aims.Areas.ModProposal.Controllers
                 db.SaveChanges();
 
                 al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposalsubmission.proposalSubmissionId);
-                return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposalsubmission.proposalId });
+                return RedirectToAction("AssignedProposals", "Proposal");
             }
 
             ViewBag.proposalSubmissionTypeId = new SelectList(db.ProposalSubmissionTypes, "proposalSubmissionTypeId", "submissionTypeName", proposalsubmission.proposalSubmissionTypeId);
@@ -336,6 +354,11 @@ namespace Aims.Areas.ModProposal.Controllers
             pd.submittingOfficeList = pd.getSubmittingOfficesById(proposalId);
             pd.supportOfficeList = pd.getSupportOfficeById(proposalId);
             pd.proposalFeedbacks = pd.getFeedbacksById(proposalId);
+            pd.proposalCorecepients = pd.getProposalCorecepients(proposalId);
+
+            ViewBag.proposalSubmissionTypeId = new SelectList(db.ProposalSubmissionTypes, "proposalSubmissionTypeId", "submissionTypeName");
+
+
             return View(pd);
         }
 
@@ -448,7 +471,7 @@ namespace Aims.Areas.ModProposal.Controllers
         public ActionResult AssignedProposals()
         {
             List<Proposal> proposals = new List<Proposal>();
-            proposals = db.Proposals.Where(p => p.received==true).ToList();
+            proposals = db.Proposals.Where(p => p.received==true&&p.closed==false).ToList();
             ProposalDetail pd = new ViewModel.ProposalDetail();
 
             
