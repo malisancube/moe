@@ -8,7 +8,7 @@
 <h2>Office Service Units</h2>
 
 <p>
-    @Html.ActionLink("Create Service Unit", "EditOfficeDetail",new {officeId= @ViewBag.officeId })
+    @Html.ActionLink("Add Service Unit", "EditOfficeDetail",new {officeId= @ViewBag.officeId })
 </p>
 <table class="table">
     <tr>
@@ -29,7 +29,7 @@
         </td>
         <td>
             @Html.ActionLink("Enter Monthly Report", "CreateDepartmentIndicatorValues", new { officeDepartmentId = item.Id }) |
-            @Html.ActionLink("View unit Reports", "#", new { id=item.Id }) 
+            @Html.ActionLink("View unit Reports", "SelectMonthlyReport", new { officeDepartmentId=item.Id, source="report" }) 
           
         </td>
     </tr>

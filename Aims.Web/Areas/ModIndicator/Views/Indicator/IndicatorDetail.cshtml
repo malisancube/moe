@@ -8,8 +8,8 @@
 @if (ViewBag.authorized == true)
 {
     <p>
-        <a href="pdfIndex?indicatorId=@Model.indicator.indicatorId" target="_blank"><img class="responsive-image" src="~/Content/images/pdf.png" width="32" height="32" /></a> |
-        @Html.ActionLink("Edit Indicator Profile", "Edit", new { indicatorId = Model.indicator.indicatorId }, new { style = "color:blue" })
+        <a href="pdfIndex?indicatorId=@Model.indicator.Id" target="_blank"><img class="responsive-image" src="~/Content/images/pdf.png" width="32" height="32" /></a> |
+        @Html.ActionLink("Edit Indicator Profile", "Edit", new { indicatorId = Model.indicator.Id }, new { style = "color:blue" })
     </p>
 }
 

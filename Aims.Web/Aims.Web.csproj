@@ -1424,6 +1424,10 @@
     <Content Include="Areas\ModProposal\Views\Proposal\DeclinedProposals.cshtml" />
     <Content Include="Areas\ModProposal\Views\Proposal\SignedOffproposals.cshtml" />
     <Content Include="Areas\ModProposal\Views\Proposal\SuccessfulProposals.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateProgramProposal.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\DepartmentReportSummary.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditDepartmentIndicatorValues.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\SelectMonthlyReport.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />

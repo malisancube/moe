@@ -44,6 +44,7 @@ else
                <b>INDICATOR DESCRIPTION</b>
            </td>
            <td style="width:85%">
+               <input type="hidden" name="officeId" value="@ViewBag.officeId" />
                @Html.TextBoxFor(model => model.indicatorDescription, new { @class="form-control",placeholder="Indicator Description",required="required"})
            </td>
        </tr>

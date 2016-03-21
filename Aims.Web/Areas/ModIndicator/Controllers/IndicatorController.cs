@@ -257,16 +257,17 @@ namespace Aims.Areas.ModIndicator.Controllers
 
 
         [HttpPost]
-        public ActionResult Create(Indicator indicator)
+        public ActionResult Create(Indicator indicator, Guid officeId)
         {
             if (ModelState.IsValid)
             {
                 string name = db.Indicators.Where(i => i.indicatorDescription == indicator.indicatorDescription && i.indicatorName == indicator.indicatorName).Select(i => i.indicatorName).FirstOrDefault();
                 if (!String.IsNullOrEmpty(name))
                 {
+                    indicator = db.Indicators.Where(i => i.indicatorDescription == indicator.indicatorDescription && i.indicatorName == indicator.indicatorName).FirstOrDefault();
                     TempData["FailMessage"] = "Failed!! Indicator with name[" + name + "] Exists";
                     ViewBag.indicatorStatusId = new SelectList(db.IndicatorStatus, "indicatorStatusId", "indicatorStatusName");
-                    return View("Create");
+                    return View("IndicatorDetail","Indicator", new { indicatorId=indicator.Id, officeId=officeId});
                 }
                 else
                 {
@@ -276,7 +277,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicator.Id);
                     TempData["SuccessMessage"] = "Success!! Indicator Added Successfully";
-                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicator.Id });
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicator.Id, officeId=officeId });
                 }
 
             }

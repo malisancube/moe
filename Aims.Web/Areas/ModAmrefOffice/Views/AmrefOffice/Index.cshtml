@@ -2,12 +2,9 @@
 
 @{
     ViewBag.Title = "Amref Offices";
-    Layout = "~/Areas/ModAmrefOffice/Views/Shared/_AmrefOfficeLayout.cshtml";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
 }
-
-
-
-
+    
         
 <script type="text/javascript">
     $(document).ready(function () {
@@ -70,16 +67,15 @@
             @Html.DisplayFor(modelItem => item.amrefOfficeStatus)
         </td>
         <td>
-            @if (ViewBag.authorised == true)
-            {
                 @Html.ActionLink("Edit", "Edit", new { id=item.Id },new { style="color:blue"}) <label>|</label>
-             if(item.amrefOfficeStatus==true)
+             
+            @if(item.amrefOfficeStatus==true)
             {
                  @Html.ActionLink("Deactivate", "Deactivate", new { amrefOfficeId=item.Id },new { style="color:red"})
             }else{
                  @Html.ActionLink("Activate", "Activate", new { amrefOfficeId=item.Id },new { style="color:green"})
             } 
-            }
+            
             
         </td>
     </tr>

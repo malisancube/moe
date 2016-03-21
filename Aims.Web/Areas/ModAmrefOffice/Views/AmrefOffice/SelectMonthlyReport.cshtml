@@ -1,0 +1,43 @@
+﻿
+@{
+    ViewBag.Title = "SelectMonthlyReport";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<h3>Select Monthly Report for @ViewBag.officeDepartment.Departments.DepartmentName, @ViewBag.officeDepartment.AmrefOffices.amrefOfficeName</h3>
+<table class="table table-condensed">
+    <form name="selectMonthlyReport" action="../AmrefOffice/SelectMonthlyReport" method="post">
+        <tr>
+            <th>
+                Financial Year
+            </th>
+            <td>
+                <select name="financialYearId" class="form-control">
+    @foreach (var fy in ViewBag.financialYears)
+    {
+            <option value="@fy.Id">@fy.financialYearName</option>
+    }
+</select>
+                <input type="hidden" name="officeDepartmentId" value="@ViewBag.officeDepartment.Id" />
+                <input type="hidden" name="source" value="@ViewBag.source" />
+            </td>
+            <th>
+                Month
+            </th>
+            <td>
+                <select name="month" class="form-control">
+                    @for (var i = 0; i < 12; i++)
+                    {
+
+                        <option value="@DateTime.Now.AddMonths(@i).ToString(" MMMM")">@DateTime.Now.AddMonths(@i).ToString("MMMM")</option>
+                    }
+                </select>
+            </td>
+            <td>
+                <button type="submit" class="btn-default">View Report</button>
+            </td>
+        </tr>
+
+
+    </form>
+</table>

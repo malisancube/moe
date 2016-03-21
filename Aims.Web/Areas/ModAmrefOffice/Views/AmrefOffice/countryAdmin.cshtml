@@ -8,11 +8,12 @@
 
 <table class="table table-bordered">
     <tr>
+        <td>@Html.ActionLink("Amref Offices","Index","AmrefOffice")</td>
         <td>
             @Html.ActionLink("Add Programme", "CreateProgramme", new { officeId = @ViewBag.officeId }, new { style = "color:blue" })</td>
     </tr>
     <tr>
-        <td>@Html.ActionLink("Add Department", "CreateDepartment", new { officeId = @ViewBag.officeId }, new { style = "color:blue" })</td>
+        <td>@Html.ActionLink("Add Service Unit", "CreateDepartment", new { officeId = @ViewBag.officeId }, new { style = "color:blue" })</td>
     </tr>
     <tr>
         <td>@Html.ActionLink("New Indicator", "Create","../ModIndicator/Indicator", new { officeId = @ViewBag.officeId }, new { style = "color:blue" })</td>
