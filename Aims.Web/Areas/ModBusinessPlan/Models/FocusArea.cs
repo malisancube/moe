@@ -20,6 +20,10 @@ namespace Aims.Areas.ModBusinessPlan.Models
         [Display(Name = "Key Result Area Status(Check if active)")]
         public bool focusAreaStatus { get; set; }
         
+        [Display(Name ="Key Result Area Code")]
+        [Required(ErrorMessage ="Key Result Area Code is a mandatory field")]
+        public String focusAreaCode { get; set; }
+
         [Display(Name = "Strategic Direction")]
         [Required(ErrorMessage="Strategic Direction is a mandatory field")]
         public Guid StrategicDirectionObjectiveId { get; set; }

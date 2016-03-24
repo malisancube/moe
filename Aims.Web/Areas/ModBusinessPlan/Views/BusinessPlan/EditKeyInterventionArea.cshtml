@@ -1,0 +1,23 @@
+﻿@model Aims.Areas.ModBusinessPlan.Models.KeyInterventionArea
+
+@{
+    ViewBag.Title = "EditKeyInterventionArea";
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
+}
+
+<h2>Edit Key Intervention Area</h2>
+
+<form name="EditKeyInterventionArea" action="EditKeyInterventionArea" method="post">
+    <input type="hidden" name="keyInterventionAreaId" id="keyInterventionAreaId" value="@Model.keyInterventionAreaId" />
+    <input type="hidden" name="focusAreaId" id="focusAreaId" value="@Model.focusAreaId" />
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Key Intervention Area</th><td> <input type="text" class="form-control" name="keyInterventionAreaName" id="keyInterventionAreaName" value="@Model.keyInterventionAreaName" /></td>
+            <th>Key Intervention Code</th><td> <input type="text" class="form-control" name="keyInterventionCode" id="keyInterventionCode" value="@Model.keyInterventionCode" /></td>
+            <td><button type="submit" class="btn-default">Save Changes</button></td>
+        </tr>
+
+    </table>
+
+</form>

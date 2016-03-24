@@ -19,5 +19,7 @@ namespace Aims.Areas.ModBusinessPlan.Models
         [Display(Name="Key Intervention Area")]
         [Required(ErrorMessage="Key Intervention Area is a mandatory field")]
         public String keyInterventionAreaName { get; set; }
+
+        public virtual FocusArea FocusAreas { get; set; }
     }
 }

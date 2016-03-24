@@ -34,7 +34,8 @@
         <td>
             @Html.ActionLink("Projects", "ProgramProjectList", new { officeProgramId = item.Id }) |
             @Html.ActionLink("Proposals", "ProgramProposalList", new { officeProgramId = item.Id }) |
-            @Html.ActionLink("Create Proposal", "CreateProgramProposal", new { officeProgramId = item.Id })
+            @Html.ActionLink("Create Proposal", "CreateProgramProposal", new { officeProgramId = item.Id })|
+            @Html.ActionLink("Program Business Plan","../../ModBusinessPlan/BusinessPlan/CreateProgramBusinessPlan",new { officeProgramId=item.Id})
 
 
         </td>

@@ -1,0 +1,33 @@
+﻿@model Aims.Areas.ModBusinessPlan.Models.BusinessPlanStrategicDirection
+
+@{
+    ViewBag.Title = "EditBusinessPlanStrategicDirection";
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
+}
+
+<h2>Edit BusinessPlan Main Business Area</h2>
+<form name="EditBusinessPlanStrategicDirection" action="EditBusinessPlanStrategicDirection" method="post">
+
+    <input type="hidden" name="Id" id="Id" value="@Model.Id" />
+    <input type="hidden" name="businessPlanId" value="@Model.businessPlanId" />
+    <input type="hidden" name="strategicDirectionId" value="@Model.strategicDirectionId" />
+
+    <table class="table table-bordered">
+        <tr>
+            <th>
+                Main Business Area
+            </th>
+            <td>
+                <input type="text" name="StrategicDirectionName" class="form-control" value="@Model.StrategicDirectionName" />
+            </td>
+            <th>Main Business Area Code</th>
+            <td>
+                <input type="text" name="strategicDirectionCode" class="form-control" value="@Model.strategicDirectionCode"/>
+            </td>
+            <td>
+                <button type="submit" class="btn-default">Save Changes</button>
+            </td>
+        </tr>
+    </table>
+</form>
+

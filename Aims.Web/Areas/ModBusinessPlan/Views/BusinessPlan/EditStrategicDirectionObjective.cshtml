@@ -1,0 +1,23 @@
+﻿@model Aims.Areas.ModBusinessPlan.Models.StrategicDirectionObjective
+
+@{
+    ViewBag.Title = "EditStrategicDirectionObjective";
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
+}
+
+<h2>Edit Strategic Objectives</h2>
+
+<form name="EditStrategicDirectionObjective" action="EditStrategicDirectionObjective" method="post">
+    <input type="hidden" name="strategicDirectionObjectiveId" id="strategicDirectionObjectiveId" value="@Model.strategicDirectionObjectiveId" />
+    <input type="hidden" name="businessPlanStrategicDirectionId" id="businessPlanStrategicDirectionId" value="@Model.businessPlanStrategicDirectionId" />
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Strategic Objective</th><td><input type="text" name="strategicDirectionObjective" id="strategicDirectionObjective" class="form-control" value="@Model.strategicDirectionObjective" /></td>
+            <th>Strategic Objective Code</th><td><input type="text" name="objectiveCode" id="objectiveCode" class="form-control" value="@Model.objectiveCode" /> </td>
+        <td><button type="submit" class="btn-default">Save Changes</button></td>
+        </tr>
+    </table>
+
+
+</form>

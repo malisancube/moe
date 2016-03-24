@@ -1,0 +1,75 @@
+﻿
+@{
+    ViewBag.Title = "OfficeTbpSummary";
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
+}
+
+<h2>Office BusinessPlan Summary</h2>
+
+<table class="table table-striped">
+
+    @foreach (var mba in Model.mainBusinessAreas)
+    {
+        <tr>
+            <th>@mba.StrategicDirectionName</th>
+        </tr>
+        <tr>
+            <td>
+                <table class="table table-bordered">
+                    <tr>
+                        <td>
+                            <b>Strategic Objectives</b>
+
+
+                        </td>
+                    </tr>
+                    @foreach (var sobjective in @Model.getStrategicObjectives(mba.Id))
+                {
+                        <tr>
+                            <td>@sobjective.strategicDirectionObjective</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <b>Key Result </b>
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <table class="table-condensed">
+                                    @foreach (var kresult in @Model.getKeyResults(sobjective.strategicDirectionObjectiveId))
+                                    {
+                                        <tr>
+                                            <td>@kresult.focusAreaName</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <b>Key Intervention Areas</b>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <table class="table-condensed">
+                                                    @foreach (var intervention in @Model.getInternentionAreas(kresult.focusAreaId))
+                                                    {
+                                                        <tr>
+                                                            <td>@intervention.keyInterventionCode @intervention.keyInterventionAreaName</td>
+                                                        </tr>
+                                                    }
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    }
+                                </table>
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </td>
+        </tr>
+
+
+    }
+    </td></tr>
+</table>

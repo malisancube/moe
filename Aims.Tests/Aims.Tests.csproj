@@ -172,6 +172,14 @@
     <Compile Include="Migrations\201603141346281_ProposalAssistantReviewer.Designer.cs">
       <DependentUpon>201603141346281_ProposalAssistantReviewer.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201603220410168_KeyInterventionAreas.cs" />
+    <Compile Include="Migrations\201603220410168_KeyInterventionAreas.Designer.cs">
+      <DependentUpon>201603220410168_KeyInterventionAreas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603240653597_FocusAreas.cs" />
+    <Compile Include="Migrations\201603240653597_FocusAreas.Designer.cs">
+      <DependentUpon>201603240653597_FocusAreas.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -202,6 +210,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603141346281_ProposalAssistantReviewer.resx">
       <DependentUpon>201603141346281_ProposalAssistantReviewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603220410168_KeyInterventionAreas.resx">
+      <DependentUpon>201603220410168_KeyInterventionAreas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603240653597_FocusAreas.resx">
+      <DependentUpon>201603240653597_FocusAreas.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />

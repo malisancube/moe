@@ -242,10 +242,11 @@
     <Compile Include="Areas\ModBusinessPlan\Models\KeyInterventionArea.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\Objective.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\OfficeBusinessPlan\OfficeBusinessPlan.cs" />
-    <Compile Include="Areas\ModBusinessPlan\Models\OfficeBusinessPlan\OfficeInterventionArea.cs" />
+    <Compile Include="Areas\ModBusinessPlan\Models\OfficeInterventionArea.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\OfficeBusinessPlan\OfficeMainBusinessArea.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\OfficeBusinessPlan\OfficeStrategicObjective.cs" />
-    <Compile Include="Areas\ModBusinessPlan\Models\OfficeBusinessPlan\ProgrammeBusinessPlan\ProgramInterventionArea.cs" />
+    <Compile Include="Areas\ModBusinessPlan\Models\ProgramInterventionArea.cs" />
+    <Compile Include="Areas\ModBusinessPlan\Models\ProjectInterventionArea.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\StrategicDirection.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\StrategicDirectionObjective.cs" />
     <Compile Include="Areas\ModBusinessPlan\ViewModels\BpStrategicDirectionViewModel.cs" />
@@ -701,6 +702,18 @@
     <Compile Include="Migrations\201603151456463_ProposalTableModified.cs" />
     <Compile Include="Migrations\201603151456463_ProposalTableModified.Designer.cs">
       <DependentUpon>201603151456463_ProposalTableModified.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603211526187_FocusAreas.cs" />
+    <Compile Include="Migrations\201603211526187_FocusAreas.Designer.cs">
+      <DependentUpon>201603211526187_FocusAreas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603220432473_KeyInterventionAreas.cs" />
+    <Compile Include="Migrations\201603220432473_KeyInterventionAreas.Designer.cs">
+      <DependentUpon>201603220432473_KeyInterventionAreas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603240654234_FocusAreas1.cs" />
+    <Compile Include="Migrations\201603240654234_FocusAreas1.Designer.cs">
+      <DependentUpon>201603240654234_FocusAreas1.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
@@ -1428,6 +1441,14 @@
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\DepartmentReportSummary.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditDepartmentIndicatorValues.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\SelectMonthlyReport.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\TbpSummary.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\CreateOfficeBusinessPlan.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\CreateProgramBusinessPlan.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\EditBusinessPlanStrategicDirection.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\EditStrategicDirectionObjective.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\EditKeyResult.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\EditKeyInterventionArea.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\OfficeTbpSummary.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
@@ -2571,6 +2592,7 @@
     <Folder Include="App_Data\" />
     <Folder Include="Areas\ModAdmin\Models\" />
     <Folder Include="Areas\ModAdmin\Views\Shared\" />
+    <Folder Include="Areas\ModBusinessPlan\Models\OfficeBusinessPlan\ProgrammeBusinessPlan\" />
     <Folder Include="Areas\ModIndicator\Views\IndicatorCluster\" />
     <Folder Include="Areas\ModMonitoring\Models\LogicalFrameworks\" />
     <Folder Include="Areas\ModMonitoring\Models\PerformanceIndicatorFrameworks\" />
@@ -2601,6 +2623,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603151456463_ProposalTableModified.resx">
       <DependentUpon>201603151456463_ProposalTableModified.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603211526187_FocusAreas.resx">
+      <DependentUpon>201603211526187_FocusAreas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603220432473_KeyInterventionAreas.resx">
+      <DependentUpon>201603220432473_KeyInterventionAreas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603240654234_FocusAreas1.resx">
+      <DependentUpon>201603240654234_FocusAreas1.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

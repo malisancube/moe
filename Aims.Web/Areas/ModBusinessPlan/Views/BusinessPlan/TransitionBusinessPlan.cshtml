@@ -3,9 +3,108 @@
     Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
 }
 
-<h3>@Model.businessPlan.businessPlanName</h3>
+<table class="table table-striped">
+    
+@foreach (var mba in Model.mainBusinessAreas)
+{
+    <tr>
+        <th>@mba.strategicDirectionCode @mba.StrategicDirectionName @Html.ActionLink("Edit","EditBusinessPlanStrategicDirection", new { id=@mba.Id})</th>
+    </tr>
+    <tr>
+        <td>
+            <table class="table table-bordered">
+                <tr>
+                    <td><b>Strategic Objectives</b>
+                        <form name="createStrategicObjective" action="createStrategicObjective" method="post">
+                            <table>
+                                <tr>
+                                    <th>Strategic Objective</th>
+                                    <td><input type="text" class="form-control" name="strategicDirectionObjective" />
+                                    <input type="hidden" name="businessPlanStrategicDirectionId" value="@mba.Id" />
+                                    </td>
+                                    <th>Code</th>
+                                    <td><input type="text" name="objectiveCode" class="form-control" value="@mba.strategicDirectionCode" /></td>
+                                    <td><button type="submit" class="form-control">Add Strategic Objective</button></td>
+                                </tr>
+                            </table>
+                        </form>
+                    
+                    </td>
+                </tr>
+                @foreach (var sobjective in @Model.getStrategicObjectives(mba.Id))
+                {
+                    <tr>
+                        <td><b>@sobjective.objectiveCode</b> @sobjective.strategicDirectionObjective  @Html.ActionLink("Edit", "EditStrategicDirectionObjective", new { id=@sobjective.strategicDirectionObjectiveId })| @Html.ActionLink("Delete", "../BusinessPlan/DeleteStrategicDirectionObjective", new { id = @sobjective.strategicDirectionObjectiveId })</td>
+                    </tr>
+                <tr>
+                    <td><b>Key Result </b>
+                        <table>
+                            <tr>
 
-<panel>
+                                <form name="createKeyResultArea" action="CreateKeyResultArea" method="post">
+                                    <td>Key Result</td>
+                                    <td>
+                           <input type="hidden" name="strategicDirectionObjectiveId" value="@sobjective.strategicDirectionObjectiveId"/>             <input type="text" name="focusAreaName" class="form-control" />
+                                    </td>
+                                  <td>Key Result Code</td>  <td><input type="text" name="focusAreaCode"class="form-control" /></td>
+                                    <td><button type="submit" class="form-control">Add Key Result</button></td>
+                                </form>
+                            </tr>
+                    </table>
+                    </td>
+                </tr>
+                <tr><td>
+                        <table class="table-condensed">
+                            @foreach (var kresult in @Model.getKeyResults(sobjective.strategicDirectionObjectiveId))
+                            {
+                                <tr>
+                                    <td><b>@kresult.focusAreaCode</b> @kresult.focusAreaName @Html.ActionLink("Edit", "EditKeyResult", new { id = @kresult.focusAreaId })</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Key Intervention Areas</b>
+                                    
+                                    <table class="table-condensed">
+                                        <tr>
+                                            <form name="createKeyInterventionArea" action="CreateKeyInterventionArea" method="post">
+
+                                                
+                                                 <td>
+                                                  Intervention Area </td>
+                                                <td>
+                                                <input type="hidden" name="focusAreaId" value="@kresult.focusAreaId">
+                                                <input type="text" class="form-control" name="keyInterventionAreaName" /></td>
+
+                                               <td>Intervention Area Code</td><td><input type="text" name="keyInterventionCode" class="form-control"/></td>
+                                               <td><button type="submit" class="form-control">Add Key Intervention Area</button></td>
+                                            </form>
+                                        </tr>
+                                    </table>
+                                    
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table class="table-condensed">
+                                            @foreach (var intervention in @Model.getInternentionAreas(kresult.focusAreaId))
+                                            {
+                                                <tr>
+                                                    <td><b>@intervention.keyInterventionCode</b> @intervention.keyInterventionAreaName @Html.ActionLink("Edit", "EditKeyInterventionArea", new { id = @intervention.keyInterventionAreaId })</td>
+                                                </tr>
+                                            }
+                                        </table>
+                                    </td>
+                                </tr>
+                            }
+                        </table>
+</td></tr>
+  }
+            </table>
+        </td>
+</tr>
+
+
+}
+    <tr><td>
     <table width="100%">
         <form name="newBusinessArea" action="CreateBusinessArea" method="post">
             <tr>
@@ -22,46 +121,5 @@
             </tr>
         </form>
     </table>
-</panel>
-<p></p>
-<table class="table table-bordered">
-    <tr>
-        <th>Main Business Area</th>
-        <th>Strategic Objective</th>
-        <th>Key Result Area</th>
-        <th>Key Intervention Area</th>
-    </tr>
-    @foreach (var mba in Model.mainBusinessAreas)
-    {
-        <tr>
-            <td rowspan="@Model.getmbaspan(mba.Id)">@mba.StrategicDirectionName<form name="createStrategicObjective" action="createStrategicObjective" method="post">
-                <table>
-                    <tr>
-                        <th>Strategic Objective</th><td><input type="text" class="form-control" name="strategicObjectiveId" /></td><th>Code</th><td><input type="text" name="strategicObjectiveCode" class="form-control" value="@mba.strategicDirectionCode"/></td><td><button type="submit">Add Strategic Objective</button></td>
-                    </tr>
-                </table>
-                </form></td>
-            @foreach (var sobjective in @Model.getStrategicObjectives(mba.Id))
-            {
-                <td rowspan="@Model.getsobjectiveSpan(sobjective.strategicDirectionObjectiveId)">@sobjective.strategicDirectionObjective</td>
-
-                foreach (var kresult in @Model.getKeyResults(sobjective.strategicDirectionObjectiveId))
-                {
-                    <td rowspan="@Model.getKeyResultSpan(kresult.focusAreaId)">
-                        @kresult.focusAreaName
-                    </td>
-                    foreach (var intervention in @Model.getInternentionAreas(kresult.focusAreaId))
-                    {
-                        <td>
-                            @intervention.keyInterventionCode @intervention.keyInterventionAreaName
-                        </td>
-                    }
-                }
-            }
-        </tr>
-    }
-
-
-
-
 </table>
+</td></tr>

@@ -126,6 +126,11 @@
         public DbSet<KeyInterventionArea> KeyInterventionAreas { get; set; }
 
         public DbSet<Programme> Programmes { get; set; }
+        
+        public DbSet<ProjectInterventionArea> ProjectInterventionAreas { get; set; }
+      
+        public DbSet<ProgramInterventionArea> ProgramInterventionAreas { get; set; }
+        public DbSet<OfficeInterventionArea> OfficeInterventionAreas { get; set; }
 
         public DbSet<ProposalCorecepient> ProposalCorecepients { get; set; }
         public DbSet<Donor> Donors { get; set; }

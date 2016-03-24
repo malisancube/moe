@@ -1,0 +1,20 @@
+﻿@model Aims.Areas.ModBusinessPlan.Models.FocusArea
+
+@{
+    ViewBag.Title = "EditKeyResult";
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
+}
+
+<h2>Edit Key Result</h2>
+
+<form name="EditKeyResult"action="EditKeyResult" method="post">
+    <input type="hidden" name="focusAreaId" value="@Model.focusAreaId" />
+    <input type="hidden" name="StrategicDirectionObjectiveId" id="StrategicDirectionObjectiveId" value="@Model.StrategicDirectionObjectiveId" />
+    <table class="table table-bordered">
+        <tr>
+            <th>Key Result</th><td><input type="text" class="form-control" name="focusAreaName" id="focusAreaName" value="@Model.focusAreaName" /></td>
+            <th>Key Result Code</th><td><input type="text" class="form-control" name="focusAreaCode" id="focusAreaCode" value="@Model.focusAreaCode" /></td>
+            <td><button type="submit" class="btn-default">Save Changes</button></td>
+        </tr>
+    </table>
+</form>

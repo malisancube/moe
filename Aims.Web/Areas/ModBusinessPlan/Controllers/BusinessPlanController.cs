@@ -109,7 +109,87 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
 
          }
 
-        
+        public ActionResult CreateOfficeBusinessPlan(Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+            ViewBag.office = db.AmrefOffices.Find(officeId);
+           
+
+            BusinessPlanVm bvm = new BusinessPlanVm();
+            ReportUtils ru = new ReportUtils();
+            FinancialYear fy = new FinancialYear();
+            fy = ru.getCurrentFinancialYear();
+            bvm.businessPlan = new BusinessPlan();
+            bvm.businessPlan = db.BusinessPlans.Where(b => b.closed == false).FirstOrDefault();
+            //  bvm.mainBusinessAreas = bvm.getMainBusinessAreasByOfficeId(officeId, bvm.businessPlan.businessPlanId);
+            bvm.mainBusinessAreas = bvm.getMainBusinessAreas(bvm.businessPlan.businessPlanId);
+            bvm.mainBusinessAreas.OrderBy(m => m.strategicDirectionCode);
+           return View(bvm);
+
+
+        }
+
+        [HttpPost]
+
+        public ActionResult CreateOfficeBusinessPlan(Guid officeId, List<Guid> keyInterventionAreaId)
+        {
+
+            foreach (var i in keyInterventionAreaId)
+            {
+                OfficeInterventionArea oi = new OfficeInterventionArea();
+                oi = db.OfficeInterventionAreas.Where(a => a.keyInterventionAreaId == i && a.amrefOfficeId == officeId).FirstOrDefault();
+                if(oi==null)
+                {
+                    oi = new OfficeInterventionArea();
+                oi.officeInterventionAreaId = Guid.NewGuid();
+                oi.amrefOfficeId = officeId;
+                oi.keyInterventionAreaId = i;
+
+                    db.OfficeInterventionAreas.Add(oi);
+                    db.SaveChanges();
+                }
+            }
+            return RedirectToAction("OfficeTbpSummary", "BusinessPlan", new { officeId = officeId });
+        }
+
+
+        public ActionResult OfficeTbpSummary(Guid officeId)
+        {
+            BusinessPlanVm bvm = new BusinessPlanVm();
+            ReportUtils ru = new ReportUtils();
+            FinancialYear fy = new FinancialYear();
+            fy = ru.getCurrentFinancialYear();
+            bvm.businessPlan = new BusinessPlan();
+            bvm.businessPlan = db.BusinessPlans.Where(b => b.closed == false).FirstOrDefault();
+            bvm.mainBusinessAreas = bvm.getMainBusinessAreasByOfficeId(officeId, bvm.businessPlan.businessPlanId);
+            //bvm.mainBusinessAreas = bvm.getMainBusinessAreas(bvm.businessPlan.businessPlanId);
+            bvm.mainBusinessAreas.OrderBy(m => m.strategicDirectionCode);
+            return View(bvm);
+        }
+
+        public ActionResult CreateProgramBusinessPlan(Guid officeProgramId)
+        {
+            ViewBag.officeId = db.OfficePrograms.Find(officeProgramId).amrefOfficeId;
+            ViewBag.Program = db.OfficePrograms.Find(officeProgramId);
+
+            BusinessPlanStrategicDirection bsd = new BusinessPlanStrategicDirection();
+            
+
+
+            BusinessPlanVm bvm = new BusinessPlanVm();
+            ReportUtils ru = new ReportUtils();
+            FinancialYear fy = new FinancialYear();
+            fy = ru.getCurrentFinancialYear();
+            bvm.businessPlan = new BusinessPlan();
+            bvm.businessPlan = db.BusinessPlans.Where(b => b.closed == false).FirstOrDefault();
+            bvm.mainBusinessAreas = bvm.getMainBusinessAreas(bvm.businessPlan.businessPlanId);
+            
+            return View(bvm);
+
+
+        }
+
+
         [HttpPost]
         public ActionResult CreateStrategicDirectionObjective(StrategicDirectionObjective strategicDirectionObjective)
         {
@@ -152,7 +232,17 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
             return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
         }
 
+        [HttpPost]
+        public ActionResult CreateKeyInterventionArea(KeyInterventionArea k)
+        {
+            k.keyInterventionAreaId = Guid.NewGuid();
 
+            db.KeyInterventionAreas.Add(k);
+            db.SaveChanges();
+
+            return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+
+        }
 
 
         [HttpPost]
@@ -160,32 +250,11 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
         {
 
 
-            if (ModelState.IsValid)
-            {
-                string sdName = db.StrategicDirectionObjectives.Where(s => s.strategicDirectionObjective == strategicDirectionObjectives.strategicDirectionObjective && s.strategicDirectionObjectiveId != strategicDirectionObjectives.strategicDirectionObjectiveId).Select(s => s.strategicDirectionObjective).FirstOrDefault();
-                string sdCode = db.StrategicDirectionObjectives.Where(s => s.objectiveCode == strategicDirectionObjectives.objectiveCode && s.strategicDirectionObjectiveId != strategicDirectionObjectives.strategicDirectionObjectiveId).Select(s => s.objectiveCode).FirstOrDefault();
-                if (!String.IsNullOrEmpty(sdCode))
-                {
-                    TempData["FailMessage"] = "Failed!! Strategic Objective with Code [" + sdCode + "] Exists.";
-                    return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
-                }
-                if (!String.IsNullOrEmpty(sdName))
-                {
-                    TempData["FailMessage"] = "Failed!! Strategic Objective with Name [" + sdName + "] Exists.";
-                    return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
-
-                }
-                else
-                {
                     db.Entry(strategicDirectionObjectives).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), strategicDirectionObjectives.strategicDirectionObjectiveId);
-                    TempData["SuccessMessage"] = "Success!! Strategic Objective Updated Successfully";
-                    return RedirectToAction("Index");
-                }
-
-            }
-            return View(strategicDirectionObjectives);
+                    return RedirectToAction("TransitionBusinessPlan","BusinessPlan");
+              
+            
         }
 
 
@@ -271,17 +340,164 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
            
             return View(bvm);
         }
-        
 
 
+        public ActionResult TbpSummary()
+        {
+            
+            BusinessPlanVm bvm = new BusinessPlanVm();
+            ReportUtils ru = new ReportUtils();
+            FinancialYear fy = new FinancialYear();
+            fy = ru.getCurrentFinancialYear();
+            bvm.businessPlan = new BusinessPlan();
+            bvm.businessPlan = db.BusinessPlans.Where(b => b.closed == false).FirstOrDefault();
+            bvm.mainBusinessAreas = bvm.getMainBusinessAreas(bvm.businessPlan.businessPlanId);
+
+            return View(bvm);
+
+        }
 
 
+        public ActionResult EditBusinessPlanStrategicDirection(Guid Id)
+        {
+            BusinessPlanStrategicDirection bsd = new BusinessPlanStrategicDirection();
+            bsd = db.BusinessPlanStrategicDirections.Find(Id);
+            
+            return View(bsd);
+        }
+
+        [HttpPost]
+
+        public ActionResult EditBusinessPlanStrategicDirection(BusinessPlanStrategicDirection bsd)
+        {
+
+            db.Entry(bsd).State = EntityState.Modified;
+            db.SaveChanges();
+
+            return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+        }
 
 
+        public ActionResult DeleteBusinessPlanStrategicDirection(Guid id)
+        {
+            BusinessPlanStrategicDirection sdbp = new BusinessPlanStrategicDirection();
+            sdbp = db.BusinessPlanStrategicDirections.Find(id);
+            List<StrategicDirectionObjective> sdo = new List<StrategicDirectionObjective>();
+            sdo = db.StrategicDirectionObjectives.Where(d => d.businessPlanStrategicDirectionId == id).ToList();
+            foreach (var dd in sdo)
+            {
+                List<FocusArea> f = new List<FocusArea>();
+                f = db.FocusAreas.Where(ff => ff.StrategicDirectionObjectiveId == dd.strategicDirectionObjectiveId).ToList();
+
+                foreach(var fff in f)
+                {
+                    List<KeyInterventionArea> ii = new List<KeyInterventionArea>();
+                    ii = db.KeyInterventionAreas.Where(i => i.focusAreaId == fff.focusAreaId).ToList();
+                    db.KeyInterventionAreas.RemoveRange(ii);
+                    db.SaveChanges();
+                    db.FocusAreas.Remove(fff);
+                    db.SaveChanges();
+                }
+                db.StrategicDirectionObjectives.Remove(dd);
+                             
+            }
+            db.BusinessPlanStrategicDirections.Remove(sdbp);
+            return RedirectToAction("TransitionBusinessPlan","BusinessPlan");
+        }
+
+        public ActionResult EditStrategicDirectionObjective(Guid Id)
+        {
+            StrategicDirectionObjective obj = new Models.StrategicDirectionObjective();
+            obj = db.StrategicDirectionObjectives.Find(Id);
+            return View(obj);
+        }
+
+        public ActionResult DeleteStrategicDirectionObjective(Guid id)
+        {
+            StrategicDirectionObjective sdo = new StrategicDirectionObjective();
+            sdo = db.StrategicDirectionObjectives.Find(id);
+            List<FocusArea> f = new List<FocusArea>();
+            f = db.FocusAreas.Where(ff => ff.StrategicDirectionObjectiveId == sdo.strategicDirectionObjectiveId).ToList();
+
+            foreach (var fff in f)
+            {
+                List<KeyInterventionArea> ii = new List<KeyInterventionArea>();
+                ii = db.KeyInterventionAreas.Where(i => i.focusAreaId == fff.focusAreaId).ToList();
+                db.KeyInterventionAreas.RemoveRange(ii);
+                db.SaveChanges();
+                db.FocusAreas.Remove(fff);
+                db.SaveChanges();
+            }
+            db.StrategicDirectionObjectives.Remove(sdo);
+            db.SaveChanges();
+
+            return RedirectToAction("TransactionBusinessPlan", "BusinessPlan");
+        }
 
 
+        public ActionResult EditKeyResult(Guid Id)
+        {
+            FocusArea fa = new FocusArea();
+            fa = db.FocusAreas.Find(Id);
+
+            return View(fa);
+        }
+
+        [HttpPost]
+
+        public ActionResult EditKeyResult(FocusArea fa)
+        {
+
+            db.Entry(fa).State = EntityState.Modified;
+            db.SaveChanges();
+
+            return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+        }
+
+        public ActionResult DeleteKeyResult(Guid id)
+        {
+            FocusArea fff = new FocusArea();
+            fff = db.FocusAreas.Find(id);
+            List<KeyInterventionArea> ii = new List<KeyInterventionArea>();
+            ii = db.KeyInterventionAreas.Where(i => i.focusAreaId == fff.focusAreaId).ToList();
+            db.KeyInterventionAreas.RemoveRange(ii);
+            db.SaveChanges();
+            db.FocusAreas.Remove(fff);
+            db.SaveChanges();
+
+            return RedirectToAction("TransactionBusinessPlan", "BusinessPlan");
+        }
+
+        public ActionResult EditKeyInterventionArea(Guid Id)
+        {
+            KeyInterventionArea ki = new KeyInterventionArea();
+            ki = db.KeyInterventionAreas.Find(Id);
+
+            return View(ki);
+        }
+
+        [HttpPost]
+
+        public ActionResult EditKeyInterventionArea(KeyInterventionArea ki)
+        {
+
+            db.Entry(ki).State = EntityState.Modified;
+            db.SaveChanges();
+
+            return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+        }
 
 
+        public ActionResult DeleteKeyInterventionArea(Guid id)
+        {
+            KeyInterventionArea ki = new KeyInterventionArea();
+            ki = db.KeyInterventionAreas.Find(id);
+            db.KeyInterventionAreas.Remove(ki);
+            db.SaveChanges();
+
+            return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+
+        }
 
 
 
@@ -560,7 +776,26 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
 
         //
         // GET: /ModBusinessPlan/BusinessPlan/Delete/5
- 
+
+
+        [HttpPost]
+        public ActionResult CreateKeyResultArea(FocusArea f)
+        {
+            f.focusAreaId = Guid.NewGuid();
+            db.FocusAreas.Add(f);
+            db.SaveChanges();
+
+            return RedirectToAction("TransitionBusinessPlan", "BusinessPlan");
+
+        }
+
+
+
+
+
+
+
+
         public ActionResult Delete(Guid id)
         {
             bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());

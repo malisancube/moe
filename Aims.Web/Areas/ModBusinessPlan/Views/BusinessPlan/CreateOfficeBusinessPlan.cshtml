@@ -1,0 +1,83 @@
+﻿
+@{
+    ViewBag.Title = "CreateOfficeBusinessPlan";
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
+}
+
+<h3>Create OfficeBusiness Plan for @ViewBag.office.amrefOfficeName</h3>
+
+<form name="createOfficeBusinessPlan" action="CreateOfficeBusinessPlan" method="post">
+    <input type="hidden" name="officeId" value="@ViewBag.officeId" />
+    <table class="table table-striped">
+
+        @foreach (var mba in Model.mainBusinessAreas)
+    {
+            <tr>
+                <th>@mba.strategicDirectionCode @mba.StrategicDirectionName</th>
+            </tr>
+            <tr>
+                <td>
+                    <table class="table table-bordered">
+                        <tr>
+                            <td>
+                                <b>Strategic Objectives</b>
+
+
+                            </td>
+                        </tr>
+                        @foreach (var sobjective in @Model.getStrategicObjectives(mba.Id))
+                {
+                            <tr>
+                                <td class="jqx-fill-state-normal-ui-darkness">@sobjective.objectiveCode @sobjective.strategicDirectionObjective</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <b>Key Result Areas</b>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <table class="table-condensed">
+                                        @foreach (var kresult in @Model.getKeyResults(sobjective.strategicDirectionObjectiveId))
+                                    {
+                                            <tr>
+                                                <td>@kresult.focusAreaCode @kresult.focusAreaName</td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <b>Key Intervention Areas</b>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <table class="table-condensed">
+                                                        @foreach (var intervention in @Model.getInternentionAreas(kresult.focusAreaId))
+                                                    {
+                                                            <tr>
+                                                                <td>@intervention.keyInterventionCode @intervention.keyInterventionAreaName</td><td><input type="checkbox" name="keyInterventionAreaId" value="@intervention.keyInterventionAreaId" /></td>
+                                                            </tr>
+                                                    }
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                    }
+                                    </table>
+                                </td>
+                            </tr>
+                    }
+                    </table>
+                </td>
+            </tr>
+
+
+    }
+        </td></tr>
+        <tr>
+            <td>
+                <button type="submit" class="btn-default">Save Business Plan</button>
+            </td>
+        </tr>
+    </table>
+</form>
