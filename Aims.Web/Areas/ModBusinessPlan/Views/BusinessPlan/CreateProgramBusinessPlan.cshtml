@@ -6,14 +6,14 @@
 
 <h3>Create BusinessPlan for @ViewBag.Program.Programmes.programme - @ViewBag.Program.AmrefOffices.amrefOfficeName</h3>
 
-<form name="createOfficeBusinessPlan" action="CreateOfficeBusinessPlan" method="post">
-    <input type="hidden" name="officeId" value="@ViewBag.officeId" />
+<form name="CreateProgramBusinessPlan" action="CreateProgramBusinessPlan" method="post">
+    <input type="hidden" name="officeProgramId" value="@ViewBag.officeProgramId" />
     <table class="table table-striped">
 
         @foreach (var mba in Model.mainBusinessAreas)
         {
             <tr>
-                <th>@mba.StrategicDirectionName</th>
+                <th>@mba.strategicDirectionCode @mba.StrategicDirectionName</th>
             </tr>
             <tr>
                 <td>
@@ -28,11 +28,11 @@
                         @foreach (var sobjective in @Model.getStrategicObjectives(mba.Id))
                 {
                             <tr>
-                                <td>@sobjective.strategicDirectionObjective</td>
+                                <td>@sobjective.objectiveCode @sobjective.strategicDirectionObjective</td>
                             </tr>
                             <tr>
                                 <td>
-                                    <b>Key Result Areas</b>
+                                    <b>Key Result </b>
 
                                 </td>
                             </tr>
@@ -42,7 +42,7 @@
                                         @foreach (var kresult in @Model.getKeyResults(sobjective.strategicDirectionObjectiveId))
                                         {
                                             <tr>
-                                                <td>@kresult.focusAreaName</td>
+                                                <td>@kresult.focusAreaCode @kresult.focusAreaName</td>
                                             </tr>
                                             <tr>
                                                 <td>
@@ -56,8 +56,20 @@
                                                         @foreach (var intervention in @Model.getInternentionAreas(kresult.focusAreaId))
                                                         {
                                                             <tr>
-                                                                <td>@intervention.keyInterventionCode @intervention.keyInterventionAreaName</td><td>@Html.ActionLink("Add Outcome Indicators","#")</td>
-                                                                <td><input type="checkbox" value="@intervention.keyInterventionAreaId" /></td>
+                                                                @if (Model.containsOfficeIntervention(@intervention.keyInterventionAreaId, @ViewBag.officeId))
+                                                                {
+                                                                    <td style="background-color:yellow">
+                                                                    @intervention.keyInterventionCode @intervention.keyInterventionAreaName | @Html.ActionLink("Add Indicator", "CreateOfficeProgramIndicator", new { officeProgramId= @ViewBag.officeProgramId, keyInterventionAreaId=@intervention.keyInterventionAreaId })
+                                                        </td>
+                                                        <td><input type="checkbox" name="keyInterventionAreaId" value="@intervention.keyInterventionAreaId" />
+                                                                </td>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <td>@intervention.keyInterventionCode @intervention.keyInterventionAreaName</td>
+
+                                                                }
+
                                                             </tr>
                                                         }
                                                     </table>
@@ -74,11 +86,12 @@
 
 
         }
-        </td></tr>
         <tr>
             <td>
                 <button type="submit" class="btn-default">Save Business Plan</button>
             </td>
         </tr>
+        </td></tr>
+
     </table>
 </form>

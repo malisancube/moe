@@ -80,7 +80,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         //
         // GET: /ModAmrefOffice/AmrefOffice/Details/5
 
-        public ActionResult csa(Guid officeId)
+        public ActionResult csa(Guid officeId, Guid financialYearId, string month)
         {
             OfficeCSA ocs = new OfficeCSA();
             ViewBag.officeId = officeId;
@@ -383,12 +383,18 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
                 d.disaggregators = db.IndicatorDisaggregators.Where(s => s.indicatorId == item.indicatorId).Select(r => r.Disaggregators).ToList();
                 di.Add(d);
             }
+            
+            
+                ViewBag.NoIndicators = "Sorry, there are no indicators defined for this service unit";
+            
             return View(di);
         }
 
         [HttpPost]
         public ActionResult CreateDepartmentIndicatorValues(List<DepartmentIndicator> departmentIndicatorValue, Guid financialYearId, string month)
         {
+
+            month = month.Trim();
             var officeDepartmentId = departmentIndicatorValue.First().officeDepartment.Id;
             var indicatorsExist = _departmentIndicatorRepository
                                 .GetAll()
@@ -423,7 +429,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
                 _departmentIndicatorRepository.Add(indicatorRow);
                 _departmentIndicatorRepository.Save();
             }
-            return RedirectToAction("DepartmentReportSummary");
+            return RedirectToAction("DepartmentReportSummary", "AmrefOffice",new { officeDepartmentId= officeDepartmentId, financialYearId=financialYearId, month=month });
         }
 
 
@@ -456,6 +462,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         }
         public ActionResult EditDepartmentIndicatorValues(Guid officeDepartmentId, Guid financialYearId, string month)
         {
+            ViewBag.officeId = db.OfficeDepartments.Find(officeDepartmentId).amrefOfficeId;
             var indicators = _departmentIndicatorRepository
                 .AllIncluding(i => i.OfficeDepartments, i => i.FinancialYears)
                 .Where(i => i.OfficeDepartmentId == officeDepartmentId && i.financialYearId == financialYearId && i.month == month)
@@ -473,6 +480,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         [HttpPost]
         public ActionResult EditDepartmentIndicatorValues(List<DepartmentIndicator> departmentIndicatorValue)
         {
+            
             foreach (var row in departmentIndicatorValue)
             {
                 var indicatorRow = _departmentIndicatorRepository.GetById(row.Id);
@@ -488,23 +496,36 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
                 _departmentIndicatorRepository.Edit(indicatorRow, i => i.Id == row.Id);
             }
-            return RedirectToAction("DepartmentReportSummary");
+            return RedirectToAction("DepartmentReportSummary","AmrefOffice",new { officeDepartmentId=departmentIndicatorValue.First().officeDepartment.Id, financialYearId=departmentIndicatorValue.First().financialYear.Id,month=departmentIndicatorValue.First().month});
         }
 
 
 
         public ActionResult DepartmentReportSummary(Guid officeDepartmentId, Guid financialYearId, string month)
         {
-            var indicators = _departmentIndicatorRepository
-                .AllIncluding(i => i.OfficeDepartments, i => i.FinancialYears)
-                .Where(i => i.OfficeDepartmentId == officeDepartmentId && i.financialYearId == financialYearId && i.month == month)
-                .ToList();
-            indicators.ForEach(i =>
-            {
-                i.Disaggregators = JsonConvert.DeserializeObject<List<Disaggregator>>(i.DisaggregatorValue);
-            });
+            ViewBag.month = month.Trim();
+            ViewBag.officeId = db.OfficeDepartments.Find(officeDepartmentId).amrefOfficeId;
+            /*  var indicators = _departmentIndicatorRepository
+                  .AllIncluding(i => i.OfficeDepartments, i => i.FinancialYears)
+                  .Where(i => i.OfficeDepartmentId == officeDepartmentId && i.financialYearId == financialYearId && i.month == month)
+                  .ToList();
+              indicators.ForEach(i =>
+              {
+                  i.Disaggregators = JsonConvert.DeserializeObject<List<Disaggregator>>(i.DisaggregatorValue);
+              });
+              */
+            month = month.Trim();
+            List<DepartmentIndicatorValue> indicators = db.DepartmentIndicatorValues.Where(v => v.OfficeDepartmentId == officeDepartmentId && v.financialYearId == financialYearId && v.month == month).ToList();
 
-            ViewBag.department = indicators.First().OfficeDepartments;
+            foreach (var item in indicators)
+            {
+
+                item.Disaggregators = JsonConvert.DeserializeObject<List<Disaggregator>>(item.DisaggregatorValue);
+                item.financialYearId = financialYearId;
+            }
+
+            //ViewBag.department = indicators.First().OfficeDepartments;
+            ViewBag.officeDepartment = db.OfficeDepartments.Find(officeDepartmentId);
             return View(indicators);
 
         }
@@ -541,6 +562,36 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         public ActionResult approveDepartmentIndicator()
         {
             return View();
+        }
+
+
+        public ActionResult SelectApprovalTime(Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+            ReportUtils ru = new ReportUtils();
+            ru.financialYear = ru.getCurrentFinancialYear();
+            ViewBag.financialYear = ru.financialYear;
+            ViewBag.financialYears = db.FinancialYears.ToList();
+            AmrefOfficeDetail officeDetail = new AmrefOfficeDetail();
+            officeDetail.amrefOffice = db.AmrefOffices.Find(officeId);
+            officeDetail.officeDepartments = db.OfficeDepartments.Where(d => d.amrefOfficeId == officeId).ToList();
+            return View(officeDetail);
+
+        }
+
+        [HttpPost]
+        public ActionResult SelectApprovalTime(Guid officeId, Guid financialYearId, String month)
+        {
+
+
+            return RedirectToAction("csa","AmrefOffice",new { officeId=officeId,financialYearId=financialYearId, month=month});
+        }
+        public ActionResult ApproveDepartmentMonthlyUpdate(ApproveDepartmentUpdate departmentUpdate)
+        {
+            departmentUpdate.Id = Guid.NewGuid();
+            
+            return View();
+
         }
 
         public ActionResult CreateTheme()

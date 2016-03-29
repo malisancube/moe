@@ -6,7 +6,7 @@
         Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
     }
 
-    <h3>Monthly Report for @ViewBag.department.AmrefOffices.amrefOfficeName - @ViewBag.department.Departments.DepartmentName Department</h3>
+    <h3><b>Monthly Report for @ViewBag.officeDepartment.AmrefOffices.amrefOfficeName -  @ViewBag.officeDepartment.Departments.DepartmentName  Service Unit</b></h3>
     @{ int count = 0;}
     <form name="EditDepartmentIndicatorValues" action="EditDepartmentIndicatorValues" method="post">
 
@@ -27,7 +27,7 @@
             @for (int i = 0; i < Model.Count(); ++i)
             {
                 <tr>
-                    <td>
+                    <th>
                         <b>
                             @Html.HiddenFor(m => m[i].Id)
                             @Html.HiddenFor(m => m[i].indicator.Id)
@@ -37,8 +37,9 @@
                             @Html.HiddenFor(m => m[i].month)
                             <input data-val="true" name="[@i].FinancialYear.Id" type="hidden" value="@Model[i].FinancialYears.Id" />
                             <input data-val="true" name="[@i].officeDepartment.Id" type="hidden" value="@Model[i].OfficeDepartments.Id" />
+                          @Model[i].Indicators.Indicators.indicatorName
                         </b>
-                    </td>
+                    </th>
 
                     @if (Model[i].Disaggregators != null && Model[i].Disaggregators.Any())
                     {
@@ -51,7 +52,7 @@
                                 @Model[i].Disaggregators[j].disaggregatorDescription
                             </td>
                             <td>
-                                @Html.TextBoxFor(m => m[i].Disaggregators[j].ActualValue)
+                                @Html.DisplayFor(m => m[i].Disaggregators[j].ActualValue)
                             </td>
                         </tr>
                         }
@@ -59,7 +60,7 @@
                     else
                     {
                         <td>
-                            @Html.TextBoxFor(m => m[i].ActualValue)
+                            @Html.DisplayFor(m => m[i].ActualValue)
                         </td>
                     }
 
@@ -67,7 +68,7 @@
             }
 
             <tr>
-                <td colspan="2"><button type="submit" class="form-control">Save</button></td>
+                <td colspan="2">@Html.ActionLink("Edit","../AmrefOffice/EditDepartmentIndicatorValues", new { officeDepartmentId= @ViewBag.officeDepartment.Id , financialYearId= @Model.First().FinancialYears.Id,month= @ViewBag.month })</td>
             </tr>
         </table>
     </form>

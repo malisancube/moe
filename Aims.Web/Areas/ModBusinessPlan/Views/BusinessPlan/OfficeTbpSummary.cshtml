@@ -1,17 +1,16 @@
-﻿
+﻿@model Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP.BusinessPlanVm
 @{
-    ViewBag.Title = "OfficeTbpSummary";
     Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
 }
-
-<h2>Office BusinessPlan Summary</h2>
-
+<h3>Business Plan for  @ViewBag.office.amrefOfficeName</h3>
+<label style="background-color:yellow"><b>Relevant Office Key Intervention Areas highlighted in Yellow</b></label><br />
+@Html.ActionLink("Update Office BusinessPlan", "../BusinessPlan/TransitionBusinessPlan")
 <table class="table table-striped">
 
     @foreach (var mba in Model.mainBusinessAreas)
     {
         <tr>
-            <th>@mba.StrategicDirectionName</th>
+            <th>@mba.strategicDirectionCode @mba.StrategicDirectionName</th>
         </tr>
         <tr>
             <td>
@@ -26,7 +25,7 @@
                     @foreach (var sobjective in @Model.getStrategicObjectives(mba.Id))
                 {
                         <tr>
-                            <td>@sobjective.strategicDirectionObjective</td>
+                            <td>@sobjective.objectiveCode @sobjective.strategicDirectionObjective</td>
                         </tr>
                         <tr>
                             <td>
@@ -40,7 +39,7 @@
                                     @foreach (var kresult in @Model.getKeyResults(sobjective.strategicDirectionObjectiveId))
                                     {
                                         <tr>
-                                            <td>@kresult.focusAreaName</td>
+                                            <td>@kresult.focusAreaCode @kresult.focusAreaName</td>
                                         </tr>
                                         <tr>
                                             <td>
@@ -54,7 +53,16 @@
                                                     @foreach (var intervention in @Model.getInternentionAreas(kresult.focusAreaId))
                                                     {
                                                         <tr>
-                                                            <td>@intervention.keyInterventionCode @intervention.keyInterventionAreaName</td>
+                                                            @if (Model.containsOfficeIntervention(@intervention.keyInterventionAreaId, @ViewBag.officeId))
+                                                            {
+                                                            <td style="background-color:yellow;">@intervention.keyInterventionCode @intervention.keyInterventionAreaName</td>
+                                                            }
+                                                            else
+                                                            {
+                                                                <td>@intervention.keyInterventionCode @intervention.keyInterventionAreaName</td>
+
+                                                            }
+
                                                         </tr>
                                                     }
                                                 </table>

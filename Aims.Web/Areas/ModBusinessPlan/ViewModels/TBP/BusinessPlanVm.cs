@@ -34,6 +34,35 @@ namespace Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP
 
         public AimsDataContext db = new AimsDataContext();
 
+
+        public bool containsOfficeIntervention(Guid keyInterventionAreaId, Guid officeId)
+        {
+            bool response=false;
+            OfficeInterventionArea oia = new OfficeInterventionArea();
+            oia = db.OfficeInterventionAreas.Where(a => a.amrefOfficeId == officeId && a.keyInterventionAreaId == keyInterventionAreaId).FirstOrDefault();
+
+            if (oia != null)
+            {
+                response = true;
+            }
+
+            return response;
+        }
+
+        public bool containsOfficeProgramIntervention(Guid keyInterventionAreaId, Guid officeProgramId)
+        {
+            bool response = false;
+            ProgramInterventionArea oia = new ProgramInterventionArea();
+            oia = db.ProgramInterventionAreas.Where(a => a.officeProgramId == officeProgramId && a.keyInterventionAreaId == keyInterventionAreaId).FirstOrDefault();
+
+            if (oia != null)
+            {
+                response = true;
+            }
+
+            return response;
+        }
+
         public List<BusinessPlanStrategicDirection> getMainBusinessAreas(Guid businessPlanId)
         {
             mainBusinessAreas = new List<BusinessPlanStrategicDirection>();
@@ -72,34 +101,94 @@ namespace Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP
 
         }
 
-        public List<StrategicDirectionObjective> getStrategicObjectivesByOfficeId(Guid officeId, Guid strategicDirectionId,  Guid businessPlanId)
+        public Guid getOfficeKeyInterventionAreaById(Guid KeyinterventionAreaId, Guid officeId)
         {
+            OfficeInterventionArea oi = new OfficeInterventionArea();
+            oi = db.OfficeInterventionAreas.Where(o => o.amrefOfficeId == officeId && o.keyInterventionAreaId == KeyinterventionAreaId).FirstOrDefault();
+            return oi.officeInterventionAreaId;
 
-            mainBusinessAreas = new List<BusinessPlanStrategicDirection>();
+        }
 
-            List<Guid> interventionId = new List<Guid>();
+        public List<StrategicDirectionObjective> getStrategicObjectivesByOfficeId(Guid officeId, Guid BusinessPlanStrategicDirectionId)
+        {
+            strategicObjectives = new List<StrategicDirectionObjective>();
+            List<StrategicDirectionObjective> newSdo = new List<StrategicDirectionObjective>();
+            strategicObjectives = db.StrategicDirectionObjectives.Where(s => s.businessPlanStrategicDirectionId == BusinessPlanStrategicDirectionId).ToList();
+            List<FocusArea> kresults = new List<FocusArea>();
+            List<KeyInterventionArea> interventions = new List<KeyInterventionArea>();
+            interventions = db.OfficeInterventionAreas.Where(o => o.amrefOfficeId == officeId).Select(i=>i.KeyInterventionAreas).ToList();
 
-            interventionId = db.OfficeInterventionAreas.Where(o => o.amrefOfficeId == officeId).Select(i => i.keyInterventionAreaId).ToList();
-
-            foreach (var item in interventionId)
+            foreach (var item in strategicObjectives)
             {
-                KeyInterventionArea ki = new KeyInterventionArea();
-                FocusArea ka = new FocusArea();
-                StrategicDirectionObjective dso = new StrategicDirectionObjective();
-                BusinessPlanStrategicDirection bpsd = new BusinessPlanStrategicDirection();
-                ki = db.KeyInterventionAreas.Find(item);
-                ka = db.FocusAreas.Find(ki.focusAreaId);
-                dso = db.StrategicDirectionObjectives.Find(ka.StrategicDirectionObjectiveId);
-                bpsd = db.BusinessPlanStrategicDirections.Find(dso.businessPlanStrategicDirectionId);
-                if ((!mainBusinessAreas.Contains(bpsd)) && bpsd.businessPlanId == businessPlanId)
+                List<FocusArea> fa = new List<FocusArea>();
+                fa = db.FocusAreas.Where(f => f.StrategicDirectionObjectiveId == item.strategicDirectionObjectiveId).ToList();
+                foreach (var ii in interventions)
                 {
-                    mainBusinessAreas.Add(bpsd);
+                    FocusArea ff = new FocusArea();
+                    ff = fa.Where(i => i.focusAreaId == ii.focusAreaId).FirstOrDefault();
+
+                    if (ff != null)
+                    {
+                        newSdo.Add(item);
+                    }
+
                 }
-
-
             }
-            mainBusinessAreas.OrderBy(b => b.strategicDirectionCode);
-            return mainBusinessAreas;
+            
+            //mainBusinessAreas = new List<BusinessPlanStrategicDirection>();
+
+            //List<Guid> interventionId = new List<Guid>();
+
+            //interventionId = db.OfficeInterventionAreas.Where(o => o.amrefOfficeId == officeId).Select(i => i.keyInterventionAreaId).ToList();
+
+            //foreach (var item in interventionId)
+            //{
+            //    KeyInterventionArea ki = new KeyInterventionArea();
+            //    FocusArea ka = new FocusArea();
+            //    StrategicDirectionObjective dso = new StrategicDirectionObjective();
+            //    BusinessPlanStrategicDirection bpsd = new BusinessPlanStrategicDirection();
+            //    ki = db.KeyInterventionAreas.Find(item);
+            //    ka = db.FocusAreas.Find(ki.focusAreaId);
+            //    dso = db.StrategicDirectionObjectives.Find(ka.StrategicDirectionObjectiveId);
+            //    bpsd = db.BusinessPlanStrategicDirections.Find(dso.businessPlanStrategicDirectionId);
+            //    if ((!mainBusinessAreas.Contains(bpsd)) && bpsd.businessPlanId == businessPlanId)
+            //    {
+            //        mainBusinessAreas.Add(bpsd);
+            //    }
+
+
+            //}
+            //mainBusinessAreas.OrderBy(b => b.strategicDirectionCode);
+            //return mainBusinessAreas;
+            return newSdo;
+        }
+
+
+        public List<FocusArea> getKeyResultsByOfficeId(Guid officeId, Guid strategicDirectionObjectiveId)
+        {
+            keyResult = new List<FocusArea>();
+            List<FocusArea> fa = new List<FocusArea>();
+            keyResult = db.FocusAreas.Where(k => k.StrategicDirectionObjectiveId == strategicDirectionObjectiveId).ToList();
+            keyInterventionAreas = new List<KeyInterventionArea>();
+            keyInterventionAreas = db.OfficeInterventionAreas.Where(o => o.amrefOfficeId == officeId).Select(i => i.KeyInterventionAreas).ToList();
+
+            foreach (var item in keyInterventionAreas)
+            {
+                FocusArea f = new FocusArea();
+                f = keyResult.Where(r => r.focusAreaId == item.focusAreaId).FirstOrDefault();
+                if (f != null)
+                {
+                    fa.Add(f);
+                }
+            }
+            return fa;
+        }
+        public List<KeyInterventionArea> getInterventionAreasByOfficeId(Guid officeId, Guid focusAreaId)
+        {
+            keyInterventionAreas = new List<KeyInterventionArea>();
+            keyInterventionAreas = db.OfficeInterventionAreas.Where(i => i.amrefOfficeId == officeId && i.KeyInterventionAreas.focusAreaId == focusAreaId).Select(a => a.KeyInterventionAreas).ToList();
+            return keyInterventionAreas;
+
         }
         public List<BusinessPlanStrategicDirection> getMainBusinesAreaByProgramId(Guid officeProgramId, Guid businessPlanId)
         {
@@ -107,7 +196,7 @@ namespace Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP
 
             List<Guid> interventionId = new List<Guid>();
 
-            interventionId =db.ProgramInterventionAreas.Where(p=>p.officeProgramId==officeProgramId).Select(p=>p.OfficeInterventionAreas.keyInterventionAreaId).ToList();
+            interventionId =db.ProgramInterventionAreas.Where(p=>p.officeProgramId==officeProgramId).Select(i=>i.keyInterventionAreaId).ToList();
 
             foreach (var item in interventionId)
             {
@@ -138,6 +227,29 @@ namespace Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP
 
             strategicObjectives.OrderByDescending(s => s.objectiveCode);
             return strategicObjectives;
+        }
+
+        public List<FocusArea> getKeyResultByOfficeId(Guid officeId, Guid businessPlanId)
+        {
+            keyResult = new List<FocusArea>();
+            keyInterventionAreas = new List<KeyInterventionArea>();
+
+            keyInterventionAreas = db.OfficeInterventionAreas.Where(o => o.amrefOfficeId == officeId).Select(o => o.KeyInterventionAreas).ToList();
+
+            foreach (var item in keyInterventionAreas)
+            {
+                FocusArea fa = new FocusArea();
+                fa = db.FocusAreas.Find(item.focusAreaId);
+                if (fa != null && !(keyResult.Contains(fa)))
+                    {
+
+                    keyResult.Add(fa);
+                    }
+            }
+
+            keyResult.Distinct();
+
+            return keyResult;
         }
         public List<FocusArea> getKeyResults(Guid strategicDirectionObjectiveId)
         {

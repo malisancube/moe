@@ -180,6 +180,10 @@
     <Compile Include="Migrations\201603240653597_FocusAreas.Designer.cs">
       <DependentUpon>201603240653597_FocusAreas.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201603251317119_Office.cs" />
+    <Compile Include="Migrations\201603251317119_Office.Designer.cs">
+      <DependentUpon>201603251317119_Office.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -216,6 +220,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603240653597_FocusAreas.resx">
       <DependentUpon>201603240653597_FocusAreas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603251317119_Office.resx">
+      <DependentUpon>201603251317119_Office.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />

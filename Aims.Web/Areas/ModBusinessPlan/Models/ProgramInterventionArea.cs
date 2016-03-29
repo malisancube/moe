@@ -19,10 +19,10 @@ namespace Aims.Areas.ModBusinessPlan.Models
         public Guid officeProgramId { get; set; }
 
         [Display(Name="Key Intervention Area")]
-        public String officeInterventionAreaId { get; set; }
+        public Guid keyInterventionAreaId { get; set; }
 
        
-        public virtual OfficeInterventionArea OfficeInterventionAreas { get; set; }
+        public virtual KeyInterventionArea keyInterventionAreas { get; set; }
 
       
         public virtual OfficeProgram OfficePrograms { get; set; }

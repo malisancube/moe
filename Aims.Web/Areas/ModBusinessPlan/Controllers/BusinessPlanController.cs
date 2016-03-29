@@ -14,6 +14,7 @@ using Aims.Web.Areas.ModBusinessPlan.ViewModels;
 using Aims.Web.Areas.ModBusinessPlan.Models;
 using Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP;
 using Aims.Areas.ModReport.ViewModels;
+using Aims.Areas.ModIndicator.Models;
 
 namespace Aims.Areas.ModBusinessPlan.Controllers
 { 
@@ -131,10 +132,10 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
 
         [HttpPost]
 
-        public ActionResult CreateOfficeBusinessPlan(Guid officeId, List<Guid> keyInterventionAreaId)
+        public ActionResult CreateOfficeBusinessPlan(Guid officeId, List<Guid> officeInterventionAreaId)
         {
 
-            foreach (var i in keyInterventionAreaId)
+            foreach (var i in officeInterventionAreaId)
             {
                 OfficeInterventionArea oi = new OfficeInterventionArea();
                 oi = db.OfficeInterventionAreas.Where(a => a.keyInterventionAreaId == i && a.amrefOfficeId == officeId).FirstOrDefault();
@@ -155,23 +156,26 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
 
         public ActionResult OfficeTbpSummary(Guid officeId)
         {
+            ViewBag.officeId = officeId;
+            ViewBag.office = db.AmrefOffices.Find(officeId);
             BusinessPlanVm bvm = new BusinessPlanVm();
             ReportUtils ru = new ReportUtils();
             FinancialYear fy = new FinancialYear();
             fy = ru.getCurrentFinancialYear();
             bvm.businessPlan = new BusinessPlan();
             bvm.businessPlan = db.BusinessPlans.Where(b => b.closed == false).FirstOrDefault();
-            bvm.mainBusinessAreas = bvm.getMainBusinessAreasByOfficeId(officeId, bvm.businessPlan.businessPlanId);
-            //bvm.mainBusinessAreas = bvm.getMainBusinessAreas(bvm.businessPlan.businessPlanId);
-            bvm.mainBusinessAreas.OrderBy(m => m.strategicDirectionCode);
+            bvm.mainBusinessAreas = bvm.getMainBusinessAreas(bvm.businessPlan.businessPlanId);
+
             return View(bvm);
+
         }
 
         public ActionResult CreateProgramBusinessPlan(Guid officeProgramId)
         {
             ViewBag.officeId = db.OfficePrograms.Find(officeProgramId).amrefOfficeId;
             ViewBag.Program = db.OfficePrograms.Find(officeProgramId);
-
+            ViewBag.officeProgramId = officeProgramId;
+            
             BusinessPlanStrategicDirection bsd = new BusinessPlanStrategicDirection();
             
 
@@ -189,6 +193,113 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
 
         }
 
+
+        [HttpPost]
+
+        public ActionResult CreateProgramBusinessPlan(Guid officeProgramId, List<Guid> keyInterventionAreaId)
+        {
+            foreach (Guid item in keyInterventionAreaId)
+            {
+
+                ProgramInterventionArea ia = new ProgramInterventionArea();
+                ia.Id = Guid.NewGuid();
+                ia.officeProgramId = officeProgramId;
+                ia.keyInterventionAreaId = item;
+                db. ProgramInterventionAreas.Add(ia);
+                db.SaveChanges();
+
+            }
+
+            return RedirectToAction("ProgramBusinessPlanSummary", "BusinessPlan", new { officeProgramId = officeProgramId });
+        }
+
+
+
+        public ActionResult ProgramBusinessPlanSummary(Guid officeProgramId)
+        {
+
+            ViewBag.officeId = db.OfficePrograms.Find(officeProgramId).amrefOfficeId;
+            ViewBag.Program = db.OfficePrograms.Find(officeProgramId);
+            ViewBag.officeProgramId = officeProgramId;
+
+            BusinessPlanStrategicDirection bsd = new BusinessPlanStrategicDirection();
+
+
+
+            BusinessPlanVm bvm = new BusinessPlanVm();
+            ReportUtils ru = new ReportUtils();
+            FinancialYear fy = new FinancialYear();
+            fy = ru.getCurrentFinancialYear();
+            bvm.businessPlan = new BusinessPlan();
+            bvm.businessPlan = db.BusinessPlans.Where(b => b.closed == false).FirstOrDefault();
+            bvm.mainBusinessAreas = bvm.getMainBusinessAreas(bvm.businessPlan.businessPlanId);
+
+            return View(bvm);
+
+        }
+
+        public ActionResult CreateOfficeProgramIndicator(Guid officeProgramId, Guid keyInterventionAreaId)
+        {
+            ViewBag.officeProgramId = officeProgramId;
+            ViewBag.keyInterventionAreaId = keyInterventionAreaId;
+            ViewBag.officeProgram = db.OfficePrograms.Find(officeProgramId);
+            ViewBag.keyIntervention = db.KeyInterventionAreas.Find(keyInterventionAreaId);
+            
+            ViewBag.ProgramKeyInterventions = db.OfficeProgramIndicators.Where(i => i.officeProgramId == officeProgramId && i.keyInterventionAreaId == keyInterventionAreaId).ToList();
+
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult CreateOfficeProgramIndicator(Guid officeProgramId, Guid keyInterventionAreaId, String indicatorName)
+        {
+            OfficeProgramIndicator officeProgramIndicator = new OfficeProgramIndicator();
+
+            string iname = db.Indicators.Where(i => i.indicatorName == indicatorName).Select(i => i.indicatorName).FirstOrDefault();
+            if (iname != null)
+            {
+                officeProgramIndicator = db.OfficeProgramIndicators.Where(p => p.Indicators.indicatorName == iname && p.officeProgramId.Equals(officeProgramId)).FirstOrDefault();
+                if (officeProgramIndicator != null)
+                {
+                    TempData["FailMessage"] = "Failed!! Indicator Name [" + iname + "] already Exists for this Project";
+                    return RedirectToAction("CreateOfficeProgramIndicator", "officeProgramIndicator", new { officeProgramId = officeProgramId, keyInterventionAreaId=keyInterventionAreaId });
+                }
+                else if (officeProgramIndicator == null)
+                {
+                    Indicator indicator = new Indicator();
+                    indicator = db.Indicators.Where(i => i.indicatorName == indicatorName).FirstOrDefault();
+                    officeProgramIndicator = new OfficeProgramIndicator();
+                    officeProgramIndicator.officeProgramIndicatorId = Guid.NewGuid();
+                    officeProgramIndicator.officeProgramId = officeProgramId;
+                    officeProgramIndicator.indicatorId = indicator.Id;
+                    officeProgramIndicator.keyInterventionAreaId = keyInterventionAreaId;
+                    db.OfficeProgramIndicators.Add(officeProgramIndicator);
+                    db.SaveChanges();
+                    TempData["SuccessMessage"] = "Success!! Indicator Added Succesfully to the template";
+                    return RedirectToAction("CreateOfficeProgramIndicator", "BusinessPlan", new { officeProgramId = officeProgramId, keyInterventionAreaId = keyInterventionAreaId });
+                }
+            }
+            else if (iname == null)
+            {
+                TempData["FailMessage"] = "Sorry, either the indicator you typed does not exist or you have mistyped the name.  Kindly check again";
+
+                return RedirectToAction("CreateOfficeProgramIndicator", "BusinessPlan", new { officeProgramId = officeProgramId, keyInterventionAreaId = keyInterventionAreaId });
+
+            }
+
+
+            //  ViewBag.indicatorTypeId = new SelectList(db.IndicatorTypes, "indicatorTypeId", "indicatorTypeName", reporttemplateindicator.indicatorTypeId);
+            // ViewBag.indicatorId = new SelectList(db.Indicators, "indicatorId", "indicatorName", reporttemplateindicator.indicatorId);
+            // ViewBag.indicatorReportTemplateId = new SelectList(db.IndicatorReportTemplates, "indicatorReportTemplateId", "indicatorReportTemplateName", reporttemplateindicator.indicatorReportTemplateId);
+            return View(officeProgramIndicator);
+
+        }
+
+        public ActionResult CreateProjectKeyIntervention(Guid projectId)
+        {
+
+            return View();
+        }
 
         [HttpPost]
         public ActionResult CreateStrategicDirectionObjective(StrategicDirectionObjective strategicDirectionObjective)
@@ -327,6 +438,11 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
         }
 
 
+        public ActionResult ApproveDepartmentUpdate(Guid officeDepartmentId, String month)
+        {
+
+            return View();
+        }
 
         public ActionResult TransitionBusinessPlan()
         {

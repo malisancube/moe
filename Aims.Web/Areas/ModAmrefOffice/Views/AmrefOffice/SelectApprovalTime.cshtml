@@ -1,0 +1,49 @@
+﻿
+@{
+    ViewBag.Title = "SelectApprovalTime";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<h3><b>Select Period to Acces CSA for @Model.amrefOffice.amrefOfficeName</b></h3>
+<p></p>
+<table class="table table-striped">
+        <form name="SelectApprovalTime" action="SelectApprovalTime" method="post">
+            <tr>
+                <th>Financial Year</th>
+                <td>
+                    <select name="financialYearId" class="form-control">
+                        @foreach (var item in @ViewBag.financialYears)
+                        {
+                            if (item.Id == ViewBag.financialYear.Id)
+                            {
+                                <option value="@item.Id" selected>@item.financialYearName</option>
+                            }
+                            else
+                            {
+                                <option value="@item.Id">@item.financialYearName</option>
+                            }
+
+                        }
+                    </select>
+
+                </td>
+           
+
+                <th>Month</th>
+
+                <td>
+                    <input type="hidden" class="form-control" name="officeId" value="@ViewBag.officeId" />
+                    <select name="month" class="form-control">
+                        @for (var i = 0; i < 12; i++)
+                        {
+
+                            <option value="@DateTime.Now.AddMonths(@i).ToString(" MMMM")">@DateTime.Now.AddMonths(@i).ToString("MMMM")</option>
+                        }
+                    </select>
+                </td>
+                <td><button type="submit" class="btn-default">Go to CSA</button></td>
+                </tr>
+</form>
+    
+
+</table>

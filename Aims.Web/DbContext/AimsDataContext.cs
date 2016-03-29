@@ -132,6 +132,9 @@
         public DbSet<ProgramInterventionArea> ProgramInterventionAreas { get; set; }
         public DbSet<OfficeInterventionArea> OfficeInterventionAreas { get; set; }
 
+        public DbSet<OfficeProgramIndicator> OfficeProgramIndicators { get; set; }
+
+       
         public DbSet<ProposalCorecepient> ProposalCorecepients { get; set; }
         public DbSet<Donor> Donors { get; set; }
         public DbSet<ProposalImplementingOffice> ProposalImplementingOffices { get; set; }

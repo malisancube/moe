@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.ComponentModel.DataAnnotations;
 using Aims.Areas.ModAmrefOffice.Models;
+using Aims.Areas.ModBusinessPlan.Models;
 
 namespace Aims.Areas.ModIndicator.Models
 {
@@ -19,7 +20,13 @@ namespace Aims.Areas.ModIndicator.Models
         [Required(ErrorMessage = "Indicator is a mandatory field")]
         public Guid indicatorId { get; set; }
 
+        [Display(Name ="Key Intervention")]
+        
+        public Guid? keyInterventionAreaId { get; set; }
+
         public virtual OfficeProgram OfficePrograms  { get; set; }
         public virtual Indicator Indicators { get; set; }
+
+        public virtual KeyInterventionArea KeyInterventionAreas { get; set; }
     }
 }

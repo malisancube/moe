@@ -20,6 +20,11 @@ namespace Aims.Areas.ModLocation.Models
         [Required(ErrorMessage="The country name is a mandatory field")]
         public String countryName { get; set; }
 
+        [Display(Name ="Two Digit ISO Country Code")]
+        [Required(ErrorMessage ="The two digit Country Code is a mandatory field")]
+        public String countryCode { get; set; }
+
+
         [Display(Name = "Country Status")]
         [Required(ErrorMessage = "Country Status is a mandatory field")]
         public Guid countryStatusId { get; set; }

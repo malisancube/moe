@@ -4,15 +4,22 @@
         ViewBag.Title = "CreatedepartmentIndicatorValues";
         Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
     }
-
+            
     <h3>Monthly Report for @ViewBag.department.AmrefOffices.amrefOfficeName - @ViewBag.department.Departments.DepartmentName Service Unit</h3>
+               <h4>@Html.ActionLink("Add Indicator", "CreateDepartmentThemeIndicator", new { officeDepartmentId = @ViewBag.department.Id })</h4>
+
     @{ int count = 0;}
+    @if (Model.Count == 0)
+    {
+        <label class="alert-danger"> <h2>  @ViewBag.NoIndicators</h2></label>
+    }
+    else
+    {
 <form name="CreatedepartmentIndicatorValues" action="CreatedepartmentIndicatorValues" method="post">
     
     <table class="table-bordered">
         <tr>
             <td colspan="4">
-                @Html.ActionLink("Add Indicator", "CreateDepartmentThemeIndicator", new { officeDepartmentId=@ViewBag.department.Id })
             </td>
         </tr>
         <tr>
@@ -115,3 +122,4 @@
         </tr>
     </table>
 </form>
+    }

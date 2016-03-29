@@ -252,6 +252,7 @@
     <Compile Include="Areas\ModBusinessPlan\ViewModels\BpStrategicDirectionViewModel.cs" />
     <Compile Include="Areas\ModBusinessPlan\ViewModels\BusinessPlanDetail.cs" />
     <Compile Include="Areas\ModBusinessPlan\ViewModels\BusinessPlanViewModel.cs" />
+    <Compile Include="Areas\ModBusinessPlan\ViewModels\OfficeTbp.cs" />
     <Compile Include="Areas\ModBusinessPlan\ViewModels\RowspanValues.cs" />
     <Compile Include="Areas\ModBusinessPlan\ViewModels\TBP\BusinessPlanVm.cs" />
     <Compile Include="Areas\ModBusinessPlan\ViewModels\TBP\KeyResultVm.cs" />
@@ -714,6 +715,34 @@
     <Compile Include="Migrations\201603240654234_FocusAreas1.cs" />
     <Compile Include="Migrations\201603240654234_FocusAreas1.Designer.cs">
       <DependentUpon>201603240654234_FocusAreas1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603251317431_Office.cs" />
+    <Compile Include="Migrations\201603251317431_Office.Designer.cs">
+      <DependentUpon>201603251317431_Office.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603260601380_correctProgramIntervention.cs" />
+    <Compile Include="Migrations\201603260601380_correctProgramIntervention.Designer.cs">
+      <DependentUpon>201603260601380_correctProgramIntervention.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603260625409_correctProgramInterventions.cs" />
+    <Compile Include="Migrations\201603260625409_correctProgramInterventions.Designer.cs">
+      <DependentUpon>201603260625409_correctProgramInterventions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603260649599_programs.cs" />
+    <Compile Include="Migrations\201603260649599_programs.Designer.cs">
+      <DependentUpon>201603260649599_programs.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603260653035_AddedProgramIntervention.cs" />
+    <Compile Include="Migrations\201603260653035_AddedProgramIntervention.Designer.cs">
+      <DependentUpon>201603260653035_AddedProgramIntervention.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603261050336_ProgramIndicator.cs" />
+    <Compile Include="Migrations\201603261050336_ProgramIndicator.Designer.cs">
+      <DependentUpon>201603261050336_ProgramIndicator.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603261101536_ProgramIndicators.cs" />
+    <Compile Include="Migrations\201603261101536_ProgramIndicators.Designer.cs">
+      <DependentUpon>201603261101536_ProgramIndicators.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
@@ -1449,6 +1478,10 @@
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\EditKeyResult.cshtml" />
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\EditKeyInterventionArea.cshtml" />
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\OfficeTbpSummary.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\ProgramBusinessPlanSummary.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\CreateOfficeProgramIndicator.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ApproveDepartmentMonthlyUpdate.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\SelectApprovalTime.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
@@ -2632,6 +2665,27 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603240654234_FocusAreas1.resx">
       <DependentUpon>201603240654234_FocusAreas1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603251317431_Office.resx">
+      <DependentUpon>201603251317431_Office.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603260601380_correctProgramIntervention.resx">
+      <DependentUpon>201603260601380_correctProgramIntervention.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603260625409_correctProgramInterventions.resx">
+      <DependentUpon>201603260625409_correctProgramInterventions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603260649599_programs.resx">
+      <DependentUpon>201603260649599_programs.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603260653035_AddedProgramIntervention.resx">
+      <DependentUpon>201603260653035_AddedProgramIntervention.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603261050336_ProgramIndicator.resx">
+      <DependentUpon>201603261050336_ProgramIndicator.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603261101536_ProgramIndicators.resx">
+      <DependentUpon>201603261101536_ProgramIndicators.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

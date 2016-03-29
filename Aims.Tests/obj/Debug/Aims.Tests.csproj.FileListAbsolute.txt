@@ -318,3 +318,5 @@ C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.addedKeyInterventionArea.r
 C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.dbUpdate.resources
 C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.ProposalAssistantReviewer.resources
 C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.KeyInterventionAreas.resources
+C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.FocusAreas.resources
+C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.Office.resources
