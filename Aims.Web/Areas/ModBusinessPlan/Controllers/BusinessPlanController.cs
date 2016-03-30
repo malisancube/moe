@@ -154,6 +154,14 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
         }
 
 
+        public ActionResult CreatekeyResultIndicator(Guid focusAreaId)
+        {
+            ViewBag.focusAreaId = focusAreaId;
+            ViewBag.keyResult = db.FocusAreas.Find(focusAreaId);
+            ViewBag.keyResultIndicators = db.FocusAreaIndicators.Where(f => f.focusAreaId == focusAreaId).Select(f => f.Indicators).ToList();
+            return View();
+        }
+
         public ActionResult OfficeTbpSummary(Guid officeId)
         {
             ViewBag.officeId = officeId;
@@ -240,6 +248,7 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
 
         public ActionResult CreateOfficeProgramIndicator(Guid officeProgramId, Guid keyInterventionAreaId)
         {
+            ViewBag.officeId = db.OfficePrograms.Find(officeProgramId).amrefOfficeId;
             ViewBag.officeProgramId = officeProgramId;
             ViewBag.keyInterventionAreaId = keyInterventionAreaId;
             ViewBag.officeProgram = db.OfficePrograms.Find(officeProgramId);
@@ -468,7 +477,7 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
             bvm.businessPlan = new BusinessPlan();
             bvm.businessPlan = db.BusinessPlans.Where(b => b.closed == false).FirstOrDefault();
             bvm.mainBusinessAreas = bvm.getMainBusinessAreas(bvm.businessPlan.businessPlanId);
-
+            bvm.mainBusinessAreas.OrderBy(b => b.strategicDirectionCode);
             return View(bvm);
 
         }

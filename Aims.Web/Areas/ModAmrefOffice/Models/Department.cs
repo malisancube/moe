@@ -14,5 +14,10 @@
         [Display(Name = "Name of department")]
         [Required(ErrorMessage = "Name of the department is a mandatory field")]
         public String DepartmentName { get; set; }
+
+        [Display(Name = "Global Head")]
+        public Guid? personId { get; set; }
+
+        public virtual Person People { get; set; }
     }
 }

@@ -105,6 +105,7 @@ namespace Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP
         {
             OfficeInterventionArea oi = new OfficeInterventionArea();
             oi = db.OfficeInterventionAreas.Where(o => o.amrefOfficeId == officeId && o.keyInterventionAreaId == KeyinterventionAreaId).FirstOrDefault();
+            
             return oi.officeInterventionAreaId;
 
         }
@@ -134,7 +135,7 @@ namespace Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP
 
                 }
             }
-            
+
             //mainBusinessAreas = new List<BusinessPlanStrategicDirection>();
 
             //List<Guid> interventionId = new List<Guid>();
@@ -160,6 +161,7 @@ namespace Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP
             //}
             //mainBusinessAreas.OrderBy(b => b.strategicDirectionCode);
             //return mainBusinessAreas;
+            newSdo.OrderBy(d => d.objectiveCode);
             return newSdo;
         }
 
@@ -181,12 +183,14 @@ namespace Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP
                     fa.Add(f);
                 }
             }
+            fa.OrderBy(fs => fs.focusAreaCode);
             return fa;
         }
         public List<KeyInterventionArea> getInterventionAreasByOfficeId(Guid officeId, Guid focusAreaId)
         {
             keyInterventionAreas = new List<KeyInterventionArea>();
             keyInterventionAreas = db.OfficeInterventionAreas.Where(i => i.amrefOfficeId == officeId && i.KeyInterventionAreas.focusAreaId == focusAreaId).Select(a => a.KeyInterventionAreas).ToList();
+            keyInterventionAreas.OrderBy(i => i.keyInterventionCode);
             return keyInterventionAreas;
 
         }
@@ -248,7 +252,7 @@ namespace Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP
             }
 
             keyResult.Distinct();
-
+            keyResult.OrderBy(kr => kr.focusAreaCode);
             return keyResult;
         }
         public List<FocusArea> getKeyResults(Guid strategicDirectionObjectiveId)
@@ -257,6 +261,7 @@ namespace Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP
 
             keyResult = db.FocusAreas.Where(f => f.StrategicDirectionObjectiveId == strategicDirectionObjectiveId).ToList();
             keyResult.OrderByDescending(r => r.focusAreaCode);
+            
             return keyResult;
         }
         public List<KeyInterventionArea> getInternentionAreas(Guid focusAreaId)

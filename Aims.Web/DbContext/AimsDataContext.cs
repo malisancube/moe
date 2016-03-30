@@ -336,7 +336,7 @@
         public DbSet<OfficeDepartment> OfficeDepartments { get; set; }
         public DbSet<ThematicReport> ThematicReport { get; set; }
         public DbSet<OfficeProgram> OfficePrograms { get; set; }
-       
 
+        public System.Data.Entity.DbSet<Aims.Areas.ModIndicator.Models.FocusAreaIndicator> FocusAreaIndicators { get; set; }
     }
 }

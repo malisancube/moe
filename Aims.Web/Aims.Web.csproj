@@ -744,6 +744,14 @@
     <Compile Include="Migrations\201603261101536_ProgramIndicators.Designer.cs">
       <DependentUpon>201603261101536_ProgramIndicators.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201603291257583_Department_global_Head.cs" />
+    <Compile Include="Migrations\201603291257583_Department_global_Head.Designer.cs">
+      <DependentUpon>201603291257583_Department_global_Head.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603300658157_Department_global_H.cs" />
+    <Compile Include="Migrations\201603300658157_Department_global_H.Designer.cs">
+      <DependentUpon>201603300658157_Department_global_H.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -1482,6 +1490,7 @@
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\CreateOfficeProgramIndicator.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ApproveDepartmentMonthlyUpdate.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\SelectApprovalTime.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\CreatekeyResultIndicator.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
@@ -2686,6 +2695,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603261101536_ProgramIndicators.resx">
       <DependentUpon>201603261101536_ProgramIndicators.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603291257583_Department_global_Head.resx">
+      <DependentUpon>201603291257583_Department_global_Head.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603300658157_Department_global_H.resx">
+      <DependentUpon>201603300658157_Department_global_H.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

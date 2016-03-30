@@ -168,69 +168,68 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
                 switch (Office)
                 {
                     case "ke":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "kenya").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "ke").FirstOrDefault();
                         break;
 
                     case "ug":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "uganda").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "ug").FirstOrDefault();
                         break;
 
                     case "tz":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "tanzania").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "tz").FirstOrDefault();
                         break;
                     case "et":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "ethiopia").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "et").FirstOrDefault();
                         break;
                     case "ss":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "south sudan").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "ss").FirstOrDefault();
                         break;
                     case "sd":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "south sudan").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "sd").FirstOrDefault();
                         break;
                     case "mw":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "southern africa").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "mw").FirstOrDefault();
                         break;
                     case "za":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "southern africa").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "za").FirstOrDefault();
                         break;
                     case "sn":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "west africa").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "sn").FirstOrDefault();
                         break;
                     case "nl":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "netherlands").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "nl").FirstOrDefault();
                         break;
                     case "fr":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "france").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "fr").FirstOrDefault();
                         break;
                     case "us":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "usa").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "us").FirstOrDefault();
                         break;
                     case "gb":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "uk").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "gb").FirstOrDefault();
                         break;
                     case "at":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "austria").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "at").FirstOrDefault();
                         break;
                     case "ca":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "canada").FirstOrDefault();
+                       amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "ca").FirstOrDefault();
                         break;
                     case "de":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "germany").FirstOrDefault();
+                       amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "de").FirstOrDefault();
                         break;
                     case "dk":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "denmark").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "dk").FirstOrDefault();
                         break;
                     case "se":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "sweden").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "se").FirstOrDefault();
                         break;
                     case "es":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "spain").FirstOrDefault();
+                       amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "es").FirstOrDefault();
                         break;
                     case "it":
-                        amrefoffice = db.AmrefOffices.Where(a => a.amrefOfficeName.ToLower() == "italy").FirstOrDefault();
+                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "it").FirstOrDefault();
                         break;
-                    
-                       
+                                          
                 }
 
                 od = od.getDashboardValues(amrefoffice.Id);
