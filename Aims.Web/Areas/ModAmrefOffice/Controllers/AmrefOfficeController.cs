@@ -770,9 +770,15 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         {
             ViewBag.officeId = officeId;
 
+            List<Programme> programmes = new List<Programme>();
+                programmes=db.Programmes.ToList();
+            ViewBag.programmes = programmes;
+
 
             return View();
         }
+
+
 
         [HttpPost]
         public ActionResult CreateProgramme(Programme p,Guid officeId)
@@ -782,8 +788,54 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             _programmeRepostory.Add(p);
             _programmeRepostory.Save();
 
-            return RedirectToAction("ProgrammeList", "AmrefOffice", new {officeId=officeId});
 
+            List<Programme> programmes = new List<Programme>();
+            programmes = db.Programmes.ToList();
+            ViewBag.programmes = programmes;
+
+            return RedirectToAction("CreateProgramme", "AmrefOffice", new {officeId=officeId});
+
+        }
+
+        public ActionResult EditProgram(Guid id, Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+
+            Programme p = db.Programmes.Find(id);
+
+            return View(p);
+
+        }
+
+        [HttpPost]
+        public ActionResult EditProgram(Programme p,Guid officeId)
+        {
+            db.Entry(p).State = EntityState.Modified;
+            db.SaveChanges();
+
+            return RedirectToAction("CreateProgramme", "AmrefOffice", new { officeId = officeId });
+        }
+
+
+        public ActionResult DeleteProgram(Guid id, Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+
+            Programme p = new Programme();
+            p = db.Programmes.Find(id);
+
+            db.Programmes.Remove(p);
+            db.SaveChanges();
+
+            return RedirectToAction("CreateProgramme", "AmrefOffice", new { officeId = officeId });
+        }
+
+        public ActionResult programList()
+        {
+            List<Programme> program = new List<Programme>();
+
+            program = db.Programmes.ToList();
+            return View();
         }
 
         public ActionResult countryAdmin(Guid officeId)
@@ -847,6 +899,9 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         public ActionResult CreateDepartment(Guid officeId)
         {
             ViewBag.officeId = officeId;
+            List<Department> depts = new List<Department>();
+            depts = db.Departments.ToList();
+            ViewBag.departments = depts;
             return View();
         }
 
@@ -862,6 +917,39 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return RedirectToAction("countryAdmin","AmrefOffice", new { officeId=officeId});
         }
 
+        public ActionResult EditDepartment(Guid id, Guid officeId)
+       {
+            ViewBag.officeId = officeId;
+
+            Department d = new Department();
+            d = db.Departments.Find(id);
+
+            List<Person> people = new List<Person>();
+            people = db.People.ToList();
+            ViewBag.people = people;
+            return View(d);
+
+        }
+
+        [HttpPost]
+        public ActionResult EditDepartment(Department d, Guid officeId)
+        {
+            db.Entry(d).State = EntityState.Modified;
+            db.SaveChanges();
+
+            return RedirectToAction("CreateDepartment", "AmrefOffice", new { officeId = officeId });
+        }
+
+        public ActionResult DeleteDepartment(Guid id, Guid officeId)
+        {
+            Department d = new Department();
+            d = db.Departments.Find(id);
+            db.Departments.Remove(d);
+            db.SaveChanges();
+
+            return RedirectToAction("CreateDepartment", "AmrefOffice", new { officeId = officeId });
+
+        }
         public ActionResult OfficeProjects(Guid officeId)
         {
             CountryofficeProgrammeReport copr = new CountryofficeProgrammeReport();

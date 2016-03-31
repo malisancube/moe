@@ -2,7 +2,8 @@
 
 @{
     ViewBag.Title = "Create";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
 }
  @if (TempData["UnAuthorised"] != null)
       {
@@ -39,6 +40,8 @@
                   <b>Other Names</b>
               </td>
                <td style="width:85%">
+                   <input type="hidden" name="officeId" value="@ViewBag.officeId" />
+
                    @Html.TextBoxFor(model => model.FirstMidName, new { @class="form-control",placeholder="Other Names", required="required"})
                  @Html.ValidationMessageFor(model => model.FirstMidName)
               </td>

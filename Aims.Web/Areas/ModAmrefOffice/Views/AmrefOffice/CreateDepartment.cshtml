@@ -5,7 +5,7 @@
     Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
 }
 
-<h2>CreateDepartment</h2>
+<h2>Add service Unit</h2>
 
 @using (Html.BeginForm()) 
 {
@@ -31,6 +31,27 @@
     </div>
 }
 
-<div>
-    @Html.ActionLink("Back to List", "Index")
-</div>
+
+<table class="table table-bordered">
+    <tr>
+        <td>Service Unit</td><td>Head of Service Unit</td>
+    </tr>
+   @foreach (var item in @ViewBag.departments)
+   {
+       <tr>
+           <td>@item.DepartmentName</td><td>
+           @if(@item.People!=null)
+           { 
+          <td> @item.People.FullName</td>
+           }
+           else
+           {
+               <td></td>
+           }
+           <td>@Html.ActionLink("Edit","../AmrefOffice/EditDepartment", new { id=@item.Id, officeId=@ViewBag.officeId})|
+           @Html.ActionLink("Delete", "../AmrefOffice/DeleteDepartment", new { id = @item.Id, officeId = @ViewBag.officeId })
+           </td>
+       </tr>
+
+   }
+</table>

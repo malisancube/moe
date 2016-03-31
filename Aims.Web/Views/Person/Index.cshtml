@@ -2,7 +2,8 @@
 
 @{
     ViewBag.Title = "Index";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+
 }
  <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_page.css" type="text/css" rel="Stylesheet" />
 <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table.css" type="text/css" rel="Stylesheet" />
@@ -31,7 +32,7 @@
 </div>
       }else{
            <p>
-    @Html.ActionLink("Add New Person", "Create", null, new { style="color:blue",hideFocus="hideFocus"})
+    @Html.ActionLink("Add New Person", "Create", new {officeId=ViewBag.officeId }, new { style="color:blue",hideFocus="hideFocus"})
 </p>
 
      <div class="panel panel-default">
@@ -45,7 +46,7 @@
 </div>
       }
 
-<table id="dataTable" class="display">
+<table id="dataTable" class="table table-hover">
     <thead>
     <tr>
         <th>
@@ -79,9 +80,9 @@
             @Html.DisplayFor(modelItem => item.FullName)
         </td>
         <td>
-            @Html.ActionLink("Edit", "Edit", new { id = item.Id }, new { style="color:blue"}) |
-            @Html.ActionLink("Details", "Details", new { id=item.Id },new { style="color:blue"}) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.Id },new { style="color:blue"})
+            @Html.ActionLink("Edit", "Edit", new { id = item.Id, officeId=@ViewBag.officeId}, new { style="color:blue"}) |
+            @Html.ActionLink("Details", "Details", new { id=item.Id, officeId = @ViewBag.officeId },new { style="color:blue"}) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.Id, officeId = @ViewBag.officeId },new { style="color:blue"})
         </td>
     </tr>
 }

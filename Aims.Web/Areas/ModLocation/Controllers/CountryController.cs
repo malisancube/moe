@@ -22,11 +22,10 @@ namespace Aims.Areas.ModLocation.Controllers
         //
         // GET: /ModLocation/Country/
 
-        public ViewResult Index()
+        public ViewResult Index(Guid officeId)
         {
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            var countries = db.Countries.Include(c => c.CountryStatuses).OrderBy(c=>c.countryName);
-            ViewBag.authorised = authorised;
+            ViewBag.officeId = officeId;
+           var countries = db.Countries.Include(c => c.CountryStatuses).OrderBy(c=>c.countryName);
             return View(countries.ToList());
         }
 

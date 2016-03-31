@@ -162,6 +162,14 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
             return View();
         }
 
+        [HttpPost]
+        public ActionResult CreateKeyResultIndicator(FocusAreaIndicator f)
+        {
+
+
+            return View();
+        }
+
         public ActionResult OfficeTbpSummary(Guid officeId)
         {
             ViewBag.officeId = officeId;

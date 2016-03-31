@@ -21,26 +21,21 @@ namespace Aims.Controllers
         //
         // GET: /Person/
 
-        public ActionResult Index()
+        public ActionResult Index(Guid officeId)
         {
-            bool authorised = usermanager.authorizeSuperAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
-            {
+            ViewBag.officeId = officeId;
                 return View(db.People.OrderBy(p=>p.emailAddress).ToList());
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
+           
+           
            
         }
 
         //
         // GET: /Person/Details/5
 
-        public ActionResult Details(Guid id)
+        public ActionResult Details(Guid id, Guid officeId)
         {
+            ViewBag.officeId = officeId;
             Person person = db.People.Find(id);
             if (person == null)
             {
@@ -52,25 +47,18 @@ namespace Aims.Controllers
         //
         // GET: /Person/Create
 
-        public ActionResult Create()
+        public ActionResult Create(Guid officeId)
         {
-            bool authorised = usermanager.authorizeSuperAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
-            {
-                return View();
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
+            ViewBag.officeId = officeId;
+            return View();
+           
         }
 
         //
         // POST: /Person/Create
 
         [HttpPost]
-        public ActionResult Create(Person person)
+        public ActionResult Create(Person person, Guid officeId)
         {
             if (ModelState.IsValid)
             {
@@ -87,7 +75,7 @@ namespace Aims.Controllers
                     db.People.Add(person);
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), person.Id);
-                    return RedirectToAction("Index");
+                    return RedirectToAction("Index", new { officeId=officeId});
                 }
                 
             }
@@ -98,23 +86,16 @@ namespace Aims.Controllers
         //
         // GET: /Person/Edit/5
 
-        public ActionResult Edit(Guid id)
+        public ActionResult Edit(Guid id, Guid officeId)
         {
+            ViewBag.officeId = officeId;
             Person person = db.People.Find(id);
             if (person == null)
             {
                 return HttpNotFound();
             }
-            bool authorised = usermanager.authorizeSuperAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
-            {
                 return View(person);
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
+           
            
         }
 
@@ -124,7 +105,7 @@ namespace Aims.Controllers
         // POST: /Person/Edit/5
 
         [HttpPost]
-        public ActionResult Edit(Person person)
+        public ActionResult Edit(Person person, Guid officeId)
         {
             if (ModelState.IsValid)
             {
@@ -132,7 +113,7 @@ namespace Aims.Controllers
                 if (!String.IsNullOrEmpty(email))
                 {
                     TempData["FailMessage"] = "Failed!! the email address [" + email + "] exists";
-                    return View("Edit");
+                    return View("Edit",new {officeId=officeId });
                 }
                 else
                 {
@@ -140,7 +121,7 @@ namespace Aims.Controllers
                     db.Entry(person).State = EntityState.Modified;
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), person.Id);
-                    return RedirectToAction("Index");
+                    return RedirectToAction("Index", new { officeId=officeId});
                 }
                 
             }
@@ -149,23 +130,16 @@ namespace Aims.Controllers
 
 
 
-        public ActionResult ConfirmUser(Guid id)
+        public ActionResult ConfirmUser(Guid id, Guid officeId)
         {
+            ViewBag.officeId = officeId;
             Person person = db.People.Find(id);
             if (person == null)
             {
                 return HttpNotFound();
             }
-            bool authorised = usermanager.authorizeSuperAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
-            {
                 return View(person);
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
+           
         }
 
 
@@ -178,38 +152,32 @@ namespace Aims.Controllers
                 person.FullName = person.LastName + ", " + person.FirstMidName;
                 db.Entry(person).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Index");
+                return RedirectToAction("Index", new { officeId = officeId });
             }
             return View(person);
         }
         //
         // GET: /Person/Delete/5
 
-        public ActionResult Delete(Guid id)
+        public ActionResult Delete(Guid id, Guid officeId)
         {
+            ViewBag.officeId = officeId;
             Person person = db.People.Find(id);
             if (person == null)
             {
                 return HttpNotFound();
             }
-            bool authorised = usermanager.authorizeSuperAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
-            {
                 return View(person);
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
+        
         }
 
 
 
-        public ActionResult AdUser()
+        public ActionResult AdUser(Guid officeId)
         {
+            ViewBag.officeId = officeId;
 
-            
+
             return View();
             
         }
@@ -217,12 +185,12 @@ namespace Aims.Controllers
         // POST: /Person/Delete/5
 
         [HttpPost, ActionName("Delete")]
-        public ActionResult DeleteConfirmed(Guid id)
+        public ActionResult DeleteConfirmed(Guid id, Guid officeId)
         {
             Person person = db.People.Find(id);
             db.People.Remove(person);
             db.SaveChanges();
-            return RedirectToAction("Index");
+            return RedirectToAction("Index", new {officeId=officeId });
         }
 
         protected override void Dispose(bool disposing)

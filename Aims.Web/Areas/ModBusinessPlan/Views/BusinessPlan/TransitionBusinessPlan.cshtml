@@ -58,7 +58,7 @@
                             @foreach (var kresult in @Model.getKeyResults(sobjective.strategicDirectionObjectiveId))
                             {
                                 <tr>
-                                    <td><b>Key Result: @kresult.focusAreaCode</b> @kresult.focusAreaName @Html.ActionLink("Edit", "EditKeyResult", new { id = @kresult.focusAreaId })|@Html.ActionLink("")</td>
+                                    <td><b>Key Result: @kresult.focusAreaCode</b> @kresult.focusAreaName @Html.ActionLink("Edit", "EditKeyResult", new { id = @kresult.focusAreaId })|@Html.ActionLink("Add OutcomeIndicator","../BusinessPlan/CreateKeyResultIndicator",new { focusAreaId=@kresult.focusAreaId})</td>
                                 </tr>
                                 <tr>
                                     <td><b>Key Intervention Areas</b>

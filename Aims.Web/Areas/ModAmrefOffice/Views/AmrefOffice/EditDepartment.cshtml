@@ -1,0 +1,39 @@
+﻿@model Aims.Web.Areas.ModAmrefOffice.Models.Department
+
+@{
+    ViewBag.Title = "EditDepartment";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<h2>Edit Service Unit</h2>
+
+<form name="EditDepartment" action="EditDepartment" method="post">
+    <table class="table table-bordered">
+        <tr>
+            <th>Name of Unit</th>
+            <td><input type="hidden" name="officeId" value="@ViewBag.officeId" />
+<input type="hidden" name="Id" value="@Model.Id" />
+                @Html.EditorFor(model => model.DepartmentName, new { htmlAttributes = new { @class = "form-control" } })
+</td>
+        </tr>
+        <tr>
+            <th>Unit Head</th>
+            <td><select name="personId" class="form-control">
+    @foreach (var item in @ViewBag.people)
+    {
+        if (item.Id == Model.People.Id)
+        {
+            <option value="@item.Id" selected>@item.FullName</option>
+        }
+        <option value="@item.Id">@item.FullName</option>
+    }
+</select>
+@Html.ValidationMessageFor(model => model.Id, "", new { @class = "text-danger" })
+</td>
+        </tr>
+        <tr>
+            <td><button type="submit" class="btn-default">Save Changes</button></td>
+            <td></td>
+        </tr>
+    </table>
+</form>

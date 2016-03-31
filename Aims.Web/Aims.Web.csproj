@@ -1491,6 +1491,9 @@
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ApproveDepartmentMonthlyUpdate.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\SelectApprovalTime.cshtml" />
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\CreatekeyResultIndicator.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\programList.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditProgram.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditDepartment.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
