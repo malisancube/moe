@@ -162,84 +162,21 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             OfficeDashboard od = new OfficeDashboard();
             AmrefOffice amrefoffice = new AmrefOffice();
             ViewBag.Office = Office;
-
+            ViewBag.officeId = officeId;
             if (Office != null)
             {
-                switch (Office)
-                {
-                    case "ke":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "ke").FirstOrDefault();
-                        break;
-
-                    case "ug":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "ug").FirstOrDefault();
-                        break;
-
-                    case "tz":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "tz").FirstOrDefault();
-                        break;
-                    case "et":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "et").FirstOrDefault();
-                        break;
-                    case "ss":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "ss").FirstOrDefault();
-                        break;
-                    case "sd":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "sd").FirstOrDefault();
-                        break;
-                    case "mw":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "mw").FirstOrDefault();
-                        break;
-                    case "za":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "za").FirstOrDefault();
-                        break;
-                    case "sn":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "sn").FirstOrDefault();
-                        break;
-                    case "nl":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "nl").FirstOrDefault();
-                        break;
-                    case "fr":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "fr").FirstOrDefault();
-                        break;
-                    case "us":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "us").FirstOrDefault();
-                        break;
-                    case "gb":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "gb").FirstOrDefault();
-                        break;
-                    case "at":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "at").FirstOrDefault();
-                        break;
-                    case "ca":
-                       amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "ca").FirstOrDefault();
-                        break;
-                    case "de":
-                       amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "de").FirstOrDefault();
-                        break;
-                    case "dk":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "dk").FirstOrDefault();
-                        break;
-                    case "se":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "se").FirstOrDefault();
-                        break;
-                    case "es":
-                       amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "es").FirstOrDefault();
-                        break;
-                    case "it":
-                        amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == "it").FirstOrDefault();
-                        break;
-                                          
-                }
+                amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == Office).FirstOrDefault();
 
                 od = od.getDashboardValues(amrefoffice.Id);
-
+                od.officePrograms=od.getOfficePrograms(amrefoffice.Id);
             }
 
             else if (officeId!=new Guid("00000000-0000-0000-0000-000000000000"))
             {
                 amrefoffice = db.AmrefOffices.Find(officeId);
                 od = od.getDashboardValues(amrefoffice.Id);
+                od.officePrograms = od.getOfficePrograms(amrefoffice.Id);
+
 
             }
             else
@@ -259,9 +196,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View();
         }
 
-
-
-
+        
         public ActionResult CreateDepartmentThemeIndicator(Guid officeDepartmentId)
         {
             DepartmentThemeIndicator dti = new DepartmentThemeIndicator();
@@ -498,8 +433,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return RedirectToAction("DepartmentReportSummary","AmrefOffice",new { officeDepartmentId=departmentIndicatorValue.First().officeDepartment.Id, financialYearId=departmentIndicatorValue.First().financialYear.Id,month=departmentIndicatorValue.First().month});
         }
 
-
-
+        
         public ActionResult DepartmentReportSummary(Guid officeDepartmentId, Guid financialYearId, string month)
         {
             ViewBag.month = month.Trim();
@@ -562,6 +496,21 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         {
             return View();
         }
+
+        public ActionResult ApproveMonthlyDepartmentUpdate(Guid officeDepartmentId, String Month, Guid financialYearId)
+        {
+
+            return View();
+        }
+
+        public ActionResult ApproveMonthlyProjectActual(Guid projectImplementingOfficeId, String month, Guid financialYear)
+        {
+
+
+            return View();
+        }
+
+
 
 
         public ActionResult SelectApprovalTime(Guid officeId)

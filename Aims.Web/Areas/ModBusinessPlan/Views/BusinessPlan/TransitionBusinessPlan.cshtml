@@ -5,7 +5,7 @@
 
 <table class="table table-striped">
     
-@foreach (var mba in Model.mainBusinessAreas)
+@foreach (var mba in Model.mainBusinessAreas.OrderBy(mba=>mba.strategicDirectionCode))
 {
     <tr>
         <th>@mba.strategicDirectionCode @mba.StrategicDirectionName @Html.ActionLink("Edit","EditBusinessPlanStrategicDirection", new { id=@mba.Id})</th>
@@ -14,7 +14,7 @@
         <td>
             <table class="table table-bordered">
                 <tr>
-                    <td><b>Strategic Objectives</b>
+                    <td><b>Strategic Objectives @mba.strategicDirectionCode .*</b>
                         <form name="createStrategicObjective" action="createStrategicObjective" method="post">
                             <table>
                                 <tr>
@@ -31,13 +31,13 @@
                     
                     </td>
                 </tr>
-                @foreach (var sobjective in @Model.getStrategicObjectives(mba.Id))
+                @foreach(var sobjective in @Model.getStrategicObjectives(mba.Id).OrderBy(sobjective=>sobjective.objectiveCode))
                 {
                     <tr>
                         <td><b>Strategic Objective:@sobjective.objectiveCode</b> @sobjective.strategicDirectionObjective  @Html.ActionLink("Edit", "EditStrategicDirectionObjective", new { id=@sobjective.strategicDirectionObjectiveId })| @Html.ActionLink("Delete", "../BusinessPlan/DeleteStrategicDirectionObjective", new { id = @sobjective.strategicDirectionObjectiveId })</td>
                     </tr>
                 <tr>
-                    <td><b>Key Result </b>
+                    <td><b>Key Results @sobjective.objectiveCode .*</b>
                         <table>
                             <tr>
 
@@ -55,13 +55,13 @@
                 </tr>
                 <tr><td>
                         <table class="table-condensed">
-                            @foreach (var kresult in @Model.getKeyResults(sobjective.strategicDirectionObjectiveId))
+                            @foreach (var kresult in @Model.getKeyResults(sobjective.strategicDirectionObjectiveId).OrderBy(kresult=> kresult.focusAreaCode))
                             {
                                 <tr>
                                     <td><b>Key Result: @kresult.focusAreaCode</b> @kresult.focusAreaName @Html.ActionLink("Edit", "EditKeyResult", new { id = @kresult.focusAreaId })|@Html.ActionLink("Add OutcomeIndicator","../BusinessPlan/CreateKeyResultIndicator",new { focusAreaId=@kresult.focusAreaId})</td>
                                 </tr>
                                 <tr>
-                                    <td><b>Key Intervention Areas</b>
+                                    <td><b>Key Intervention Areas @kresult.focusAreaCode .*</b>
                                     
                                     <table class="table-condensed">
                                         <tr>
@@ -85,7 +85,7 @@
                                 <tr>
                                     <td>
                                         <table class="table-condensed">
-                                            @foreach (var intervention in @Model.getInternentionAreas(kresult.focusAreaId))
+                                            @foreach (var intervention in @Model.getInternentionAreas(kresult.focusAreaId).OrderBy(intervention=>intervention.keyInterventionCode))
                                             {
                                                 <tr>
                                                     <td><b>Key Intervention: @intervention.keyInterventionCode</b> @intervention.keyInterventionAreaName @Html.ActionLink("Edit", "EditKeyInterventionArea", new { id = @intervention.keyInterventionAreaId })</td>

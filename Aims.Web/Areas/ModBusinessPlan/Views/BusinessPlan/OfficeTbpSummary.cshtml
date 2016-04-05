@@ -7,7 +7,7 @@
 @Html.ActionLink("Update Office BusinessPlan", "../BusinessPlan/TransitionBusinessPlan")
 <table class="table table-striped">
 
-    @foreach (var mba in Model.mainBusinessAreas)
+    @foreach (var mba in Model.mainBusinessAreas.OrderBy(mba=>mba.strategicDirectionCode))
     {
         <tr>
             <th>@mba.strategicDirectionCode @mba.StrategicDirectionName</th>
@@ -17,40 +17,40 @@
                 <table class="table table-bordered">
                     <tr>
                         <td>
-                            <b>Strategic Objectives</b>
+                            <b>Strategic Objectives @mba.strategicDirectionCode .* </b>
 
 
                         </td>
                     </tr>
-                    @foreach (var sobjective in @Model.getStrategicObjectives(mba.Id))
-                {
+                    @foreach (var sobjective in @Model.getStrategicObjectives(mba.Id).OrderBy(sobjective=> sobjective.objectiveCode))
+                    {
                         <tr>
                             <td>@sobjective.objectiveCode @sobjective.strategicDirectionObjective</td>
                         </tr>
                         <tr>
                             <td>
-                                <b>Key Result </b>
+                                <b>Key Results @sobjective.objectiveCode .* </b>
 
                             </td>
                         </tr>
                         <tr>
                             <td>
                                 <table class="table-condensed">
-                                    @foreach (var kresult in @Model.getKeyResults(sobjective.strategicDirectionObjectiveId))
+                                    @foreach (var kresult in @Model.getKeyResults(sobjective.strategicDirectionObjectiveId).OrderBy(kresult => kresult.focusAreaCode))
                                     {
                                         <tr>
                                             <td>@kresult.focusAreaCode @kresult.focusAreaName</td>
                                         </tr>
                                         <tr>
                                             <td>
-                                                <b>Key Intervention Areas</b>
+                                                <b>Key Intervention Areas @kresult.focusAreaCode .* </b>
 
                                             </td>
                                         </tr>
                                         <tr>
                                             <td>
                                                 <table class="table-condensed">
-                                                    @foreach (var intervention in @Model.getInternentionAreas(kresult.focusAreaId))
+                                                    @foreach (var intervention in @Model.getInternentionAreas(kresult.focusAreaId).OrderBy(intervention=> intervention.keyInterventionCode))
                                                     {
                                                         <tr>
                                                             @if (Model.containsOfficeIntervention(@intervention.keyInterventionAreaId, @ViewBag.officeId))

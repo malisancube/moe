@@ -23,7 +23,7 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
         public int projectsClosedLastFy { get; set; }
 
         public double openProjectsWorth { get; set; }
-
+        public List<OfficeProgram> officePrograms { get; set; }
         public int proposalsToPrc { get; set; }
 
         public int proposalsAwarded { get; set; }
@@ -55,6 +55,14 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
             od.proposalsRejected = (db.ProposalSubmittingOffices.Where(s => s.amrefOfficeId == amrefOfficeId && s.Proposals.ProposalStatuses.proposalStatusName == "DECLINED")).Count();
 
             return od;
+        }
+
+        public List<OfficeProgram> getOfficePrograms(Guid officeId)
+        {
+           officePrograms = new List<OfficeProgram>();
+            officePrograms = db.OfficePrograms.Where(p => p.amrefOfficeId == officeId).ToList();
+
+            return (officePrograms);
         }
     }
 }

@@ -752,6 +752,10 @@
     <Compile Include="Migrations\201603300658157_Department_global_H.Designer.cs">
       <DependentUpon>201603300658157_Department_global_H.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201603310654095_AddKeyInterventionCode.cs" />
+    <Compile Include="Migrations\201603310654095_AddKeyInterventionCode.Designer.cs">
+      <DependentUpon>201603310654095_AddKeyInterventionCode.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -1494,6 +1498,10 @@
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\programList.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditProgram.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditDepartment.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\ViewKeyInterventionIndicators.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\ViewKeyResultIndicators.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\CreateAggregatorDisaggregator.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\ViewAggregatorDisaggregator.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
@@ -2632,6 +2640,7 @@
     <Content Include="Views\Shared\_GeneralLayout.cshtml" />
     <Content Include="Views\TestServices\Index.cshtml" />
     <Content Include="Views\Shared\_NorthernOfficeLayout.cshtml" />
+    <Content Include="Views\Shared\_OfficeSettingLayout.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -2704,6 +2713,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603300658157_Department_global_H.resx">
       <DependentUpon>201603300658157_Department_global_H.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603310654095_AddKeyInterventionCode.resx">
+      <DependentUpon>201603310654095_AddKeyInterventionCode.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

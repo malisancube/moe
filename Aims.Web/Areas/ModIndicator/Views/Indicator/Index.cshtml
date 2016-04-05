@@ -4,7 +4,12 @@
     ViewBag.Title = "Index";
     Layout = "~/Views/Shared/_MonitoringLayout.cshtml";
 }
+<script language="javascript">
+    $('#table16').dataTable({
+        "searching": true
+    });
 
+</script>
 <div class="panel panel-default">
   <div class="panel-heading"><strong>INDICATOR LIST</strong></div>
   <div class="panel-body" style="font-size:small">
@@ -54,7 +59,7 @@
 @foreach (var item in Model) {
     <tr>
         <td>
-            @Html.ActionLink(item.indicatorName, "IndicatorDetail", new { indicatorId = item.indicatorId }, new { style="color:blue"}) 
+            @Html.ActionLink(item.indicatorName, "IndicatorDetail", new { indicatorId = item.Id }, new { style="color:blue"}) 
         </td>
         <td>
             @Html.DisplayFor(modelItem => item.indicatorDescription)
@@ -68,10 +73,11 @@
         <td>
           
                 <div class="col-sm-6">
-                   <a href="Indicator/EditIndicatorDetail?indicatorId=@item.indicatorId"><img src="~/Content/images/edit.png" width="16" height="16" /></a>
+                    @Html.ActionLink("Edit", "../Indicator/EditIndicatorDetail", new { indicatorId = @item.Id,officeId=@ViewBag.officeId })
+                   
                 </div>
                 <div class="col-sm-6">
-                 <a href="Delete?id=@item.indicatorId">
+                 <a href="Delete?id=@item.Id">
                      <img src="~/Content/images/delete.png" width="16" height="16" />
                 </a>
                 </div>

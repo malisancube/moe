@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.FocusAreaIndicator>
+
+@{
+    ViewBag.Title = "ViewKeyResultIndicators";
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
+}
+
+<h2>View Key Outcome Indicators</h2>
+
+<p>
+    @Html.ActionLink("Back to Business Plan", "TbpSummary")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.FocusAreas.focusAreaName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Indicators.indicatorName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.indicatorCode)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.FocusAreas.focusAreaName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.indicatorCode)
+        </td>
+        <td>
+            
+        </td>
+    </tr>
+}
+
+</table>

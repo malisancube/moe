@@ -1,0 +1,32 @@
+﻿@model Aims.Areas.ModIndicator.Models.AggregatorDisaggregator
+
+@{
+    ViewBag.Title = "CreateAggregatorDisaggregator";
+    Layout = "~/Views/Shared/_MonitoringLayout.cshtml";
+}
+
+<h2><b>Create Aggregator Disaggregators</h2>
+<table class="table-rc-all">
+    <tr>
+        <th>
+            @ViewBag.aggregator.aggregatorDescription
+        </th>
+    </tr>
+    <form name="CreateAggregatorDisaggregator" action="CreateAggregatorDisaggregator" method="post">
+        <input type="hidden" name="aggregatorId" value="@ViewBag.aggregatorId"/>
+        @foreach (var item in @ViewBag.Disaggregators)
+        {
+
+            <tr>
+                <td>
+                    @item.disaggregatorDescription
+                </td><td> <input type="checkbox" name="disaggregatorId"  value="@item.Id"/></td>
+            </tr>
+        }
+        <tr><td>
+            <button type="submit" class="btn-default">Save Changes</button>
+            
+            </td></tr>
+    </form>
+    
+</table>

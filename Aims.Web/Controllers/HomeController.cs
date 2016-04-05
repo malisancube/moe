@@ -56,6 +56,14 @@ namespace Aims.Web.Controllers
            gs.projectSupportOffices = db.ProjectSupportOffices.Select(g => g.AmrefOffices).Distinct().ToList();
            gs.projectLeads = db.Projects.Select(p => p.Persons).Distinct().ToList();
            gs.financialYears = db.FinancialYears.ToList();
+
+            var OfficeCode = db.AmrefOffices.Select(o => o.Country).ToList();
+            var projectCountry = db.ProjectCountries.Select(o => o.Countrys).ToList();
+
+            var nonOffice = projectCountry.Where(c => !OfficeCode.Any(c2 => c2.countryCode == c.countryCode));
+
+           // ViewBag.beneficiaryCountry=db.Project
+
             /*    //Utility t = new Utility();
                 //t.createFolder("Projects","Test Folder");
                 UserManager usermanager = new UserManager();
@@ -269,7 +277,7 @@ namespace Aims.Web.Controllers
             return View();
         }
 
-
+       
         public ActionResult Dashboard()
         {
 

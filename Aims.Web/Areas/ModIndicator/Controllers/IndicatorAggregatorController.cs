@@ -57,8 +57,9 @@ namespace Aims.Areas.ModIndicator.Controllers
         // POST: /ModIndicator/IndicatorAggregator/Create
 
         [HttpPost]
-        public ActionResult Create(IndicatorAggregator indicatoraggregator, string aggregatorName)
+        public ActionResult Create(IndicatorAggregator indicatoraggregator, string aggregatorName, Guid officeId)
         {
+            ViewBag.officeId = officeId;
             string name = db.Aggregators.Where(a => a.aggregatorDescription == aggregatorName && a.aggregatorStatus == true).Select(a => a.aggregatorDescription).FirstOrDefault();
             string name1 = db.Aggregators.Where(a => a.aggregatorDescription == aggregatorName && a.aggregatorStatus == false).Select(a => a.aggregatorDescription).FirstOrDefault();
             var emp = db.Aggregators.Find(indicatoraggregator.aggregatorId);
@@ -70,7 +71,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                 if (!String.IsNullOrEmpty(ic))
                 {
                     TempData["FailMessage"] = "Failed!! Indicator Aggregator with name[" + ic + "] Exists";
-                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId, officeId=officeId });
                 }
                 else
                 {
@@ -95,7 +96,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                         }
                     }
                     TempData["SuccessMessage"] = "Success!!  Indicator Aggregator Added Successfully";
-                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });  
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId, officeId=officeId });  
                 }
             }
             if (!String.IsNullOrEmpty(name1) && emp == null)
@@ -117,17 +118,17 @@ namespace Aims.Areas.ModIndicator.Controllers
                 if (aggregatorId == null)
                 {
                     TempData["FailMessage"] = "Failed!! You have entered invalid aggregator";
-                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId, officeId=officeId });
                 }
                 if (!String.IsNullOrEmpty(s1))
                 {
                     TempData["FailMessage"] = "Failed!! Indicator Aggregator with name[" + s1 + "] Exists";
-                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId, officeId=officeId });
                 }
                 if (!String.IsNullOrEmpty(s2))
                 {
                     TempData["FailMessage"] = "Failed!! Aggregator with name[" + s2 + "] is inactive";
-                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId, officeId=officeId });
                 }
                 else
                 {
@@ -152,7 +153,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                         }
                     }
                     TempData["SuccessMessage"] = "Success!!  Indicator Aggregator Added Successfully";
-                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId });  
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicatoraggregator.indicatorId ,officeId=officeId});  
                 }
                 
             }

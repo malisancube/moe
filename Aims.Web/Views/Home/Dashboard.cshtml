@@ -4,236 +4,6 @@
     Layout = "~/Views/Shared/_GlobalLayout.cshtml";
 }
 
-<head>
-    <link rel="stylesheet" href="~/Content/jqwidgets/styles/jqx.base.css" type="text/css" />
-    <script type="text/javascript" src="~/Content/jqwidgets/scripts/jquery-1.11.1.min.js"></script>
-    <script type="text/javascript" src="~/Content/jqwidgets/jqxcore.js"></script>
-    <script type="text/javascript" src="~/Content/jqwidgets/jqxdata.js"></script>
-    <script type="text/javascript" src="~/Content/jqwidgets/jqxdraw.js"></script>
-    <script type="text/javascript" src="~/Content/jqwidgets/jqxchart.core.js"></script>
-    <script type="text/javascript">
-        $(document).ready(function () {
-            // prepare chart data
-            var sampleData = [
-                    { Day: 'HQ/Regional Projects', Programmatic: 30, Financial: 15 },
-                    { Day: 'Kenya', Programmatic: 25, Financial: 25 },
-                    { Day: 'Ethiopia', Programmatic: 30, Financial: 20 },
-                    { Day: 'Tanzania', Programmatic: 35, Financial: 25 },
-                    { Day: 'Uganda', Programmatic: 20, Financial: 20 },
-                    { Day: 'S. Sudan', Programmatic: 30, Financial: 20 },
-                    { Day: 'W. Africa', Programmatic: 60, Financial: 45 },
-                    { Day: 'DCB', Programmatic: 30, Financial: 20 },
-                   
-            ];
-
-            // prepare jqxChart settings
-            var settings = {
-                title: "Country Office YTD Performance",
-                description: "Financial/Programmatic Performance",
-                padding: { left: 5, top: 5, right: 5, bottom: 5 },
-                titlePadding: { left: 90, top: 0, right: 0, bottom: 10 },
-                source: sampleData,
-                xAxis:
-                {
-                    dataField: 'Day',
-                    type: 'basic'
-                },
-                colorScheme: 'scheme04',
-                showToolTips: false,
-                enableAnimations: true,
-                seriesGroups:
-                    [
-                        {
-                            type: 'column',
-                            valueAxis:
-                            {
-                                minValue: 0,
-                                maxValue: 100,
-                                unitInterval: 10,
-                                title: { text: '% Performance' }
-                            },
-                            series: [
-                                    { dataField: 'Programmatic', displayText: 'Programmatic' },
-                                    { dataField: 'Financial', displayText: 'Financial' }
-                            ]
-                        }
-                    ]
-            };
-
-            function myEventHandler(event) {
-                var eventData = '<div><b>Last Event: </b>' + event.type + '<b>, Serie DataField: </b>' + event.args.serie.dataField + '<b>, Value: </b>' + event.args.elementValue + "</div>";
-                if (event.type == 'toggle')
-                    eventData = '<div><b>Last Event: </b>' + event.type + '<b>, Serie DataField: </b>' + event.args.serie.dataField + '<b>, visible: </b>' + event.args.state + "</div>";
-                $('#eventText').html(eventData);
-            };
-
-            // select the chartContainer DIV element and render the chart.
-            $('#chartContainer').jqxChart(settings);
-
-            $('#chartContainer').on('mouseleave mouseenter click toggle', function (event) {
-                if (event.args)
-                    myEventHandler(event);
-
-            });
-        });
-    </script>
-
-
-    <script type="text/javascript">
-        $(document).ready(function () {
-            // prepare chart data
-            var nOfficeData = [
-                    { Day: 'Netherlands', Programmatic: 30, Financial: 15 },
-                    { Day: 'Nordic Countries', Programmatic: 25, Financial: 25 },
-                    { Day: 'UK', Programmatic: 30, Financial: 20 },
-                    { Day: 'Italy', Programmatic: 35, Financial: 25 },
-                    { Day: 'USA', Programmatic: 20, Financial: 20 },
-                    { Day: 'Canada', Programmatic: 30, Financial: 20 },
-                    { Day: 'France/Monaco', Programmatic: 60, Financial: 45 },
-                    { Day: 'Spain', Programmatic: 30, Financial: 20 },
-                    { Day: 'Austria', Programmatic: 30, Financial: 20 },
-                    { Day: 'Germany', Programmatic: 30, Financial: 20 },
-
-            ];
-
-            // prepare jqxChart nOfficeSettings
-            var nOfficeSettings = {
-                title: "Northern Office YTD Performance",
-                description: "Financial/Programmatic Performance",
-                padding: { left: 5, top: 5, right: 5, bottom: 5 },
-                titlePadding: { left: 90, top: 0, right: 0, bottom: 10 },
-                source: nOfficeData,
-                xAxis:
-                {
-                    dataField: 'Day',
-                    type: 'basic'
-                },
-                colorScheme: 'scheme04',
-                showToolTips: false,
-                enableAnimations: true,
-                seriesGroups:
-                    [
-                        {
-                            type: 'column',
-                            valueAxis:
-                            {
-                                minValue: 0,
-                                maxValue: 100,
-                                unitInterval: 10,
-                                title: { text: '% Performance' }
-                            },
-                            series: [
-                                    { dataField: 'Programmatic', displayText: 'Programmatic' },
-                                    { dataField: 'Financial', displayText: 'Financial' }
-                            ]
-                        }
-                    ]
-            };
-
-            function myEventHandler(event) {
-                var eventData = '<div><b>Last Event: </b>' + event.type + '<b>, Serie DataField: </b>' + event.args.serie.dataField + '<b>, Value: </b>' + event.args.elementValue + "</div>";
-                if (event.type == 'toggle')
-                    eventData = '<div><b>Last Event: </b>' + event.type + '<b>, Serie DataField: </b>' + event.args.serie.dataField + '<b>, visible: </b>' + event.args.state + "</div>";
-                $('#eventText').html(eventData);
-            };
-
-            // select the chartContainer DIV element and render the chart.
-            $('#nOfficechartContainer').jqxChart(nOfficeSettings);
-
-            $('#nOfficechartContainer').on('mouseleave mouseenter click toggle', function (event) {
-                if (event.args)
-                    myEventHandler(event);
-
-            });
-        });
-    </script>
-
-    <script type="text/javascript">
-        $(document).ready(function () {
-            // prepare chart data
-            var EnterpriseData = [
-                    { Day: 'Flying Doctors', Budget: 30, Actual: 15 },
-                    { Day: 'AITC', Budget: 25, Actual: 25 },
-
-
-            ];
-
-            // prepare jqxChart nOfficeSettings
-            var EnterpriseSettings = {
-                title: "Enterprise YTD Performance",
-                description: "Financial Performance",
-                padding: { left: 5, top: 5, right: 5, bottom: 5 },
-                titlePadding: { left: 90, top: 0, right: 0, bottom: 10 },
-                source: EnterpriseData,
-                xAxis:
-                {
-                    dataField: 'Day',
-                    type: 'basic'
-                },
-                colorScheme: 'scheme04',
-                showToolTips: false,
-                enableAnimations: true,
-                seriesGroups:
-                    [
-                        {
-                            type: 'column',
-                            valueAxis:
-                            {
-                                minValue: 0,
-                                maxValue: 100,
-                                unitInterval: 10,
-                                title: { text: '% Performance' }
-                            },
-                            series: [
-                                    { dataField: 'Budget', displayText: 'Budget Profit/Surplus' },
-                                    { dataField: 'Actual', displayText: 'Actual Profit/Surplus' }
-                            ]
-                        }
-                    ]
-            };
-
-            function myEventHandler(event) {
-                var eventData = '<div><b>Last Event: </b>' + event.type + '<b>, Serie DataField: </b>' + event.args.serie.dataField + '<b>, Value: </b>' + event.args.elementValue + "</div>";
-                if (event.type == 'toggle')
-                    eventData = '<div><b>Last Event: </b>' + event.type + '<b>, Serie DataField: </b>' + event.args.serie.dataField + '<b>, visible: </b>' + event.args.state + "</div>";
-                $('#eventText').html(eventData);
-            };
-
-            // select the chartContainer DIV element and render the chart.
-            $('#EnterprisechartContainer').jqxChart(nOfficeSettings);
-
-            $('#EnterprisechartContainer').on('mouseleave mouseenter click toggle', function (event) {
-                if (event.args)
-                    myEventHandler(event);
-
-            });
-        });
-    </script>
-
-</head>
-
-<script src="~/Content/karmanta-lite/chartjs-custom.js"></script>
-
-<section class="panel">
-    <header class="panel-heading">
-        Country Office Performance Summary
-    </header>
-    <div class="panel-body text-center">
-                       <div id='chartContainer' style="width:1200px; height: 500px" />
-
-    </div>
-</section>
-
-<section class="panel">
-    <header class="panel-heading">
-        Nothern Office Performance Summary
-    </header>
-    <div class="panel-body text-center">
-        <div id='nOfficechartContainer' style="width:1200px; height: 500px" />
-
-    </div>
-</section>
-
 
 <h2>Group CEO's Digest</h2>
 
@@ -254,9 +24,9 @@
                     <th><i class="icon_mobile"></i> Uganda</th>
                     <th><i class="icon_cogs"></i> S. Sudan</th>
                     <th><i class="icon_cogs"></i>West Africa</th>
-                    <th><i class="icon_cogs"></i>S. Africa</th>
+                    <th><i class="icon_cogs"></i>South Africa</th>
                     <th><i class="icon_cogs"></i>DCB</th>
-                   
+                   <th><i class="icon_cogs"></i>HQ</th>
                 </tr>
                 <tr>
                     <td>Person Responsible</td>
@@ -269,7 +39,7 @@
                     <td>Sylla</td>
                     <td>Joachim</td>
                     <td>Peter</td>
-
+                    <td>Jonathan</td>
                 </tr>
                   <tr>
                     <td>% Burn rate on projects YTD</td>
@@ -326,7 +96,19 @@
                     <td></td>
 
                 </tr>
+                <tr>
+                    <td>Net Costs(Costs NOT Charged to any Project)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
 
+                </tr>
                 <tr>
                     <td>Net Overhead Recovery YTD</td>
                     <td></td>
@@ -392,17 +174,17 @@
                 </tr>
                 <tr>
                     <td>Person Responsible</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
+                    <td>Patricia</td>
+                    <td>Helena</td>
+                    <td>Frances</td>
 
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
+                    <td>Gugliemo</td>
+                    <td>Robert</td>
+                    <td>AnneMarie</td>
+                    <td>Henri</td>
+                    <td>Auxi</td>
+                    <td>Walter</td>
+                    <td>Marcus</td>
 
                 </tr>
                 <tr>
@@ -502,7 +284,7 @@
                 </tr>
 
                 <tr>
-                    <td>Total expenses YTD</td>
+                    <td>Total expenses YTD(Staff, office and fundraising Expenses)</td>
                     <td></td>
                     <td></td>
                     <td></td>
@@ -583,8 +365,8 @@
                 </tr>
                 <tr>
                     <td>Budget Revenue YTD</td>
-                    <td>0</td>
-                    <td>4</td>
+                    <td></td>
+                    <td></td>
                     </tr>
                 <tr>
                    

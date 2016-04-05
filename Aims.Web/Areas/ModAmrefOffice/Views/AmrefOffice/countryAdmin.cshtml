@@ -19,5 +19,14 @@
     <tr>
         <td>@Html.ActionLink("New Indicator", "Create","../ModIndicator/Indicator", new { officeId = @ViewBag.officeId }, new { style = "color:blue" })</td>
     </tr>
+    <tr>
+        <td>  @Html.ActionLink("Create Aggregator","CreateAggregator", "../ModIndicator/Indicator")</td>
+    </tr>
+    <tr>
+        <td>@Html.ActionLink("Create Disaggregator", "Create","../ModIndicator/Disaggregator")</td>
+    </tr>
+    <tr>
+        <td>@Html.ActionLink("List of Indicators", "../../ModIndicator/Indicator/Index", new { officeId=@ViewBag.officeId})</td>
+    </tr>
 </table>
 

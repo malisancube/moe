@@ -54,7 +54,7 @@
     })
 </script>
 
-<h3>KeyResult Outcome Indicators for @ViewBag.keyResult.focusAreaName</h3>
+
 <label>@Html.ActionLink("Back to Program BusinessPlan", "../BusinessPlan/TransitionbusinessPlan")</label>
 @if (TempData["SuccessMessage"] != null)
 {
@@ -70,21 +70,22 @@
         <strong>@TempData["FailMessage"]</strong>
     </div>
 }
-<form name="CreateOfficeProgramIndicator" id="CreateOfficeProgramIndicator" action="CreateOfficeProgramIndicator" method="post">
+<form name="CreateKeyResultIndicator" id="CreateKeyResultIndicator" action="CreateKeyResultIndicator" method="post">
     <table class="table table-bordered">
         <tr>
             <th>
                 Key Result
             </th>
-            <td colspan="2">@ViewBag.keyResult.focusAreaCode : @ViewBag.keyResult.focusAreaName</td>
+            <td colspan="3">@ViewBag.keyResult.focusAreaCode : @ViewBag.keyResult.focusAreaName</td>
         </tr>
         <tr>
             <td></td>
             <td>
                 <input type="hidden" name="focusAreaId" value="@ViewBag.focusAreaId" />
                 <input type="text" name="indicatorName" id="indicatorName" class="form-control" required="required" placeholder="Indicator Name" style="width:100%" />
-
+                
             </td>
+            <td><input type="text" name="indicatorCode" id="indicatorCode" class="form-control" required="required" placeholder="Outcome Indicator Code" /></td>
             <td style="width:10%"><button type="submit" class="btn-default">Add Indicator</button></td>
         </tr>
     </table>

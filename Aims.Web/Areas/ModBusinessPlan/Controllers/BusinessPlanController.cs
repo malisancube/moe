@@ -132,10 +132,10 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
 
         [HttpPost]
 
-        public ActionResult CreateOfficeBusinessPlan(Guid officeId, List<Guid> officeInterventionAreaId)
+        public ActionResult CreateOfficeBusinessPlan(Guid officeId, List<Guid> keyInterventionAreaId)
         {
 
-            foreach (var i in officeInterventionAreaId)
+            foreach (var i in keyInterventionAreaId)
             {
                 OfficeInterventionArea oi = new OfficeInterventionArea();
                 oi = db.OfficeInterventionAreas.Where(a => a.keyInterventionAreaId == i && a.amrefOfficeId == officeId).FirstOrDefault();
@@ -163,10 +163,42 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
         }
 
         [HttpPost]
-        public ActionResult CreateKeyResultIndicator(FocusAreaIndicator f)
+        public ActionResult CreateKeyResultIndicator(FocusAreaIndicator f, String indicatorName)
         {
+            FocusAreaIndicator focusAreaIndicator = new FocusAreaIndicator();
+            string iname = db.Indicators.Where(i => i.indicatorName == indicatorName).Select(i => i.indicatorName).FirstOrDefault();
+            if (iname != null)
+            {
+                focusAreaIndicator = db.FocusAreaIndicators.Where(p => p.Indicators.indicatorName == iname && p.focusAreaId.Equals(f.focusAreaId)).FirstOrDefault();
+                if (focusAreaIndicator != null)
+                {
+                    TempData["FailMessage"] = "Failed!! Indicator Name [" + iname + "] already Exists for this Project";
+                    return RedirectToAction("CreateOfficeProgramIndicator", "officeProgramIndicator", new { focusAreaId = f.focusAreaId});
+                }
+                else if (focusAreaIndicator == null)
+                {
+                    Indicator indicator = new Indicator();
+                    indicator = db.Indicators.Where(i => i.indicatorName == indicatorName).FirstOrDefault();
+                    
+                    f.focusAreaindicatorId = Guid.NewGuid();
+                    f.indicatorId = indicator.Id;
+                    
+                    db.FocusAreaIndicators.Add(f);
+                    db.SaveChanges();
+                    TempData["SuccessMessage"] = "Success!! Indicator Added Succesfully to the Key Result";
+                    return RedirectToAction("CreateKeyResultIndicator", "BusinessPlan", new { focusAreaId = f.focusAreaId});
+                }
+            }
+            else if (iname == null)
+            {
+                TempData["FailMessage"] = "Sorry, either the indicator you typed does not exist or you have mistyped the name.  Kindly check again";
+
+                return RedirectToAction("CreateKeyResultIndicator", "BusinessPlan", new { focusAreaId = f.focusAreaId });
+
+            }
 
 
+           
             return View();
         }
 
@@ -279,7 +311,7 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
                 if (officeProgramIndicator != null)
                 {
                     TempData["FailMessage"] = "Failed!! Indicator Name [" + iname + "] already Exists for this Project";
-                    return RedirectToAction("CreateOfficeProgramIndicator", "officeProgramIndicator", new { officeProgramId = officeProgramId, keyInterventionAreaId=keyInterventionAreaId });
+                    return RedirectToAction("CreateOfficeProgramIndicator", "BusinessPlan", new { officeProgramId = officeProgramId, keyInterventionAreaId=keyInterventionAreaId });
                 }
                 else if (officeProgramIndicator == null)
                 {
@@ -311,6 +343,21 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
             return View(officeProgramIndicator);
 
         }
+
+
+        public ActionResult ViewKeyInterventionIndicators(Guid keyInterventionAreaId)
+        {
+
+
+            return View(db.OfficeProgramIndicators.Where(k => k.keyInterventionAreaId == keyInterventionAreaId).ToList());
+        }
+
+        public ActionResult ViewKeyResultIndicators(Guid focusAreaId)
+        {
+
+            return View(db.FocusAreaIndicators.Where(f => f.focusAreaId == focusAreaId).ToList());
+        }
+
 
         public ActionResult CreateProjectKeyIntervention(Guid projectId)
         {

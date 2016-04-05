@@ -35,12 +35,10 @@ namespace Aims.Areas.ModIndicator.Controllers
             _aggregatorRepository = aggregatorRepository;
         }
 
-        public ViewResult Index()
+        public ViewResult Index(Guid officeId)
         {
-            bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
-            ViewBag.authorized = authorized;
             var indicators = db.Indicators.Include(i => i.IndicatorStatuses);
-
+            ViewBag.officeId = officeId;
             /*toMail = "richemmanu@gmail.com,calvinmwalo@gmail.com,oliver.mwalo@amref.org";
             MailSubject = "RE:-Testing-Email Function";
             MailMessage = "<p>Hello,</p><p>This is to test email functionality<br/>Ignore this message.</p/><p>Should allow html formarting eg: <b>Bold</b><em> and so on.</em></p>";
@@ -77,8 +75,41 @@ namespace Aims.Areas.ModIndicator.Controllers
         }
 
 
+        public ActionResult CreateAggregatorDisaggregator(Guid aggregatorId)
+        {
+            ViewBag.aggregatorId = aggregatorId;
+            ViewBag.aggregator = db.Aggregators.Find(aggregatorId);
 
+            ViewBag.Disaggregators = db.Disaggregators.ToList();
+            return View();
+        }
 
+        public ActionResult ViewAggregatorDisaggregator(Guid aggregatorId)
+        {
+            ViewBag.aggregatorId = aggregatorId;
+            ViewBag.aggregator = db.Aggregators.Find(aggregatorId);
+
+            ViewBag.Disaggregators = db.AggregatorDisaggregators.Where(g => g.aggregatorId == aggregatorId).Select(i=>i.Disaggregators).ToList();
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult CreateAggregatorDisaggregator(Guid aggregatorId, List<Guid> disaggregatorId)
+        {
+            foreach (var item in disaggregatorId)
+            {
+                AggregatorDisaggregator ag = new AggregatorDisaggregator();
+                ag.Id = Guid.NewGuid();
+                ag.disaggregatorId = item;
+                ag.aggregatorId = aggregatorId;
+
+                db.AggregatorDisaggregators.Add(ag);
+                db.SaveChanges();
+            }
+
+            return RedirectToAction("ViewAggregatorDisaggregator", "Indicator", new { aggregatorId=aggregatorId});
+
+        }
         //End of integrated indicator components
 
 

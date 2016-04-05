@@ -1,0 +1,35 @@
+﻿
+@{
+    ViewBag.Title = "ViewAggregatorDisaggregator";
+    Layout = "~/Views/Shared/_MonitoringLayout.cshtml";
+}
+<h2>Disaggregators for @ViewBag.aggregator.aggregatorDescription</h2>
+
+<label>@Html.ActionLink("AggregatorList","../Indicator/AggregatorList", new { aggregatorId=@ViewBag.aggregatorId})</label>
+<table class="table-rc-all">
+    <tr>
+        <th>
+            <b>    @ViewBag.aggregator.aggregatorDescription</b>
+        </th>
+    </tr>
+    <form name="CreateAggregatorDisaggregator" action="CreateAggregatorDisaggregator" method="post">
+        <input type="hidden" name="aggregatorId" value="@ViewBag.aggregatorId" />
+        @foreach (var item in @ViewBag.Disaggregators)
+        {
+
+            <tr>
+                <td>
+                    @item.disaggregatorDescription
+                </td>
+                <td> </td>
+            </tr>
+        }
+        <tr>
+            <td>
+                
+
+            </td>
+        </tr>
+    </form>
+
+</table>

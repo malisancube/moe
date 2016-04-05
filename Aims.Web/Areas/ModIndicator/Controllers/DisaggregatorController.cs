@@ -21,9 +21,7 @@ namespace Aims.Areas.ModIndicator.Controllers
 
         public ViewResult Index()
         {
-            bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
             var disaggregators = db.Disaggregators;
-            ViewBag.authorized = authorized;
             return View(disaggregators.ToList());
         }
 
@@ -41,16 +39,9 @@ namespace Aims.Areas.ModIndicator.Controllers
 
         public ActionResult Create()
         {
-            bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
-            if (authorized == true)
-            {
+           
                 return View();
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this resource";
-                return View();
-            }
+           
            
         } 
 

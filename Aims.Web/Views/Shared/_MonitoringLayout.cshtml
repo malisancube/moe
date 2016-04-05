@@ -72,6 +72,38 @@
     <!-- custom script for this page-->
     <script src="~/Content/Karmanta-lite/js/sparkline-chart.js"></script>
     <script src="~/Content/Karmanta-lite/js/easy-pie-chart.js"></script>
+    <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table.css" type="text/css" rel="Stylesheet" />
+    <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table_jui.css" type="text/css" rel="Stylesheet" />
+    <script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.js"></script>
+    <script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.dataTables.js"></script>
+
+
+
+    <script type="text/javascript">
+      $(document).ready(function () {
+
+          var i0 = 0;
+          $('#table0 thead tr').prepend('<th>#</th>');
+          $('#table0 tbody tr').each(function () {
+              i0 += 1;
+              $(this).prepend('<td style="width:2%">' + i0 + '</td>');
+          });
+
+          var i16 = 0;
+          $('#table16 thead tr').prepend('<th>#</th>');
+          $('#table16 tbody tr').each(function () {
+              i16 += 1;
+              $(this).prepend('<td style="width:2%">' + i16 + '</td>');
+          });
+
+          $('#table16').dataTable({
+              "bJQueryUI": true,
+              "sPaginationType": "full_numbers"
+
+          });
+
+      })
+    </script>
 
     <script>
 

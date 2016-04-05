@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.OfficeProgramIndicator>
+
+@{
+    ViewBag.Title = "ViewKeyInterventionIndicators";
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
+}
+
+<h2>View Key Intervention Indicators</h2>
+
+<p>
+    @Html.ActionLink("Back to Business Plan", "TbpSummary")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Indicators.indicatorName)
+        </th>
+       
+        <th>
+            Program
+        </th>
+        <th>
+            Key Intervention Area
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.KeyInterventionAreas.keyInterventionCode)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.OfficePrograms.Programmes.programme) - @Html.DisplayFor(modelItem => item.OfficePrograms.AmrefOffices.amrefOfficeName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.KeyInterventionAreas.keyInterventionAreaName)
+            @Html.DisplayFor(modelItem => item.keyInterventionCode): 
+        </td>
+        <td>
+        </td>
+    </tr>
+}
+
+</table>

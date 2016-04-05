@@ -24,6 +24,8 @@ namespace Aims.Areas.ModIndicator.Models
         
         public Guid? keyInterventionAreaId { get; set; }
 
+        public String keyInterventionCode { get; set; }
+
         public virtual OfficeProgram OfficePrograms  { get; set; }
         public virtual Indicator Indicators { get; set; }
 

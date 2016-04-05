@@ -48,20 +48,12 @@ namespace Aims.Areas.ModIndicator.Controllers
 
         public ActionResult Create()
         {
-            bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
-            if (authorized == true)
-            {
                 Aggregator a = new Aggregator();
 
                 a.Disaggregators = db.Disaggregators.ToList();
                 a.Disaggregators.Distinct();
                 return View(a);
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
+      
         } 
 
         //
