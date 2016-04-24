@@ -23,8 +23,9 @@ namespace Aims.Areas.ModDonor.Controllers
         //
         // GET: /ModDonor/Donor/
 
-        public ViewResult Index()
+        public ViewResult Index(Guid officeId)
         {
+            ViewBag.officeId = officeId;
             
             var donors = db.Donors.Include(d => d.DonorCategoryTypes).OrderBy(d=>d.donorName);
             bool authorised = usermanager.authorizeDonor(HttpContext.User.Identity.Name.ToString());
@@ -44,19 +45,13 @@ namespace Aims.Areas.ModDonor.Controllers
         //
         // GET: /ModDonor/Donor/Create
 
-        public ActionResult Create()
+        public ActionResult Create(Guid officeId)
         {
-            bool authorised = usermanager.authorizeDonor(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
-            {
+            ViewBag.officeId = officeId;
+
                 ViewBag.donorCategoryTypeId = new SelectList(db.DonorCategoryTypes.Where(d => d.categoryStatus == true).OrderBy(d => d.categoryName), "donorCategoryTypeId", "categoryName");
                 return View();
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
+            
            
         } 
 

@@ -1,8 +1,8 @@
 ﻿@model Aims.Areas.ModProject.Models.Project
 
 @{
-    ViewBag.Title = "Add New Project";
-    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
 }
 <link href="~/Content/ui-lightness/jquery-ui-1.10.4.custom.min.css" rel="stylesheet" />
 <script src="~/Scripts/jquery-1.10.2.js"></script>
@@ -14,7 +14,7 @@
                 changeMonth: true,
                 changeYear: true,
                 showOtherMonths: true,
-                
+
                 dayNamesMin: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
                 numberOfMonths: 1,
                 autoSize:true,
@@ -22,7 +22,7 @@
                     $('#endDate').datepicker("option", "minDate", selected);
                 }
             }).draggable();
-             
+
             $('#endDate').datepicker({
                 dateFormat: "d-MM-y",
                 //  minDate: 0,
@@ -35,97 +35,45 @@
                 onSelect: function (selected) {
                     $('#startDate').datepicker("option", "maxDate", selected);
                 }
-            
+
             });
 })
 </script>
-       @if (TempData["UnAuthorised"] != null)
-       {
-          <div class="alert alert-danger alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>@TempData["UnAuthorised"]</strong>
-</div>
-       }
-       else
-       //if (TempData["UnAuthorised"] == null)
-       {
-           <div class="panel panel-default">
-  <div class="panel-heading"><strong>CREATE NEW PROJECT</strong></div>
-  <div class="panel-body" style="font-size:small">
 
-    @if (TempData["FailMessage"] != null)
-    {
-          <div class="alert alert-danger alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>@TempData["FailMessage"]</strong>
-</div>
-    }
-@using (Html.BeginForm()) {
-  
- 
+<h2>Create</h2>
 
-       <table style="width:100%;border:hidden">
-             
-        <tr>
-            <td style="width:11%">
-                <b>PROJECT TITLE: </b>
-            </td>
-            <td style="width:89%;border:hidden">
-                <table style="width:100%;border:hidden">
-                    <tr>
-                        <td style="width:30%;border:hidden">
-                            @Html.TextAreaFor(model => model.projectShortTitle, new { @class = "form-control", rows = "1", placeholder = "Project Short Title", required = "required" })
-            @Html.ValidationMessageFor(model => model.projectShortTitle)
-                            
-                        </td>
-                        <td style="width:70%;border:hidden">
-                              @Html.TextAreaFor(model => model.projectLongTitle, new { @class = "form-control", rows = "1", placeholder = "Project Long Title", required = "required" })
-            @Html.ValidationMessageFor(model => model.projectLongTitle)
-                        </td>
-                    </tr>
-                </table>
-                </td>
-            </tr>
-                </table>
-
-      
-        <table style="width:100%;border:hidden">
-        <tr>
-            <td style="width:11%">
-                <b>STATUS: </b>
-            </td>
-            <td style="width:40%;border:hidden">
-                 @Html.DropDownList("Id", (SelectList)ViewBag.projectStatusId, "Select Project Status", new { @class = "form-control", required = "required" })
-            @Html.ValidationMessageFor(model => model.projectStatusId)
-           
-               
-            </td>
-            <td style="width:11%">
-                <b>RECIPIENT TYPE: </b>
-            </td>
-            <td style="width:39%;border:hidden">
-                @Html.DropDownList("Id", (SelectList)ViewBag.projectRecepientTypeId, "Select Recipient Type", new { @class = "form-control", required = "required" })
-            @Html.ValidationMessageFor(model => model.projectRecepientTypeId)
-            
-            </td>
-        </tr>
-         </table>
-    <table style="width:100%;border:hidden">
-        <tr>
-            <td style="width:11%"><strong>PROJECT MANAGER</strong></td>
-            <td style="width:89%;border:hidden">
-                 @Html.DropDownList("Id", (SelectList)ViewBag.personId, "Select Project Manager", new { @class = "form-control", required = "required" })
-            @Html.ValidationMessageFor(model => model.personId)
-            </td>
-        </tr>
-        
-    </table>
-
-<table style="width:100%;border:hidden">
-    <tr>
-        <td style="width:11%"><strong>PROJECT BUDGET</strong></td>
-        <td style="width:15%;border:hidden">
-               @Html.DropDownList("currencyType", new List<SelectListItem>
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+   
+       <table class="table table-bordered table-striped">
+           <tr>
+               <th>
+                   Project long Title
+               </th>
+               <td colspan="2">@Html.TextAreaFor(model => model.projectLongTitle, new { @class = "form-control", rows = "1", placeholder = "Project Long Title", required = "required" })
+            @Html.ValidationMessageFor(model => model.projectLongTitle)</td>
+               <th>Project Short Title</th>
+               <td colspan="2">@Html.TextAreaFor(model => model.projectShortTitle, new { @class = "form-control", rows = "1", placeholder = "Project Short Title", required = "required" })
+            @Html.ValidationMessageFor(model => model.projectShortTitle)</td>
+           </tr>
+           <tr>
+               <th>Project Description</th><td colspan="5">@Html.TextAreaFor(model => model.projectDescription, new { @class = "form-control", rows = "2", placeholder = "Project Description", required = "required" })
+            @Html.ValidationMessageFor(model => model.projectDescription)</td>
+           </tr>
+           <tr>
+               <th>Project Goal</th><td colspan="5">@Html.TextAreaFor(model => model.projectGoal, new { @class = "form-control", rows = "1", placeholder = "Project Goal", required = "required" })
+            @Html.ValidationMessageFor(model => model.projectGoal)</td>
+           </tr>
+           <tr>
+               <th>Project Manager</th><td>@Html.DropDownList("personId", null, htmlAttributes: new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.personId, "", new { @class = "text-danger" })</td><th>Manager's Email</th><td>@Html.EditorFor(model => model.managerEmail, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.managerEmail, "", new { @class = "text-danger" })</td><th>Project Recepient Type</th><td>@Html.DropDownList("projectRecepientTypeId", null, htmlAttributes: new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.projectRecepientTypeId, "", new { @class = "text-danger" })</td>
+           </tr>
+           <tr>
+               <th>Total Budget</th><td>@Html.TextBoxFor(model => model.totalBudget, "", new { @class = "form-control", placeholder = "Total Budget", required = "required" })
+            @Html.ValidationMessageFor(model => model.totalBudget)</td><th>Currency</th><td>@Html.DropDownList("currencyType", new List<SelectListItem>
 
                  {
                    new SelectListItem{ Text="United States Dollar", Value = "USD" },
@@ -141,67 +89,26 @@
                     new SelectListItem{ Text="Tanzania Shilling", Value = "TZS" },
                     new SelectListItem{ Text="South African Rand", Value = "ZAR" },
                     new SelectListItem{ Text="Ugandan Shilling", Value = "UGX" }
-                 }, "Currency Type", new { @class = "form-control", required = "required" }) 
-        </td>
-        <td style="width:30%;border:hidden">
-            @Html.TextBoxFor(model => model.totalBudget, "", new { @class = "form-control", placeholder = "Total Budget", required = "required" })
-            @Html.ValidationMessageFor(model => model.totalBudget)
-        </td>
-        <td style="width:10%"><strong>COST CENTRE</strong></td>
-        <td style="width:34%;border:hidden">
-             @Html.TextBoxFor(model => model.costCentre, new { @class = "form-control", placeholder = "Cost Center", required = "required" })
-            @Html.ValidationMessageFor(model => model.costCentre)
-        </td>
-    </tr>
-</table>
-<table style="width:100%;border:hidden">
-    <tr><td style="width:11%"><strong>PROJECT DATES</strong></td>
-        <td style="width:10%"> Start Date</td>
-        <td style="width:30%;border:hidden">
-             @Html.TextBoxFor(model => model.startDate, new { @class = "form-control", id = "startDate", placeholder = "Start Date", required = "required" })
-            @Html.ValidationMessageFor(model => model.startDate)
-        </td>
-        <td style="width:10%"> End Date</td>
-           <td style="width:30%;border:hidden">
-             @Html.TextBoxFor(model => model.endDate, new { @class = "form-control", id = "endDate", placeholder = "End Date", required = "required" })
-            @Html.ValidationMessageFor(model => model.endDate)
-        </td>
-    </tr>
-    
-</table>
-       
-<table style="width:100%;border:hidden">
-    <tr>
-        <td style="width:11%"><strong>PROJECT DESCRIPTION</strong></td>
-        <td style="width:89%;border:hidden">
-             @Html.TextAreaFor(model => model.projectDescription, new { @class = "form-control", rows = "2", placeholder = "Project Description", required = "required" })
-            @Html.ValidationMessageFor(model => model.projectDescription)
-        </td>
-    </tr>
-       <tr>
-        <td style="width:11%"><strong>PROJECT GOAL</strong></td>
-        <td style="width:89%;border:hidden">
-             @Html.TextAreaFor(model => model.projectGoal, new { @class = "form-control", rows = "1", placeholder = "Project Goal", required = "required" })
-            @Html.ValidationMessageFor(model => model.projectGoal)
-        </td>
-    </tr>
-</table>
-
-       <table style="width:100%;border:hidden">
-           <tr>
-               <td style="width:11%"></td>
-               <td style="border:hidden"> <button type="submit" class="btn btn-default">Submit</button></td>
+                 }, "Currency Type", new { @class = "form-control", required = "required" }) </td><th>Cost Centre</th><td>@Html.TextBoxFor(model => model.costCentre, new { @class = "form-control", placeholder = "Cost Center", required = "required" })
+                @Html.ValidationMessageFor(model => model.costCentre)</td>
            </tr>
-       </table>
-  
-}
-           
-      </div>
-        </div>
-       
-<div>
-    @Html.ActionLink("Back to List", "Index", null, new { style = "color:blue", hideFocus = "hideFocus" })
-</div>
-       }
 
-    
+           <tr>
+               <th>Start Date</th><td>@Html.TextBoxFor(model => model.startDate, new { @class = "form-control", id = "startDate", placeholder = "Start Date", required = "required" })
+            @Html.ValidationMessageFor(model => model.startDate)</td><th>End Date</th><td>@Html.TextBoxFor(model => model.endDate, new { @class = "form-control", id = "endDate", placeholder = "End Date", required = "required" })
+            @Html.ValidationMessageFor(model => model.endDate)</td><th>Is Project Active?</th><td>@Html.DropDownList("projectStatusId", null, htmlAttributes: new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.projectStatusId, "", new { @class = "text-danger" })</td>
+           </tr>
+           <tr>
+               <td>
+                   <button type="submit" class="form-control">Save</button>
+               </td>
+           </tr>
+       </table> 
+  
+   
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

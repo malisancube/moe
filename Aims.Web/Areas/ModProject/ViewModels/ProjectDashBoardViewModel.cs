@@ -1,7 +1,7 @@
 namespace Aims.Areas.ModProject.ViewModels
 {
     using System.Collections.Generic;
-
+    using System.Web;
     public class ProjectDashBoardViewModel
     {
 
@@ -13,10 +13,10 @@ namespace Aims.Areas.ModProject.ViewModels
 
         public void Reload()
         {
-            this.LoggedOnUserFullName = "Happiness Oruko";
-            this.LoggedOnUserFirstName = "Happiness";
-            this.LoggedOnUserJobTitle = "M&E Officer";
-            this.LoggedOnUserLoginName = @"ke\happiness.oruko";
+            this.LoggedOnUserFullName = ""; //Current.User.Identity.Name.ToString();
+            this.LoggedOnUserFirstName = "";
+            this.LoggedOnUserJobTitle = "";
+            LoggedOnUserLoginName = "";//HttpContext.Current.User.Identity.Name.ToString();
 
             this.NumberOfPendingTasks = 4;
             this.NumberOfCompletedTasks = 4;
@@ -24,11 +24,11 @@ namespace Aims.Areas.ModProject.ViewModels
 
             this.ProjectTeams = new HashSet<ProjectTeamViewModel>()
             {
-                new ProjectTeamViewModel { Photo = "img/avatar1_small.jpg", Member = "Anne Gitimu", Role = "Project Manager", TaskScore = 75},
-                new ProjectTeamViewModel { Photo = "img/avatar1_small.jpg", Member = "Happiness Oruko", Role = "M&E Officer", TaskScore = 58},
-                new ProjectTeamViewModel { Photo = "img/avatar1_small.jpg", Member = "Evalin Karijo", Role = "Project Officer", TaskScore = 67},
-                new ProjectTeamViewModel { Photo = "img/avatar1_small.jpg", Member = "Malisa Ncube", Role = "Project Officer", TaskScore = 67},
-                new ProjectTeamViewModel { Photo = "img/avatar1_small.jpg", Member = "Bennie Gilliam", Role = "Project Assistant", TaskScore = 30}
+                new ProjectTeamViewModel { Photo = "img/avatar1_small.jpg", Member = " ", Role = "Project Manager", TaskScore = 75},
+                new ProjectTeamViewModel { Photo = "img/avatar1_small.jpg", Member = "", Role = "M&E Officer", TaskScore = 58},
+                new ProjectTeamViewModel { Photo = "img/avatar1_small.jpg", Member = "", Role = "Project Officer", TaskScore = 67},
+                new ProjectTeamViewModel { Photo = "img/avatar1_small.jpg", Member = "", Role = "Project Officer", TaskScore = 67},
+                new ProjectTeamViewModel { Photo = "img/avatar1_small.jpg", Member = "", Role = "Project Assistant", TaskScore = 30}
             };
 
             this.ProjectActivities = new HashSet<ProjectActivitiesViewModel>()

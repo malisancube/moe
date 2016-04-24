@@ -1,0 +1,68 @@
+﻿@model Aims.Web.Areas.ModAmrefOffice.ViewModels.ProjectListType
+
+    @{
+        ViewBag.Title = @Model.office.amrefOfficeName+" Projects";
+        Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+    }
+
+@*<div class="panel">
+    <table class="table table-striped">
+        <tr>
+            <th>Programme</th>
+            <th>Number of Projects</th>
+        </tr>
+        @foreach (var item in Model.getProgramByOfficeId(Model.office.Id).OrderBy(prog => prog.programme))
+        {
+            <tr>
+                <td>@item.programme</td>
+                <td>@Model.getProgramProjects(Model.office.Id, item.Id).Count()</td>
+            </tr>
+        }
+    </table>
+
+</div>*@
+<div class="panel">
+    @Html.ActionLink("View All Amref Projects", "../../ModProject/Project/ProjectsGlobal", new { officeId=@ViewBag.officeId})
+</div>
+<div class="panel">
+    <b><h3>Projects in @Model.office.amrefOfficeName By Programme</h3></b>
+</div>
+    <table class="table table-striped">
+        @foreach (var prog in Model.getProgramByOfficeId(Model.office.Id).OrderBy(prog=>prog.programme))
+        {
+
+            <tr>
+                <td>
+                    <b>  @prog.programme - @Model.getProgramProjects(Model.office.Id, prog.Id).Count() Projects</b>
+                </td>
+            </tr>
+           <tr>
+               <td>
+                   <table class="table table-bordered">
+                       <tr>
+                           <th>Project</th>
+                           <th>Manager</th>
+                           <th>Cost Centre</th>
+                           <th>Start Date</th>
+                           <th>Close Date</th>
+                           <th></th>
+                       </tr>
+                       @foreach (var proj in Model.getProgramProjects(Model.office.Id, prog.Id).OrderBy(proj=>proj.projectLongTitle))
+                       {
+                        <tr>
+                            <td>@Html.ActionLink(@proj.projectLongTitle,"../../ModProject/Project/ProjectDetail",new{projectId=proj.Id})</td>
+                            <td>@proj.Persons.FullName</td>
+                            <td>@proj.costCentre</td>
+                            <td>@proj.startDate.ToShortDateString()</td>
+                            <td>@proj.endDate.ToShortDateString()</td>
+                            <td>@Html.ActionLink("Edit","../../ModProject/Project/projectSetup", new { projectId = @proj.Id })</td>
+                        </tr>
+                       }
+
+                   </table>
+               </td>
+           </tr>
+        }
+
+    </table>
+

@@ -33,8 +33,8 @@
         </td>
         
         <td>
-            @Html.ActionLink("Details", "CreateProjectIndicator", new { projectIndicatorId = item.Id }) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.Id })
+            @Html.ActionLink("Add Disaggregators", "CreateProjectIndicator", new { projectIndicatorId = item.Id }) |
+            @Html.ActionLink("Delete", "DeleteProjectIndicator", new { projectIndicatorId=item.Id })
         </td>
     </tr>
 }

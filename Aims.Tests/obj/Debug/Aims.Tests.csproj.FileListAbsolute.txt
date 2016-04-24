@@ -320,3 +320,15 @@ C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.ProposalAssistantReviewer.
 C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.KeyInterventionAreas.resources
 C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.FocusAreas.resources
 C:\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.Office.resources
+C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.csproj.App.config
+C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.csprojResolveAssemblyReference.cache
+C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.initiallMigration.resources
+C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.addedKeyInterventionArea.resources
+C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.dbUpdate.resources
+C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.ProposalAssistantReviewer.resources
+C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.KeyInterventionAreas.resources
+C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.FocusAreas.resources
+C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.Office.resources
+C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.csproj.GenerateResource.Cache
+C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.dll
+C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.pdb

@@ -90,6 +90,17 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View(ocs);
         }
 
+
+        public ActionResult AllOfficeProjects(Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+            ProjectListType plt = new ProjectListType();
+            plt.office = db.AmrefOffices.Find(officeId);
+            return View(plt);
+
+        }
+
+
         public ActionResult NewProposal(Guid officeId)
         {
             ViewBag.officeId = officeId;
@@ -166,7 +177,12 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             if (Office != null)
             {
                 amrefoffice = db.AmrefOffices.Where(a => a.Country.countryCode == Office).FirstOrDefault();
+                if (amrefoffice == null)
+                {
+                    ViewBag.noPresence = "Sorry, Amref does not have offices in the Country you selected";
+                    return RedirectToAction("../../Home/Index", new { noCountry = 1 });
 
+                }
                 od = od.getDashboardValues(amrefoffice.Id);
                 od.officePrograms=od.getOfficePrograms(amrefoffice.Id);
             }
@@ -1011,14 +1027,36 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         [HttpPost]
         public ActionResult CreateProgramProject(ProgramProject programProject)
         {
-            programProject.Id = Guid.NewGuid();
-            db.ProgramProjects.Add(programProject);
+            ProgramProject testProject = new ProgramProject();
+            testProject = db.ProgramProjects.Where(p => p.officeProgramId == programProject.officeProgramId && p.projectId == programProject.projectId).FirstOrDefault();
+            if (testProject == null)
+            {
+                programProject.Id = Guid.NewGuid();
+                db.ProgramProjects.Add(programProject);
+                db.SaveChanges();
+
+                return RedirectToAction("ProgramProjectList", "AmrefOffice", new { officeProgramId = programProject.officeProgramId });
+            }
+            else
+            {
+                ViewBag.exists = "Sorry, that project has already been added to this program";
+                return RedirectToAction("ProgramProjectList", "AmrefOffice", new { officeProgramId = programProject.officeProgramId });
+            }
+
+            return View();
+        }
+
+        public ActionResult DeleteProgramProject(Guid programProjectId)
+        {
+            ProgramProject pp = new ProgramProject();
+            pp = db.ProgramProjects.Find(programProjectId);
+            ViewBag.officeId = pp.OfficePrograms.amrefOfficeId;
+            ViewBag.officeProgramId = pp.officeProgramId;
+            db.ProgramProjects.Remove(pp);
             db.SaveChanges();
 
-            return RedirectToAction("ProgramProjectList","AmrefOffice",new {officeProgramId=programProject.officeProgramId });
+            return RedirectToAction("ProgramProjectList",new { officeProgramId = ViewBag.officeProgramId });
         }
-        
-
 
         public ActionResult ProgramProposalList(Guid officeProgramId)
         {

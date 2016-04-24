@@ -279,7 +279,7 @@
         </div>
         }
         <div class="panel panel-default">
-            <div class="panel-heading"><strong>PROJECT BASIC INFO</strong></div>
+            <div class="panel-heading"><strong>PROJECT BASIC INFO @Html.ActionLink("Edit","../Project/Edit",new { Id=@ViewBag.projectId})</strong></div>
             <table style="width:100%;font-size:small" class="table table-striped">
                 <tr>
                     <th>
@@ -493,7 +493,7 @@
                             @using (Html.BeginForm("Create", "ProjectDonor", FormMethod.Post))
                             {
                             <td style="width:95%">
-                                <input type="hidden" name="Id" value="@Model.project.Id" />
+                                <input type="hidden" name="projectId" value="@Model.project.Id" />
                                 <input type="text" name="donorName" class="donorName" style="width:100%;border-radius:4px;height:34px" placeholder="Donor Name" required="required" />
                                 <input type="hidden" name="donorId" class="donorId" />
                             </td>
@@ -563,6 +563,7 @@
 
                                     {
                                     new SelectListItem{ Text="United States Dollar", Value = "USD" },
+                                      new SelectListItem{ Text="Canadian Dollar", Value = "CAD" },
                                     new SelectListItem{ Text="United Arab Emirates Dirham", Value = "AED" },
                                     new SelectListItem{ Text="Switzerland Franc", Value = "CHF" },
                                     new SelectListItem{ Text="Denmark Krone", Value = "DKK" },
@@ -609,7 +610,8 @@
                                 @Html.DropDownList("Currency",  new List<SelectListItem>
 
                                     {
-                                    new SelectListItem{ Text="United States Dollar", Value = "USD" },
+                                   new SelectListItem{ Text="United States Dollar", Value = "USD" },
+                                    new SelectListItem{ Text="Canadian Dollar", Value = "CAD" },
                                     new SelectListItem{ Text="United Arab Emirates Dirham", Value = "AED" },
                                     new SelectListItem{ Text="Switzerland Franc", Value = "CHF" },
                                     new SelectListItem{ Text="Denmark Krone", Value = "DKK" },
@@ -727,7 +729,7 @@
                                             <tr>
 
                                                 <td style="width:95%">
-                                                    <input type="hidden" name="Id" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
+                                                    <input type="hidden" name="projectId" value="@Html.DisplayFor(modelItem => Model.project.Id)" />
                                                     <input type="text" class="officeName" name="officeName" style="width:100%;border-radius:4px;height:34px" required="required" placeholder="Project Implementing Office" />
                                                     <input type="hidden" class="amrefOfficeId" name="Id" />
                                                 </td>
@@ -866,6 +868,9 @@
                 </td>
             </tr>
 
+           
+
+
             <tr>
                 <td>Project Staff Members</td>
             </tr>
@@ -886,7 +891,7 @@
                                 </td>
                                 <th>Role</th>
                                 <td>
-                                    <input type="hidden" name="projectId" value="@Model.project.Id" />
+                                    <input type="hidden" name="projectId" value="@ViewBag.projectId" />
                                     @Html.DropDownList("projectRoleId", (SelectList)ViewBag.projectRoleId, "Project Role", new { @class = "form-control", required = "required" })
                                 </td>
                                 <td> <button type="submit" class="btnAdd" value="Add Project Member"></button></td>
@@ -918,6 +923,7 @@
                             {
                             <td>Deactivated</td>
                             }
+                            <td>@Html.ActionLink("Remove Member", "../Project/DeleteProjectMember",new { projectMemberId = @item.Id})</td>
                         </tr>
                         }
                     </table>

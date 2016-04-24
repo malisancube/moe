@@ -49,7 +49,7 @@ namespace Aims.Areas.ModMonitoring.ViewModel
                     disaggregators.Add(ds);
                 }
             }
-
+            monthlyTarget = new MonthlyTarget();
             monthlyTarget = db.MonthlyTargets.Where(m => m.projectId == projectId && m.fincancialYearId == financialYearId && m.indicatorId == indicatorId).FirstOrDefault();  
         }
 

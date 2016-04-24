@@ -11,7 +11,7 @@
     <table class="table table-striped">
 
         @foreach (var mba in Model.mainBusinessAreas)
-    {
+        {
             <tr>
                 <th>@mba.strategicDirectionCode @mba.StrategicDirectionName</th>
             </tr>
@@ -40,7 +40,7 @@
                                 <td>
                                     <table class="table-condensed">
                                         @foreach (var kresult in @Model.getKeyResults(sobjective.strategicDirectionObjectiveId))
-                                    {
+                                        {
                                             <tr>
                                                 <td>@kresult.focusAreaCode @kresult.focusAreaName</td>
                                             </tr>
@@ -54,25 +54,26 @@
                                                 <td>
                                                     <table class="table-condensed">
                                                         @foreach (var intervention in @Model.getInternentionAreas(kresult.focusAreaId))
-                                                    {
+                                                        {
                                                             <tr>
-                                                                <td>@intervention.keyInterventionCode @intervention.keyInterventionAreaName</td><td><input type="checkbox" name="keyInterventionAreaId" value="@intervention.keyInterventionAreaId" /></td>
+                                                                <td>@intervention.keyInterventionCode @intervention.keyInterventionAreaName</td>
+                                                                <td><input type="checkbox" name="keyInterventionAreaId" value="@intervention.keyInterventionAreaId" /></td>
                                                             </tr>
-                                                    }
+                                                        }
                                                     </table>
                                                 </td>
                                             </tr>
-                                    }
+                                        }
                                     </table>
                                 </td>
                             </tr>
-                    }
+                        }
                     </table>
                 </td>
             </tr>
 
 
-    }
+        }
         </td></tr>
         <tr>
             <td>

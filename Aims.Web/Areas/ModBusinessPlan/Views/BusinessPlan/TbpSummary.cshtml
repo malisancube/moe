@@ -1,0 +1,81 @@
+﻿@model Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP.BusinessPlanVm
+@{
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
+}
+<script type="text/javascript">
+    
+    $('#kia').dataTable({
+        "order": [[0, "desc"], [1, "desc"]]
+    });
+</script>
+@Html.ActionLink("Update Transition BusinessPlan","../BusinessPlan/TransitionBusinessPlan")
+<table class="table table-striped" id="Mba">
+
+    @foreach (var mba in Model.mainBusinessAreas.OrderBy(mba=>mba.strategicDirectionCode))
+    {
+        <tr>
+            <th>@mba.strategicDirectionCode @mba.StrategicDirectionName</th>
+        </tr>
+        <tr>
+            <td>
+                <table class="table table-bordered">
+                    <tr>
+                        <td>
+                            <b>Strategic Objectives @mba.strategicDirectionCode .*</b>
+
+
+                        </td>
+                    </tr>
+                    @foreach (var sobjective in @Model.getStrategicObjectives(mba.Id).OrderBy(sobjective => sobjective.objectiveCode))
+                    {
+                        <tr>
+                            <td>@sobjective.objectiveCode @sobjective.strategicDirectionObjective</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <b>Key Results @sobjective.objectiveCode .* </b>
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <table class="table-condensed">
+                                    @foreach (var kresult in @Model.getKeyResults(sobjective.strategicDirectionObjectiveId).OrderBy(kresult=>kresult.focusAreaCode))
+                                    {
+                                        <tr>
+                                            <td>@kresult.focusAreaCode @kresult.focusAreaName |@Html.ActionLink("View Outcome Indicators", "../BusinessPlan/ViewKeyResultIndicators", new { focusAreaId = @kresult.focusAreaId })</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <b>Key Intervention Areas @kresult.focusAreaCode .*</b>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <table class="table-condensed" id="kia">
+                                                    @foreach (var intervention in @Model.getInternentionAreas(kresult.focusAreaId).OrderBy(intervention=>intervention.keyInterventionCode))
+                                                    {
+                                                        <tr>
+                                                                <td>@intervention.keyInterventionCode @intervention.keyInterventionAreaName|@Html.ActionLink("View Intervention Indicators", "../BusinessPlan/ViewKeyInterventionIndicators", new { keyInterventionAreaId = @intervention.keyInterventionAreaId })</td>
+
+
+                                                        </tr>
+                                                    }
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    }
+                                </table>
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </td>
+        </tr>
+
+
+    }
+    </td></tr>
+</table>
+

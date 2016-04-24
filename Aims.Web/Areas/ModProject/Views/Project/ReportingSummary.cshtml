@@ -8,22 +8,30 @@
 
                       <table class="table table-bordered">
                           <tr>
-                              <td>Month</td>
-                              <td>
+                              <th>Month</th>
+                              <th>
                                   Data Presence
-                              </td>
-                              <td>Approved</td>
-                              <td>Date Approved</td>
-                              <td>Approved By</td>
-                              <td>Comments</td>
-                              <td></td>
+                              </th>
+                              <th>Approved</th>
+                              <th>Date Approved</th>
+                              <th>Approved By</th>
+                              <th>Comments</th>
+                              <th></th>
                           </tr>
 
                           @foreach (var item in Model)
                           {
                             <tr>
                                 <td>@item.month</td>
-                                <td>@item.dataPresent</td>
+                                @if (@item.DataPresent(@ViewBag.project.Id, @ViewBag.financialYear.Id, @item.month)==true)
+                                {
+                                    <td style="background-color:chartreuse"><b>Present</b></td>
+                                }
+                                else
+                                {
+                                    <td>No Data</td>
+                                }
+
 
                                 @if (item.approval != null)
                                 {
@@ -38,7 +46,16 @@
                                     <td></td>
                                     <td></td>
                                     <td></td>
-                                    <td>@Html.ActionLink("Edit", "EditProjectActuals",new { projectId=@item.project.Id, financialYearId=@item.financialYear.Id, month=@item.month})</td>
+                                    if (@item.DataPresent(@ViewBag.project.Id, @ViewBag.financialYear.Id, @item.month) == true)
+                                    {
+                                    <td>@Html.ActionLink("Edit", "EditProjectActuals", new { projectId = @item.project.Id, financialYearId = @item.financialYear.Id, month = @item.month })</td>
+                                    }
+                                    else
+                                    {
+                                        <td>
+                                            @Html.ActionLink("Add Data", "../Project/projectActuals", new { projectId = @ViewBag.project.Id })
+                                        </td>
+                                    }
                                 }
 
                                 

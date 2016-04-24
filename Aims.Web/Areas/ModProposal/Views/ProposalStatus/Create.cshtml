@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "Create";
-    Layout = "~/Areas/ModProposal/Views/Shared/_ModProposalLayout.cshtml";
+    Layout = "~/Views/Shared/_ProposalLayoutPage.cshtml";
 }
 
 
@@ -28,7 +28,7 @@
             <td style="width:15%">
                 <strong>Proposal Status Name:</strong>
             </td>
-            <td style="width:85%">
+            <td style="width:85%"><input type="hidden" name="officeId" value="@ViewBag.officeId" />
                 <input type="text" class="form-control" name="proposalStatusName" placeholder="Proposal Status Name" required="required" style="width:70%">
             </td>
         </tr>

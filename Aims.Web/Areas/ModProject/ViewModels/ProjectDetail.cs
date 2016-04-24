@@ -25,6 +25,8 @@ namespace Aims.Areas.ModProject.ViewModels
        
         public List<Person> People { get; set; }
 
+        public List<Programme> OfficeProgrammes { get; set; }
+
         public IEnumerable<ProjectAttribute> projectAttributes{get; set;}
         public IEnumerable<ProjectImplementingOffice> implementingOffices { get; set; }
         public IEnumerable<ProjectDonor> donors { get; set; }
@@ -70,6 +72,15 @@ namespace Aims.Areas.ModProject.ViewModels
             return projecProgrammes;
         }
 
+
+        public List<Programme> getOfficeProgrammes(Guid officeId)
+        {
+            OfficeProgrammes = new List<Programme>();
+
+            OfficeProgrammes = db.OfficePrograms.Where(p => p.amrefOfficeId == officeId).Select(p => p.Programmes).ToList();
+
+            return OfficeProgrammes;
+        }
         public List<ProjectRole> getAllProjectRoles()
         {
             projectRoles = new List<ProjectRole>();

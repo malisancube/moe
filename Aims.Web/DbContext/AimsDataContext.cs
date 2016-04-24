@@ -25,7 +25,7 @@
     using Web.Areas.ModProposal.Models;
     using Web.Models;
     using Web.Areas.ModIndicator.Models;
-
+    using Areas.ModBusinessPlan.Models.OfficeBusinessPlan.ProgrammeBusinessPlan;
     public class AimsDataContext : DbContext
     {
         public AimsDataContext()
@@ -128,9 +128,9 @@
         public DbSet<Programme> Programmes { get; set; }
         
         public DbSet<ProjectInterventionArea> ProjectInterventionAreas { get; set; }
-      
+         
         public DbSet<ProgramInterventionArea> ProgramInterventionAreas { get; set; }
-        public DbSet<OfficeInterventionArea> OfficeInterventionAreas { get; set; }
+       public DbSet<OfficeInterventionArea> OfficeInterventionAreas { get; set; }
 
         public DbSet<OfficeProgramIndicator> OfficeProgramIndicators { get; set; }
 

@@ -68,7 +68,7 @@ namespace Aims.Areas.ModProject.Controllers
                 if (!String.IsNullOrEmpty(pd))
                 {
                     TempData["FailMessage"] = "Failed!! Project Donor with name [" + pd + "] already added";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectdonor.projectId });
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectdonor.projectId });
                 }
                 else
                 {
@@ -78,18 +78,18 @@ namespace Aims.Areas.ModProject.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectdonor.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Donor Added Successfully";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectdonor.projectId }); 
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectdonor.projectId }); 
                 }
             }
             if (!String.IsNullOrEmpty(name2) && emp == null)
             {
                 TempData["WarningMessage"] = "Failed!! The donor is inactive";
-                return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectdonor.projectId });
+                return RedirectToAction("projectSetup", "Project", new { projectId = projectdonor.projectId });
             }
             if (String.IsNullOrEmpty(name1) && String.IsNullOrEmpty(name2) && emp == null)
             {
                 TempData["FailMessage"] = "Failed!! The donor entered is not existing in the database";
-                return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectdonor.projectId });
+                return RedirectToAction("projectSetup", "Project", new { projectId = projectdonor.projectId });
             }
             if (emp!=null)
             {
@@ -100,12 +100,12 @@ namespace Aims.Areas.ModProject.Controllers
                 if (!String.IsNullOrEmpty(projectDonorName))
                 {
                     TempData["FailMessage"] = "Failed!! Project Donor with name [" + projectDonorName + "] Exists";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectdonor.projectId });
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectdonor.projectId });
                 }
                 if (!String.IsNullOrEmpty(activeDonor))
                 {
                     TempData["WarningMessage"] = "Donor with name [" + activeDonor + "] is unavailable";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectdonor.projectId });
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectdonor.projectId });
                 }
                 else
                 {
@@ -115,7 +115,7 @@ namespace Aims.Areas.ModProject.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), projectdonor.Id);
                     TempData["SuccessMessage"] = "Success!!  Project Donor Added Successfully";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = projectdonor.projectId });  
+                    return RedirectToAction("projectSetup", "Project", new { projectId = projectdonor.projectId });  
                 }
                 
             }

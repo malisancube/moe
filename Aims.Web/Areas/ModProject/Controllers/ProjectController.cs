@@ -30,7 +30,7 @@
     using Web.Areas.ModMonitoring.Models;
     using Newtonsoft.Json;
     using Web.Areas.ModAmrefOffice.ViewModels;
-
+    using Web.Areas.ModAmrefOffice.Models;
     public class ProjectController : Controller
     {
         private readonly IEntityRepository<Project> _projectRepository;
@@ -156,7 +156,13 @@
 
         }
 
+        public ActionResult AllOfficeProjects(Guid officeId)
+        {
+            ProjectListType plt = new ProjectListType();
+            plt.office = db.AmrefOffices.Find(officeId);
+            return View(plt);
 
+        }
         //This code will be moved to the projectAdmin controller.
         public ActionResult ProjectDetail(Guid projectId)
         {
@@ -202,6 +208,9 @@
             return View(pd);
         }
 
+
+      //  public ActionResult DeleteProgramProject(Guid )
+
         public ActionResult projectSetup(Guid projectId)
         {
 
@@ -209,7 +218,8 @@
             ViewBag.project = db.Projects.Find(projectId);
             //   bool authorised = projectSecurityRepository.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
               ProjectDetail pd = new ProjectDetail();
-            pd.project = _projectRepository.FindBy(p=>p.Id==projectId).FirstOrDefault();
+            pd.project = db.Projects.Find(projectId);
+            //_projectRepository.FindBy(p=>p.Id==projectId).FirstOrDefault();
             //  pd.projectStatuses = pd.getProjectStatusById(Id);
             pd.donors = pd.getDonorById(projectId);
             pd.implementingOffices = pd.getImplementingOfficeById(projectId);
@@ -263,6 +273,7 @@
 
                 if (d != null)
                 {
+                        
                     ids.Add(d);
                 }
                 }
@@ -315,18 +326,30 @@
 
         public ActionResult EditProjectActuals(Guid projectId, Guid financialYearId, String month)
         {
-            var indicators = _projectIndicatorValueRepository
-                            .GetAll()
-                            .Where(i => i.projectId == projectId && i.fincancialYearId == financialYearId && i.month == month)
-                            .ToList();
-            indicators.ForEach(i =>
-            {
-                i.Projects = _projectRepository.GetById(i.projectId);
-                i.Disaggregators = JsonConvert.DeserializeObject<List<DisaggregatorSet>>(i.DisaggregatorValue);
-            });
+            month.Trim();
+            //var indicators = _projectIndicatorValueRepository
+            //                .GetAll()
+            //                .Where(i => i.projectId == projectId && i.fincancialYearId == financialYearId && i.month == month)
+            //                .ToList();
+            //indicators.ForEach(i =>
+            //{
+            //    i.Projects = _projectRepository.GetById(i.projectId);
+            //    i.Disaggregators = JsonConvert.DeserializeObject<List<DisaggregatorSet>>(i.DisaggregatorValue);
+            //});
 
+            List<ProjectIndicatorValue> indicators = new List<ProjectIndicatorValue>();
+            indicators = db.ProjectIndicatorValues.Where(p => p.projectId == projectId && p.fincancialYearId == financialYearId && p.month.Trim() == month).ToList();
+
+            foreach (var item in indicators)
+            {
+                item.Projects = db.Projects.Find(projectId);
+                item.Disaggregators = JsonConvert.DeserializeObject<List<DisaggregatorSet>>(item.DisaggregatorValue);
+            }
+
+            ViewBag.month = month;
             ViewBag.projectId = projectId;
-            ViewBag.project = indicators.First();
+            //ViewBag.project = indicators.First();
+            ViewBag.financialYear = db.FinancialYears.Find(financialYearId);
             ViewBag.fincancialYearId = financialYearId;
             return View(indicators);
         }
@@ -336,10 +359,13 @@
         {
             foreach (var row in projectIndicatorValue)
             {
-                var indicatorRow = _projectIndicatorValueRepository.GetById(row.Id);
+               // var indicatorRow = _projectIndicatorValueRepository.GetById(row.Id);
+                ProjectIndicatorValue indicatorRow = new ProjectIndicatorValue();
+                indicatorRow.Id = row.Id;
                 indicatorRow.ActualValue = !string.IsNullOrEmpty(row.ActualValue) ? row.ActualValue : null;
                 indicatorRow.DisaggregatorValue = JsonConvert.SerializeObject(row.Disaggregators);
                 indicatorRow.month = row.month;
+                indicatorRow.indicatorId = row.indicatorId;
                 indicatorRow.ActualValue = row.ActualValue;
                 indicatorRow.approved = false;
                 indicatorRow.projectId = row.projectId;
@@ -347,8 +373,11 @@
                 indicatorRow.fincancialYearId = row.fincancialYearId;
                 indicatorRow.confirmed = false;
                 indicatorRow.comments = string.Empty;
+                
+                //db.Entry(indicatorRow).State = EntityState.Modified;
+                //db.SaveChanges();
 
-                _projectIndicatorValueRepository.Edit(indicatorRow, i => i.Id == row.Id);
+                  _projectIndicatorValueRepository.Edit(indicatorRow, i => i.Id == row.Id);
             }
             return RedirectToAction("ReportingSummary", new { projectId = projectIndicatorValue.First().Projects.Id, financialYearId = projectIndicatorValue.First().fincancialYearId });
         }
@@ -473,6 +502,7 @@
                 {
                     if (!(mt.October.Equals(null) && mt.November.Equals(null) && mt.December.Equals(null) && mt.January.Equals(null) && mt.February.Equals(null) && mt.February.Equals(null) && mt.March.Equals(null) && mt.April.Equals(null) && mt.May.Equals(null) && mt.June.Equals(null) && mt.July.Equals(null) && mt.August.Equals(null) && mt.September.Equals(null)))
                     {
+                        mt.projectId = projectId;
                         mt.monthlyTargetId = Guid.NewGuid();
                         mt.fincancialYearId = financialYearId;
                         db.MonthlyTargets.Add(mt);
@@ -563,10 +593,9 @@
 
 
 
-        public ActionResult ProjectMemberList(Guid? projectId)
+        public ActionResult ProjectMemberList(Guid projectId)
         {
-            projectId = new Guid("af893718-1575-47d8-b7ab-c1b4f171c722");
-
+            
             ViewBag.projectTitle = db.Projects.Find(projectId).projectShortTitle;
             List<ProjectMember> pm = new List<ProjectMember>();
 
@@ -575,9 +604,8 @@
             return View(pm);
         }
 
-        public ActionResult AddProjectMember(Guid? projectId)
+        public ActionResult AddProjectMember(Guid projectId)
         {
-            projectId = new Guid("af893718-1575-47d8-b7ab-c1b4f171c722");
             Project project = db.Projects.Find(projectId);
             ViewBag.projectId = projectId;
             ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", project.personId);
@@ -590,13 +618,14 @@
         [HttpPost]
         public ActionResult AddProjectMember(ProjectMember projectmember)
         {
+            ViewBag.projectId = projectmember.projectId;
             if (ModelState.IsValid)
             {
                 projectmember.Id = Guid.NewGuid();
                 projectmember.active = true;
                 db.ProjectMembers.Add(projectmember);
                 db.SaveChanges();
-                return RedirectToAction("projectSetup");
+                return RedirectToAction("projectSetup",new { projectId=ViewBag.projectId});
             }
 
             return View();
@@ -654,6 +683,19 @@
 
             return RedirectToAction("ProjectMemberList");
         }
+
+        public ActionResult DeleteProjectMember(Guid projectMemberId)
+
+        {
+            ProjectMember pm = new ProjectMember();
+            pm = db.ProjectMembers.Find(projectMemberId);
+            ViewBag.projectId = pm.projectId;
+            db.ProjectMembers.Remove(pm);
+            db.SaveChanges();
+            return RedirectToAction("projectSetup", "Project", new { projectId = ViewBag.projectId });
+            
+        }
+
         public ActionResult CreateProjectActivity(Guid projectId)
         {
             Project project = new Project();
@@ -845,12 +887,13 @@
             return profile;
         }
 
-        public ActionResult Target(Guid? projectId)
+        public ActionResult Target(Guid projectId)
         {
-            projectId = new Guid("af893718-1575-47d8-b7ab-c1b4f171c722");
+           
+            
             FinancialYear fy = new FinancialYear();
             ReportUtils ru = new ReportUtils();
-            Guid fyid = new Guid("4B634649-7794-45C5-B3D7-35127DEF4D80");
+            Guid fyid = ru.getCurrentFinancialYear().Id;
             fy = db.FinancialYears.Where(f=>f.Id==fyid).FirstOrDefault();
 
             List<MonthlyTarget>  target = new List<MonthlyTarget>();
@@ -917,6 +960,16 @@
                 FileName = "Report.pdf",
                 CustomSwitches = "--print-media-type"
             };*/ 
+
+        }
+
+        public ActionResult ProjectsGlobal(Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+            ProjectListType plt = new ProjectListType();
+
+            plt.getAllProjects();
+            return View(plt);
 
         }
 
@@ -1652,19 +1705,12 @@
 
         public ActionResult Create()
         {
-            bool authorised = usermanager.authorizeCreateProject(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
-            {
+                
+                
                 ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p=>p.projectStatusName), "Id", "projectStatusName");
                 ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p=>p.recepientTypeName), "Id", "recepientTypeName");
                 ViewBag.personId = new SelectList(db.People.OrderBy(p=>p.emailAddress), "Id", "FullName");
                 return View();
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to add a project";
-                return View();
-            }
            
         }
 
@@ -1694,7 +1740,7 @@
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), project.Id);
                     TempData["SuccessMessage"] = "Success!! Project Added Successfully";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = project.Id });
+                    return RedirectToAction("projectSetup", "Project", new { projectId = project.Id });
                 }
                
             }
@@ -1711,23 +1757,16 @@
         public ActionResult Edit(Guid id)
         {
             Project project = db.Projects.Find(id);
+            ViewBag.projectId = project.Id;
             if (project == null)
             {
                 return HttpNotFound();
             }
-            bool authorised = usermanager.authorizeUser(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(),id);
-            if (authorised == true)
-            {
                 ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p=>p.projectStatusName), "Id", "projectStatusName", project.projectStatusId);
                 ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p=>p.recepientTypeName), "Id", "recepientTypeName", project.projectRecepientTypeId);
                 ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", project.personId);
                 return View(project);
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to edit this project";
-                return View();
-            }
+           
             
             //return View(project);
         }
@@ -1738,28 +1777,16 @@
         [HttpPost]
         public ActionResult Edit(Project project)
         {
-            if (ModelState.IsValid)
-            {
-                string exists = db.Projects.Where(p => p.projectShortTitle == project.projectShortTitle && p.Id!=project.Id).Select(p => p.projectShortTitle).FirstOrDefault();
-                if (!String.IsNullOrEmpty(exists))
-                {
-                    TempData["FailMessage"] = "Failed!! Project with title [" + exists + "] exists.";
-                    ViewBag.projectStatusId = new SelectList(db.ProjectStatus.OrderBy(p => p.projectStatusName), "Id", "projectStatusName", project.projectStatusId);
-                    ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes.OrderBy(p => p.recepientTypeName), "Id", "recepientTypeName", project.projectRecepientTypeId);
-                    ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", project.personId);
-                    return View("Edit");
-                }
-                else
-                {
-                    db.Entry(project).State = EntityState.Modified;
-                    project.managerEmail = db.People.Find(project.personId).emailAddress;
+
+            project.managerEmail = db.People.Find(project.personId).emailAddress;
+            db.Entry(project).State = EntityState.Modified;
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), project.Id);
                     TempData["SuccessMessage"] = "Success!! Project Edited Successfully";
-                    return RedirectToAction("Edit", "ProjectDetail", new { projectId = project.Id });
-                }
+                    return RedirectToAction("projectSetup", "Project", new { projectId = project.Id });
+             
                 
-            }
+            
             ViewBag.projectStatusId = new SelectList(db.ProjectStatus, "Id", "projectStatusName", project.projectStatusId);
             ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes, "Id", "recepientTypeName", project.projectRecepientTypeId);
             ViewBag.personId = new SelectList(db.People.OrderBy(p => p.emailAddress), "Id", "FullName", project.personId);

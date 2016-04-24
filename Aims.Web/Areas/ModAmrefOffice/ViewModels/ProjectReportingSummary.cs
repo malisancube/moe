@@ -19,7 +19,7 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
 
         public String month;
 
-        public bool dataPresent { get; set; }
+        public bool dataPresent = false;
 
         public int monthlyDataCount;
 
@@ -56,5 +56,18 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
             return prs;
         }
 
+        public bool DataPresent(Guid projectId, Guid financialYearId, String month)
+        {
+            month.Trim();
+            ProjectIndicatorValue piv = new ProjectIndicatorValue();
+            piv = db.ProjectIndicatorValues.Where(p => p.projectId == projectId && p.fincancialYearId == financialYearId && p.month.Trim() == month).FirstOrDefault();
+
+            if (piv != null)
+            {
+                dataPresent = true;
+            }
+            
+            return dataPresent;
+        }
     }
 }

@@ -15,6 +15,7 @@ using Aims.Web.Areas.ModBusinessPlan.Models;
 using Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP;
 using Aims.Areas.ModReport.ViewModels;
 using Aims.Areas.ModIndicator.Models;
+using Aims.Areas.ModBusinessPlan.Models.OfficeBusinessPlan.ProgrammeBusinessPlan;
 
 namespace Aims.Areas.ModBusinessPlan.Controllers
 { 
@@ -359,10 +360,25 @@ namespace Aims.Areas.ModBusinessPlan.Controllers
         }
 
 
-        public ActionResult CreateProjectKeyIntervention(Guid projectId)
+        public ActionResult CreateProjectKeyIntervention(Guid officeProgramId)
         {
+            ViewBag.officeId = db.OfficePrograms.Find(officeProgramId).amrefOfficeId;
+            ViewBag.Program = db.OfficePrograms.Find(officeProgramId);
+            ViewBag.officeProgramId = officeProgramId;
 
-            return View();
+            BusinessPlanStrategicDirection bsd = new BusinessPlanStrategicDirection();
+
+
+
+            BusinessPlanVm bvm = new BusinessPlanVm();
+            ReportUtils ru = new ReportUtils();
+            FinancialYear fy = new FinancialYear();
+            fy = ru.getCurrentFinancialYear();
+            bvm.businessPlan = new BusinessPlan();
+            bvm.businessPlan = db.BusinessPlans.Where(b => b.closed == false).FirstOrDefault();
+            bvm.mainBusinessAreas = bvm.getMainBusinessAreas(bvm.businessPlan.businessPlanId);
+
+            return View(bvm);
         }
 
         [HttpPost]

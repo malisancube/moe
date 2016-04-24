@@ -20,10 +20,11 @@ namespace Aims.Areas.ModProposal.Controllers
         //
         // GET: /ModProposal/ProposalStatus/
 
-        public ViewResult Index()
+        public ViewResult Index(Guid officeId)
         {
-            bool authorised = usermanager.authorizeDonor(HttpContext.User.Identity.Name.ToString());
-            ViewBag.authorised = authorised;
+            ViewBag.officeId = officeId;
+            //bool authorised = usermanager.authorizeDonor(HttpContext.User.Identity.Name.ToString());
+            //ViewBag.authorised = authorised;
             return View(db.ProposalStatus.ToList().OrderBy(p=>p.proposalStatusName));
         }
 
@@ -39,25 +40,19 @@ namespace Aims.Areas.ModProposal.Controllers
         //
         // GET: /ModProposal/ProposalStatus/Create
 
-        public ActionResult Create()
+        public ActionResult Create(Guid officeId)
         {
-            bool authorised = usermanager.authorizeDonor(HttpContext.User.Identity.Name.ToString());
-            if (authorised)
-            {
-                return View();
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to add proposal status";
-                return View();
-            }
+            ViewBag.officeId = officeId;
+            return View();
+           
+            
         } 
 
         //
         // POST: /ModProposal/ProposalStatus/Create
 
         [HttpPost]
-        public ActionResult Create(ProposalStatus proposalstatus)
+        public ActionResult Create(ProposalStatus proposalstatus, Guid officeId)
         {
             if (ModelState.IsValid)
             {
@@ -65,7 +60,7 @@ namespace Aims.Areas.ModProposal.Controllers
                 if (!String.IsNullOrEmpty(name))
                 {
                     TempData["FailMessage"] = "Failed!! Proposal Status with name [" + name + "] Exists";
-                    return View("Create");
+                    return View("Create","ProposalStatus",new { officeId=officeId});
                 }
                 else
                 {
@@ -73,7 +68,7 @@ namespace Aims.Areas.ModProposal.Controllers
                     db.ProposalStatus.Add(proposalstatus);
                     db.SaveChanges();
                     TempData["SuccessMessage"] = "Success!!  Proposal Status Added Successfully";
-                    return RedirectToAction("Index");
+                    return RedirectToAction("Index",new { officeId=officeId});
                 }
                   
             }
@@ -124,39 +119,25 @@ namespace Aims.Areas.ModProposal.Controllers
             }
             return View(proposalstatus);
         }
-        public ActionResult Deactivate(Guid proposalStatusId)
+        public ActionResult Deactivate(Guid proposalStatusId, Guid officeId)
         {
-            bool authorised = usermanager.authorizeDonor(HttpContext.User.Identity.Name.ToString());
-            if (authorised)
-             {
+            
                  ProposalStatus proposalstatus = db.ProposalStatus.Find(proposalStatusId);
                  proposalstatus.statusActive = false;
                  db.Entry(proposalstatus).State = EntityState.Modified;
                  db.SaveChanges();
-                 return RedirectToAction("Index");
-             }
-             else
-             {
-                 TempData["FailMessage"] = "You are not Authorised to deactivate proposal status";
-                 return View("Index");
-             }
+                 return RedirectToAction("Index",new { officeId=officeId});
+             
         }
-        public ActionResult Activate(Guid proposalStatusId)
+        public ActionResult Activate(Guid proposalStatusId, Guid officeId)
         {
-            bool authorised = usermanager.authorizeDonor(HttpContext.User.Identity.Name.ToString());
-            if (authorised)
-            {
+            
                 ProposalStatus proposalstatus = db.ProposalStatus.Find(proposalStatusId);
                 proposalstatus.statusActive = true;
                 db.Entry(proposalstatus).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Index");
-            }
-            else
-            {
-                TempData["FailMessage"] = "You are not Authorised to activate proposal status";
-                return View("Index");
-            }
+                return RedirectToAction("Index",new { officeId=officeId});
+            
         }
         //
         // GET: /ModProposal/ProposalStatus/Delete/5

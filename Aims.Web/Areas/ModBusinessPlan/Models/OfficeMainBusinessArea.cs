@@ -26,6 +26,6 @@ namespace Aims.Areas.ModBusinessPlan.Models.CountryBusinessPlan
         [Display(Name="Status")]
         public bool status { get; set; }
 
-        public virtual OfficeBusinessPlan OfficeBusinessPlans { get; set; }
+   //  public virtual OfficeBusinessPlan OfficeBusinessPlans { get; set; }
     }
 }

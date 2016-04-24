@@ -1,4 +1,5 @@
 ﻿using Aims.Areas.ModBusinessPlan.Models;
+using Aims.Areas.ModBusinessPlan.Models.OfficeBusinessPlan.ProgrammeBusinessPlan;
 using Aims.Models;
 using System;
 using System.Collections.Generic;
@@ -49,6 +50,20 @@ namespace Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP
             return response;
         }
 
+        public bool programContainsKeyIntervention(Guid keyInterventionAreaId, Guid officeProgramId)
+        {
+
+            bool response = false;
+            ProgramInterventionArea pia = new ProgramInterventionArea();
+            pia = db.ProgramInterventionAreas.Where(a => a.officeProgramId == officeProgramId && a.keyInterventionAreaId == keyInterventionAreaId).FirstOrDefault();
+
+            if (pia != null)
+            {
+                response = true;
+            }
+
+            return response;
+        }
         public bool containsOfficeProgramIntervention(Guid keyInterventionAreaId, Guid officeProgramId)
         {
             bool response = false;

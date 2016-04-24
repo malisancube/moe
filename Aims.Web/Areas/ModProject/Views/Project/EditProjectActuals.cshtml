@@ -17,11 +17,11 @@
         <tr>
             <th>Financial Year</th>
             <td>
-                @Model.First().fincancialYearId
+                @ViewBag.financialYear.financialYearName
             </td>
             <th>Month</th>
             <td>
-                @Model.First().month
+                @ViewBag.month
             </td>
         </tr>
     </table>
@@ -35,62 +35,63 @@
         <tr>
             @Html.HiddenFor(m => m[i].Indicators.Id)
             @Html.HiddenFor(m => m[i].Projects.Id)
+            <input data-val="true" name="[@i].indicatorId" type="hidden" value="@Model[i].Indicators.Id" />
             <input data-val="true" name="[@i].projectId" type="hidden" value="@Model[i].Projects.Id" />
             <input data-val="true" name="[@i].month" type="hidden" value="@Model[i].month" />
             @Html.HiddenFor(m => m[i].fincancialYearId)
             @Html.HiddenFor(m => m[i].Id)
             <td><b>@Model[i].Indicators.indicatorName</b></td>
 
-            @if (Model[i].Disaggregators != null)
+            @if (Model[i].Disaggregators.Any())
             {
-            for (int j = 0; j < Model[i].Disaggregators.Count; j++)
+                for (int j = 0; j < Model[i].Disaggregators.Count; j++)
+                {
+                    if (@Model[i].Disaggregators[j].disaggregator1 != null && @Model[i].Disaggregators[j].disaggregator2 != null)
+                    {
+                        <tr>
+                            <td>
+                                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator1.Id)
+                                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator1.disaggregatorDescription)
+                                @Model[i].Disaggregators[j].disaggregator1.disaggregatorDescription
+                            </td>
+                            <td>
+                                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator2.Id)
+                                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator2.disaggregatorDescription)
+                                @Model[i].Disaggregators[j].disaggregator2.disaggregatorDescription
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(m => m[i].Disaggregators[j].ActualValue)
+                            </td>
+                        </tr>
+                    }
+                    else
+                    if (@Model[i].Disaggregators[j].disaggregator1 != null && @Model[i].Disaggregators[j].disaggregator2 == null)
+                    {
+                    <tr>
+                        <td>
+                            @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator1.Id)
+                            @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator1.disaggregatorDescription)
+                            @Model[i].Disaggregators[j].disaggregator1.disaggregatorDescription
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(m => m[i].Disaggregators[j].ActualValue)
+                        </td>
+                    </tr>
+                    }
+                    }
+                    }
+                    else
+                    {
+                    <td>
+                        @Html.TextBoxFor(m => m[i].ActualValue)
+                    </td>
+                    }
+                    </tr>
+            }
+            else
             {
-            if (@Model[i].Disaggregators[j].disaggregator1 != null && @Model[i].Disaggregators[j].disaggregator2 != null)
-            {
-        <tr>
-            <td>
-                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator1.Id)
-                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator1.disaggregatorDescription)
-                @Model[i].Disaggregators[j].disaggregator1.disaggregatorDescription
-            </td>
-            <td>
-                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator2.Id)
-                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator2.disaggregatorDescription)
-                @Model[i].Disaggregators[j].disaggregator2.disaggregatorDescription
-            </td>
-            <td>
-                @Html.TextBoxFor(m => m[i].Disaggregators[j].ActualValue)
-            </td>
-        </tr>
-        }
-        else
-        if (@Model[i].Disaggregators[j].disaggregator1 != null && @Model[i].Disaggregators[j].disaggregator2 == null)
-        {
-        <tr>
-            <td>
-                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator1.Id)
-                @Html.HiddenFor(m => m[i].Disaggregators[j].disaggregator1.disaggregatorDescription)
-                @Model[i].Disaggregators[j].disaggregator1.disaggregatorDescription
-            </td>
-            <td>
-                @Html.TextBoxFor(m => m[i].Disaggregators[j].ActualValue)
-            </td>
-        </tr>
-        }
-        }
-        }
-        else
-        {
-        <td>
-            @Html.TextBoxFor(m => m[i].ActualValue)
-        </td>
-        }
-        </tr>
-        }
-        else
-        {
-        <td></td>
-        }
+            <td></td>
+            }
 
 
         }

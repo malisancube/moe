@@ -26,13 +26,15 @@ namespace Aims.Areas.ModIndicator.Controllers
         private ActivityLog al = new ActivityLog();
         protected string toMail, MailSubject, MailMessage;
         private IEntityRepository<Aggregator> _aggregatorRepository;
+        private IEntityRepository<ProjectIndicator> _projectIndicatorRepository;
 
         //
         // GET: /ModIndicator/Indicator/
 
-        public IndicatorController(IEntityRepository<Aggregator> aggregatorRepository)
+        public IndicatorController(IEntityRepository<Aggregator> aggregatorRepository, IEntityRepository<ProjectIndicator> projectIndicatorRepository)
         {
             _aggregatorRepository = aggregatorRepository;
+            _projectIndicatorRepository = projectIndicatorRepository;
         }
 
         public ViewResult Index(Guid officeId)
@@ -352,6 +354,21 @@ namespace Aims.Areas.ModIndicator.Controllers
             return Json(indicatorlist, JsonRequestBehavior.AllowGet);
         }
 
+        public JsonResult LoadDisaggregators(Guid aggregatorId)
+        {
+           
+            List<Disaggregator> disaggregators=(from d in db.AggregatorDisaggregators where d.aggregatorId == aggregatorId select d.Disaggregators).ToList();
+            var disaggregatorData = disaggregators.Select(d => new SelectListItem { Text = d.disaggregatorDescription.ToString(), Value = d.Id.ToString() });
+            return Json(disaggregatorData, JsonRequestBehavior.AllowGet);
+           // List<Disaggregator> disaggregators = new List<Disaggregator>();
+           // Aggregator aggregator = new Aggregator();
+           // aggregator = db.Aggregators.Where(g => g.aggregatorDescription.ToLower() == term.ToLower()).FirstOrDefault();
+           // disaggregators = db.AggregatorDisaggregators.Where(a => a.disaggregatorId == aggregator.Id).Select(a => a.Disaggregators).ToList();
+           //// disaggregators = (from i in db.AggregatorDisaggregators where i.aggregatorId==aggregator.Id  select new { disaggregatorName = i.Disaggregators.disaggregatorDescription, disaggregatorId = i.Disaggregators.Id }).Distinct().ToList();
+           // return Json(disaggregators, JsonRequestBehavior.AllowGet);
+        }
+
+
         public ActionResult ReCreate(Guid indicatorId)
         {
             bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
@@ -626,7 +643,10 @@ namespace Aims.Areas.ModIndicator.Controllers
 
             return RedirectToAction("MergeIndicator");
         }
-        //
+
+
+
+       
         // GET: /ModIndicator/Indicator/Edit/5
         public ActionResult ProjectIndicatorList(Guid projectId)
         {
@@ -650,6 +670,8 @@ namespace Aims.Areas.ModIndicator.Controllers
             List<ProjectIndicator> projectindicator = new List<ProjectIndicator>();
             ProjectIndicator p = new ProjectIndicator();
             p = db.ProjectIndicators.Find(projectIndicatorId);
+
+            ViewBag.aggregatorList = db.Aggregators.ToList();
 
             projectindicator = db.ProjectIndicators.Where(pp => pp.projectId == p.projectId && pp.indicatorId == p.indicatorId).ToList();
 
@@ -794,7 +816,7 @@ namespace Aims.Areas.ModIndicator.Controllers
             ProjectIndicator p = db.ProjectIndicators.Find(projectIndicatorId);
             ProjectIndicator pi = new ProjectIndicator();
             pi = p;
-
+            var projectId = pi.projectId;
             db.ProjectIndicators.Remove(p);
             db.SaveChanges();
 
@@ -802,7 +824,7 @@ namespace Aims.Areas.ModIndicator.Controllers
 
             al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), p.Id);
             TempData["SuccessMessage"] = "Success!! Project Indicator Deleted Successfully";
-            return RedirectToAction("CreateProjectIndicator", new {projectIndicatorId = pi.Id });
+            return RedirectToAction("ProjectIndicatorList", new {projectId = projectId });
         }
 
 
@@ -821,8 +843,8 @@ namespace Aims.Areas.ModIndicator.Controllers
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(Guid id)
         {
-            Indicator indicator = db.Indicators.Find(id);
-            db.Indicators.Remove(indicator);
+            ProjectIndicator indicator = db.ProjectIndicators.Find(id);
+            db.ProjectIndicators.Remove(indicator);
             db.SaveChanges();
             al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicator.Id);
             TempData["SuccessMessage"] = "Success!! Indicator Deleted Successfully";

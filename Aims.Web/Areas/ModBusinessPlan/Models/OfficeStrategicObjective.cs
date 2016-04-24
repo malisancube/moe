@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.ComponentModel.DataAnnotations;
+using Aims.Areas.ModBusinessPlan.Models.CountryBusinessPlan;
 
-
-namespace Aims.Areas.ModBusinessPlan.Models.CountryBusinessPlan
+namespace Aims.Areas.ModBusinessPlan.Models
 {
     public class OfficeStrategicOjective
     {

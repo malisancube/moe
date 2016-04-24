@@ -15,6 +15,7 @@
     <tr>
         <td>@Html.ActionLink("Add Service Unit", "CreateDepartment", new { officeId = @ViewBag.officeId }, new { style = "color:blue" })</td>
         <td>@Html.ActionLink("People","../../Person", new { officeId=@ViewBag.officeid})</td>
+        <td>@Html.ActionLink("Proposal Status", "../../ModProposal/ProposalStatus/Index", new { officeId=@ViewBag.officeId})</td>
     </tr>
     <tr>
         <td>@Html.ActionLink("New Indicator", "Create","../ModIndicator/Indicator", new { officeId = @ViewBag.officeId }, new { style = "color:blue" })</td>

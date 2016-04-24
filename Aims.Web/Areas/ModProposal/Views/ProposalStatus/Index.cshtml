@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "Proposal Status";
-    Layout = "~/Areas/ModProposal/Views/Shared/_ModProposalLayout.cshtml";
+    Layout = "~/Views/Shared/_ProposalLayoutPage.cshtml";
 }
 
 
@@ -10,7 +10,8 @@
 
 
 <p>
-    @Html.ActionLink("New Status", "Create", "ProposalStatus")
+   
+    <a class="" href="~/ModProposal/ProposalStatus/Create?officeId=@ViewBag.officeId">New Status</a>
 </p>
 <div class="panel panel-default">
   <div class="panel-heading"><strong>PROPOSAL STATUS LIST</strong></div>
@@ -52,11 +53,11 @@
             @Html.ActionLink("Edit", "Edit", new { id = item.proposalStatusId }, new { style="color:blue"}) |
              @if (item.statusActive == true)
             {
-                 @Html.ActionLink("Deactivate", "Deactivate", new { proposalStatusId = item.proposalStatusId }, new { style = "color:red" })
+                 @Html.ActionLink("Deactivate", "Deactivate", new { proposalStatusId = item.proposalStatusId, officeId=@ViewBag.officeId }, new { style = "color:red" })
             }
             else
             {
-                 @Html.ActionLink("Activate", "Activate", new { proposalStatusId = item.proposalStatusId }, new { style = "color:green" })
+                 @Html.ActionLink("Activate", "Activate", new { proposalStatusId = item.proposalStatusId, officeId = @ViewBag.officeId }, new { style = "color:green" })
             } 
         </td>
     </tr>

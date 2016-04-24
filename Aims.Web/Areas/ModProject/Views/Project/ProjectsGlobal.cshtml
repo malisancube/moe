@@ -1,0 +1,46 @@
+﻿@model Aims.Web.Areas.ModAmrefOffice.ViewModels.ProjectListType
+
+@{
+    ViewBag.Title = "All Projects";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<script language="javascript">
+    $('#table16').dataTable({
+        "searching": true
+    });
+
+</script>
+<h2>All Projects - @Model.getAllProjects().Count()</h2>
+
+<div class="panel">
+    <table class="table table-striped" id="table16" name="table16">
+
+        <thead>
+            <tr>
+                <th>Project Title</th>
+                <th>Project Manager</th>
+                <th>Cost Centre</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th></th>
+            </tr>
+        </thead>
+        @foreach (var item in Model.getAllProjects().OrderBy(item => item.projectLongTitle))
+        {
+            <tr>
+                <td>@Html.ActionLink(@item.projectLongTitle,"../../ModProject/Project/ProjectDetail",new { projectId=@item.Id})</td>
+                
+                <td>@if(item.Persons!=null)
+                {
+                    @item.Persons.FullName
+                }</td>
+                <td>@item.costCentre</td>
+                <td>@item.startDate.ToShortDateString()</td>
+                <td>@item.endDate.ToShortDateString()</td>
+                <td>@Html.ActionLink("Edit","../../ModProject/Project/projectSetup",new { projectId=@item.Id})</td>
+            </tr>
+        }
+
+    </table>
+</div>

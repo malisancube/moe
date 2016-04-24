@@ -2,10 +2,10 @@
 
 @{
     ViewBag.Title = "Index";
-    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
+    Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
 }
 <p>
-    @Html.ActionLink("Project Profile", "../ProjectDetail/Index", new { projectId = ViewBag.projectId }, new { hideFocus = "hideFocus", style = "color:blue" }) |@Html.ActionLink("Document Categories", "../Category/Index",null,new { style = "color:blue",hideFocus="hideFocus" }) |@Html.ActionLink("Add New Project Document", "Create",new { projectId = ViewBag.projectId },new { hideFocus="hideFocus", style = "color:blue" })
+    @Html.ActionLink("Add New Project Document", "Create",new { projectId = @ViewBag.projectId },new { hideFocus="hideFocus", style = "color:blue" })
 </p>
 <div class="panel panel-default">
   <div class="panel-heading"><strong>PROJECT DOCUMENTS</strong></div>
@@ -26,10 +26,7 @@
          <th>
           Document Name
         </th>
-        <th>Document Id</th>
-        <th>
-            File Name
-        </th>
+       
         <th>
            Category Name
         </th>
@@ -51,12 +48,7 @@
         <td>
             @Html.DisplayFor(modelItem => item.projectDocumentName)
         </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Id)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.fileName)
-        </td>
+        
          <td>
             @Html.DisplayFor(modelItem => item.Categories.categoryName)
         </td>

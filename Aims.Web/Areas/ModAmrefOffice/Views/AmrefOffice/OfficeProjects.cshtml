@@ -5,7 +5,7 @@
     }
 
     <h2>Projects in @ViewBag.office.amrefOfficeName </h2>
-
+    <div>@Html.ActionLink("Create Project","../../ModProject/Project/Create") |@Html.ActionLink("View All Projects", "../../ModAmrefOffice/AmrefOffice/AllOfficeProjects", new { officeId = @ViewBag.officeId })</div>
     <table table class="table table-striped table-advance table-hover">
         <tr>
             <th>
@@ -28,7 +28,7 @@
             <th></th>
         </tr>
 
-        @foreach (var item in Model)
+        @foreach (var item in Model.OrderBy(item=>item.projectShortTitle))
         {
             <tr>
                 <td>

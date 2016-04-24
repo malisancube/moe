@@ -1,0 +1,20 @@
+﻿@model IEnumerable<Aims.Web.Areas.ModAmrefOffice.ViewModels.ProjectListType>
+
+@{
+    ViewBag.Title = "All Projects";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+              <h2>Projects in @Model.office.amrefOfficeName</h2>
+<table class="table table-striped">
+    @foreach (var prog in Model.getProgramByOfficeId(Model.office.Id))
+    {
+
+        <tr>
+            <td>
+                @prog.programme
+            </td>
+        </tr>
+    }
+
+</table>
+

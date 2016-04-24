@@ -1,0 +1,98 @@
+﻿
+@{
+    ViewBag.Title = "Create Project BusinessPlan";
+    Layout = "~/Views/Shared/_GlobalBusinessPlanLayout.cshtml";
+}
+
+<h3>Create BusinessPlan for </h3>
+
+<form name="CreateProjectKeyIntervention" action="CreateProjectKeyIntervention" method="post">
+    <input type="hidden" name="officeProgramId" value="@ViewBag.officeProgramId" />
+    <table class="table table-striped">
+
+        @foreach (var mba in Model.mainBusinessAreas)
+        {
+            <tr>
+                <th>@mba.strategicDirectionCode @mba.StrategicDirectionName</th>
+            </tr>
+            <tr>
+                <td>
+                    <table class="table table-bordered">
+                        <tr>
+                            <td>
+                                <b>Strategic Objectives</b>
+
+
+                            </td>
+                        </tr>
+                        @foreach (var sobjective in @Model.getStrategicObjectives(mba.Id))
+                {
+                            <tr>
+                                <td>@sobjective.objectiveCode @sobjective.strategicDirectionObjective</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <b>Key Result </b>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <table class="table-condensed">
+                                        @foreach (var kresult in @Model.getKeyResults(sobjective.strategicDirectionObjectiveId))
+                                        {
+                                            <tr>
+                                                <td>@kresult.focusAreaCode @kresult.focusAreaName</td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <b>Key Intervention Areas</b>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <table class="table-condensed">
+                                                        @foreach (var intervention in @Model.getInternentionAreas(kresult.focusAreaId))
+                                                        {
+                                                            <tr>
+                                                                @if (Model.containsOfficeIntervention(@intervention.keyInterventionAreaId, @ViewBag.officeId))
+                                                                {
+                                                                    <td style="background-color:yellow">
+                                                                        @intervention.keyInterventionCode @intervention.keyInterventionAreaName | @Html.ActionLink("Add Indicator", "CreateOfficeProgramIndicator", new { officeProgramId = @ViewBag.officeProgramId, keyInterventionAreaId = @intervention.keyInterventionAreaId })
+                                                                    </td>
+                                                                    <td>
+                                                                        <input type="checkbox" name="keyInterventionAreaId" value="@intervention.keyInterventionAreaId" />
+                                                                    </td>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <td>@intervention.keyInterventionCode @intervention.keyInterventionAreaName</td>
+
+                                                                }
+
+                                                            </tr>
+                                                        }
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </table>
+                                </td>
+                            </tr>
+                        }
+                    </table>
+                </td>
+            </tr>
+
+
+        }
+        <tr>
+            <td>
+                <button type="submit" class="btn-default">Save Business Plan</button>
+            </td>
+        </tr>
+        </td></tr>
+
+    </table>
+</form>

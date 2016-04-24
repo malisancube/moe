@@ -4,7 +4,56 @@
         ViewBag.Title = "CreateProjectIndicator";
         Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
     }
+
+                      <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table.css" type="text/css" rel="Stylesheet" />
+                      <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table_jui.css" type="text/css" rel="Stylesheet" />
+                      <script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.js"></script>
+                      <script type="text/javascript" language="javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.dataTables.js"></script>
+
+
    
+                      <script type="text/javascript">
+    $(document).ready(function () {
+        //Dropdownlist Selectedchange event
+        $("#aggregatorId").change(function () {
+            $("#disaggregatorTable").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("../Indicator/LoadDisaggregators")', // we are calling json method
+                dataType: 'json',
+                data: { aggregatorId: $("#aggregatorId").val() },
+               // here we are get value of selected country and passing same value
+                 // as inputto json method Get Projects.
+
+                success: function (disaggregatorData) {
+                    // states contains the JSON formatted list
+                    // of Projects passed from the controller
+
+                    $.each(disaggregatorData, function (i, disaggregator) {
+                    $("#disaggregatorTable").append('<tr><td>'+disaggregator.Text+'</td><td><input type="checkbox" name="Id" value="'+disaggregator.Value+'"/></td></tr>');
+
+                    });
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve projects.' + ex);
+                }
+            });s
+            return false;
+        })
+        var i0 = 0;
+        $('#table123 thead tr').prepend('<th>#</th>');
+        $('#table123 tbody tr').each(function () {
+            i0 += 1;
+            $(this).prepend('<td style="width:2%">' + i0 + '</td>');
+        });
+
+        $('#table123').dataTable({
+            "bJQueryUI": true,
+            "sPaginationType": "full_numbers"
+
+        });
+    });
+                      </script>
     <table class="table table-bordered">
         <tr>
             <th>Project</th><td>@ViewBag.ProjectIndicator.Projects.projectShortTitle</td>
@@ -77,3 +126,28 @@
     <div>
         @Html.ActionLink("Back to List", "ProjectIndicatorList",new { projectId= @ViewBag.ProjectIndicator.projectId })
     </div>
+                      <table width="100%">
+                          <form>
+                              <td>
+                                  <select name="aggregatorId" id="aggregatorId" class="form-control">
+                                      @foreach (var item in @ViewBag.aggregatorList)
+                                      {
+                                          <option>@item.aggregatorDescription</option>
+                                      }
+                                  </select>
+                              </td>
+                              <td>
+                                  <select name="aggregator1" class="form-control">
+                                      @foreach (var item in @ViewBag.aggregatorList)
+                                      {
+                                          <option>@item.aggregatorDescription</option>
+                                      }
+                                  </select>
+                              </td>
+                          </form>
+                      </table>
+
+                      <table>
+                          <thead><tr><th>Project Title</th><th></th></tr></thead>
+                          <tbody id="projectTable"></tbody>
+                      </table>

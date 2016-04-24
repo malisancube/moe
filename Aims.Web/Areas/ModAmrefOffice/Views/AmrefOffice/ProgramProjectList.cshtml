@@ -6,7 +6,7 @@
 }
 
 <h2>Projects in @ViewBag.OfficeProgram.Programmes.programme - @ViewBag.OfficeProgram.AmrefOffices.amrefOfficeName</h2>
-
+    <div class="warning">@ViewBag.exists</div>
 <p>
     @Html.ActionLink("Add Project To Program", "CreateProgramProject", new {officeProgramId = @ViewBag.officeProgramId})
 </p>
@@ -41,7 +41,7 @@
 
         </td>
         <td>
-            @Html.ActionLink("View Profile", "../../ModProject/Project/ProjectDetail", new { projectId=item.Projects.Id }) 
+            @Html.ActionLink("View Profile", "../../ModProject/Project/ProjectDetail", new { projectId=item.Projects.Id }) | @Html.ActionLink("Remove","../AmrefOffice/DeleteProgramProject",new { programProjectId=@item.Id})
             
         </td>
     </tr>

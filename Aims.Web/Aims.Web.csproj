@@ -213,6 +213,7 @@
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeCSA.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeDashboard.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\ProgramDashboard.cs" />
+    <Compile Include="Areas\ModAmrefOffice\ViewModels\ProjectListType.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\ProjectReportingSummary.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanController.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanDetailController.cs" />
@@ -241,10 +242,10 @@
     <Compile Include="Areas\ModBusinessPlan\Models\HealthSystemBlock.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\KeyInterventionArea.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\Objective.cs" />
-    <Compile Include="Areas\ModBusinessPlan\Models\OfficeBusinessPlan\OfficeBusinessPlan.cs" />
+    <Compile Include="Areas\ModBusinessPlan\Models\OfficeBusinessPlan.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\OfficeInterventionArea.cs" />
-    <Compile Include="Areas\ModBusinessPlan\Models\OfficeBusinessPlan\OfficeMainBusinessArea.cs" />
-    <Compile Include="Areas\ModBusinessPlan\Models\OfficeBusinessPlan\OfficeStrategicObjective.cs" />
+    <Compile Include="Areas\ModBusinessPlan\Models\OfficeMainBusinessArea.cs" />
+    <Compile Include="Areas\ModBusinessPlan\Models\OfficeStrategicObjective.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\ProgramInterventionArea.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\ProjectInterventionArea.cs" />
     <Compile Include="Areas\ModBusinessPlan\Models\StrategicDirection.cs" />
@@ -1502,6 +1503,10 @@
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\ViewKeyResultIndicators.cshtml" />
     <Content Include="Areas\ModIndicator\Views\Indicator\CreateAggregatorDisaggregator.cshtml" />
     <Content Include="Areas\ModIndicator\Views\Indicator\ViewAggregatorDisaggregator.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\AllOfficeProjects.cshtml" />
+    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\CreateProjectKeyIntervention.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\AllOfficeProjects.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\ProjectsGlobal.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
@@ -1800,7 +1805,6 @@
     <Content Include="Areas\ModProject\Views\Home\Index.cshtml" />
     <Content Include="Areas\ModProject\Views\Home\Settings.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\AdvancedProjects.cshtml" />
-    <Content Include="Areas\ModProject\Views\Project\allProjects.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\allProjectsExcel.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\allProjectsPdf.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\CountryProjects.cshtml" />
@@ -2249,7 +2253,6 @@
     <Content Include="Areas\ModProject\Views\Project\Profile.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\Results.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\Target.cshtml" />
-    <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\CountryBusinessPlan.cshtml" />
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\CountryPerformance.cshtml" />
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\Dashboard.cshtml" />
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\GlobalPerformance.cshtml" />
@@ -2646,7 +2649,6 @@
     <Folder Include="App_Data\" />
     <Folder Include="Areas\ModAdmin\Models\" />
     <Folder Include="Areas\ModAdmin\Views\Shared\" />
-    <Folder Include="Areas\ModBusinessPlan\Models\OfficeBusinessPlan\ProgrammeBusinessPlan\" />
     <Folder Include="Areas\ModIndicator\Views\IndicatorCluster\" />
     <Folder Include="Areas\ModMonitoring\Models\LogicalFrameworks\" />
     <Folder Include="Areas\ModMonitoring\Models\PerformanceIndicatorFrameworks\" />
