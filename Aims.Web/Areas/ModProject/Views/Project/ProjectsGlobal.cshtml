@@ -4,17 +4,29 @@
     ViewBag.Title = "All Projects";
     Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
 }
+<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_page.css" type="text/css" rel="Stylesheet" />
+<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table.css" type="text/css" rel="Stylesheet" />
+<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table_jui.css" type="text/css" rel="Stylesheet" />
+<script type="text/javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.js"></script>
+<script type="text/javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.dataTables.js"></script>
+<script src="@Url.Content("~/Scripts/jquery.dataTables.editable.js")" type="text/javascript"></script>
+<script src="@Url.Content("~/Scripts/jquery.jeditable.js")" type="text/javascript"></script>
 
-<script language="javascript">
-    $('#table16').dataTable({
-        "searching": true
-    });
 
+
+<script type="text/javascript">
+        $(document).ready(function () {
+            $('#dataTable').dataTable({
+                "bJQueryUI": true,
+                "sPaginationType": "full_numbers"
+
+            });
+        });
 </script>
 <h2>All Projects - @Model.getAllProjects().Count()</h2>
 
 <div class="panel">
-    <table class="table table-striped" id="table16" name="table16">
+    <table class="table table-striped" id="dataTable" name="dataTable">
 
         <thead>
             <tr>
@@ -35,6 +47,7 @@
                 {
                     @item.Persons.FullName
                 }</td>
+
                 <td>@item.costCentre</td>
                 <td>@item.startDate.ToShortDateString()</td>
                 <td>@item.endDate.ToShortDateString()</td>

@@ -212,6 +212,7 @@
     <Compile Include="Areas\ModAmrefOffice\ViewModels\DepartmentIndicator.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeCSA.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeDashboard.cs" />
+    <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeMEDashboard.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\ProgramDashboard.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\ProjectListType.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\ProjectReportingSummary.cs" />
@@ -321,21 +322,27 @@
     <Compile Include="Areas\ModIndicator\Models\IndicatorAggregator.cs" />
     <Compile Include="Areas\ModIndicator\Models\IndicatorAlias.cs" />
     <Compile Include="Areas\ModIndicator\Models\IndicatorDisaggregator.cs" />
+    <Compile Include="Areas\ModIndicator\Models\IndicatorMeasureType.cs" />
     <Compile Include="Areas\ModIndicator\Models\IndicatorReference.cs" />
     <Compile Include="Areas\ModIndicator\Models\IndicatorStatus.cs" />
+    <Compile Include="Areas\ModIndicator\Models\IndicatorSubIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\IndicatorType.cs" />
     <Compile Include="Areas\ModIndicator\Models\OfficeDepartmentIndicator.cs" />
+    <Compile Include="Areas\ModIndicator\Models\OfficeIndicatorSubIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\OfficeProgramIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\OfficeProgramPerformance.cs" />
     <Compile Include="Areas\ModIndicator\Models\OfficeProgramTarget.cs" />
+    <Compile Include="Areas\ModIndicator\Models\ProgramIndicatorSubIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectIndicatorActual.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectIndicatorAggregator.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectIndicatorTarget.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectPerformanceIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectProgramIndicator.cs" />
+    <Compile Include="Areas\ModIndicator\Models\ServiceUnitIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\StrategicDirectionIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\StrategicDirectionObjectiveIndicator.cs" />
+    <Compile Include="Areas\ModIndicator\Models\TbpIndicatorSubIndicator.cs" />
     <Compile Include="Areas\ModIndicator\ModIndicatorAreaRegistration.cs" />
     <Compile Include="Areas\ModIndicator\ViewModel\IndicatorDetail.cs" />
     <Compile Include="Areas\ModIndicator\ViewModel\ProjectIndicatorDetail.cs" />
@@ -697,65 +704,17 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201603150532577_AddProposalAssistantReviewer.cs" />
-    <Compile Include="Migrations\201603150532577_AddProposalAssistantReviewer.Designer.cs">
-      <DependentUpon>201603150532577_AddProposalAssistantReviewer.cs</DependentUpon>
+    <Compile Include="Migrations\201604251953152_IndicatorSubIndicators.cs" />
+    <Compile Include="Migrations\201604251953152_IndicatorSubIndicators.Designer.cs">
+      <DependentUpon>201604251953152_IndicatorSubIndicators.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201603151456463_ProposalTableModified.cs" />
-    <Compile Include="Migrations\201603151456463_ProposalTableModified.Designer.cs">
-      <DependentUpon>201603151456463_ProposalTableModified.cs</DependentUpon>
+    <Compile Include="Migrations\201604251958201_IndicatorSubIndicators_update.cs" />
+    <Compile Include="Migrations\201604251958201_IndicatorSubIndicators_update.Designer.cs">
+      <DependentUpon>201604251958201_IndicatorSubIndicators_update.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201603211526187_FocusAreas.cs" />
-    <Compile Include="Migrations\201603211526187_FocusAreas.Designer.cs">
-      <DependentUpon>201603211526187_FocusAreas.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201603220432473_KeyInterventionAreas.cs" />
-    <Compile Include="Migrations\201603220432473_KeyInterventionAreas.Designer.cs">
-      <DependentUpon>201603220432473_KeyInterventionAreas.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201603240654234_FocusAreas1.cs" />
-    <Compile Include="Migrations\201603240654234_FocusAreas1.Designer.cs">
-      <DependentUpon>201603240654234_FocusAreas1.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201603251317431_Office.cs" />
-    <Compile Include="Migrations\201603251317431_Office.Designer.cs">
-      <DependentUpon>201603251317431_Office.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201603260601380_correctProgramIntervention.cs" />
-    <Compile Include="Migrations\201603260601380_correctProgramIntervention.Designer.cs">
-      <DependentUpon>201603260601380_correctProgramIntervention.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201603260625409_correctProgramInterventions.cs" />
-    <Compile Include="Migrations\201603260625409_correctProgramInterventions.Designer.cs">
-      <DependentUpon>201603260625409_correctProgramInterventions.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201603260649599_programs.cs" />
-    <Compile Include="Migrations\201603260649599_programs.Designer.cs">
-      <DependentUpon>201603260649599_programs.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201603260653035_AddedProgramIntervention.cs" />
-    <Compile Include="Migrations\201603260653035_AddedProgramIntervention.Designer.cs">
-      <DependentUpon>201603260653035_AddedProgramIntervention.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201603261050336_ProgramIndicator.cs" />
-    <Compile Include="Migrations\201603261050336_ProgramIndicator.Designer.cs">
-      <DependentUpon>201603261050336_ProgramIndicator.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201603261101536_ProgramIndicators.cs" />
-    <Compile Include="Migrations\201603261101536_ProgramIndicators.Designer.cs">
-      <DependentUpon>201603261101536_ProgramIndicators.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201603291257583_Department_global_Head.cs" />
-    <Compile Include="Migrations\201603291257583_Department_global_Head.Designer.cs">
-      <DependentUpon>201603291257583_Department_global_Head.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201603300658157_Department_global_H.cs" />
-    <Compile Include="Migrations\201603300658157_Department_global_H.Designer.cs">
-      <DependentUpon>201603300658157_Department_global_H.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201603310654095_AddKeyInterventionCode.cs" />
-    <Compile Include="Migrations\201603310654095_AddKeyInterventionCode.Designer.cs">
-      <DependentUpon>201603310654095_AddKeyInterventionCode.cs</DependentUpon>
+    <Compile Include="Migrations\201604260334380_TbpIndicatorSubIndicator.cs" />
+    <Compile Include="Migrations\201604260334380_TbpIndicatorSubIndicator.Designer.cs">
+      <DependentUpon>201604260334380_TbpIndicatorSubIndicator.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
@@ -1507,6 +1466,17 @@
     <Content Include="Areas\ModBusinessPlan\Views\BusinessPlan\CreateProjectKeyIntervention.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\AllOfficeProjects.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\ProjectsGlobal.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\CreatePrimaryIndicator.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\CreateSubIndicators.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ApproveMonthlyProjectActual.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\AllOfficeProjectsME.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\MEDashboard.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\MEServiceUnit.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\EditProjectIndicator.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\CreateProjectActivity.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\selectReportingFy.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\selectTargetReportingFy.cshtml" />
+    <Content Include="Areas\ModProject\Views\Project\EditTarget.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
@@ -2315,7 +2285,6 @@
     <Content Include="Areas\ModProject\Views\Project\ProjectMemberList.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\AddProjectMember.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\EditProjecMember.cshtml" />
-    <Content Include="Areas\ModProject\Views\Project\CreateProjectActivity.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\ProjectActivityList.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\EditOfficeDetail.cshtml" />
     <Content Include="Areas\ModProposal\Views\Proposal\ProposalDetail.cshtml" />
@@ -2644,6 +2613,7 @@
     <Content Include="Views\TestServices\Index.cshtml" />
     <Content Include="Views\Shared\_NorthernOfficeLayout.cshtml" />
     <Content Include="Views\Shared\_OfficeSettingLayout.cshtml" />
+    <Content Include="Views\Shared\_CountryM_EManagerLayout.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -2674,50 +2644,14 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\201603150532577_AddProposalAssistantReviewer.resx">
-      <DependentUpon>201603150532577_AddProposalAssistantReviewer.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201604251953152_IndicatorSubIndicators.resx">
+      <DependentUpon>201604251953152_IndicatorSubIndicators.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201603151456463_ProposalTableModified.resx">
-      <DependentUpon>201603151456463_ProposalTableModified.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201604251958201_IndicatorSubIndicators_update.resx">
+      <DependentUpon>201604251958201_IndicatorSubIndicators_update.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201603211526187_FocusAreas.resx">
-      <DependentUpon>201603211526187_FocusAreas.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201603220432473_KeyInterventionAreas.resx">
-      <DependentUpon>201603220432473_KeyInterventionAreas.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201603240654234_FocusAreas1.resx">
-      <DependentUpon>201603240654234_FocusAreas1.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201603251317431_Office.resx">
-      <DependentUpon>201603251317431_Office.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201603260601380_correctProgramIntervention.resx">
-      <DependentUpon>201603260601380_correctProgramIntervention.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201603260625409_correctProgramInterventions.resx">
-      <DependentUpon>201603260625409_correctProgramInterventions.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201603260649599_programs.resx">
-      <DependentUpon>201603260649599_programs.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201603260653035_AddedProgramIntervention.resx">
-      <DependentUpon>201603260653035_AddedProgramIntervention.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201603261050336_ProgramIndicator.resx">
-      <DependentUpon>201603261050336_ProgramIndicator.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201603261101536_ProgramIndicators.resx">
-      <DependentUpon>201603261101536_ProgramIndicators.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201603291257583_Department_global_Head.resx">
-      <DependentUpon>201603291257583_Department_global_Head.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201603300658157_Department_global_H.resx">
-      <DependentUpon>201603300658157_Department_global_H.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201603310654095_AddKeyInterventionCode.resx">
-      <DependentUpon>201603310654095_AddKeyInterventionCode.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201604260334380_TbpIndicatorSubIndicator.resx">
+      <DependentUpon>201604260334380_TbpIndicatorSubIndicator.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

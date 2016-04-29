@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.Indicator>
+
+@{
+    ViewBag.Title = "CreatePrimaryIndicator";
+    Layout = "~/Views/Shared/_MonitoringLayout.cshtml";
+}
+
+                      <script language="javascript">
+    $('#table16').dataTable({
+        "searching": true
+    });
+
+                      </script>
+
+<h2>Select Primary Indicator</h2>
+
+
+<table class="table table-bordered" id="table16">
+    <thead>
+        <tr>
+
+            <th>
+                Indicator
+            </th>
+            <th>
+                Indicator Description
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+@foreach (var item in Model.OrderBy(item=>item.indicatorName)) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.indicatorName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.indicatorDescription)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.Id }) |
+            @Html.ActionLink("Details", "Details", new { id=item.Id }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.Id })
+        </td>
+    </tr>
+}
+
+</table>

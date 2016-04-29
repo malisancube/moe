@@ -1,0 +1,24 @@
+﻿@model Aims.Areas.ModBusinessPlan.Models.FinancialYear
+
+@{
+    ViewBag.Title = "selectReportingFy";
+    Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
+}
+
+<h2>Select Financial Year</h2>
+<form name="ReportingSummary" action="ReportingSummary" method="get">
+    <table class="table table-bordered">
+        <tr>
+            <th>Financial Year</th>
+            <td><input type="hidden" name="projectId" value="@ViewBag.projectId" class="form-control" />
+            <select name="financialYearId" class="form-control">
+                <option value="@ViewBag.fy.Id" selected>@ViewBag.fy.financialYearName</option>
+                @foreach (var item in @ViewBag.financialYears)
+                {
+                    <option value="@item.Id">@item.financialYearName</option>
+                }
+            </select>
+                       </td><td><button type="submit" class="btn-default">View Data</button></td>
+        </tr>
+    </table>
+</form>

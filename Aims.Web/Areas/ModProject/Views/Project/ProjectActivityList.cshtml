@@ -56,7 +56,8 @@
             @Html.DisplayFor(modelItem => item.done)
         </td>
         <td>
-            @Html.ActionLink("Update Progress", "EditProjectActivity", new { projectActivityId = item.Id }) 
+            @Html.ActionLink("Update Progress", "EditProjectActivity", new { projectActivityId = item.Id }) |
+            @Html.ActionLink("Delete","DeleteProjectActivity",new { id=item.Id})
             
         </td>
     </tr>

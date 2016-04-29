@@ -34,7 +34,7 @@
         
         <td>
             @Html.ActionLink("Add Disaggregators", "CreateProjectIndicator", new { projectIndicatorId = item.Id }) |
-            @Html.ActionLink("Delete", "DeleteProjectIndicator", new { projectIndicatorId=item.Id })
+            @Html.ActionLink("Delete", "DeleteProjectIndicator", new { projectIndicatorId=item.Id })|@Html.ActionLink("Edit","EditProjectIndicator",new { Id=item.Id})
         </td>
     </tr>
 }

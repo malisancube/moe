@@ -21,7 +21,24 @@
             </td>
             <th>Month</th>
             <td>
-                @ViewBag.month
+                <select name="month" class="form-control">
+                    <option value="@ViewBag.month">@ViewBag.month</option>
+                    @for (var i = 0; i < 12; i++)
+                    {
+                        if ((@DateTime.Now.AddMonths(@i).ToString(" MMMM") == @ViewBag.month))
+                        {
+                       <option value="@DateTime.Now.AddMonths(@i).ToString(" MMMM")" selected>@DateTime.Now.AddMonths(@i).ToString("MMMM")</option>
+                        }
+                        else
+                        {
+                            <option value="@DateTime.Now.AddMonths(@i).ToString(" MMMM")" >@DateTime.Now.AddMonths(@i).ToString("MMMM")</option>
+
+                        }
+                    }
+                </select>
+
+
+                
             </td>
         </tr>
     </table>

@@ -150,7 +150,7 @@ namespace Aims.Areas.ModIndicator.Controllers
             {
                 db.Entry(projectindicator).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Index", "ProjectIndicator", new { projectId = projectindicator.projectId});
+                return RedirectToAction("ProjectIndicatorList", "Indicator", new { projectId = projectindicator.projectId});
             }
             ViewBag.indicatorId = new SelectList(db.Indicators, "indicatorId", "indicatorName", projectindicator.indicatorId);
             ViewBag.indicatorTypeId = new SelectList(db.IndicatorTypes, "indicatorTypeId", "indicatorTypeName", projectindicator.indicatorTypeId);

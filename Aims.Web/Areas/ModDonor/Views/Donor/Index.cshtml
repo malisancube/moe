@@ -6,12 +6,11 @@
 }
 
 
-@if (ViewBag.authorised == true)
-{
+
     <p>
-    @Html.ActionLink("Add New Donor", "Create", null, new { style="color:blue"})
+    @Html.ActionLink("Add New Donor", "Create", new { officeId= @ViewBag.officeId }, new { style="color:blue"})
 </p>
-}
+
 
 
 <div class="panel panel-default">

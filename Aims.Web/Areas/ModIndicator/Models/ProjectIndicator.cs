@@ -37,6 +37,11 @@ namespace Aims.Areas.ModIndicator.Models
         [Display(Name = "Second Disaggregator")]
         public Guid? disaggregator2 { get; set; }
 
+        public bool cumulative { get; set; }
+
+        public bool reducing { get; set; }
+
+        //Sub-indicator to be captured if the indicator is a sub-indicator in IndicatorSubIndicator class.
 
         public virtual Indicator Indicators { get; set; }
         public virtual IndicatorType IndicatorTypes { get; set; }

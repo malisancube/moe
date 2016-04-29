@@ -1,0 +1,44 @@
+﻿@model Aims.Areas.ModIndicator.Models.ProjectIndicator
+
+@{
+    ViewBag.Title = "EditProjectIndicator";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<h2>Edit Project Indicator</h2>
+<table class="table table-bordered">
+    <tr>
+        <th>Indicator</th><td>@Model.Indicators.indicatorName</td>
+        <th>Project</th><td>@Model.Projects.projectShortTitle</td>
+        <td></td>
+    </tr>
+    <form name="EditProjectIndicator" action="../../ProjectIndicator/Edit" method="post">
+        <input type="hidden" name="Id" value="@Model.Id"/>
+        <input type="hidden" name="indicatorId" value="@Model.indicatorId" />
+        <input type="hidden" name="projectId" value="@Model.projectId" />
+        <tr><th>Indicator Type</th>
+            <td>
+                <select class="form-control" name="indicatorTypeId">
+                    <option value="@Model.indicatorTypeId" selected>@Model.IndicatorTypes.indicatorTypeName</option>
+                    @foreach (var item in @ViewBag.indicatorTypeId)
+                    {
+                        <option value="@item.indicatorTypeId">@item.indicatorTypeName</option>
+                    }
+                </select>
+                <th>
+                Aggregator</th>
+            </td>
+            <td>
+                <select class="form-control" name="aggregatorId">
+                    <option value="@Model.Aggregators.Id">@Model.Aggregators.aggregatorDescription</option>
+                    @foreach (var item in @ViewBag.aggregatorId)
+                    {
+                        <option value="@item.Id">@item.aggregatorDescription</option>
+
+                    }
+                </select>
+            </td>
+            <td><button type="submit" class="btn-default">Edit</button></td>
+        </tr>
+    </form>
+</table>

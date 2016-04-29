@@ -48,7 +48,7 @@
         private readonly IEntityRepository<ProjectImplementingOffice> _projectImplementingOfficeRepository;
         private readonly IEntityRepository<ProjectSupportOffice> _projectSupportOfficeRepository;
         private readonly IEntityRepository<ProjectObjective> _projectObjectiveRepository;
-        const int pageSize=10;
+        const int pageSize = 10;
         private IEntityRepository<Disaggregator> _disaggregatorRepository;
         private IEntityRepository<Indicator> _indicatorRepository;
         private IEntityRepository<ProjectIndicator> _projectIndicatorRepository;
@@ -57,9 +57,9 @@
         private readonly ISecurityManager _securityManager;
 
         public ProjectController(
-            IEntityRepository<Project> projectRepository, 
-            IEntityRepository<SuperAdmin> superAdminRepository, 
-            IEntityRepository<HQAdmin> hqAdminRepository, 
+            IEntityRepository<Project> projectRepository,
+            IEntityRepository<SuperAdmin> superAdminRepository,
+            IEntityRepository<HQAdmin> hqAdminRepository,
             IProjectSecurityRepository projectSecurityRepository,
             IProjectListRepository projectListRepository,
 
@@ -72,7 +72,7 @@
             IEntityRepository<Disaggregator> disaggregatorRepository,
             IEntityRepository<Indicator> indicatorRepository,
             IEntityRepository<ProjectIndicator> projectIndicatorRepository,
-            IEntityRepository<AggregatorDisaggregator> aggregatorDisaggregatorRepository,  
+            IEntityRepository<AggregatorDisaggregator> aggregatorDisaggregatorRepository,
             IEntityRepository<ProjectIndicatorValue> projectIndicatorValueRepository,
             ISecurityManager securityManager
 
@@ -109,13 +109,13 @@
         {
 
             //bool authoriseCreate = projectSecurityRepository.checkProjectCreateRight(HttpContext.User.Identity.Name.ToString());
-           
+
             //if (authoriseCreate)
             //{
             //    //authorised = true;
             //    ViewBag.authoriseCreate = authoriseCreate;
             //}
-            
+
             //var projects = db.Projects.Include(p => p.projectStatuses).Include(p => p.projectRecepientTypes).Include(p => p.Persons).Where(p=>p.projectState==true).OrderByDescending(p=>p.startDate).ToList();
             //foreach (var project in projects)
             //{
@@ -130,16 +130,16 @@
             var ha = _hqAdminRepository.GetById(person.Id);
             var sa = _superAdminRepository.GetById(person.Id);
 
-            if (sa!= null||ha!=null)
+            if (sa != null || ha != null)
             {
                 return RedirectToAction("AllProjects");
-            
+
             }
-                
-            else if (_projectSecurityRepository.GetCountryAdminProjects(HttpContext.User.Identity.Name.ToString()).Count()>0)
+
+            else if (_projectSecurityRepository.GetCountryAdminProjects(HttpContext.User.Identity.Name.ToString()).Count() > 0)
             {
                 return RedirectToAction("CountryProjects", "Project");
-            
+
             }
             else if (_projectSecurityRepository.GetProjectUserProjects(HttpContext.User.Identity.Name.ToString()).Count() > 0)
             {
@@ -147,7 +147,7 @@
                 return RedirectToAction("ProjectsByUserGroup");
 
             }
-            else 
+            else
             {
                 return RedirectToAction("AllProjects");
 
@@ -209,7 +209,7 @@
         }
 
 
-      //  public ActionResult DeleteProgramProject(Guid )
+        //  public ActionResult DeleteProgramProject(Guid )
 
         public ActionResult projectSetup(Guid projectId)
         {
@@ -217,7 +217,7 @@
             ViewBag.projectId = projectId;
             ViewBag.project = db.Projects.Find(projectId);
             //   bool authorised = projectSecurityRepository.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
-              ProjectDetail pd = new ProjectDetail();
+            ProjectDetail pd = new ProjectDetail();
             pd.project = db.Projects.Find(projectId);
             //_projectRepository.FindBy(p=>p.Id==projectId).FirstOrDefault();
             //  pd.projectStatuses = pd.getProjectStatusById(Id);
@@ -247,12 +247,12 @@
             pd.projectRoles = pd.getAllProjectRoles();
             ViewBag.fincancialYearId = new SelectList(pd.getFinancialYears(), "Id", "financialYearName");
             ViewBag.strategicDirectionObjectiveId = new SelectList(db.StrategicDirectionObjectives, "strategicDirectionObjectiveId", "strategicDirectionObjective");
-                ViewBag.projectAttributeTypeId = new SelectList(db.ProjectAttributeTypes.Where(p => p.attributeStatus == true), "projectAttributeTypeId", "attributeName");
-                ViewBag.userGroupId = new SelectList(db.UserGroup, "userGroupId", "groupName");
-                ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes, "Id", "recepientTypeName").AsEnumerable();
+            ViewBag.projectAttributeTypeId = new SelectList(db.ProjectAttributeTypes.Where(p => p.attributeStatus == true), "projectAttributeTypeId", "attributeName");
+            ViewBag.userGroupId = new SelectList(db.UserGroup, "userGroupId", "groupName");
+            ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes, "Id", "recepientTypeName").AsEnumerable();
             ViewBag.projectRoleId = new SelectList(pd.projectRoles, "projectRoleId", "role");
             return View(pd);
-            }
+        }
 
         public ActionResult projectActuals(Guid projectId)
         {
@@ -263,19 +263,19 @@
             ViewBag.projectId = projectId;
             ViewBag.project = db.Projects.Find(projectId);
 
-            projectIndicators = db.ProjectIndicators.Where(pi => pi.projectId == projectId).GroupBy(i=>i.indicatorId).Select(g=>g.FirstOrDefault()).Distinct().ToList();
+            projectIndicators = db.ProjectIndicators.Where(pi => pi.projectId == projectId).GroupBy(i => i.indicatorId).Select(g => g.FirstOrDefault()).Distinct().ToList();
 
             foreach (var item in projectIndicators)
             {
-                if(item.indicatorId!=null)
-                { 
-                IndicatorDataSet d = new IndicatorDataSet(projectId,financialYearId,item.indicatorId);
-
-                if (d != null)
+                if (item.indicatorId != null)
                 {
-                        
-                    ids.Add(d);
-                }
+                    IndicatorDataSet d = new IndicatorDataSet(projectId, financialYearId, item.indicatorId);
+
+                    if (d != null)
+                    {
+
+                        ids.Add(d);
+                    }
                 }
             }
             ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "Id", "financialYearName");
@@ -359,7 +359,7 @@
         {
             foreach (var row in projectIndicatorValue)
             {
-               // var indicatorRow = _projectIndicatorValueRepository.GetById(row.Id);
+                // var indicatorRow = _projectIndicatorValueRepository.GetById(row.Id);
                 ProjectIndicatorValue indicatorRow = new ProjectIndicatorValue();
                 indicatorRow.Id = row.Id;
                 indicatorRow.ActualValue = !string.IsNullOrEmpty(row.ActualValue) ? row.ActualValue : null;
@@ -373,24 +373,115 @@
                 indicatorRow.fincancialYearId = row.fincancialYearId;
                 indicatorRow.confirmed = false;
                 indicatorRow.comments = string.Empty;
-                
+
                 //db.Entry(indicatorRow).State = EntityState.Modified;
                 //db.SaveChanges();
 
-                  _projectIndicatorValueRepository.Edit(indicatorRow, i => i.Id == row.Id);
+                _projectIndicatorValueRepository.Edit(indicatorRow, i => i.Id == row.Id);
             }
             return RedirectToAction("ReportingSummary", new { projectId = projectIndicatorValue.First().Projects.Id, financialYearId = projectIndicatorValue.First().fincancialYearId });
         }
 
         public ActionResult ReportingSummary(Guid projectId, Guid financialYearId)
         {
+            ReportUtils ru = new ReportUtils();
+            if (financialYearId == Guid.Empty)
+            {
+                financialYearId = ru.getCurrentFinancialYear().Id;
+            }
             ViewBag.projectId = projectId;
             ViewBag.project = db.Projects.Find(projectId);
             ViewBag.financialYear = db.FinancialYears.Find(financialYearId);
             ProjectReportingSummary pr = new ProjectReportingSummary();
             List<ProjectReportingSummary> prs = new List<ProjectReportingSummary>();
-            prs = pr.getSummaryReport(projectId, financialYearId);  
-                return View(prs);
+            prs = pr.getSummaryReport(projectId, financialYearId);
+            return View(prs);
+        }
+
+
+
+
+        public ActionResult selectReportingFy(Guid projectId)
+        {
+            ViewBag.projectId = projectId;
+            List<FinancialYear> financialYears = new List<FinancialYear>();
+            ReportUtils ru = new ReportUtils();
+            financialYears = db.FinancialYears.ToList();
+            ViewBag.fy = ru.getCurrentFinancialYear();
+            @ViewBag.financialYears = financialYears;
+            return View();
+        }
+
+        public ActionResult selectTargetReportingFy(Guid projectId)
+        {
+            ViewBag.projectId = projectId;
+            List<FinancialYear> financialYears = new List<FinancialYear>();
+            ReportUtils ru = new ReportUtils();
+            financialYears = db.FinancialYears.ToList();
+            ViewBag.fy = ru.getCurrentFinancialYear();
+            @ViewBag.financialYears = financialYears;
+            return View();
+        }
+
+        public ActionResult TargetSetting(Guid projectId, Guid financialYearId)
+        {
+            List<MonthlyTarget> mt = new List<MonthlyTarget>();
+
+            mt = db.MonthlyTargets.Where(m => m.projectId == projectId && m.fincancialYearId == financialYearId).ToList();
+
+            if(mt.Count()<=0)
+            {
+                return RedirectToAction("CreateMonthlyTarget", new { projectId = projectId, financialYearId = financialYearId });
+            }
+            else
+            {
+                return RedirectToAction("EditTarget", new { projectId = projectId, financialYearId = financialYearId });
+            }
+
+            return View();
+        }
+
+
+
+        public ActionResult EditTarget(Guid projectId, Guid financialYearId)
+        {
+            List<MonthlyTarget> mt = db.MonthlyTargets.Where(m => m.projectId.Equals(projectId) && m.fincancialYearId == financialYearId).ToList();
+            ViewBag.projectId = projectId;
+            ViewBag.financialYearId = financialYearId;
+            ViewBag.ProjectTitle = db.Projects.Find(projectId).projectShortTitle;
+            ViewBag.financialYearName = db.FinancialYears.Find(financialYearId).financialYearName;
+            foreach (var item in mt)
+            {
+                item.Indicators = new List<Indicator>();
+                Indicator id = new Indicator();
+                item.Projects = db.Projects.Find(projectId);
+                id = db.Indicators.Find(item.indicatorId);
+                item.Indicators.Add(id);
+            }
+
+            return View(mt);
+        }
+
+        //
+        // POST: /ModMonitoring/MonthlyTarget/Edit/5
+
+        [HttpPost]
+        public ActionResult EditTarget(List<MonthlyTarget> monthlytarget, Guid projectId, Guid financialYearId)
+        {
+            if (ModelState.IsValid)
+            {
+                foreach (MonthlyTarget mt in monthlytarget)
+                {
+                    mt.projectId = projectId;
+                    db.Entry(mt).State = EntityState.Modified;
+                    db.SaveChanges();
+                }
+
+                return RedirectToAction("monthlyTarget", "Project", new { projectId = projectId, fincancialYearId = financialYearId });
+            }
+            //ViewBag.fincancialYearId = new SelectList(db.FinancialYears, "fincancialYearId", "financialYearName", monthlytarget.fincancialYearId);
+            // ViewBag.Id = new SelectList(db.Projects, "Id", "projectShortTitle", monthlytarget.Id);
+            return View(monthlytarget);
         }
 
 
@@ -402,8 +493,15 @@
 
        public ActionResult Dashboard(Guid projectId) 
         {
+            ViewBag.projectId = projectId;
+            ViewBag.project = db.Projects.Find(projectId);
             var dashboard = new ProjectDashBoardViewModel();
-            dashboard.Reload();
+            dashboard.getCompletedTasks(projectId);
+            dashboard.getpendingTasks(projectId);
+            dashboard.allProjectTasks(projectId);
+            dashboard.getProjectActivites(projectId);
+            dashboard.getProjectMembers(projectId);
+        //    dashboard.Reload();
             return View(dashboard);
         }
 
@@ -471,12 +569,12 @@
             return View(mt);
         }
 
-        public ActionResult CreateMonthlyTarget(Guid projectId)
+        public ActionResult CreateMonthlyTarget(Guid projectId, Guid financialYearId)
         {
             ReportUtils ru = new ReportUtils();
             ViewBag.projectId=projectId;
             ViewBag.project = db.Projects.Find(projectId);
-            ViewBag.financialYearId = ru.getCurrentFinancialYear();
+            ViewBag.financialYearId = db.FinancialYears.Find(financialYearId);
             MonthlyTarget mt = new MonthlyTarget();
             mt.Indicators = db.ProjectIndicators.Where(i => i.projectId == projectId).Select(i => i.Indicators).Distinct().ToList();
             if (mt.Indicators.Count() <= 0)
@@ -516,6 +614,16 @@
             // ViewBag.Id = new SelectList(db.Projects, "Id", "projectShortTitle", monthlytarget.Id);
             return View(monthlytarget);
         }
+
+
+        public ActionResult SelectReportingPeriod(Guid projectId)
+       {
+            List<FinancialYear> financialYears = new List<FinancialYear>();
+
+            financialYears = db.FinancialYears.ToList();
+            return View();
+        }
+
 
         public ActionResult EditMonthlyTarget(Guid projectId, Guid fincancialYearId)
         {
@@ -698,34 +806,58 @@
 
         public ActionResult CreateProjectActivity(Guid projectId)
         {
-            Project project = new Project();
-            project = db.Projects.Find(projectId);
-
-            ViewBag.ProjectTitle = db.Projects.Find(projectId).projectShortTitle;
             ViewBag.projectId = projectId;
             ViewBag.project = db.Projects.Find(projectId);
-
-            ViewBag.personId = new SelectList(db.ProjectMembers.Where(p=>p.projectId==projectId).Select(p=>p.People).OrderBy(p=>p.FullName), "Id", "FullName", project.personId);
-            
-
-            return View();
+            //   bool authorised = projectSecurityRepository.checkProjectEditRight(HttpContext.User.Identity.Name.ToString(),Id);
+            ProjectDetail pd = new ProjectDetail();
+            pd.project = db.Projects.Find(projectId);
+            //_projectRepository.FindBy(p=>p.Id==projectId).FirstOrDefault();
+            //  pd.projectStatuses = pd.getProjectStatusById(Id);
+            pd.donors = pd.getDonorById(projectId);
+            pd.implementingOffices = pd.getImplementingOfficeById(projectId);
+            pd.locations = pd.getLocationById(projectId);
+            //  pd.projectAttributes = pd.getProjectAttributeById(Id);
+            pd.healthSystemBlocks = pd.getHealthSystemBlocksById(projectId);
+            pd.strategicDirections = pd.getStrategicDirectionById(projectId);
+            pd.projectPartners = pd.getProjectPartnerById(projectId);
+            pd.supportOffices = pd.getSupportOfficeById(projectId);
+            pd.projectCoRecepients = pd.getProjectCoReceptientById(projectId);
+            pd.annualBudgets = pd.getAnnualBudgetById(projectId);
+            pd.projectCountries = pd.getCountriesById(projectId);
+            pd.projectChallenges = pd.getChallengesById(projectId);
+            pd.projectInnovations = pd.getInnovationsById(projectId);
+            pd.projectObjectives = pd.getObjectivesById(projectId);
+            pd.projectOutputs = pd.getOutputsById(projectId);
+            pd.projectOutcomes = pd.getOutcomesById(projectId);
+            pd.People = pd.getAllPeople();
+            pd.projectOutputs = pd.getOutputsById(projectId);
+            pd.projectResearchQuestions = pd.getResearchQuestionsById(projectId);
+            pd.projectAchievements = pd.getAchievementsById(projectId);
+            pd.projectLessons = pd.getProjectLessonsById(projectId);
+            pd.projectMembers = pd.getProjectMembersByProjectId(projectId);
+            pd.projectAttributes = pd.getProjectAttributesById(projectId);
+            pd.projectRoles = pd.getAllProjectRoles();
+            ViewBag.fincancialYearId = new SelectList(pd.getFinancialYears(), "Id", "financialYearName");
+            ViewBag.strategicDirectionObjectiveId = new SelectList(db.StrategicDirectionObjectives, "strategicDirectionObjectiveId", "strategicDirectionObjective");
+            ViewBag.projectAttributeTypeId = new SelectList(db.ProjectAttributeTypes.Where(p => p.attributeStatus == true), "projectAttributeTypeId", "attributeName");
+            ViewBag.userGroupId = new SelectList(db.UserGroup, "userGroupId", "groupName");
+            ViewBag.projectRecepientTypeId = new SelectList(db.ProjectRecepientTypes, "Id", "recepientTypeName").AsEnumerable();
+            ViewBag.projectRoleId = new SelectList(pd.projectRoles, "projectRoleId", "role");
+            return View(pd);
         }
 
         [HttpPost]
+
         public ActionResult CreateProjectActivity(ProjectActivity projectActivity)
         {
-            if (ModelState.IsValid)
-            {
-                projectActivity.Id = Guid.NewGuid();
-                   
-                db.ProjectActivities.Add(projectActivity);
-                db.SaveChanges();
-                return RedirectToAction("ProjectActivityList", "Project", new { projectId = projectActivity.projectId });
-            }
+            projectActivity.Id = Guid.NewGuid();
 
-            return View();
+            db.ProjectActivities.Add(projectActivity);
+            db.SaveChanges();
+            return RedirectToAction("ProjectActivityList", "Project", new { projectId = projectActivity.projectId });
+
+            
         }
-
 
         public ActionResult EditProjectActivity(Guid projectActivityId)
         {
@@ -752,13 +884,16 @@
         {
            
             List<ProjectActivity> projectActivity = new List<ProjectActivity>();
-
+           
             projectActivity = db.ProjectActivities.Where(a => a.projectId == projectId).ToList();
-
+            foreach (var item in projectActivity)
+            {
+                item.Persons = db.People.Find(item.personId);
+            }
             ViewBag.projectTitle = db.Projects.Find(projectId).projectShortTitle;
             ViewBag.projectId = projectId;
             ViewBag.project = db.Projects.Find(projectId);
-
+            
             return View(projectActivity);
 
         }
@@ -1680,6 +1815,20 @@
 
             return View(activityLogs.Distinct().OrderByDescending(a => a.activityTime));
         }
+
+        public ActionResult DeleteProjectActivity(Guid id)
+        {
+            ProjectActivity pa = new ProjectActivity();
+
+            pa = db.ProjectActivities.Find(id);
+            ViewBag.projectId = pa.projectId;
+
+            db.ProjectActivities.Remove(pa);
+            db.SaveChanges();
+
+            return RedirectToAction("ProjectActivityList", new { projectId = ViewBag.projectId });
+        }
+
         public JsonResult GetProjectsByCountry(Guid amrefOfficeId)
         {
             List<Project> projects = (from pi in db.ProjectImplementingOffices where pi.amrefOfficeId == amrefOfficeId select pi.Projects).ToList();

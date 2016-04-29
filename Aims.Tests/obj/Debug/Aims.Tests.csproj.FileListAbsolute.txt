@@ -330,5 +330,3 @@ C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.
 C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.FocusAreas.resources
 C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.Migrations.Office.resources
 C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.csproj.GenerateResource.Cache
-C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.dll
-C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.pdb

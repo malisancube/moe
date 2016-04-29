@@ -20,6 +20,8 @@ using Aims.Web.Areas.ModIndicator.Models;
 using Aims.Areas.ModReport.ViewModels;
 using Aims.Areas.ModProposal.Models;
 using Newtonsoft.Json;
+using Aims.Web.Areas.ModMonitoring.Models;
+using Aims.Areas.ModMonitoring.ViewModel;
 
 namespace Aims.Areas.ModAmrefOffice.Controllers
 {
@@ -100,7 +102,28 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
         }
 
+        public ActionResult AllOfficeProjectsME(Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+            ProjectListType plt = new ProjectListType();
+            plt.office = db.AmrefOffices.Find(officeId);
+            return View(plt);
 
+        }
+
+        public ActionResult MEDashboard(Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+
+
+            return View();
+        }
+
+        public ActionResult MEServiceUnit(Guid officeId)
+        {
+
+            return View();
+        }
         public ActionResult NewProposal(Guid officeId)
         {
             ViewBag.officeId = officeId;
@@ -519,10 +542,25 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View();
         }
 
-        public ActionResult ApproveMonthlyProjectActual(Guid projectImplementingOfficeId, String month, Guid financialYear)
+        public ActionResult ApproveMonthlyProjectActual(Guid projectImplementingOfficeId, String month, Guid financialYearId)
         {
+            ViewBag.project = db.ProjectImplementingOffices.Find(projectImplementingOfficeId).Projects;
+            Guid projectId = ViewBag.project.projectId;
+            List<ProjectIndicatorValue> indicators = new List<ProjectIndicatorValue>();
+            ViewBag.indicators = db.ProjectIndicatorValues.Where(p => p.projectId == projectId && p.fincancialYearId == financialYearId && p.month.Trim() == month).ToList();
 
+            foreach (var item in indicators)
+            {
+                item.Projects = db.Projects.Find(projectId);
+                item.Disaggregators = JsonConvert.DeserializeObject<List<DisaggregatorSet>>(item.DisaggregatorValue);
+            }
 
+            ViewBag.month = month;
+            ViewBag.projectId = projectId;
+            //ViewBag.project = indicators.First();
+            ViewBag.financialYear = db.FinancialYears.Find(financialYearId);
+            ViewBag.fincancialYearId = financialYearId;
+           
             return View();
         }
 
@@ -714,9 +752,9 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         }
 
         [HttpPost]
-        public ActionResult CreateOfficeProgram(OfficeProgram officeprogram, String FullName)
+        public ActionResult CreateOfficeProgram(OfficeProgram officeprogram, Guid FullName)
         {
-            officeprogram.personId = db.People.Where(p => p.FullName == FullName).FirstOrDefault().Id;
+            officeprogram.personId = FullName;
             officeprogram.Id = Guid.NewGuid();
             _officeProgramRepository.Add(officeprogram);
             _officeProgramRepository.Save();
@@ -803,8 +841,14 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View();
         }
 
-        public ActionResult countryAdmin(Guid officeId)
+        public ActionResult countryAdmin(Guid officeId, int code)
         {
+            ViewBag.officeId = officeId;
+
+            if (code!= 20)
+            {
+                return RedirectToAction("Index", "../../Home");
+            }
             ViewBag.officeId = officeId;
 
 

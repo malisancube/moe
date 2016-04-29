@@ -5,7 +5,7 @@
     Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
 }
 
-<h2>Dashboard</h2>
+<h3>Project Dashboard for @ViewBag.project.projectLongTitle</h3>
 
                   <!--overview start-->
               <div class="row state-overview">
@@ -22,7 +22,7 @@
                               <h6></h6>
                             </div>
                             <div class="col-lg-8 col-sm-8 follow-info">
-                                <p>Welcome back , Please check your pending work.</p>
+                                <p>Welcome back @Model.LoggedOnUserLoginName , Please check your pending work.</p>
                                 <p></p>
                                 <h6>
                                     <span><i class="icon_clock_alt"></i>@DateTime.Now.ToString("HH:mm")</span>
@@ -33,15 +33,15 @@
                             <div class="weather-category twt-category">
                                       <ul>
                                           <li class="active">
-                                              <h4>@Model.NumberOfPendingTasks</h4>
+                                              <h4>@Model.pendingTasks</h4>
                                               <i class="icon_close_alt2"></i> Pending Tasks
                                           </li>
                                           <li>
-                                              <h4>@Model.NumberOfCompletedTasks</h4>
+                                              <h4>@Model.completedTasks</h4>
                                               <i class="icon_check_alt2"></i> Completed
                                           </li>
                                           <li>
-                                              <h4>@Model.TotalNumberOfTasks</h4>
+                                              <h4>@Model.taskCount</h4>
                                               <i class="icon_plus_alt2"></i> Total Tasks
                                           </li>
                                       </ul>
@@ -168,20 +168,20 @@
                                 </tr>
                             </thead>
                             <tbody>
-                            @foreach (var team in Model.ProjectTeams)
+                            @foreach (var team in Model.projectMembers)
                             {
                                 <tr>
                                     <td>
                                         <span class="profile-ava">
-                                            <img alt="" class="simple" src="@team.Photo">
+                                            <img alt="" class="simple" src="@team.photo">
                                         </span>
                                     </td>
                                     <td>
-                                        <p class="profile-name">@team.Member</p>
-                                        <p class="profile-occupation">@team.Role</p>
+                                        <p class="profile-name">@team.People.FullName</p>
+                                        <p class="profile-occupation">@team.ProjectRoles.role</p>
                                     </td>
                                     <td>
-                                        <span class="badge bg-success">@team.TaskScore%</span>
+                                        <span class="badge bg-success">%</span>
                                     </td>
                                 </tr>
                             }
@@ -218,18 +218,18 @@
                               </thead>
                               <tbody>
 
-                               @foreach (var activity in Model.ProjectActivities)
+                               @foreach (var activity in Model.projectActivies)
                                {
-                                <tr class="@(activity.Selected ? "selected":"")">
-                                    <td>@activity.TaskName</td>
+                                <tr class="">
+                                    <td>@activity.activity</td>
                                     <td>
-                                        @activity.PersonResponsible
+                                        @activity.Persons.FullName
                                     </td>
                                     <td>
-                                        @activity.DueDate
+                                        @activity.expectedCompletionDate.ToShortDateString()
                                     </td>
                                     <td>
-                                        <span class="badge bg-success">@activity.CompletionPercent%</span>
+                                        <span class="badge bg-success">@activity.percentageComplete%</span>
                                     </td>
                                 </tr>
                                }

@@ -134,8 +134,13 @@
                             <input type="checkbox" name="status" id="status" />
                         </td>
                         <td>
-                            <input type="text" id="FullName" name="FullName" style="width:100%;border-radius:4px;height:34px" placeholder="Programme Lead" required="required" />
-                            
+                            <select name="FullName" id="FullName" class="form-control">
+                                @foreach (var pname in @Model.people.OrderBy(pname => pname.FullName))
+                                {
+                                    <option value="@pname.Id">@pname.FullName</option>
+                                }
+
+                            </select>
                         <td><button type="submit" value="Add" class="btn-default">Add</button> </td>
                         <td></td>
                     </tr>
@@ -168,7 +173,7 @@
                             </td>
                             <td><select name="progHead" id="progHead"  class="form-control">
                                 <option value="@item.People.Id">@item.People.FullName</option>
-                                @foreach (var pname in @ViewBag.personId)
+                                @foreach (var pname in @Model.people.OrderBy(pname=>pname.FullName))
                                 {
                                     <option value="@pname.Id">@pname.FullName</option>
                                 }

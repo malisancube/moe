@@ -16,6 +16,7 @@ using Rotativa;
 using Aims.Areas.ModMonitoring.Models.Actuals;
 using Aims.Areas.ModIndicator.ViewModel;
 using Aims.Core;
+using Aims.Web.Areas.ModIndicator.Models;
 
 namespace Aims.Areas.ModIndicator.Controllers
 {
@@ -66,6 +67,43 @@ namespace Aims.Areas.ModIndicator.Controllers
             return View();
         }
 
+
+        public ActionResult CreatePrimaryIndicator()
+        {
+            List<Indicator> indicators = new List<Indicator>();
+            indicators = db.Indicators.ToList();
+
+            return View(indicators);
+        }
+
+
+        public ActionResult CreateSubIndicators(Guid indicatorId)
+        {
+            ViewBag.indicatorId = indicatorId;
+            List<Indicator> indicators = new List<Indicator>();
+            indicators = db.Indicators.ToList();
+
+            return View(indicators);
+        }
+
+
+        [HttpPost]
+        public ActionResult CreateSubindicators(List<Guid> subindicatorId, Guid primaryIndicatorId)
+        {
+            foreach (var item in subindicatorId)
+            {
+                IndicatorSubIndicator isub = new IndicatorSubIndicator();
+                isub.Id = Guid.NewGuid();
+                isub.primaryIndicatorId = primaryIndicatorId;
+                isub.subIndicatorId = item;
+
+                db.IndicatorSubIndicators.Add(isub);
+                db.SaveChanges();
+
+            }
+
+            return RedirectToAction("CreateSubIndicators", new { indicatorId = primaryIndicatorId });
+        }
         [HttpPost]
         public ActionResult CreateAggregator(Aggregator aggregator)
         {
@@ -223,7 +261,22 @@ namespace Aims.Areas.ModIndicator.Controllers
             return View(indicatorDetail);
         }
 
+        public ActionResult EditProjectIndicator(Guid Id, Guid officeId)
+        {
+            ProjectIndicator pi = new ProjectIndicator();
+            pi = db.ProjectIndicators.Find(Id);
+            ViewBag.officeId = officeId;
+            ViewBag.indicatorTypeId = db.IndicatorTypes.ToList();
+            ViewBag.projectId = pi.projectId;//new SelectList(db.Projects.Where(p=>p.Id.Equals(Id)), "Id", "projectShortTitle");
+            ViewBag.project = db.Projects.Find(pi.projectId);
+            ViewBag.projectTitle = db.Projects.Find(pi.projectId).projectShortTitle;
+            ViewBag.aggregatorId = db.Aggregators.ToList();
+            return View(pi);
 
+        }
+
+  
+        
 
         public ActionResult EditIndicatorDetail(Guid indicatorId, Guid officeId)
         {
@@ -763,21 +816,14 @@ namespace Aims.Areas.ModIndicator.Controllers
 
 
 
-        public ActionResult Edit(Guid id)
+        public ActionResult Edit(Guid id, Guid officeId)
         {
-            bool authorized = usermanager.authorizeIndicatorManager(HttpContext.User.Identity.Name.ToString());
-            if (authorized == true)
-            {
+            ViewBag.officeId = officeId;
                 Indicator indicator = db.Indicators.Find(id);
                 ViewBag.indicatorStatusId = new SelectList(db.IndicatorStatus, "indicatorStatusId", "indicatorStatusName", indicator.indicatorStatusId);
                 return View(indicator);
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this resource";
-                return View();
-            }
-
+           
+           
 
         }
 
@@ -785,8 +831,9 @@ namespace Aims.Areas.ModIndicator.Controllers
         // POST: /ModIndicator/Indicator/Edit/5
 
         [HttpPost]
-        public ActionResult Edit(Indicator indicator)
+        public ActionResult Edit(Indicator indicator, Guid officeId)
         {
+            ViewBag.officeId=officeId;
             if (ModelState.IsValid)
             {
                 string name = db.Indicators.Where(i => i.indicatorDescription == indicator.indicatorDescription && i.indicatorName == indicator.indicatorName && i.Id != indicator.Id).Select(i => i.indicatorName).FirstOrDefault();

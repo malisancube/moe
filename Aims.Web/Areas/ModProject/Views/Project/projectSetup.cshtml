@@ -883,7 +883,7 @@
                                 <th>Staff Name</th>
                                 <td>
                                     <select name="personId" id="personId" class="form-control">
-                                        @foreach (var item in Model.People)
+                                        @foreach (var item in Model.People.OrderBy(item=>item.FullName))
                                         {
                                         <option value="@item.Id">@item.FullName</option>
                                         }

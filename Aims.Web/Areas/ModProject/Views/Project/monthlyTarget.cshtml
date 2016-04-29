@@ -2,30 +2,23 @@
     @using Aims.Models;
     @using Aims.Areas.ModMonitoring.Models.Actuals;
     @{
-        ViewBag.Title = "Index";
+        ViewBag.Title = "View Targets";
         Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
     }
 
 
 
     <div class="panel panel-default">
-        <div class="panel-heading"><strong>INDICATOR TARGETS FOR: @Html.ActionLink((ViewBag.projectTitle as String), "../ProjectDetail/Index", new { area = "ModProject", projectId = ViewBag.projectId }, new { style = "color:blue" }) for @ViewBag.financialYearName</strong></div>
+        <div class="panel-heading"><strong>INDICATOR TARGETS FOR:@ViewBag.projectTitle  for @ViewBag.financialYearName</strong></div>
         <div class="panel-body" style="font-size:small">
             <p>
-                @Html.ActionLink("Edit Target Data", "../MonthlyTarget/Edit", new { projectId = ViewBag.projectId, fincancialYearId = ViewBag.fincancialYearId }, new { style = "color:blue" }) |
+                @Html.ActionLink("Edit Targets", "../Project/EditTarget", new { projectId = ViewBag.projectId, financialYearId = ViewBag.fincancialYearId }, new { style = "color:blue" })
                 @{
                     Guid id = ViewBag.projectId;
                     Guid id1 = ViewBag.fincancialYearId;
                     AimsDataContext db = new AimsDataContext();
                     List<MonthlyActual> ma = db.MonthlyActuals.Where(m => m.projectId.Equals(id) && m.financialYearId.Equals(id1)).ToList();
-                    if (ma.Count > 0)
-                    {
-                        @Html.ActionLink("Edit Actual Data", "../IndicatorMonthlyActual/Edit", new { projectId = ViewBag.projectId, fincancialYearId = ViewBag.fincancialYearId }, new { style = "color:blue" })
-                    }
-                    else
-                    {
-                        @Html.ActionLink("Enter Actual Data", "../IndicatorMonthlyActual/Create", new { projectId = ViewBag.projectId, fincancialYearId = ViewBag.fincancialYearId }, new { style = "color:blue" })
-                    }
+                    
                 }
 
 

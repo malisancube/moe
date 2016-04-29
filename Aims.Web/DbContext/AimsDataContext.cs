@@ -43,8 +43,16 @@
         public DbSet<Course> Courses { get; set; }
         public DbSet<Simulator> Simulators { get; set; }
 
+        public DbSet<TbpIndicatorSubIndicator> TbpIndicatorSubIndicators { get; set; }
         public DbSet<StrategicDirectionObjectiveIndicator> StrategicDirectionObjectiveIndicators { get; set; }
 
+        public DbSet<IndicatorMeasureType> IndicatorMeasureTypes { get; set; }
+
+        public DbSet<OfficeIndicatorSubIndicator>  OfficeIndicatorSubIndicators { get; set; }
+
+        public DbSet<ProgramIndicatorSubIndicator> ProgramIndicatorSubIndicators { get; set; }
+
+        public DbSet<IndicatorSubIndicator> IndicatorSubIndicators { get; set; }
 
         public DbSet<ProposalReviewer> ProposalReviewers { get; set; }
 
