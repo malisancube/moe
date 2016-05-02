@@ -103,11 +103,11 @@ namespace Aims.Areas.ModProject.Controllers
         public FileResult DownLoad(Guid id)
         {
           
-           // var path = "~/App_Data/uploads/projects/" + id.ToString();
+            var path = "~/App_Data/uploads/projects/" + id.ToString();
             
                 var fname = db.ProjectDocuments.Find(id).fileName;
             
-                var path = "~/App_Data/uploads/projects/"+fname.ToString();
+           //     var path = "~/App_Data/uploads/projects/"+fname.ToString();
 
                 
             FileInfo fileInfo = new FileInfo(path);

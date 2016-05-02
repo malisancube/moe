@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "Edit Document Category";
-    Layout = "~/Areas/ModProject/Views/Shared/_ModProjectLayout.cshtml";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
 }
 
   <div class="panel panel-default">
@@ -26,6 +26,7 @@
                 Category Name
             </td>
             <td style="width:85%">
+
                  @Html.TextBoxFor(model => model.categoryName,new { @class="form-control",placeholder="Category Name",required="required"})
             @Html.ValidationMessageFor(model => model.categoryName)
             </td>

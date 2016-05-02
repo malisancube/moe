@@ -64,7 +64,7 @@ namespace Aims.Areas.ModIndicator.Controllers
         // POST: /ModIndicator/ProjectIndicator/Create
 
         [HttpPost]
-        public ActionResult Create( string indicatorName, Guid projectId, Guid indicatorTypeId, Guid aggregatorId)
+        public ActionResult Create( string indicatorName, Guid projectId, Guid indicatorTypeId, Guid aggregatorId, bool cumulative, bool reducing=false)
         {
             ProjectIndicator projectindicator=new ProjectIndicator();
             string iname=db.Indicators.Where(i=>i.indicatorName==indicatorName).Select(i=>i.indicatorName).FirstOrDefault();
@@ -86,7 +86,10 @@ namespace Aims.Areas.ModIndicator.Controllers
                         projectindicator.indicatorId = indicator.Id;
                         projectindicator.indicatorTypeId=indicatorTypeId;
                         projectindicator.aggregatorId=aggregatorId;
+                    projectindicator.cumulative = cumulative;
+                    projectindicator.reducing = reducing;
                         db.ProjectIndicators.Add(projectindicator);
+                        
                         db.SaveChanges();
                     TempData["SuccessMessage"] = "Success!! Indicator Added Succesfully to the template";
                     return RedirectToAction("ProjectIndicatorList", "Indicator", new { projectId = projectId});

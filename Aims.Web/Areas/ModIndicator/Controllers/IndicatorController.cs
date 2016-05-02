@@ -261,11 +261,11 @@ namespace Aims.Areas.ModIndicator.Controllers
             return View(indicatorDetail);
         }
 
-        public ActionResult EditProjectIndicator(Guid Id, Guid officeId)
+        public ActionResult EditProjectIndicator(Guid Id)
         {
             ProjectIndicator pi = new ProjectIndicator();
             pi = db.ProjectIndicators.Find(Id);
-            ViewBag.officeId = officeId;
+           // ViewBag.officeId = officeId;
             ViewBag.indicatorTypeId = db.IndicatorTypes.ToList();
             ViewBag.projectId = pi.projectId;//new SelectList(db.Projects.Where(p=>p.Id.Equals(Id)), "Id", "projectShortTitle");
             ViewBag.project = db.Projects.Find(pi.projectId);

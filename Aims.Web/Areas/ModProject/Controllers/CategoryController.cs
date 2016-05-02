@@ -21,8 +21,7 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult Index()
         {
             var categories = db.Categories.ToList().OrderBy(c=>c.categoryName);
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            ViewBag.authorised = authorised;
+            
             return View(categories);
         }
 
@@ -39,17 +38,9 @@ namespace Aims.Areas.ModProject.Controllers
 
         public ActionResult Create()
         {
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
-            {
                 
                 return View();
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
+            
         }
 
         //
@@ -85,18 +76,11 @@ namespace Aims.Areas.ModProject.Controllers
 
         public ActionResult Edit(Guid id)
         {
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
-            {
+           
 
                 Category category = db.Categories.Find(id);
                 return View(category);
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
+           
             
         }
 

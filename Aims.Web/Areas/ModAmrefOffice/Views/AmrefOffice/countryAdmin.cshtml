@@ -25,6 +25,7 @@
     <tr>
         <td>  @Html.ActionLink("Create Aggregator","CreateAggregator", "../ModIndicator/Indicator")</td>
         <td>@Html.ActionLink("Add Project Roles", "../../ModProject/Project/CreateProjectRole")</td>
+        <td>@Html.ActionLink("Add Document Categories", "../../ModProject/Category/Create", new { officeId = @ViewBag.officeId }, new { style = "color:blue" })</td>
     </tr>
     <tr>
         <td>@Html.ActionLink("Create Disaggregator", "Create","../ModIndicator/Disaggregator")</td>

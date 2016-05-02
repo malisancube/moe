@@ -18,7 +18,12 @@
         <th>
             Type of Indicator
         </th>
-        
+        <th>
+            Cumulative
+        </th>
+        <th>
+            Reducing
+        </th>
         <th></th>
     </tr>
 
@@ -31,7 +36,26 @@
         <td>
             @Html.DisplayFor(modelItem => item.IndicatorTypes.indicatorTypeName)
         </td>
-        
+        <td>
+            @if (@item.cumulative == true)
+            {
+                <input type="checkbox" checked="checked" disabled="disabled" />
+            }
+            else
+            {
+                <input type="checkbox" disabled="disabled"/>
+            }
+        </td>
+        <td>
+            @if (@item.reducing == true)
+            {
+                <input type="checkbox" checked="checked" disabled="disabled" />
+            }
+            else
+            {
+                <input type="checkbox" disabled="disabled"/>
+            }
+        </td>
         <td>
             @Html.ActionLink("Add Disaggregators", "CreateProjectIndicator", new { projectIndicatorId = item.Id }) |
             @Html.ActionLink("Delete", "DeleteProjectIndicator", new { projectIndicatorId=item.Id })|@Html.ActionLink("Edit","EditProjectIndicator",new { Id=item.Id})

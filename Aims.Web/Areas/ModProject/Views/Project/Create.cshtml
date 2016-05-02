@@ -40,40 +40,67 @@
 })
 </script>
 
-<h2>Create</h2>
+<h2>CreateNew Project</h2>
 
-@using (Html.BeginForm()) 
+@using (Html.BeginForm())
 {
     @Html.AntiForgeryToken()
-   
-       <table class="table table-bordered table-striped">
-           <tr>
-               <th>
-                   Project long Title
-               </th>
-               <td colspan="2">@Html.TextAreaFor(model => model.projectLongTitle, new { @class = "form-control", rows = "1", placeholder = "Project Long Title", required = "required" })
-            @Html.ValidationMessageFor(model => model.projectLongTitle)</td>
-               <th>Project Short Title</th>
-               <td colspan="2">@Html.TextAreaFor(model => model.projectShortTitle, new { @class = "form-control", rows = "1", placeholder = "Project Short Title", required = "required" })
-            @Html.ValidationMessageFor(model => model.projectShortTitle)</td>
-           </tr>
-           <tr>
-               <th>Project Description</th><td colspan="5">@Html.TextAreaFor(model => model.projectDescription, new { @class = "form-control", rows = "2", placeholder = "Project Description", required = "required" })
-            @Html.ValidationMessageFor(model => model.projectDescription)</td>
-           </tr>
-           <tr>
-               <th>Project Goal</th><td colspan="5">@Html.TextAreaFor(model => model.projectGoal, new { @class = "form-control", rows = "1", placeholder = "Project Goal", required = "required" })
-            @Html.ValidationMessageFor(model => model.projectGoal)</td>
-           </tr>
-           <tr>
-               <th>Project Manager</th><td>@Html.DropDownList("personId", null, htmlAttributes: new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.personId, "", new { @class = "text-danger" })</td><th>Manager's Email</th><td>@Html.EditorFor(model => model.managerEmail, new { htmlAttributes = new { @class = "form-control" } })
-            @Html.ValidationMessageFor(model => model.managerEmail, "", new { @class = "text-danger" })</td><th>Project Recepient Type</th><td>@Html.DropDownList("projectRecepientTypeId", null, htmlAttributes: new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.projectRecepientTypeId, "", new { @class = "text-danger" })</td>
-           </tr>
-           <tr>
-               <th>Total Budget</th><td>@Html.TextBoxFor(model => model.totalBudget, "", new { @class = "form-control", placeholder = "Total Budget", required = "required" })
-            @Html.ValidationMessageFor(model => model.totalBudget)</td><th>Currency</th><td>@Html.DropDownList("currencyType", new List<SelectListItem>
+
+    <table class="table table-bordered table-striped">
+        <tr>
+            <th>
+                Project long Title
+            </th>
+            <td colspan="2">
+                @Html.TextAreaFor(model => model.projectLongTitle, new { @class = "form-control", rows = "1", placeholder = "Project Long Title", required = "required" })
+            @Html.ValidationMessageFor(model => model.projectLongTitle)
+        </td>
+        <th>Project Short Title</th>
+        <td colspan="2">
+            @Html.TextAreaFor(model => model.projectShortTitle, new { @class = "form-control", rows = "1", placeholder = "Project Short Title", required = "required" })
+        @Html.ValidationMessageFor(model => model.projectShortTitle)
+    </td>
+</tr>
+<tr>
+    <th>Project Description</th>
+    <td colspan="5">
+        @Html.TextAreaFor(model => model.projectDescription, new { @class = "form-control", rows = "2", placeholder = "Project Description", required = "required" })
+    @Html.ValidationMessageFor(model => model.projectDescription)
+</td>
+</tr>
+<tr>
+    <th>Project Goal</th>
+    <td colspan="5">
+        @Html.TextAreaFor(model => model.projectGoal, new { @class = "form-control", rows = "1", placeholder = "Project Goal", required = "required" })
+    @Html.ValidationMessageFor(model => model.projectGoal)
+</td>
+</tr>
+<tr>
+    <th>Project Manager</th>
+    <td>
+        @Html.DropDownList("personId", null, htmlAttributes: new { @class = "form-control" })
+    @Html.ValidationMessageFor(model => model.personId, "", new { @class = "text-danger" })
+</td>
+<th>Manager's Email</th>
+<td>
+    @Html.EditorFor(model => model.managerEmail, new { htmlAttributes = new { @class = "form-control" } })
+@Html.ValidationMessageFor(model => model.managerEmail, "", new { @class = "text-danger" })
+</td>
+<th>Project Recepient Type</th>
+<td>
+    @Html.DropDownList("projectRecepientTypeId", null, htmlAttributes: new { @class = "form-control" })
+@Html.ValidationMessageFor(model => model.projectRecepientTypeId, "", new { @class = "text-danger" })
+</td>
+</tr>
+<tr>
+    <th>Total Budget</th>
+    <td>
+        @Html.TextBoxFor(model => model.totalBudget, "", new { @class = "form-control", placeholder = "Total Budget", required = "required" })
+    @Html.ValidationMessageFor(model => model.totalBudget)
+</td>
+<th>Currency</th>
+<td>
+    @Html.DropDownList("currencyType", new List<SelectListItem>
 
                  {
                    new SelectListItem{ Text="United States Dollar", Value = "USD" },
@@ -89,24 +116,40 @@
                     new SelectListItem{ Text="Tanzania Shilling", Value = "TZS" },
                     new SelectListItem{ Text="South African Rand", Value = "ZAR" },
                     new SelectListItem{ Text="Ugandan Shilling", Value = "UGX" }
-                 }, "Currency Type", new { @class = "form-control", required = "required" }) </td><th>Cost Centre</th><td>@Html.TextBoxFor(model => model.costCentre, new { @class = "form-control", placeholder = "Cost Center", required = "required" })
-                @Html.ValidationMessageFor(model => model.costCentre)</td>
-           </tr>
+                 }, "Currency Type", new { @class = "form-control", required = "required" })
+</td>
+<th>Cost Centre</th>
+<td>
+    @Html.TextBoxFor(model => model.costCentre, new { @class = "form-control", placeholder = "Cost Center", required = "required" })
+@Html.ValidationMessageFor(model => model.costCentre)
+</td>
+</tr>
 
-           <tr>
-               <th>Start Date</th><td>@Html.TextBoxFor(model => model.startDate, new { @class = "form-control", id = "startDate", placeholder = "Start Date", required = "required" })
-            @Html.ValidationMessageFor(model => model.startDate)</td><th>End Date</th><td>@Html.TextBoxFor(model => model.endDate, new { @class = "form-control", id = "endDate", placeholder = "End Date", required = "required" })
-            @Html.ValidationMessageFor(model => model.endDate)</td><th>Is Project Active?</th><td>@Html.DropDownList("projectStatusId", null, htmlAttributes: new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.projectStatusId, "", new { @class = "text-danger" })</td>
-           </tr>
-           <tr>
-               <td>
-                   <button type="submit" class="form-control">Save</button>
-               </td>
-           </tr>
-       </table> 
-  
-   
+<tr>
+    <th>Start Date</th>
+    <td>
+        @Html.TextBoxFor(model => model.startDate, new { @class = "form-control", id = "startDate", placeholder = "Start Date", required = "required" })
+    @Html.ValidationMessageFor(model => model.startDate)
+</td>
+<th>End Date</th>
+<td>
+    @Html.TextBoxFor(model => model.endDate, new { @class = "form-control", id = "endDate", placeholder = "End Date", required = "required" })
+@Html.ValidationMessageFor(model => model.endDate)
+</td>
+<th>Is Project Active?</th>
+<td>
+    @Html.DropDownList("projectStatusId", null, htmlAttributes: new { @class = "form-control" })
+@Html.ValidationMessageFor(model => model.projectStatusId, "", new { @class = "text-danger" })
+</td>
+</tr>
+<tr>
+    <td>
+        <button type="submit" class="form-control">Save</button>
+    </td>
+</tr>
+</table>
+
+
 }
 
 <div>
