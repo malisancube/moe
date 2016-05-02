@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
 using Aims.Areas.ModAmrefOffice.Models;
+using Aims.Areas.ModIndicator.Models;
 
 namespace Aims.Web.Areas.ModIndicator.Models
 {
@@ -15,15 +16,17 @@ namespace Aims.Web.Areas.ModIndicator.Models
         [Column("officeIndicatorSubIndicatorId")]
         public Guid Id { get; set; }
 
-        [Display(Name ="Amref Office")]
-        [Required(ErrorMessage ="Amref Office is a mandatory field")]
-        public Guid amrefOfficeId { get; set; }
-
+       
         [Display(Name ="Key Indicator")]
         [Required(ErrorMessage ="Key Indicator is a mandatory field")]
-        public Guid indicatorSubIndicatorId { get; set; }
+        public Guid officeMonitoringIndicatorId { get; set; }
 
-        public virtual AmrefOffice AmrefOffices { get; set; }
-        public virtual IndicatorSubIndicator IndicatorSubIndicators { get; set; }
+        [Display(Name ="Sub-Indicator")]
+        [Required(ErrorMessage ="Sub-Indicator is a mandatory field")]
+        public Guid subIndicatorId { get; set; }
+
+
+       public virtual OfficeMonitoringIndicator  OfficeMonitoringIndicators { get; set; }
+        public virtual List<Indicator> SubIndicators { get; set; }
     }
 }

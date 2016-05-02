@@ -329,10 +329,12 @@
     <Compile Include="Areas\ModIndicator\Models\IndicatorType.cs" />
     <Compile Include="Areas\ModIndicator\Models\OfficeDepartmentIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\OfficeIndicatorSubIndicator.cs" />
+    <Compile Include="Areas\ModIndicator\Models\OfficeMonitoringIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\OfficeProgramIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\OfficeProgramPerformance.cs" />
     <Compile Include="Areas\ModIndicator\Models\OfficeProgramTarget.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProgramIndicatorSubIndicator.cs" />
+    <Compile Include="Areas\ModIndicator\Models\ProgramMonitoringIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectIndicator.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectIndicatorActual.cs" />
     <Compile Include="Areas\ModIndicator\Models\ProjectIndicatorAggregator.cs" />
@@ -704,17 +706,9 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201604251953152_IndicatorSubIndicators.cs" />
-    <Compile Include="Migrations\201604251953152_IndicatorSubIndicators.Designer.cs">
-      <DependentUpon>201604251953152_IndicatorSubIndicators.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201604251958201_IndicatorSubIndicators_update.cs" />
-    <Compile Include="Migrations\201604251958201_IndicatorSubIndicators_update.Designer.cs">
-      <DependentUpon>201604251958201_IndicatorSubIndicators_update.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201604260334380_TbpIndicatorSubIndicator.cs" />
-    <Compile Include="Migrations\201604260334380_TbpIndicatorSubIndicator.Designer.cs">
-      <DependentUpon>201604260334380_TbpIndicatorSubIndicator.cs</DependentUpon>
+    <Compile Include="Migrations\201605020549546_IndicatorSubIndicatorAggregation.cs" />
+    <Compile Include="Migrations\201605020549546_IndicatorSubIndicatorAggregation.Designer.cs">
+      <DependentUpon>201605020549546_IndicatorSubIndicatorAggregation.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
@@ -1477,6 +1471,7 @@
     <Content Include="Areas\ModProject\Views\Project\selectReportingFy.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\selectTargetReportingFy.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\EditTarget.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\CreateProgramMonitoringIndicators.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
@@ -2644,14 +2639,8 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\201604251953152_IndicatorSubIndicators.resx">
-      <DependentUpon>201604251953152_IndicatorSubIndicators.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201604251958201_IndicatorSubIndicators_update.resx">
-      <DependentUpon>201604251958201_IndicatorSubIndicators_update.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201604260334380_TbpIndicatorSubIndicator.resx">
-      <DependentUpon>201604260334380_TbpIndicatorSubIndicator.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201605020549546_IndicatorSubIndicatorAggregation.resx">
+      <DependentUpon>201605020549546_IndicatorSubIndicatorAggregation.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

@@ -11,6 +11,7 @@ using Aims.Areas.ModMonitoring.Models.IndicatorReports;
 using Aims.Areas.ModMonitoring.Models.ProjectReportTool;
 using Aims.Areas.ModMonitoring.ViewModel;
 using Aims.Models;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Aims.Areas.ModMonitoring.Models.Targets
 {
@@ -18,7 +19,7 @@ namespace Aims.Areas.ModMonitoring.Models.Targets
     {
         [Key]
         public Guid monthlyTargetId { get; set; }
-                
+
         [Display(Name = "Financial Year")]
         [Required(ErrorMessage = "Financial Year is a mandatory field")]
         public Guid fincancialYearId { get; set; }

@@ -7,13 +7,13 @@ namespace Aims.Web.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class IndicatorSubIndicators : IMigrationMetadata
+    public sealed partial class IndicatorSubIndicatorAggregation : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(IndicatorSubIndicators));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(IndicatorSubIndicatorAggregation));
         
         string IMigrationMetadata.Id
         {
-            get { return "201604251953152_IndicatorSubIndicators"; }
+            get { return "201605020549546_IndicatorSubIndicatorAggregation"; }
         }
         
         string IMigrationMetadata.Source

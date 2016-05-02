@@ -17,6 +17,7 @@ using Aims.Areas.ModMonitoring.Models.Actuals;
 using Aims.Areas.ModIndicator.ViewModel;
 using Aims.Core;
 using Aims.Web.Areas.ModIndicator.Models;
+using Aims.Web.Areas.ModAmrefOffice.Models;
 
 namespace Aims.Areas.ModIndicator.Controllers
 {
@@ -149,6 +150,40 @@ namespace Aims.Areas.ModIndicator.Controllers
 
             return RedirectToAction("ViewAggregatorDisaggregator", "Indicator", new { aggregatorId=aggregatorId});
 
+        }
+
+
+
+        public ActionResult CreateProgramMonitoringIndicators(Guid officeProgramId)
+        {
+            List<ProgramProject> programProjects = new List<ProgramProject>();
+            List<Indicator> programProjectIndicators = new List<Indicator>();
+            programProjects = db.ProgramProjects.Where(p => p.officeProgramId == officeProgramId).ToList();
+            ViewBag.OfficeProgram = db.OfficePrograms.Find(officeProgramId);
+            ViewBag.office = db.OfficePrograms.Find(officeProgramId).AmrefOffices;
+            ViewBag.officeId = db.OfficePrograms.Find(officeProgramId).amrefOfficeId;
+            ViewBag.officeProgramId = officeProgramId;
+
+            foreach (var item in programProjects)
+            {
+                List<Indicator> indicators = new List<Indicator>();
+                indicators = db.ProjectIndicators.Where(i => i.projectId == item.projectId).Select(i => i.Indicators).ToList();
+                programProjectIndicators.AddRange(indicators);
+
+            }
+            programProjectIndicators.Select(i => i.indicatorName).Distinct();
+
+            return View(programProjectIndicators);
+        }
+
+        public ActionResult DeleteProgramIndicator(Guid Id)
+        {
+            ProgramMonitoringIndicator pmi = new ProgramMonitoringIndicator();
+            pmi = db.ProgramMonitoringIndicators.Find(Id);
+            ViewBag.officeProgramId = pmi.officeProgramId;
+            db.ProgramMonitoringIndicators.Remove(pmi);
+
+            return RedirectToAction("CreateProgramMonitoringIndicatoringIndicator",new { officeProgramId=@ViewBag.officeProgramId});
         }
         //End of integrated indicator components
 
@@ -849,7 +884,7 @@ namespace Aims.Areas.ModIndicator.Controllers
                     db.SaveChanges();
                     al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), indicator.Id);
                     TempData["SuccessMessage"] = "Success!! Indicator Updated Successfully";
-                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicator.Id });
+                    return RedirectToAction("EditIndicatorDetail", "Indicator", new { indicatorId = indicator.Id, officeId=ViewBag.officeId });
                 }
 
             }

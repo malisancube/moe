@@ -25,6 +25,8 @@ namespace Aims.Areas.ModIndicator.Models
         [Display(Name ="Disaggregator2")]
         public Guid disaggregator2 { get; set; }
 
+        [Display(Name ="Order of appearance")]
+        public int order { get; set; }
         public virtual Aggregator Aggregators { get; set; }
         public virtual Disaggregator Disaggregators { get; set; }
     }

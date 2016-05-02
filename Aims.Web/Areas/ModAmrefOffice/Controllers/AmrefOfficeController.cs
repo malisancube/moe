@@ -294,7 +294,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             dti = db.DepartmentThemeIndicators.Find(Id);
             od = db.OfficeDepartments.Find(dti.officeDepartmentId);
             db.DepartmentThemeIndicators.Remove(dti);
-
+            db.SaveChanges();
             return RedirectToAction("ListDepartmentIndicators", "AmrefOffice", new { officeDepartmentId = od.Id });
         }
 

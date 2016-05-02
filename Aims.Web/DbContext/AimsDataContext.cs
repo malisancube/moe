@@ -126,6 +126,9 @@
 
         public DbSet<ProjectIndicatorAggregator> ProjectIndicatorAggregators { get; set; }
 
+        public DbSet<OfficeMonitoringIndicator> OfficeMonitoringIndicators { get; set; }
+
+        public DbSet<ProgramMonitoringIndicator> ProgramMonitoringIndicators{ get;set; }
 
         public DbSet<BusinessPlanKeyResult> BusinessPlanKeyResults { get; set; }
 
