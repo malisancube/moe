@@ -6,14 +6,33 @@
 }
                      
 <h4>Create Program Indicators(@Model.Distinct().Count() indicators available) for @ViewBag.OfficeProgram.Programmes.programme - @ViewBag.office.amrefOfficeName</h4>
-
-
                       <script language="javascript">
     $('#table16').dataTable({
         "searching": true
     });
 
                       </script>
+
+                      <table class="table table-bordered">
+                          <form name="CreateProgramMonitoringIndicator" method="post" action="CreateProgramMonitoringIndicator" class="form-control">
+                              <tr>
+                                  <th>
+                                      Select Umbrella Indicator
+                                  </th>
+                                  <td>
+                                      <select name="indicatorId">
+                                          @foreach (var item in Model)
+                                          {
+                                              <option value="@item.Id">
+                                                  @item.indicatorName
+                                              </option>
+                                          }
+                                      </select>
+                                  </td>
+                              </tr>
+                          </form>
+                      </table>
+
                       <div class="panel panel-default">
                           <div class="panel-heading"><strong>INDICATOR LIST</strong></div>
                           <div class="panel-body" style="font-size:small">

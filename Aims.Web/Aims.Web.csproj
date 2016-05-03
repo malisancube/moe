@@ -706,9 +706,9 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201605020549546_IndicatorSubIndicatorAggregation.cs" />
-    <Compile Include="Migrations\201605020549546_IndicatorSubIndicatorAggregation.Designer.cs">
-      <DependentUpon>201605020549546_IndicatorSubIndicatorAggregation.cs</DependentUpon>
+    <Compile Include="Migrations\201605030528369_baseMigration.cs" />
+    <Compile Include="Migrations\201605030528369_baseMigration.Designer.cs">
+      <DependentUpon>201605030528369_baseMigration.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
@@ -1472,6 +1472,7 @@
     <Content Include="Areas\ModProject\Views\Project\selectTargetReportingFy.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\EditTarget.cshtml" />
     <Content Include="Areas\ModIndicator\Views\Indicator\CreateProgramMonitoringIndicators.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\EditIndicatorDisaggregator.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
@@ -2639,8 +2640,8 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\201605020549546_IndicatorSubIndicatorAggregation.resx">
-      <DependentUpon>201605020549546_IndicatorSubIndicatorAggregation.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201605030528369_baseMigration.resx">
+      <DependentUpon>201605030528369_baseMigration.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

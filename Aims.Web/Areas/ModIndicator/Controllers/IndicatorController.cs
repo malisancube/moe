@@ -55,6 +55,21 @@ namespace Aims.Areas.ModIndicator.Controllers
         }
 
         //Adding integrated indicator components
+        public ActionResult ProgramMonitoringIndicatorList(Guid officeProgramId)
+        {
+
+            return View();
+        }
+
+        public ActionResult EditIndicatorDisaggregator(Guid indicatorId, Guid officeId)
+        {
+
+            ViewBag.indicator = db.Indicators.Find(indicatorId);
+            ViewBag.disaggregators = db.Disaggregators.ToList();
+            List<IndicatorDisaggregator> indicatorDisaggregator = db.IndicatorDisaggregators.Where(d => d.indicatorId == indicatorId).ToList();
+
+            return View(indicatorDisaggregator);
+        }
 
         public ActionResult AggregatorList()
         {

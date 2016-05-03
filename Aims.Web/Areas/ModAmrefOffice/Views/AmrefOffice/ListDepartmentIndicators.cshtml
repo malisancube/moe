@@ -36,7 +36,8 @@
         <td>
             @Html.ActionLink("Edit", "EditDepartmentThemeIndicator", new { id = item.Id }) |
             @Html.ActionLink("Details", "ThemeIndicatorDisaggregator", new { indicatorId = item.Indicators.Id }) |
-            @Html.ActionLink("Delete", "DeleteDepartmentIndicator", new { Id = item.Id })
+            @Html.ActionLink("Delete", "DeleteDepartmentIndicator", new { Id = item.Id })|
+            @Html.ActionLink("Order Disaggregators", "../../ModIndicator/Indicator/EditIndicatorDisaggregator", new { indicatorId = @item.Id, officeId = @ViewBag.officeId })
         </td>
     </tr>
 }

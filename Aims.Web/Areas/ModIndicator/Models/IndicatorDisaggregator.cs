@@ -15,11 +15,13 @@ namespace Aims.Areas.ModIndicator.Models
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         public Guid indicatorDisaggregatorId { get; set; }
 
-        [Display(Name="Indicator Name")]
-        [Required(ErrorMessage="Indicator Name is a mandatory field")]
+        [Display(Name = "Indicator Name")]
+        [Required(ErrorMessage = "Indicator Name is a mandatory field")]
         public Guid indicatorId { get; set; }
-   
-        public Guid disaggregatorId { get; set; }  
+
+        public Guid disaggregatorId { get; set; }
+
+        public int order { get; set; }
 
         public virtual Indicator Indicators { get; set; }
         public virtual Disaggregator Disaggregators { get; set; }

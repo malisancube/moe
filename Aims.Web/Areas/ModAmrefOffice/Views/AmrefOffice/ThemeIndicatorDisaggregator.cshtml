@@ -21,7 +21,7 @@
             
             <td><input type="hidden" name="indicatorId" value="@ViewBag.indicator.Id" class="form-control" />
                 <select name="disaggregatorId" class="form-control">
-                    @foreach (var item in @ViewBag.disaggregators)
+                    @foreach (var item in @ViewBag.disaggregators.OrderBy(item=>item.order))
                     {
                         <option value="@item.Id">@item.disaggregatorDescription</option>
                     }

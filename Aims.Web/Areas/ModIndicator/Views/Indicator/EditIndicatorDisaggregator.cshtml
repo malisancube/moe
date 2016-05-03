@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.IndicatorDisaggregator>
+
+@{
+    ViewBag.Title = "EditIndicatorDisaggregator";
+    Layout = "~/Views/Shared/_MonitoringLayout.cshtml";
+}
+
+<h2>EditIndicatorDisaggregator</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Disaggregators.disaggregatorDescription)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Indicators.indicatorName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.order)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Disaggregators.disaggregatorDescription)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Indicators.indicatorName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.order)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.indicatorDisaggregatorId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.indicatorDisaggregatorId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.indicatorDisaggregatorId })
+        </td>
+    </tr>
+}
+
+</table>
