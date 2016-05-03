@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Aims.Areas.ModMonitoring.Models.Targets.MonthlyTarget>
+﻿@model List<Aims.Areas.ModMonitoring.Models.Targets.MonthlyTarget>
     @{
         ViewBag.Title = "Edit Target";
         Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
@@ -11,53 +11,56 @@
             {
                 <input type="hidden" name="projectId" value="@ViewBag.projectId" />
                 <input type="hidden" name="financialYearId" value="@ViewBag.financialYearId" />
-                int i = 0;
+
                 <table id="dataTable" class="display">
                     <thead>
                         <tr><th>Indicator</th><th style="border:ridge">Oct</th><th style="border:ridge">Nov</th><th style="border:ridge">Dec</th><th style="border:ridge">Jan</th><th style="border:ridge">Feb</th><th style="border:ridge">Mar</th><th style="border:ridge">Apr</th><th style="border:ridge">May</th><th style="border:ridge">Jun</th><th style="border:ridge">Jul</th><th style="border:ridge">Aug</th><th style="border:ridge">Sept</th></tr>
                     </thead>
                     <tbody>
 
-
-                        @foreach (var item in Model)
-
+                        @for (int row = 0; row < Model.Count; row++)
                         {
+                            var item = Model[row];
 
 
-                            foreach (var item2 in item.Indicators.OrderBy(item2=>item2.indicatorName))
-                            {
-
-                                <tr>
-                                    <td> @item2.indicatorName</td>
-
+                            <tr>
+                                @for (int col = 0; col < item.Indicators.Count; col++)
+                                {
                                     <td>
-                                        @Html.Hidden("[" + i + "].monthlyTargetId", item.monthlyTargetId)
-                                        @Html.Hidden("[" + i + "].Id", item.projectId)@Html.Hidden("MonthlyTarget[" + i + "].fincancialYearId", item.fincancialYearId)
-                                        @Html.Hidden("[" + i + "].indicatorId", item.indicatorId, new { style = "width:50px" })
-                                        @Html.TextBox("[" + i + "].October", item.October, new { style = "width:50px", autocomplete = "off" })
+                                        @item.Indicators[col].indicatorName
+                                        @Html.Hidden("[" + row + "].Indicators[" + col + "].indicatorName", @item.Indicators[col].indicatorName)
+                                        @Html.Hidden("[" + row + "].Indicators[" + col + "].indicatorDescription", @item.Indicators[col].indicatorDescription)
+                                        @Html.Hidden("[" + row + "].Indicators[" + col + "].Id", @item.Indicators[col].Id)
                                     </td>
-                                    <td>@Html.TextBox("[" + i + "].November", item.November, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("[" + i + "].December", item.December, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("[" + i + "].January", item.January, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("[" + i + "].February", item.February, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("[" + i + "].March", item.March, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("[" + i + "].April", item.April, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("[" + i + "].May", item.May, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("[" + i + "].June", item.June, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("[" + i + "].July", item.July, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("[" + i + "].August", item.August, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("[" + i + "].September", item.September, new { style = "width:50px", autocomplete = "off" })</td>
-                                </tr>
+                                }
+                                <td>
 
-                            }
+                                    @Html.Hidden("[" + row + "].monthlyTargetId", item.monthlyTargetId)
+                                    @Html.Hidden("[" + row + "].projectId", item.projectId)
+                                    @Html.Hidden("[" + row + "].fincancialYearId", item.fincancialYearId)
+                                    @Html.Hidden("[" + row + "].indicatorId", item.indicatorId, new {style = "width:50px"})
 
+                                    @Html.TextBox("[" + row + "].October", item.October, new {style = "width:50px", autocomplete = "off"})
+                                </td>
+                                <td>@Html.TextBox("[" + row + "].November", item.December, new { style = "width:50px", autocomplete = "off" })</td>
+                                <td>@Html.TextBox("[" + row + "].December", item.December, new { style = "width:50px", autocomplete = "off" })</td>
+                                <td>@Html.TextBox("[" + row + "].January", item.January, new { style = "width:50px", autocomplete = "off" })</td>
+                                <td>@Html.TextBox("[" + row + "].February", item.February, new { style = "width:50px", autocomplete = "off" })</td>
+                                <td>@Html.TextBox("[" + row + "].March", item.March, new { style = "width:50px", autocomplete = "off" })</td>
+                                <td>@Html.TextBox("[" + row + "].April", item.April, new { style = "width:50px", autocomplete = "off" })</td>
+                                <td>@Html.TextBox("[" + row + "].May", item.May, new { style = "width:50px", autocomplete = "off" })</td>
+                                <td>@Html.TextBox("[" + row + "].June", item.June, new { style = "width:50px", autocomplete = "off" })</td>
+                                <td>@Html.TextBox("[" + row + "].July", item.July, new { style = "width:50px", autocomplete = "off" })</td>
+                                <td>@Html.TextBox("[" + row + "].August", item.August, new { style = "width:50px", autocomplete = "off" })</td>
+                                <td>@Html.TextBox("[" + row + "].September", item.September, new { style = "width:50px", autocomplete = "off" })</td>
+                            </tr>
 
-                            i++;
+                            @*  *@}
                         }
 
                     </tbody>
                 </table>
-                <input type="submit" value="Save Changes" />
+                <input type="submit" value="Save Changes" class="submit"  />
             }
         </div>
     </div>

@@ -21,11 +21,11 @@ namespace Aims.Areas.ModMonitoring.Models.Targets
         public Guid monthlyTargetId { get; set; }
 
         [Display(Name = "Financial Year")]
-        [Required(ErrorMessage = "Financial Year is a mandatory field")]
+        //[Required(ErrorMessage = "Financial Year is a mandatory field")]
         public Guid fincancialYearId { get; set; }
         
         [Display(Name="Project")]
-        [Required(ErrorMessage="Project is a mandatory field")]
+        //[Required(ErrorMessage="Project is a mandatory field")]
         public Guid projectId { get; set; }
 
         [Display(Name="Indicator")]
@@ -73,7 +73,9 @@ namespace Aims.Areas.ModMonitoring.Models.Targets
         public bool targetClosed { get; set; }
               
         public virtual FinancialYear FinancialYears { get; set; }
+
         public virtual Project Projects { get; set; }
+
         public virtual List<Indicator> Indicators { get; set; }
 
         
