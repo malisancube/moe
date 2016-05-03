@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Aims.Web.Controllers;using Aims.Web.Controllers;
 
 namespace Aims.Areas.ModAmrefOffice.Controllers
 {
-    public class OfficeProgramController : Controller
+    public class OfficeProgramController : AimsController
     {
         // GET: ModAmrefOffice/OfficeProgram
         public ActionResult Index()

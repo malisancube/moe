@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModProposal.ViewModel;
+using Aims.Web.Controllers;using Aims.Areas.ModProposal.ViewModel;
 using Aims.Models;
 using Aims.Areas.ModProposal.Models;
 using Aims.ViewModel;
@@ -12,7 +12,7 @@ using Rotativa;
 
 namespace Aims.Areas.ModProposal.Controllers
 {
-    public class ProposalDetailController : Controller
+    public class ProposalDetailController : AimsController
     {
         //
         // GET: /ModProposal/ProposalDetail/

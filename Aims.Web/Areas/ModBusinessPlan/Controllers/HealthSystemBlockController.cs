@@ -5,14 +5,14 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModBusinessPlan.Models;
+using Aims.Web.Controllers;using Aims.Areas.ModBusinessPlan.Models;
 using Aims.Models;
 using System.Reflection;
 using Aims.ViewModel;
 
 namespace Aims.Areas.ModBusinessPlan.Controllers
 { 
-    public class HealthSystemBlockController : Controller
+    public class HealthSystemBlockController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();

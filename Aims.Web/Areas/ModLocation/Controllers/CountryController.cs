@@ -5,7 +5,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModLocation.Models;
+using Aims.Web.Controllers;using Aims.Areas.ModLocation.Models;
 using Aims.Models;
 using Aims.Areas.ModProject.Models;
 using Aims.Areas.ModAmrefOffice.Models;
@@ -14,7 +14,7 @@ using System.Reflection;
 
 namespace Aims.Areas.ModLocation.Controllers
 { 
-    public class CountryController : Controller
+    public class CountryController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();

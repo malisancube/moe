@@ -9,10 +9,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Aims.Web.Controllers;
 
 namespace Aims.Areas.ModReport.Controllers
 {
-    public class MonthlyActualReportController : Controller
+    public class MonthlyActualReportController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         //

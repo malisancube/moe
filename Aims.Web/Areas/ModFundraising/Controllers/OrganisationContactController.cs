@@ -5,14 +5,14 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModFundraise.Models;
+using Aims.Web.Controllers;using Aims.Areas.ModFundraise.Models;
 using Aims.Models;
 using System.Reflection;
 using Aims.Areas.ModFundraising.Models;
 
 namespace Aims.Areas.ModFundraise.Controllers
 { 
-    public class OrganisationContactController : Controller
+    public class OrganisationContactController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();

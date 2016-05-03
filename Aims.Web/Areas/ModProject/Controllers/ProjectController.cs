@@ -1,4 +1,6 @@
-﻿namespace Aims.Areas.ModProject.Controllers
+﻿using Aims.Web.Controllers;
+
+namespace Aims.Areas.ModProject.Controllers
 {
     using Core;
     using Web;
@@ -31,7 +33,7 @@
     using Newtonsoft.Json;
     using Web.Areas.ModAmrefOffice.ViewModels;
     using Web.Areas.ModAmrefOffice.Models;
-    public class ProjectController : Controller
+    public class ProjectController : AimsController
     {
         private readonly IEntityRepository<Project> _projectRepository;
         private readonly IEntityRepository<SuperAdmin> _superAdminRepository;

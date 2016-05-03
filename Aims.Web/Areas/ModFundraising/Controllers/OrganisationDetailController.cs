@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Models;
+using Aims.Web.Controllers;using Aims.Models;
 using Aims.Areas.ModFundraise.ViewModels;
 
 namespace Aims.Areas.ModFundraise.Controllers
 {
-    public class OrganisationDetailController : Controller
+    public class OrganisationDetailController : AimsController
     {
         //
         // GET: /ModFundraise/OrganisationDetail/

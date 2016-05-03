@@ -5,12 +5,12 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModProject.Models;
+using Aims.Web.Controllers;using Aims.Areas.ModProject.Models;
 using Aims.Models;
 
 namespace Aims.Areas.ModIndicator.Controllers
 { 
-    public class ProjectAchievementController : Controller
+    public class ProjectAchievementController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
 

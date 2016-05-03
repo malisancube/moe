@@ -428,3 +428,11 @@ C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\bin\Debug\NLog.xml
 C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\bin\Debug\Nito.AsyncEx.Enlightenment.xml
 C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.dll
 C:\Users\Administrator.AUSTIN\Documents\aimsdev\Aims.Tests\obj\Debug\Aims.Tests.pdb
+C:\Dev\CS5\AIMS\Aims.Tests\obj\Debug\Aims.Tests.Migrations.initiallMigration.resources
+C:\Dev\CS5\AIMS\Aims.Tests\obj\Debug\Aims.Tests.Migrations.addedKeyInterventionArea.resources
+C:\Dev\CS5\AIMS\Aims.Tests\obj\Debug\Aims.Tests.Migrations.dbUpdate.resources
+C:\Dev\CS5\AIMS\Aims.Tests\obj\Debug\Aims.Tests.Migrations.ProposalAssistantReviewer.resources
+C:\Dev\CS5\AIMS\Aims.Tests\obj\Debug\Aims.Tests.Migrations.KeyInterventionAreas.resources
+C:\Dev\CS5\AIMS\Aims.Tests\obj\Debug\Aims.Tests.Migrations.FocusAreas.resources
+C:\Dev\CS5\AIMS\Aims.Tests\obj\Debug\Aims.Tests.Migrations.Office.resources
+C:\Dev\CS5\AIMS\Aims.Tests\obj\Debug\Aims.Tests.csproj.GenerateResource.Cache

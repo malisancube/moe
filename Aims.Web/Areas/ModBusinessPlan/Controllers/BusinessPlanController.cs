@@ -5,6 +5,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Aims.Web.Controllers;
 using Aims.Areas.ModBusinessPlan.Models;
 using Aims.Models;
 using System.Reflection;
@@ -16,10 +17,11 @@ using Aims.Web.Areas.ModBusinessPlan.ViewModels.TBP;
 using Aims.Areas.ModReport.ViewModels;
 using Aims.Areas.ModIndicator.Models;
 using Aims.Areas.ModBusinessPlan.Models.OfficeBusinessPlan.ProgrammeBusinessPlan;
+using Aims.Web.Controllers;
 
 namespace Aims.Areas.ModBusinessPlan.Controllers
 { 
-    public class BusinessPlanController : Controller
+    public class BusinessPlanController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();

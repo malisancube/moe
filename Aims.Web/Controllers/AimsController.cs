@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Security.Principal;
 using System.Text.RegularExpressions;
 using System.Web.Mvc;
-using Aims.Core;
+using Aims.Web.Controllers;using Aims.Core;
 using Aims.Models;
 using Aims.Utility;
 

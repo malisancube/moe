@@ -5,7 +5,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModIndicator.Models;
+using Aims.Web.Controllers;using Aims.Areas.ModIndicator.Models;
 using Aims.Models;
 using Aims.ViewModel;
 using Aims.Areas.ModMonitoring.Models.Targets;
@@ -21,7 +21,7 @@ using Aims.Web.Areas.ModAmrefOffice.Models;
 
 namespace Aims.Areas.ModIndicator.Controllers
 {
-    public class IndicatorController : Controller
+    public class IndicatorController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private UserManager usermanager = new UserManager();

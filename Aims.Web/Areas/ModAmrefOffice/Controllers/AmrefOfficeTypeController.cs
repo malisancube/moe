@@ -5,14 +5,15 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModAmrefOffice.Models;
+using Aims.Web.Controllers;using Aims.Areas.ModAmrefOffice.Models;
 using Aims.Models;
 using System.Reflection;
 using Aims.ViewModel;
+using Aims.Web.Controllers;
 
 namespace Aims.Areas.ModAmrefOffice.Controllers
 { 
-    public class AmrefOfficeTypeController : Controller
+    public class AmrefOfficeTypeController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();

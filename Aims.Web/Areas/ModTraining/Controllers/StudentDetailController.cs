@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModTraining.ViewModels;
+using Aims.Web.Controllers;using Aims.Areas.ModTraining.ViewModels;
 using Aims.Models;
 using Aims.Areas.ModTraining.Models;
 using System.Data;
@@ -11,7 +11,7 @@ using System.Data.Entity;
 
 namespace Aims.Areas.ModTraining.Controllers
 {
-    public class StudentDetailController : Controller
+    public class StudentDetailController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         //

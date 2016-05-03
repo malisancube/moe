@@ -5,12 +5,12 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModMonitoring.Models.Targets;
+using Aims.Web.Controllers;using Aims.Areas.ModMonitoring.Models.Targets;
 using Aims.Models;
 
 namespace Aims.Areas.ModMonitoring.Controllers
 { 
-    public class QuarterlyTargetController : Controller
+    public class QuarterlyTargetController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
 

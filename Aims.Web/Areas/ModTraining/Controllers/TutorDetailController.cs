@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Models;
+using Aims.Web.Controllers;using Aims.Models;
 using Aims.Areas.ModTraining.Models;
 using Aims.Areas.ModTraining.ViewModels;
 
 namespace Aims.Areas.ModTraining.Controllers
 {
-    public class TutorDetailController : Controller
+    public class TutorDetailController : AimsController
     {
         //
         // GET: /Training/TutorDetail/

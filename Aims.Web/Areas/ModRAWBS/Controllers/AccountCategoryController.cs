@@ -5,13 +5,13 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModRAWB.Models;
+using Aims.Web.Controllers;using Aims.Areas.ModRAWB.Models;
 using Aims.Models;
 using System.Reflection;
 
 namespace Aims.Areas.ModRAWB.Controllers
 { 
-    public class AccountCategoryController : Controller
+    public class AccountCategoryController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();

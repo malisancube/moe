@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using DotNet.Highcharts;
+using Aims.Web.Controllers;using DotNet.Highcharts;
 using DotNet.Highcharts.Enums;
 using DotNet.Highcharts.Helpers;
 using DotNet.Highcharts.Options;
@@ -21,7 +21,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Aims.Areas.ModReport.Controllers
 {
-    public class ProjectReportController : Controller
+    public class ProjectReportController : AimsController
     {
       private  AimsDataContext db = new AimsDataContext();
         // GET: /ModReport/ProjectReport/

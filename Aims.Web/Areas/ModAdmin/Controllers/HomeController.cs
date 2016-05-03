@@ -4,16 +4,17 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using System.Configuration;
+using Aims.Web.Controllers;using System.Configuration;
 using System.Security.Claims;
 using Aims.Models;
 using Aims.ViewModel;
 using Aims.Areas.ModProject.Models;
 using Aims.Areas.ModProposal.Models;
+using Aims.Web.Controllers;
 
 namespace AIMS.Areas.ModAdmin.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         //

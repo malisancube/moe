@@ -5,7 +5,7 @@ using System.Data.Entity;
 using System.Data.Entity.Validation;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Models;
+using Aims.Web.Controllers;using Aims.Models;
 using Aims.ViewModel;
 using System.Reflection;
 using System.Data;
@@ -13,7 +13,7 @@ using System.Data;
 
 namespace Aims.Controllers
 {
-    public class IndicatorManagerController : Controller
+    public class IndicatorManagerController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private UserManager usermanager = new UserManager();

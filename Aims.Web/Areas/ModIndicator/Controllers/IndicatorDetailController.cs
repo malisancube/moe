@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModIndicator.ViewModel;
+using Aims.Web.Controllers;using Aims.Areas.ModIndicator.ViewModel;
 using Aims.Areas.ModProject.Models;
 using Aims.Models;
 using Aims.ViewModel;
@@ -11,7 +11,7 @@ using Rotativa;
 
 namespace Aims.Areas.ModIndicator.Controllers
 {
-    public class IndicatorDetailController : Controller
+    public class IndicatorDetailController : AimsController
     {
         //
         // GET: /ModIndicator/IndicatorDetail/

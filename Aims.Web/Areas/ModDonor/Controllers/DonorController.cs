@@ -12,10 +12,11 @@ using Aims.Areas.ModDonor.Models;
 using Aims.ViewModel;
 using Aims.Areas.ModProposal.Models;
 using Aims.Areas.ModProject.Models;
+using Aims.Web.Controllers;
 
 namespace Aims.Areas.ModDonor.Controllers
 { 
-    public class DonorController : Controller
+    public class DonorController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();

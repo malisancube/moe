@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Models;
+using Aims.Web.Controllers;using Aims.Models;
 using Aims.Areas.ModTraining.Models;
 using System.Data;
 using System.Reflection;
@@ -11,7 +11,7 @@ using System.Data.Entity;
 
 namespace Aims.Areas.ModTraining.Controllers
 {
-    public class CourseSubExamController : Controller
+    public class CourseSubExamController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();

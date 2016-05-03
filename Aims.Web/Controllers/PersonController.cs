@@ -5,7 +5,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Models;
+using Aims.Web.Controllers;using Aims.Models;
 //using System.DirectoryServices;
 //using System.DirectoryServices.AccountManagement;
 using Aims.ViewModel;
@@ -13,7 +13,7 @@ using System.Reflection;
 
 namespace Aims.Controllers
 {
-    public class PersonController : Controller
+    public class PersonController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private UserManager usermanager = new UserManager();

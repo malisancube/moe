@@ -13,12 +13,13 @@ using System.Linq;
 using System.Reflection;
 using System.Web;
 using System.Web.Mvc;
+using Aims.Web.Controllers;
 
 namespace Aims.Areas.ModMonitoring.Controllers
 {
     using Web;
 
-    public class IndicatorMonthlyActualController : Controller
+    public class IndicatorMonthlyActualController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         UserManager usermanager = new UserManager();

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Models;
+using Aims.Web.Controllers;using Aims.Models;
 using Aims.Areas.ModProject.Models;
 using System.Data;
 using Aims.ViewModel;
@@ -11,7 +11,7 @@ using System.Data.Entity;
 
 namespace Aims.Areas.ModProject.Controllers
 {
-    public class CategoryController : Controller
+    public class CategoryController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private UserManager usermanager = new UserManager();

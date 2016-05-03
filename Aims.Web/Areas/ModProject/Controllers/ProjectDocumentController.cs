@@ -5,7 +5,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModProject.Models;
+using Aims.Web.Controllers;using Aims.Areas.ModProject.Models;
 using Aims.Models;
 using System.IO;
 using Aims.ViewModel;
@@ -13,7 +13,7 @@ using System.Reflection;
 
 namespace Aims.Areas.ModProject.Controllers
 {
-    public class ProjectDocumentController : Controller
+    public class ProjectDocumentController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private UserManager usermanager=new UserManager();

@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Aims.Web.Controllers;
 
 namespace Aims.Areas.ModReport.Controllers
 {
-    public class DataScoreController : Controller
+    public class DataScoreController : AimsController
     {
         //
         // GET: /ModReport/DataScore/

@@ -5,13 +5,13 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModBusinessPlan.Models;
+using Aims.Web.Controllers;using Aims.Areas.ModBusinessPlan.Models;
 using Aims.Models;
 using System.Reflection;
 
 namespace Aims.Areas.ModBusinessPlan.Controllers
 { 
-    public class BusinessPlanStatusController : Controller
+    public class BusinessPlanStatusController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();

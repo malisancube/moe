@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Models;
+using Aims.Web.Controllers;using Aims.Models;
 using Aims.Areas.ModBusinessPlan.Models;
 using Aims.Areas.ModBusinessPlan.ViewModels;
 using Aims.ViewModel;
@@ -12,7 +12,7 @@ using Aims.ViewModel;
 
 namespace Aims.Areas.ModBusinessPlan.Controllers
 {
-    public class BusinessPlanDetailController : Controller
+    public class BusinessPlanDetailController : AimsController
     {
         AimsDataContext db = new AimsDataContext();
         UserManager usermanager = new UserManager();
