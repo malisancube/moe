@@ -29,18 +29,24 @@
 
                                 <tr>
                                     <td> @item2.indicatorName</td>
-                                    <td>@Html.Hidden("MonthlyTarget[" + i + "].monthlyTargetId", item.monthlyTargetId)@Html.Hidden("MonthlyTarget[" + i + "].Id", item.projectId)@Html.Hidden("MonthlyTarget[" + i + "].fincancialYearId", item.fincancialYearId)@Html.Hidden("MonthlyTarget[" + i + "].indicatorId", item.indicatorId, new { style = "width:50px" })@Html.TextBox("MonthlyTarget[" + i + "].October", item.October, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("MonthlyTarget[" + i + "].November", item.November, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("MonthlyTarget[" + i + "].December", item.December, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("MonthlyTarget[" + i + "].January", item.January, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("MonthlyTarget[" + i + "].February", item.February, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("MonthlyTarget[" + i + "].March", item.March, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("MonthlyTarget[" + i + "].April", item.April, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("MonthlyTarget[" + i + "].May", item.May, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("MonthlyTarget[" + i + "].June", item.June, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("MonthlyTarget[" + i + "].July", item.July, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("MonthlyTarget[" + i + "].August", item.August, new { style = "width:50px", autocomplete = "off" })</td>
-                                    <td>@Html.TextBox("MonthlyTarget[" + i + "].September", item.September, new { style = "width:50px", autocomplete = "off" })</td>
+
+                                    <td>
+                                        @Html.Hidden("[" + i + "].monthlyTargetId", item.monthlyTargetId)
+                                        @Html.Hidden("[" + i + "].Id", item.projectId)@Html.Hidden("MonthlyTarget[" + i + "].fincancialYearId", item.fincancialYearId)
+                                        @Html.Hidden("[" + i + "].indicatorId", item.indicatorId, new { style = "width:50px" })
+                                        @Html.TextBox("[" + i + "].October", item.October, new { style = "width:50px", autocomplete = "off" })
+                                    </td>
+                                    <td>@Html.TextBox("[" + i + "].November", item.November, new { style = "width:50px", autocomplete = "off" })</td>
+                                    <td>@Html.TextBox("[" + i + "].December", item.December, new { style = "width:50px", autocomplete = "off" })</td>
+                                    <td>@Html.TextBox("[" + i + "].January", item.January, new { style = "width:50px", autocomplete = "off" })</td>
+                                    <td>@Html.TextBox("[" + i + "].February", item.February, new { style = "width:50px", autocomplete = "off" })</td>
+                                    <td>@Html.TextBox("[" + i + "].March", item.March, new { style = "width:50px", autocomplete = "off" })</td>
+                                    <td>@Html.TextBox("[" + i + "].April", item.April, new { style = "width:50px", autocomplete = "off" })</td>
+                                    <td>@Html.TextBox("[" + i + "].May", item.May, new { style = "width:50px", autocomplete = "off" })</td>
+                                    <td>@Html.TextBox("[" + i + "].June", item.June, new { style = "width:50px", autocomplete = "off" })</td>
+                                    <td>@Html.TextBox("[" + i + "].July", item.July, new { style = "width:50px", autocomplete = "off" })</td>
+                                    <td>@Html.TextBox("[" + i + "].August", item.August, new { style = "width:50px", autocomplete = "off" })</td>
+                                    <td>@Html.TextBox("[" + i + "].September", item.September, new { style = "width:50px", autocomplete = "off" })</td>
                                 </tr>
 
                             }
