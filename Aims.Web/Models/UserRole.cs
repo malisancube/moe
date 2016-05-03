@@ -4,7 +4,7 @@ using System.Linq;
 using System.Web;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-
+using Aims.Web.Controllers;
 
 namespace Aims.Models
 {
@@ -20,13 +20,9 @@ namespace Aims.Models
 
         public virtual Person Person { get; set; }
 
-        [Display(Name="User Role")]
-        [Required(ErrorMessage="Role is a mandatory field")]
-        public Guid roleId { get; set; }
+        public ResourceItem ResourceItem { get; set; }
 
-        public virtual Role Role { get; set; }
-
-        public Guid TargetObjectId { get; set; }
+        public Guid? TargetObjectId { get; set; }
 
     }
 }

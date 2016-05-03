@@ -21,7 +21,7 @@
             
             <td><input type="hidden" name="indicatorId" value="@ViewBag.indicator.Id" class="form-control" />
                 <select name="disaggregatorId" class="form-control">
-                    @foreach (var item in @ViewBag.disaggregators.OrderBy(item=>item.order))
+                    @foreach (var item in @ViewBag.disaggregators)
                     {
                         <option value="@item.Id">@item.disaggregatorDescription</option>
                     }
@@ -32,15 +32,29 @@
             </td>
         </form> 
     </tr>
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.Disaggregators.disaggregatorDescription)
-        </td>
-        <td>
-            @Html.ActionLink("Delete", "DeleteThemeIndicatorDisaggregator", new { indicatorDisaggregatorId = item.indicatorDisaggregatorId })
-        </td>
-    </tr>
-}
-
+    <form name="EditThemeIndicatorDisaggregatorOrder" action="EditThemeIndicatorDisaggregatorOrder" method="post">
+        @foreach (var item in Model.OrderBy(item => item.order))
+        {
+            <tr>
+                <td><input type="hidden" name="[" + i + "].indicatorDisaggregatorId" value="@item.indicatorDisaggregatorId" />
+                    <input type="hidden" name="indicatorId" value="@item.indicatorId" />
+                    <input type="hidden" name="disaggregatorId" value="@item.disaggregatorId" />
+                    @Html.HiddenFor(modelItem=>item.indicatorDisaggregatorId)
+                    @Html.HiddenFor(modelItem=>item.indicatorId)
+                    @Html.DisplayFor(modelItem => item.Disaggregators.disaggregatorDescription)
+                </td>
+                <td>
+                    <input type="text" value="@item.order" />
+                </td>
+                <td>
+                    @Html.ActionLink("Delete", "DeleteThemeIndicatorDisaggregator", new { indicatorDisaggregatorId = item.indicatorDisaggregatorId })
+                </td>
+            </tr>
+        }
+        <tr>
+            <td colspan="3">
+                <button type="submit" class="btn-default">Save Order Changes</button>
+            </td>
+        </tr>
+    </form>
 </table>

@@ -32,5 +32,8 @@
         public String emailAddress { get; set; }
 
         public string FullName { get; set; }
+
+
+        public virtual ICollection<UserRole> Roles { get; set; }
     }
 }

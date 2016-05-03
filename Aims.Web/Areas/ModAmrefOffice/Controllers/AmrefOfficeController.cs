@@ -310,6 +310,13 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         }
 
         [HttpPost]
+        public ActionResult EditThemeIndicatorDisaggregatorOrder(List<IndicatorDisaggregator> id)
+        {
+            ViewBag.indicatorId = id.FirstOrDefault().indicatorId;
+
+            return RedirectToAction("ThemeIndicatorDisaggregator", new { indicatorId = ViewBag.indicatorId });
+        }
+        [HttpPost]
         public ActionResult ThemeIndicatorDisaggregator(IndicatorDisaggregator indicatorDisaggregator)
         {
             indicatorDisaggregator.indicatorDisaggregatorId = Guid.NewGuid();

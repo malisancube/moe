@@ -710,6 +710,10 @@
     <Compile Include="Migrations\201605030528369_baseMigration.Designer.cs">
       <DependentUpon>201605030528369_baseMigration.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201605031727161_removedoldrole.cs" />
+    <Compile Include="Migrations\201605031727161_removedoldrole.Designer.cs">
+      <DependentUpon>201605031727161_removedoldrole.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -2642,6 +2646,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Migrations\201605030528369_baseMigration.resx">
       <DependentUpon>201605030528369_baseMigration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201605031727161_removedoldrole.resx">
+      <DependentUpon>201605031727161_removedoldrole.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

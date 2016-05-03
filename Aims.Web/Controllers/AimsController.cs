@@ -20,7 +20,7 @@ namespace Aims.Web.Controllers
 
         public SecurityContext GetSecurityContext()
         {
-            var context = new SecurityContext();
+            var context = new SecurityContext(Resolver);
             var user = User.Identity.Name;
             if (string.IsNullOrEmpty(user))
             {
