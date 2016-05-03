@@ -9,10 +9,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using System.Web.UI.WebControls;
+using Aims.Web.Controllers;
 
 namespace Aims.Areas.ModReport.Controllers
 {
-    public class ProposalReportController : Controller
+    public class ProposalReportController : AimsController
     {
         //
         // GET: /ModReport/ProposalReport/

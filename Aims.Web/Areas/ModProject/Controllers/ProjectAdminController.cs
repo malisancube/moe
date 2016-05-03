@@ -7,7 +7,7 @@ using System.Data.Entity.Validation;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModProject.Models;
+using Aims.Web.Controllers;using Aims.Areas.ModProject.Models;
 using Aims.Models;
 using Aims.ViewModel;
 using System.Reflection;
@@ -19,7 +19,7 @@ using Aims.Areas.ModProject.ViewModels;
 using Aims.Areas.ModProject.Models;
 namespace Aims.Web.Areas.ModProject.Controllers
 {
-    public class ProjectAdminController : Controller
+    public class ProjectAdminController : AimsController
     {
         // GET: ModProject/ProjectAdmin
         public ActionResult Index()

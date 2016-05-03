@@ -5,14 +5,14 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModIndicator.Models;
+using Aims.Web.Controllers;using Aims.Areas.ModIndicator.Models;
 using Aims.Models;
 using Aims.ViewModel;
 using System.Reflection;
 
 namespace Aims.Areas.ModIndicator.Controllers
 { 
-    public class AggregatorController : Controller
+    public class AggregatorController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();

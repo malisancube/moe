@@ -5,7 +5,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModProposal.Models;
+using Aims.Web.Controllers;using Aims.Areas.ModProposal.Models;
 using Aims.Models;
 using Aims.ViewModel;
 using System.Reflection;
@@ -23,7 +23,7 @@ namespace Aims.Areas.ModProposal.Controllers
     using Web.Areas.ModAmrefOffice.Models;
     using System.IO;
 
-    public class ProposalController : Controller
+    public class ProposalController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private UserManager usermanager = new UserManager();

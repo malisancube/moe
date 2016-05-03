@@ -5,7 +5,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModMonitoring.Models.ProjectReportTool;
+using Aims.Web.Controllers;using Aims.Areas.ModMonitoring.Models.ProjectReportTool;
 using Aims.Models;
 using Aims.Areas.ModMonitoring.Models.IndicatorReports;
 using Aims.ViewModel;
@@ -13,7 +13,7 @@ using System.Reflection;
 
 namespace Aims.Areas.ModMonitoring.Controllers
 { 
-    public class ProjectIndicatorReportTemplateController : Controller
+    public class ProjectIndicatorReportTemplateController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private UserManager usermanager = new UserManager();

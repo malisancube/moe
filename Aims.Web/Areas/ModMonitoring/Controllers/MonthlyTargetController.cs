@@ -5,7 +5,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModMonitoring.Models.Targets;
+using Aims.Web.Controllers;using Aims.Areas.ModMonitoring.Models.Targets;
 using Aims.Models;
 using Aims.Areas.ModMonitoring.ViewModel;
 using Aims.Areas.ModIndicator.Models;
@@ -14,7 +14,7 @@ using Aims.Areas.ModMonitoring.Models.ProjectReportTool;
 
 namespace Aims.Areas.ModMonitoring.Controllers
 {
-    public class MonthlyTargetController : Controller
+    public class MonthlyTargetController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
 

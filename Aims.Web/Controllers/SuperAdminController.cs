@@ -5,7 +5,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Models;
+using Aims.Web.Controllers;using Aims.Models;
 using Aims.ViewModel;
 using System.Reflection;
 namespace Aims.Controllers
@@ -13,7 +13,7 @@ namespace Aims.Controllers
     using System.Threading.Tasks;
     using Core;
 
-    public class SuperAdminController : Controller
+    public class SuperAdminController : AimsController
     {
         private readonly IEntityRepository<SuperAdmin> _superadminRepository;
         private AimsDataContext db = new AimsDataContext();

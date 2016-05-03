@@ -7,10 +7,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Aims.Web.Controllers;
 
 namespace Aims.Areas.ModReport.Controllers
 {
-    public class ProjectReportViewModelController : Controller
+    public class ProjectReportViewModelController : AimsController
     {
         //
         // GET: /ModReport/ProjectReportViewModel/

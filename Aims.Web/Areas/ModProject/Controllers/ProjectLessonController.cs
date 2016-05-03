@@ -6,12 +6,12 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModProject.Models;
+using Aims.Web.Controllers;using Aims.Areas.ModProject.Models;
 using System.Reflection;
 
 namespace Aims.Areas.ModProject.Controllers
 {
-    public class ProjectLessonController : Controller
+    public class ProjectLessonController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();

@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using System.Configuration;
+using Aims.Web.Controllers;using System.Configuration;
 using System.Security.Claims;
 using Aims.ViewModel;
 using Aims.Models;
@@ -28,7 +28,7 @@ namespace Aims.Web.Controllers
     using Aims.Core;
     using Models;
 
-    public class HomeController : Controller
+    public class HomeController : AimsController
     {
         private readonly IEntityRepository<Project> _projectRepository;
         private AimsDataContext db = new AimsDataContext();

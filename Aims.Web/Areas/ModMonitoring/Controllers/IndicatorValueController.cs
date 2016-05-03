@@ -5,13 +5,13 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModMonitoring.Models.APDIndicatorReport;
+using Aims.Web.Controllers;using Aims.Areas.ModMonitoring.Models.APDIndicatorReport;
 using Aims.Models;
 using Aims.Areas.ModBusinessPlan.Models;
 
 namespace Aims.Areas.ModMonitoring.Controllers
 {
-    public class IndicatorValueController : Controller
+    public class IndicatorValueController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
 

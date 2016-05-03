@@ -8,7 +8,7 @@
 
 //namespace Aims.Areas.ModReport.Controllers
 //{
-//    public class ProposalReportViewModelController : Controller
+//    public class ProposalReportViewModelController : AimsController
 //    {
 //        //
 //        // GET: /ModReport/ProposalReportViewModel/

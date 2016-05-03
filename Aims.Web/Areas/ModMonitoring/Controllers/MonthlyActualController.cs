@@ -5,7 +5,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModMonitoring.Models.Actuals;
+using Aims.Web.Controllers;using Aims.Areas.ModMonitoring.Models.Actuals;
 using Aims.Models;
 using Aims.Areas.ModMonitoring.ViewModel;
 using Aims.Areas.ModProject.Models;
@@ -17,7 +17,7 @@ using System.Web.UI;
 
 namespace Aims.Areas.ModMonitoring.Controllers
 {
-    public class MonthlyActualController : Controller
+    public class MonthlyActualController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private UserManager usermanager = new UserManager();

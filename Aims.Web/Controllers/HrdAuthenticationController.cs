@@ -4,10 +4,11 @@
 
 using System.Globalization;
 using System.Web.Mvc;
+using Aims.Web.Controllers;
 
 namespace HrdAuthentication.Controllers
 {
-    public class HrdAuthenticationController : Controller
+    public class HrdAuthenticationController : AimsController
     {
 
         // 

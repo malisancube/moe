@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModTraining.ViewModels;
+using Aims.Web.Controllers;using Aims.Areas.ModTraining.ViewModels;
 using Aims.Models;
 
 namespace Aims.Areas.ModTraining.Controllers
 {
-    public class SponsorDetailController : Controller
+    public class SponsorDetailController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         //

@@ -5,12 +5,12 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModTraining.Models;
+using Aims.Web.Controllers;using Aims.Areas.ModTraining.Models;
 using Aims.Models;
 
 namespace Aims.Areas.ModTraining.Models
 { 
-    public class PartnerContactTypeController : Controller
+    public class PartnerContactTypeController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();

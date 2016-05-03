@@ -5,10 +5,12 @@ using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using System.Web.UI.WebControls;
+using Aims.Web.Controllers;
 
 namespace Aims.Areas.ModIndicator.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController : AimsController
     {
         //
         // GET: /Indicator/Home/

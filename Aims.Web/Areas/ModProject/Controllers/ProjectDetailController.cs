@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Models;
+using Aims.Web.Controllers;using Aims.Models;
 using Aims.Areas.ModProject.ViewModels;
 using Aims.Areas.ModProject.Models;
 using Aims.ViewModel;
@@ -16,7 +16,7 @@ namespace Aims.Areas.ModProject.Controllers
     using Web.Areas.ModProject.Models;
     using Web;
 
-    public class ProjectDetailController : Controller
+    public class ProjectDetailController : AimsController
     {
         UserManager usermanager = new UserManager();
         readonly IProjectSecurityRepository _projectSecurityRepository;

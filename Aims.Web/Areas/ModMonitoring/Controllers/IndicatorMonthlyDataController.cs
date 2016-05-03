@@ -5,10 +5,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Aims.Web.Controllers;
 
 namespace Aims.Areas.ModMonitoring.Controllers
 {
-    public class IndicatorMonthlyDataController : Controller
+    public class IndicatorMonthlyDataController : AimsController
     {
         //
         // GET: /ModMonitoring/IndicatorMonthlyData/

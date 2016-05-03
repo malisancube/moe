@@ -5,14 +5,14 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModMonitoring.Models.IndicatorReports;
+using Aims.Web.Controllers;using Aims.Areas.ModMonitoring.Models.IndicatorReports;
 using Aims.Models;
 using Aims.ViewModel;
 using System.Reflection;
 
 namespace Aims.Areas.ModMonitoring.Controllers
 { 
-    public class ReportTemplateIndicatorController : Controller
+    public class ReportTemplateIndicatorController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private UserManager usermanager = new UserManager();

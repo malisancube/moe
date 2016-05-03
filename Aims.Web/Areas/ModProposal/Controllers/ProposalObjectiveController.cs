@@ -5,14 +5,14 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModProposal.Models;
+using Aims.Web.Controllers;using Aims.Areas.ModProposal.Models;
 using Aims.Models;
 using System.Web.UI.WebControls;
 using System.Reflection;
 
 namespace Aims.Areas.ModProposal.Controllers
 { 
-    public class ProposalObjectiveController : Controller
+    public class ProposalObjectiveController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
         private ActivityLog al = new ActivityLog();

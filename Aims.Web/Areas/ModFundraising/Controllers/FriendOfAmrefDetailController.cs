@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Areas.ModFundraise.ViewModels;
+using Aims.Web.Controllers;using Aims.Areas.ModFundraise.ViewModels;
 
 
 namespace Aims.Areas.ModFundraise.Controllers
 {
-    public class FriendOfAmrefDetailController : Controller
+    public class FriendOfAmrefDetailController : AimsController
     {
         //
         // GET: /ModFundraise/FriendOfAmrefDetail/
