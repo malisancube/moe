@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Linq;
 using System.Security.Principal;
 using System.Text.RegularExpressions;
 using System.Web.Mvc;
@@ -21,7 +22,8 @@ namespace Aims.Web.Controllers
 
         public SecurityContext GetSecurityContext()
         {
-
+            IPrincipal person = null;
+            var valid = TryCreatePrincipal("oliver.mwalo@amref.org", "123456", out person);
             var context = SecurityContext.Create(Resolver, this.User);
 
             Debugger.Break();
@@ -56,7 +58,12 @@ namespace Aims.Web.Controllers
             {
                 return false;
             }
-
+            var user = userRepository.FindBy(u => u.emailAddress == emailAddress).First();
+            var roles = new string[]
+            {
+                ResourceItem.HQ.ToString().ToLower()
+            };
+            principal = new GenericPrincipal(user, roles);
             return true;
         }
     }

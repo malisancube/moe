@@ -53,7 +53,7 @@ namespace Aims.Web.Controllers
         {
             Person person = null;
             var regex = new Regex(UserPattern);
-            if (!_user.Identity.IsAuthenticated)
+            if (string.IsNullOrWhiteSpace(_user.Identity.Name))
             {
                 UserName = "anonymous";
                 LoggedIn = false;

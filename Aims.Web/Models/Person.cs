@@ -1,4 +1,6 @@
-﻿namespace Aims.Models
+﻿using System.Security.Principal;
+
+namespace Aims.Models
 {
     using System;
     using System.Collections.Generic;
@@ -7,7 +9,7 @@
     using System.Linq;
     using System.Web;
 
-    public class Person : IEntity
+    public class Person : IPrincipal, IEntity, IIdentity
     {
         [Key]
         [Column("personId")]
@@ -35,5 +37,18 @@
 
 
         public virtual ICollection<UserRole> Roles { get; set; }
+
+        public bool IsInRole(string role)
+        {
+            return Roles.Any(r => r.ResourceItem.ToString() == role);
+        }
+
+        public IIdentity Identity { get; }
+
+        public string Name => this.FullName;
+
+        public string AuthenticationType => "windows";
+
+        public bool IsAuthenticated { get; }
     }
 }
