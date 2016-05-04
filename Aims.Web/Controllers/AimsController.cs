@@ -10,7 +10,8 @@ namespace Aims.Web.Controllers
 {
     public class AimsController : Controller
     {
-        private const string UserPattern = @"(?<domain>[a-zA-Z0-9]*)[/\\/](?<firstname>[a-zA-Z0-9]*).(?<lastname>[a-zA-Z0-9]*)";
+        [Inject]
+        public ICacheClient UserCache { get; set; }
 
         [Inject]
         public IDependencyResolver Resolver { get; set; }
@@ -20,22 +21,12 @@ namespace Aims.Web.Controllers
 
         public SecurityContext GetSecurityContext()
         {
+
             var context = SecurityContext.Create(Resolver, this.User);
-            var user = User.Identity.Name;
-            if (string.IsNullOrEmpty(user))
-            {
-                context.UserName = "anonymous";
-                context.LoggedIn = false;
-                return context;
-            }
 
             Debugger.Break();
 
-            var regex = new Regex(UserPattern);
-            var match = regex.Match(user);
-            context.Domain = match.Groups["domain"].Value;
-            context.FirstName = match.Groups["firstname"].Value;
-            context.LastName = match.Groups["lastname"].Value;
+
 
             //var roles = UserRoleRepository
             //    .AllIncluding(p => p.Role)

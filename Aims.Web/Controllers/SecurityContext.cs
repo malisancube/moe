@@ -5,44 +5,84 @@ using Aims.Core;
 using Aims.Models;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Security.Principal;
+using System.Text.RegularExpressions;
 using System.Web.Mvc;
 
 namespace Aims.Web.Controllers
 {
     public sealed class SecurityContext
     {
+        private const string UserPattern = @"(?<domain>[a-zA-Z0-9]*)[/\\/](?<firstname>[a-zA-Z0-9]*).(?<lastname>[a-zA-Z0-9]*)";
+
         private IDependencyResolver _resolver;
+        private readonly IPrincipal _user;
         private IEntityRepository<Project> _projectRepository;
         private IEntityRepository<Indicator> _indicatorRepository;
         private IEntityRepository<Person> _personRepository;
+        private ICacheClient _cache;
 
         private SecurityContext()
         {
-            //Make security context immutable
         }
 
         private SecurityContext(IDependencyResolver resolver, IPrincipal user)
         {
             _resolver = resolver;
-            _personRepository = _resolver.GetService<IEntityRepository<Person>>();
-            _projectRepository = _resolver.GetService<IEntityRepository<Project>>();
-            _indicatorRepository = _resolver.GetService<IEntityRepository<Indicator>>();
+            _user = user;
+
+            InitializeServices();
+            Load();
         }
 
         public static SecurityContext Create(IDependencyResolver resolver, IPrincipal user)
         {
             return new SecurityContext(resolver, user);
-            //Initialize();
         }
 
-        public void Initialize()
+        public void InitializeServices()
         {
-            var person = _personRepository.GetById(PersonId);
-            PersonId = person.Id;
-            FirstName = person.FirstMidName;
-            LastName = person.LastName;
-            //Roles = person.Roles.Select(r => $"{r.ResourceItem}");
+            _cache = _resolver.GetService<ICacheClient>();
+            _personRepository = _resolver.GetService<IEntityRepository<Person>>();
+            _projectRepository = _resolver.GetService<IEntityRepository<Project>>();
+            _indicatorRepository = _resolver.GetService<IEntityRepository<Indicator>>();
+        }
+
+        public void Load()
+        {
+            Person person = null;
+            var regex = new Regex(UserPattern);
+            if (!_user.Identity.IsAuthenticated)
+            {
+                UserName = "anonymous";
+                LoggedIn = false;
+            }
+            else
+            {
+                person = _cache.Get<Person>(_user.Identity.Name);
+
+                if (person != null)
+                {
+                    PersonId = person.Id;
+                    return;
+                }
+                else
+                {
+                    person = _personRepository.FindBy(f => f.emailAddress == $"{FirstName}.{LastName}@{Domain}").FirstOrDefault();
+                    if (person != null)
+                    {
+                        PersonId = person.Id;
+                        Roles = person.Roles.Select(r => $"{r.ResourceItem}").ToList();
+                        _cache.Add(_user.Identity.Name, person);
+                    }
+                }
+                var match = regex.Match(_user.Identity.Name);
+                Domain = match.Groups["domain"].Value;
+                FirstName = match.Groups["firstname"].Value;
+                LastName = match.Groups["lastname"].Value;
+            }
+
         }
 
         public bool IsAuthorisedFor(Func<ResourceItem, bool> predicate)
