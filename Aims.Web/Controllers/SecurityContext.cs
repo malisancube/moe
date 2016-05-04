@@ -5,25 +5,34 @@ using Aims.Core;
 using Aims.Models;
 using System;
 using System.Collections.Generic;
+using System.Security.Principal;
 using System.Web.Mvc;
 
 namespace Aims.Web.Controllers
 {
-    public class SecurityContext
+    public sealed class SecurityContext
     {
         private IDependencyResolver _resolver;
         private IEntityRepository<Project> _projectRepository;
         private IEntityRepository<Indicator> _indicatorRepository;
         private IEntityRepository<Person> _personRepository;
 
-        public SecurityContext(IDependencyResolver resolver)
+        private SecurityContext()
+        {
+            //Make security context immutable
+        }
+
+        private SecurityContext(IDependencyResolver resolver, IPrincipal user)
         {
             _resolver = resolver;
-
             _personRepository = _resolver.GetService<IEntityRepository<Person>>();
             _projectRepository = _resolver.GetService<IEntityRepository<Project>>();
             _indicatorRepository = _resolver.GetService<IEntityRepository<Indicator>>();
+        }
 
+        public static SecurityContext Create(IDependencyResolver resolver, IPrincipal user)
+        {
+            return new SecurityContext(resolver, user);
             //Initialize();
         }
 
