@@ -55,7 +55,7 @@ namespace Aims.Web.Controllers
 
             if (IsAuthorisedFor<Proposal>(
                 t => t == ResourceItem.Proposal,
-                t => t.proposalId == Guid.Parse("")))
+                t => t.Id == Guid.Parse("")))
             {
 
             }

@@ -143,13 +143,13 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             AmrefOffice ao = new AmrefOffice();
             ProposalSubmittingOffice pso = new ProposalSubmittingOffice();
             ao = db.AmrefOffices.Find(officeId);
-            proposal.proposalId = Guid.NewGuid();
+            proposal.Id = Guid.NewGuid();
             db.Proposals.Add(proposal);
             db.SaveChanges();
 
             pso.amrefOfficeId = officeId;
             pso.proposalSubmittingOfficeId = Guid.NewGuid();
-            pso.proposalId = proposal.proposalId;
+            pso.proposalId = proposal.Id;
 
             db.ProposalSubmittingOffices.Add(pso);
             db.SaveChanges();
@@ -881,14 +881,14 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             ViewBag.officeProgramId = officeProgramId;
             ViewBag.officeId = db.OfficePrograms.Find(officeProgramId).amrefOfficeId;
 
-            proposal.proposalId = Guid.NewGuid();
+            proposal.Id = Guid.NewGuid();
             db.Proposals.Add(proposal);
             db.SaveChanges();
 
             ProgramProposal pp = new ProgramProposal();
             pp.Id = Guid.NewGuid();
             pp.officeProgramId = officeProgramId;
-            pp.proposalId = proposal.proposalId;
+            pp.proposalId = proposal.Id;
             db.ProgramProposals.Add(pp);
             db.SaveChanges(); 
 

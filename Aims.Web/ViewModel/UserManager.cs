@@ -454,7 +454,7 @@
         CountryAdmin countryAdmin = db.CountryAdmins.Where(c => c.personId == persn.Id).FirstOrDefault();
         HQAdmin hqAdmin = db.HQAdmins.Where(hq => hq.personId == persn.Id).FirstOrDefault();
         ProposalManager prom = db.ProposalManagers.Where(p => p.personId == persn.Id).FirstOrDefault();
-        List<Proposal> proadmin=db.Proposals.Where(p=>p.personId==persn.Id && p.proposalId==proposalId).ToList();
+        List<Proposal> proadmin=db.Proposals.Where(p=>p.personId==persn.Id && p.Id == proposalId).ToList();
         if (superAdmin != null || hqAdmin != null||prom!=null)
         {
             authorized = true;
