@@ -686,8 +686,9 @@
     <Compile Include="Areas\ModTraining\ViewModels\SponsorDetail.cs" />
     <Compile Include="Areas\ModTraining\ViewModels\StudentDetail.cs" />
     <Compile Include="Areas\ModTraining\ViewModels\TutorDetail.cs" />
+    <Compile Include="Base\AimsWebViewPage.cs" />
     <Compile Include="Bootstrapper.cs" />
-    <Compile Include="Controllers\AimsController.cs" />
+    <Compile Include="Base\AimsController.cs" />
     <Compile Include="Controllers\CountryAdminController.cs" />
     <Compile Include="Controllers\ProjectCommand.cs" />
     <Compile Include="Controllers\SecurityContext.cs" />
@@ -703,6 +704,7 @@
     <Compile Include="Controllers\SimulatorController.cs" />
     <Compile Include="Controllers\SuperAdminController.cs" />
     <Compile Include="Controllers\TrainingAdminController.cs" />
+    <Compile Include="Controllers\UsersController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -2618,6 +2620,8 @@
     <Content Include="Views\Shared\_NorthernOfficeLayout.cshtml" />
     <Content Include="Views\Shared\_OfficeSettingLayout.cshtml" />
     <Content Include="Views\Shared\_CountryM_EManagerLayout.cshtml" />
+    <Content Include="Views\Users\Index.cshtml" />
+    <Content Include="Views\Users\Edit.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

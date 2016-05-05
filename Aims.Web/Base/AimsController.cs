@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Linq;
 using System.Security.Principal;
 using System.Text.RegularExpressions;
 using System.Web.Mvc;
@@ -10,7 +11,8 @@ namespace Aims.Web.Controllers
 {
     public class AimsController : Controller
     {
-        private const string UserPattern = @"(?<domain>[a-zA-Z0-9]*)[/\\/](?<firstname>[a-zA-Z0-9]*).(?<lastname>[a-zA-Z0-9]*)";
+        [Inject]
+        public ICacheClient UserCache { get; set; }
 
         [Inject]
         public IDependencyResolver Resolver { get; set; }
@@ -20,22 +22,13 @@ namespace Aims.Web.Controllers
 
         public SecurityContext GetSecurityContext()
         {
-            var context = new SecurityContext(Resolver);
-            var user = User.Identity.Name;
-            if (string.IsNullOrEmpty(user))
-            {
-                context.UserName = "anonymous";
-                context.LoggedIn = false;
-                return context;
-            }
+            IPrincipal person = null;
+            var valid = TryCreatePrincipal("oliver.mwalo@amref.org", "123456", out person);
+            var context = SecurityContext.Create(Resolver, this.User);
 
-            Debugger.Break();
+            //Debugger.Break();
 
-            var regex = new Regex(UserPattern);
-            var match = regex.Match(user);
-            context.Domain = match.Groups["domain"].Value;
-            context.FirstName = match.Groups["firstname"].Value;
-            context.LastName = match.Groups["lastname"].Value;
+
 
             //var roles = UserRoleRepository
             //    .AllIncluding(p => p.Role)
@@ -65,7 +58,12 @@ namespace Aims.Web.Controllers
             {
                 return false;
             }
-
+            var user = userRepository.FindBy(u => u.emailAddress == emailAddress).First();
+            var roles = new string[]
+            {
+                ResourceItem.HQ.ToString().ToLower()
+            };
+            principal = new GenericPrincipal(user, roles);
             return true;
         }
     }
