@@ -10,6 +10,7 @@ using Aims.Areas.ModAmrefOffice.Models;
 
 namespace Aims.Areas.ModProject.Controllers
 {
+    [HttpBasicAuthorize]
     public class HomeController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();
@@ -42,6 +43,7 @@ namespace Aims.Areas.ModProject.Controllers
             return View();
         }
 
+        [AllowAnonymous]
         public ActionResult Settings()
         {
             return View();

@@ -102,10 +102,6 @@ namespace System.Web.Mvc
                 .Roles
                 .Select(r => $"{r.ResourceItem}:{r.TargetObjectId}")
                 .ToArray();
-            //var roles = new string[]
-            //{
-            //    ResourceItem.HQ.ToString().ToLower()
-            //};
 
             httpContext.User = new GenericPrincipal(user, roles);
 		    return true;
