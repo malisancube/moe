@@ -12,22 +12,16 @@ namespace Aims.Web.Controllers
 {
     public class AimsController : Controller
     {
-        [Inject]
-        public ICacheClient UserCache { get; set; }
 
         [Inject]
         public IDependencyResolver Resolver { get; set; }
-
-        [Inject]
-        public IEntityRepository<UserRole> UserRoleRepository { get; set; }
-
 
 
         public bool IsAuthorisedFor(Func<ResourceItem, bool> predicate)
         {
             if (predicate.Invoke(ResourceItem.HQ))
             {
-
+                //this.User.Identity.
             }
             return true;
         }

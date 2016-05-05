@@ -11,8 +11,6 @@ namespace Aims.Web
 {
     public abstract class AimsWebViewPage : WebViewPage
     {
-        [Inject]
-        public ICacheClient UserCache { get; set; }
 
         [Inject]
         public IDependencyResolver Resolver { get; set; }
