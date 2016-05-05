@@ -33,7 +33,7 @@ namespace Aims.Web.Controllers
             _user = user;
 
             InitializeServices();
-            Load();
+            //Load();
         }
 
         public static SecurityContext Create(IDependencyResolver resolver, IPrincipal user)
