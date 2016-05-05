@@ -26,7 +26,7 @@ namespace Aims.Web.Controllers
             var valid = TryCreatePrincipal("oliver.mwalo@amref.org", "123456", out person);
             var context = SecurityContext.Create(Resolver, this.User);
 
-            Debugger.Break();
+            //Debugger.Break();
 
 
 
