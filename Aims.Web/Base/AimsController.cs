@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics;
 using System.Linq;
 using System.Security.Principal;
@@ -20,50 +21,26 @@ namespace Aims.Web.Controllers
         [Inject]
         public IEntityRepository<UserRole> UserRoleRepository { get; set; }
 
-        public SecurityContext GetSecurityContext()
+
+
+        public bool IsAuthorisedFor(Func<ResourceItem, bool> predicate)
         {
-            IPrincipal person = null;
-            var valid = TryCreatePrincipal("oliver.mwalo@amref.org", "123456", out person);
-            var context = SecurityContext.Create(Resolver, this.User);
+            if (predicate.Invoke(ResourceItem.HQ))
+            {
 
-            //Debugger.Break();
-
-
-
-            //var roles = UserRoleRepository
-            //    .AllIncluding(p => p.Role)
-            //    .Where(p => p.Person.emailAddress == user)
-            //    .Select(p => new
-            //    {
-            //        RoleName = p.Role.roleName,
-            //        ObjectId = p.TargetObjectId
-            //    })
-            //    .ToList();
-
-            //context.Roles = roles
-            //    .Select(p => p.RoleName)
-            //    .Distinct().ToList();
-
-
-
-            return context;
+            }
+            return true;
         }
 
-        protected bool TryCreatePrincipal(string emailAddress, string password, out IPrincipal principal)
+        public bool IsAuthorisedFor<T>(Func<ResourceItem, bool> predicate, Func<T, bool> item)
         {
-            principal = null;
 
-            var userRepository = Resolver.GetService<IEntityRepository<Person>>();
-            if (userRepository == null)
-            {
-                return false;
-            }
-            var user = userRepository.FindBy(u => u.emailAddress == emailAddress).First();
-            var roles = new string[]
-            {
-                ResourceItem.HQ.ToString().ToLower()
-            };
-            principal = new GenericPrincipal(user, roles);
+            return true;
+        }
+
+        public bool CanCreate(Func<ResourceItem, bool> predicate)
+        {
+
             return true;
         }
     }

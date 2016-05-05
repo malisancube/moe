@@ -1,4 +1,7 @@
-﻿@model Aims.Models.Person
+﻿@using Aims.Areas.ModProposal.Models
+@using Aims.Core
+@using Aims.Web.Controllers
+@model Aims.Models.Person
 
 @{
     ViewBag.Title = "title";
@@ -7,4 +10,11 @@
 
 <h2>title</h2>
 
+@if (CanCreate(t => t == ResourceItem.Proposal))
+{
 
+}
+
+@{
+    var repository = Resolver.GetService<IEntityRepository<Proposal>>();
+}

@@ -106,12 +106,10 @@ namespace Aims.Web.Controllers
 
         public ActionResult SecurityContextProbe()
         {
-            if (GetSecurityContext().IsAuthorisedFor(u => true))
+            if (IsAuthorisedFor(u => true))
             {
                 
             }
-
-            var context = GetSecurityContext();
             var test = Resolver;
             return RedirectToAction("Index");
         }

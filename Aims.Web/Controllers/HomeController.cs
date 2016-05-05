@@ -47,20 +47,20 @@ namespace Aims.Web.Controllers
                 ViewBag.noPresence = "Sorry, the Amref does not have an office in the Country you selected";
             }
 
-            var securityContext = GetSecurityContext();
-            if(securityContext.IsAuthorisedFor(t => t == ResourceItem.HQ))
+
+            if(IsAuthorisedFor(t => t == ResourceItem.HQ))
             {
 
             }
 
-            if (securityContext.IsAuthorisedFor<Proposal>(
-                t => t == ResourceItem.HQ,
+            if (IsAuthorisedFor<Proposal>(
+                t => t == ResourceItem.Proposal,
                 t => t.proposalId == Guid.Parse("")))
             {
 
             }
 
-            if (securityContext.CanCreate(t => t == ResourceItem.HQ))
+            if (CanCreate(t => t == ResourceItem.Proposal))
             {
 
             }

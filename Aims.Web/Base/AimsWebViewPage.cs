@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using Aims.Core;
 using Aims.Utility;
+using Aims.Web.Controllers;
 
 namespace Aims.Web
 {
@@ -20,6 +21,27 @@ namespace Aims.Web
         {
             base.InitHelpers();
         }
+
+        public bool IsAuthorisedFor(Func<ResourceItem, bool> predicate)
+        {
+            if (predicate.Invoke(ResourceItem.HQ))
+            {
+
+            }
+            return true;
+        }
+
+        public bool IsAuthorisedFor<T>(Func<ResourceItem, bool> predicate, Func<T, bool> item)
+        {
+
+            return true;
+        }
+
+        public bool CanCreate(Func<ResourceItem, bool> predicate)
+        {
+
+            return true;
+        }
     }
 
     public abstract class AimsWebViewPage<TModel> : AimsWebViewPage
@@ -32,6 +54,27 @@ namespace Aims.Web
 
         public override void InitHelpers()
         {
+        }
+
+        public bool IsAuthorisedFor(Func<ResourceItem, bool> predicate)
+        {
+            if (predicate.Invoke(ResourceItem.HQ))
+            {
+
+            }
+            return true;
+        }
+
+        public bool IsAuthorisedFor<T>(Func<ResourceItem, bool> predicate, Func<T, bool> item)
+        {
+
+            return true;
+        }
+
+        public bool CanCreate(Func<ResourceItem, bool> predicate)
+        {
+
+            return true;
         }
     }
 }
