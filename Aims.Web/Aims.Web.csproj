@@ -718,6 +718,10 @@
     <Compile Include="Migrations\201605031727161_removedoldrole.Designer.cs">
       <DependentUpon>201605031727161_removedoldrole.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201605051546028_RoleResourceItem.cs" />
+    <Compile Include="Migrations\201605051546028_RoleResourceItem.Designer.cs">
+      <DependentUpon>201605051546028_RoleResourceItem.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -740,7 +744,6 @@
     <Compile Include="Models\ProjectUserGroup.cs" />
     <Compile Include="Models\ProposalManager.cs" />
     <Compile Include="Models\ProposalUserGroup.cs" />
-    <Compile Include="Models\Role.cs" />
     <Compile Include="Models\Simulator.cs" />
     <Compile Include="Models\SuperAdmin.cs" />
     <Compile Include="Models\TrainingAdmin.cs" />
@@ -2655,6 +2658,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201605031727161_removedoldrole.resx">
       <DependentUpon>201605031727161_removedoldrole.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201605051546028_RoleResourceItem.resx">
+      <DependentUpon>201605051546028_RoleResourceItem.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

@@ -122,7 +122,6 @@
             sa = db.SuperAdmins.FirstOrDefault(s => s.personId.Equals(p.Id));
             var pug = new ProjectUserGroup();
             pug = db.ProjectUserGroups.FirstOrDefault(psg => psg.emailAddress.Equals(p.emailAddress));
-            var role = new Role();
             if (sa != null)
             {
                 createRight = true;
@@ -166,7 +165,6 @@
             sa = db.SuperAdmins.FirstOrDefault(s => s.personId.Equals(p.Id));
             var pug =
                 db.ProjectUserGroups.FirstOrDefault(psg => psg.emailAddress.Equals(p.emailAddress) && psg.projectId.Equals(projectId));
-            var role = new Role();
 
             if (sa != null || pj != null)
             {
@@ -203,7 +201,6 @@
             sa = db.SuperAdmins.FirstOrDefault(s => s.personId.Equals(p.Id));
             var pug =
                 db.ProjectUserGroups.FirstOrDefault(psg => psg.emailAddress.Equals(p.emailAddress) && psg.projectId.Equals(projectId));
-            var role = new Role();
 
             if (pug != null)
             {

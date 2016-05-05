@@ -26,6 +26,7 @@
     using Web.Models;
     using Web.Areas.ModIndicator.Models;
     using Areas.ModBusinessPlan.Models.OfficeBusinessPlan.ProgrammeBusinessPlan;
+
     public class AimsDataContext : DbContext
     {
         public AimsDataContext()
@@ -48,7 +49,7 @@
 
         public DbSet<IndicatorMeasureType> IndicatorMeasureTypes { get; set; }
 
-        public DbSet<OfficeIndicatorSubIndicator>  OfficeIndicatorSubIndicators { get; set; }
+        public DbSet<OfficeIndicatorSubIndicator> OfficeIndicatorSubIndicators { get; set; }
 
         public DbSet<ProgramIndicatorSubIndicator> ProgramIndicatorSubIndicators { get; set; }
 
@@ -75,31 +76,6 @@
         public DbSet<Person> People { get; set; }
 
         public DbSet<ProjectIndicatorValue> ProjectIndicatorValues { get; set; }
-        protected override void OnModelCreating(DbModelBuilder modelBuilder)
-        {
-            modelBuilder.Conventions.Remove<OneToManyCascadeDeleteConvention>();
-
-            //modelBuilder.Entity<MonthlyActual>()
-            //    .HasRequired(i => i.Indicators)
-            //    .WithRequiredDependent()
-            //    .WillCascadeOnDelete(false);
-
-            //modelBuilder.Entity<MonthlyActual>()
-            //   .HasRequired(p => p.Projects)
-            //   .WithRequiredDependent()
-            //   .WillCascadeOnDelete(false);
-
-            //modelBuilder.Entity<MonthlyActual>()
-            //   .HasRequired(a => a.Aggregators)
-            //  .WithRequiredDependent()
-            //   .WillCascadeOnDelete(true);
-
-            //modelBuilder.Entity<MonthlyActual>()
-            //   .HasRequired(id => id.IndicatorDisaggregators)
-            //   .WithRequiredDependent()
-            //   .WillCascadeOnDelete(false);
-           
-        }
 
 
         public DbSet<ProjectMember> ProjectMembers { get; set; }
@@ -128,7 +104,7 @@
 
         public DbSet<OfficeMonitoringIndicator> OfficeMonitoringIndicators { get; set; }
 
-        public DbSet<ProgramMonitoringIndicator> ProgramMonitoringIndicators{ get;set; }
+        public DbSet<ProgramMonitoringIndicator> ProgramMonitoringIndicators { get; set; }
 
         public DbSet<BusinessPlanKeyResult> BusinessPlanKeyResults { get; set; }
 
@@ -137,15 +113,15 @@
         public DbSet<KeyInterventionArea> KeyInterventionAreas { get; set; }
 
         public DbSet<Programme> Programmes { get; set; }
-        
+
         public DbSet<ProjectInterventionArea> ProjectInterventionAreas { get; set; }
-         
+
         public DbSet<ProgramInterventionArea> ProgramInterventionAreas { get; set; }
-       public DbSet<OfficeInterventionArea> OfficeInterventionAreas { get; set; }
+        public DbSet<OfficeInterventionArea> OfficeInterventionAreas { get; set; }
 
         public DbSet<OfficeProgramIndicator> OfficeProgramIndicators { get; set; }
 
-       
+
         public DbSet<ProposalCorecepient> ProposalCorecepients { get; set; }
         public DbSet<Donor> Donors { get; set; }
         public DbSet<ProposalImplementingOffice> ProposalImplementingOffices { get; set; }
@@ -188,7 +164,7 @@
 
         public DbSet<ProjectCoRecepient> ProjectCoRecepients { get; set; }
 
-       public DbSet<ProjectActivity> ProjectActivities { get; set; }
+        public DbSet<ProjectActivity> ProjectActivities { get; set; }
 
         public DbSet<ProjectChallenge> ProjectChallenges { get; set; }
         public DbSet<ProjectAnnualBudget> ProjectAnnualBudgets { get; set; }
@@ -207,17 +183,15 @@
         public DbSet<BusinessPlanObjective> BusinessPlanObjectives { get; set; }
         public DbSet<UserGroup> UserGroup { get; set; }
         public DbSet<UserRole> UserRoles { get; set; }
-        public DbSet<Role> Roles { get; set; }
+
         public DbSet<IndicatorManager> IndicatorManagers { get; set; }
         public DbSet<HQAdmin> HQAdmins { get; set; }
-        //public DbSet<ApdIndicatorvalue> ApdIndicatorvalues { get; set; }
 
 
         public DbSet<AccountDescription> AccountDescriptions { get; set; }
         public DbSet<WorkplanNumbers> WorkplanNumbers { get; set; }
         public DbSet<ProjectImplementingOffice> ProjectImplementingOffices { get; set; }
 
-        // public DbSet<Document> Documents { get; set; }
 
         public DbSet<BusinessPlanFocusArea> BusinessPlanFocusAreas { get; set; }
         public DbSet<FocusArea> FocusAreas { get; set; }
@@ -261,7 +235,6 @@
 
         //    public DbSet<StudentCourseAdmission> StudentCourseAdmissions { get; set; }
 
-        
 
         public DbSet<ProgramProposal> ProgramProposals { get; set; }
 
@@ -325,19 +298,6 @@
         public DbSet<TargetIndicator> TargetIndicators { get; set; }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
         public DbSet<Theme> Themes { get; set; }
         public DbSet<DepartmentThemeIndicator> DepartmentThemeIndicators { get; set; }
         public DbSet<Department> Departments { get; set; }
@@ -348,6 +308,31 @@
         public DbSet<ThematicReport> ThematicReport { get; set; }
         public DbSet<OfficeProgram> OfficePrograms { get; set; }
 
-        public System.Data.Entity.DbSet<Aims.Areas.ModIndicator.Models.FocusAreaIndicator> FocusAreaIndicators { get; set; }
+        public DbSet<FocusAreaIndicator> FocusAreaIndicators { get; set; }
+
+        protected override void OnModelCreating(DbModelBuilder modelBuilder)
+        {
+            modelBuilder.Conventions.Remove<OneToManyCascadeDeleteConvention>();
+
+            //modelBuilder.Entity<MonthlyActual>()
+            //    .HasRequired(i => i.Indicators)
+            //    .WithRequiredDependent()
+            //    .WillCascadeOnDelete(false);
+
+            //modelBuilder.Entity<MonthlyActual>()
+            //   .HasRequired(p => p.Projects)
+            //   .WithRequiredDependent()
+            //   .WillCascadeOnDelete(false);
+
+            //modelBuilder.Entity<MonthlyActual>()
+            //   .HasRequired(a => a.Aggregators)
+            //  .WithRequiredDependent()
+            //   .WillCascadeOnDelete(true);
+
+            //modelBuilder.Entity<MonthlyActual>()
+            //   .HasRequired(id => id.IndicatorDisaggregators)
+            //   .WithRequiredDependent()
+            //   .WillCascadeOnDelete(false);
+        }
     }
 }

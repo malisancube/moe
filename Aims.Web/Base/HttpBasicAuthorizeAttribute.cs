@@ -97,12 +97,15 @@ namespace System.Web.Mvc
             {
                 return false;
             }
-            var user = userRepository.FindBy(u => u.emailAddress == "oliver.mwalo@amref.org").First();
-            var roles = new string[]
-            {
-                ResourceItem.HQ.ToString().ToLower()
-            };
-
+            var user = userRepository.AllIncluding(u => u.Roles).First(u => u.emailAddress == "oliver.mwalo@amref.org");
+		    var roles = user
+                .Roles
+                .Select(r => $"{r.ResourceItem}:{r.TargetObjectId}")
+                .ToArray();
+            //var roles = new string[]
+            //{
+            //    ResourceItem.HQ.ToString().ToLower()
+            //};
 
             httpContext.User = new GenericPrincipal(user, roles);
 		    return true;
