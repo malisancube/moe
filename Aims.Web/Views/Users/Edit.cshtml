@@ -1,7 +1,9 @@
-﻿@using Aims.Areas.ModProposal.Models
+﻿@model Aims.Models.Person
+
+
+@using Aims.Areas.ModProposal.Models
 @using Aims.Core
 @using Aims.Web.Controllers
-@model Aims.Models.Person
 
 @{
     ViewBag.Title = "title";
@@ -9,6 +11,11 @@
 }
 
 <h2>title</h2>
+
+
+
+@Html.TextBoxFor(model => model.Name, new { @class = "form-control", placeholder = "Last Name", required = "required" })
+
 
 @if (CanCreate(t => t == ResourceItem.Proposal))
 {

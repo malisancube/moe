@@ -48,19 +48,17 @@ namespace Aims.Web.Controllers
             }
 
 
-            if(IsAuthorisedFor(t => t == ResourceItem.HQ))
+            if(IsAuthorisedFor(() => ResourceItem.Proposal))
             {
 
             }
 
-            if (IsAuthorisedFor<Proposal>(
-                t => t == ResourceItem.Proposal,
-                t => t.Id == Guid.Parse("")))
+            if (IsAuthorisedFor<ResourceItem, Proposal>(() => ResourceItem.Proposal,  Guid.Parse("")))
             {
 
             }
 
-            if (CanCreate(t => t == ResourceItem.Proposal))
+            if (CanCreate(() => ResourceItem.Proposal))
             {
 
             }

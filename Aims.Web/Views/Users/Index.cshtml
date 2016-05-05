@@ -10,7 +10,7 @@
 <ul>
     @foreach (var user in Model)
     {
-        <li>@user.Name</li>
+        <li><a href="edit/@user.Id">@user.Name </a></li>
     }
 </ul>
 
