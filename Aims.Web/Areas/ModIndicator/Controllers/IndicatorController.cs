@@ -474,10 +474,7 @@ namespace Aims.Areas.ModIndicator.Controllers
             return Json(indicatorlist, JsonRequestBehavior.AllowGet);
         }
 
-        public JsonResult LoadProgramIndicators(string term)
-        {
-
-        }
+       
         public JsonResult LoadDisaggregators(Guid aggregatorId)
         {
            
