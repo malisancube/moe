@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 using Aims.Core;
@@ -18,9 +19,10 @@ namespace Aims.Web.Controllers
         }
 
         // GET: Users
-        public ActionResult Index()
+        public async Task<ActionResult> Index(int pageIndex = 1, int pagesize = 10)
         {
-            return View(_personRepository.GetAll().ToList());
+            var list = await _personRepository.Paginate(pageIndex, pagesize, p => p.FirstMidName);
+            return View(list);
         }
 
         public ActionResult Edit(Guid id)
