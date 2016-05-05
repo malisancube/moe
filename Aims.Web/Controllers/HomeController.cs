@@ -29,6 +29,7 @@ namespace Aims.Web.Controllers
     using Aims.Core;
     using Models;
 
+    [AimsAuthorize]
     public class HomeController : AimsController
     {
         private readonly IEntityRepository<Project> _projectRepository;
