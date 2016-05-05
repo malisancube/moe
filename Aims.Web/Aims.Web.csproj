@@ -714,6 +714,10 @@
     <Compile Include="Migrations\201605031727161_removedoldrole.Designer.cs">
       <DependentUpon>201605031727161_removedoldrole.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201605041342573_ProgramIndicatorSubIndicators.cs" />
+    <Compile Include="Migrations\201605041342573_ProgramIndicatorSubIndicators.Designer.cs">
+      <DependentUpon>201605041342573_ProgramIndicatorSubIndicators.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
     <Compile Include="Models\MessageType.cs" />
@@ -1475,8 +1479,8 @@
     <Content Include="Areas\ModProject\Views\Project\selectReportingFy.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\selectTargetReportingFy.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\EditTarget.cshtml" />
-    <Content Include="Areas\ModIndicator\Views\Indicator\CreateProgramMonitoringIndicators.cshtml" />
     <Content Include="Areas\ModIndicator\Views\Indicator\EditIndicatorDisaggregator.cshtml" />
+    <Content Include="Areas\ModIndicator\Views\Indicator\ProgramMonitoringIndicatorList.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
@@ -2649,6 +2653,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201605031727161_removedoldrole.resx">
       <DependentUpon>201605031727161_removedoldrole.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201605041342573_ProgramIndicatorSubIndicators.resx">
+      <DependentUpon>201605041342573_ProgramIndicatorSubIndicators.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

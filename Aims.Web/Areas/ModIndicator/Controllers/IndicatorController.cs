@@ -57,8 +57,11 @@ namespace Aims.Areas.ModIndicator.Controllers
         //Adding integrated indicator components
         public ActionResult ProgramMonitoringIndicatorList(Guid officeProgramId)
         {
-
-            return View();
+            ViewBag.officeProgramId = officeProgramId;
+            ViewBag.officeId = db.OfficePrograms.Find(officeProgramId).amrefOfficeId;
+            List<ProgramIndicatorSubIndicator> pmi = new List<ProgramIndicatorSubIndicator>();
+            pmi = db.ProgramIndicatorSubIndicators.Where(p => p.ProgramMonitoringIndicators.officeProgramId == officeProgramId).ToList();
+            return View(pmi);
         }
 
         public ActionResult EditIndicatorDisaggregator(Guid indicatorId, Guid officeId)
@@ -168,27 +171,41 @@ namespace Aims.Areas.ModIndicator.Controllers
         }
 
 
-
-        public ActionResult CreateProgramMonitoringIndicators(Guid officeProgramId)
+        [HttpPost]
+        public ActionResult CreateProgramMonitoringIndicator(Guid officeProgramId, String indicatorName)
         {
-            List<ProgramProject> programProjects = new List<ProgramProject>();
-            List<Indicator> programProjectIndicators = new List<Indicator>();
-            programProjects = db.ProgramProjects.Where(p => p.officeProgramId == officeProgramId).ToList();
-            ViewBag.OfficeProgram = db.OfficePrograms.Find(officeProgramId);
-            ViewBag.office = db.OfficePrograms.Find(officeProgramId).AmrefOffices;
-            ViewBag.officeId = db.OfficePrograms.Find(officeProgramId).amrefOfficeId;
-            ViewBag.officeProgramId = officeProgramId;
 
-            foreach (var item in programProjects)
+            ViewBag.officeProgramId = officeProgramId;
+            ViewBag.officeId = db.OfficePrograms.Find(officeProgramId).amrefOfficeId;
+            Indicator indicator = new Indicator();
+            indicator = db.Indicators.Where(i => i.indicatorName == indicatorName).FirstOrDefault();
+            ProgramIndicatorSubIndicator pisi = new ProgramIndicatorSubIndicator();
+            ProgramMonitoringIndicator pmi = new ProgramMonitoringIndicator();
+            List<ProgramMonitoringIndicator> testpmi = new List<ProgramMonitoringIndicator>();
+
+            testpmi = db.ProgramMonitoringIndicators.Where(p => p.indicatorId == indicator.Id && p.officeProgramId == officeProgramId).ToList();
+            if (testpmi.Count()>0)
             {
-                List<Indicator> indicators = new List<Indicator>();
-                indicators = db.ProjectIndicators.Where(i => i.projectId == item.projectId).Select(i => i.Indicators).ToList();
-                programProjectIndicators.AddRange(indicators);
+                return RedirectToAction("ProgramMonitoringIndicatorList", "Indicator", new { officeProgramId = officeProgramId });
 
             }
-            programProjectIndicators.Select(i => i.indicatorName).Distinct();
 
-            return View(programProjectIndicators);
+            pmi.Id = Guid.NewGuid();
+            pmi.officeProgramId = officeProgramId;
+            pmi.indicatorId = indicator.Id;
+            pmi.active = true;
+            db.ProgramMonitoringIndicators.Add(pmi);
+            db.SaveChanges();
+
+            pisi.Id = Guid.NewGuid();
+            pisi.programMonitoringIndicatorId = pmi.Id;
+            pisi.indicatorId = pmi.indicatorId;
+            db.ProgramIndicatorSubIndicators.Add(pisi);
+            db.SaveChanges();
+            return RedirectToAction("ProgramMonitoringIndicatorList", "Indicator", new { officeProgramId = officeProgramId });
+          //  db.ProgramMonitoringIndicators.a
+
+            
         }
 
         public ActionResult DeleteProgramIndicator(Guid Id)
@@ -457,6 +474,10 @@ namespace Aims.Areas.ModIndicator.Controllers
             return Json(indicatorlist, JsonRequestBehavior.AllowGet);
         }
 
+        public JsonResult LoadProgramIndicators(string term)
+        {
+
+        }
         public JsonResult LoadDisaggregators(Guid aggregatorId)
         {
            
