@@ -13,16 +13,16 @@ using Aims.Web.Controllers;
 namespace System.Web.Mvc
 {
 	[AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, Inherited = true, AllowMultiple = true)]
-	public class HttpBasicAuthorizeAttribute : AuthorizeAttribute
+	public class AimsAuthorizeAttribute : AuthorizeAttribute
 	{
 
         [Inject]
         public IDependencyResolver Resolver { get; set; }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BasicHttpAuthorizeAttribute"/> class.
+        /// Initializes a new instance of the <see cref="AimsAuthorizeAttribute"/> class.
         /// </summary>
-        public HttpBasicAuthorizeAttribute()
+        public AimsAuthorizeAttribute()
 		{
 			Realm = "Secured";
 			UserNameComparison = StringComparison.InvariantCultureIgnoreCase;
