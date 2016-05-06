@@ -56,7 +56,6 @@ namespace Aims.Areas.ModProject.Controllers
         private IEntityRepository<ProjectIndicator> _projectIndicatorRepository;
         private IEntityRepository<AggregatorDisaggregator> _aggregatorDisaggregatorRepository;
         private IEntityRepository<ProjectIndicatorValue> _projectIndicatorValueRepository;
-        private readonly ISecurityManager _securityManager;
 
         public ProjectController(
             IEntityRepository<Project> projectRepository,
@@ -75,8 +74,7 @@ namespace Aims.Areas.ModProject.Controllers
             IEntityRepository<Indicator> indicatorRepository,
             IEntityRepository<ProjectIndicator> projectIndicatorRepository,
             IEntityRepository<AggregatorDisaggregator> aggregatorDisaggregatorRepository,
-            IEntityRepository<ProjectIndicatorValue> projectIndicatorValueRepository,
-            ISecurityManager securityManager
+            IEntityRepository<ProjectIndicatorValue> projectIndicatorValueRepository
 
             )
         {
@@ -100,7 +98,6 @@ namespace Aims.Areas.ModProject.Controllers
             _projectIndicatorRepository = projectIndicatorRepository;
             _aggregatorDisaggregatorRepository = aggregatorDisaggregatorRepository;
             _projectIndicatorValueRepository = projectIndicatorValueRepository;
-            _securityManager = securityManager;
         }
 
 

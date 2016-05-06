@@ -19,7 +19,6 @@
             // Register more auxilliari intefaces
             container.Register<IProjectSecurityRepository, ProjectSecurityRepository>(Lifestyle.Singleton); //Todo: Remove this
             container.Register<IProjectListRepository, ProjectListRepository>(Lifestyle.Singleton);
-            container.Register<ISecurityManager, SecurityManager>(Lifestyle.Singleton);
 
             // Register main data context
             container.Register<DbContext, AimsDataContext>(Lifestyle.Singleton);
