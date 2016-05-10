@@ -7,19 +7,11 @@
 
 <h2>Users</h2>
 
+
 <ul>
-    @foreach (var user in Model)
+    @foreach (Aims.Models.Person user in (IEnumerable <Aims.Models.Person>)Model)
     {
-        <li>@user.Name</li>
+        <li><a href="users/edit/@user.Id">@user.Name </a></li>
     }
 </ul>
-
-
-@Html.ActionLink("Previous", "Index", new { pageIndex = Model.PageIndex - 1, pagesize = 10 })
-
-
-@Model.PageIndex 
-
-
-@Html.ActionLink("Next", "Index", new { pageIndex = Model.PageIndex + 1, pagesize = 10 })
 

@@ -460,10 +460,10 @@ namespace Aims.Areas.ModProposal.Controllers
         public ActionResult NewProposal(Proposal proposal)
         {
             
-                proposal.proposalId = Guid.NewGuid();
+                proposal.Id = Guid.NewGuid();
                 db.Proposals.Add(proposal);
                 db.SaveChanges();
-                return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposal.proposalId });
+                return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposal.Id });
             
         }
 
@@ -627,7 +627,7 @@ namespace Aims.Areas.ModProposal.Controllers
         [HttpPost]
         public ActionResult CreateProgramProposal(Proposal proposal, Guid officeProgramId)
         {
-            proposal.proposalId = Guid.NewGuid();
+            proposal.Id = Guid.NewGuid();
             
             ProgramProposal programProposal = new ProgramProposal();
             OfficeProgram op = new OfficeProgram();
@@ -642,19 +642,19 @@ namespace Aims.Areas.ModProposal.Controllers
             db.SaveChanges();
 
             programProposal.Id = Guid.NewGuid();
-            programProposal.proposalId = proposal.proposalId;
+            programProposal.proposalId = proposal.Id;
             programProposal.officeProgramId = officeProgramId;
             db.ProgramProposals.Add(programProposal);
             db.SaveChanges();
 
             pio.amrefOfficeId = op.amrefOfficeId;
-            pio.proposalId = proposal.proposalId;
+            pio.proposalId = proposal.Id;
             pio.proposalImplementingOfficeId = Guid.NewGuid();
             db.ProposalImplementingOffices.Add(pio);
             db.SaveChanges();
 
 
-            return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposal.proposalId, officeProgramId = officeProgramId });
+            return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposal.Id, officeProgramId = officeProgramId });
         }
 
 
@@ -776,12 +776,12 @@ namespace Aims.Areas.ModProposal.Controllers
                 }
                 else
                 {
-                    proposal.proposalId = Guid.NewGuid();
+                    proposal.Id = Guid.NewGuid();
                     db.Proposals.Add(proposal);
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposal.proposalId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposal.Id);
                     TempData["SuccessMessage"] = "Success!! Proposal Added Successfully";
-                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposal.proposalId });
+                    return RedirectToAction("EditProposalDetail", "Proposal", new { proposalId = proposal.Id });
                 }
                
             }
@@ -818,7 +818,7 @@ namespace Aims.Areas.ModProposal.Controllers
         {
             if (ModelState.IsValid)
             {
-                string exist = db.Proposals.Where(p => p.proposalShortTitle == proposal.proposalShortTitle && p.proposalId!=proposal.proposalId).Select(p => p.proposalShortTitle).FirstOrDefault();
+                string exist = db.Proposals.Where(p => p.proposalShortTitle == proposal.proposalShortTitle && p.Id != proposal.Id).Select(p => p.proposalShortTitle).FirstOrDefault();
                 if (!String.IsNullOrEmpty(exist))
                 {
                     TempData["FailMessage"] = "Failed!! Proposal with title [" + exist + "] exists";
@@ -830,9 +830,9 @@ namespace Aims.Areas.ModProposal.Controllers
                 {
                     db.Entry(proposal).State = EntityState.Modified;
                     db.SaveChanges();
-                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposal.proposalId);
+                    al.saveActivityLog(this.GetType().Name.ToString(), HttpContext.User.Identity.Name.ToString(), MethodBase.GetCurrentMethod().Name.ToString(), proposal.Id);
                     TempData["SuccessMessage"] = "Success!! Proposal Added Successfully";
-                    return RedirectToAction("EditProposalDetail","Proposal",new {proposalId=proposal.proposalId });
+                    return RedirectToAction("EditProposalDetail","Proposal",new {proposalId=proposal.Id });
                 }
                 
             }

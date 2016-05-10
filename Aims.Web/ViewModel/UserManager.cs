@@ -28,8 +28,6 @@
         Guid personId;
       
         
-        Role role=new Role();
-
         public bool isUserCreated;
         public bool isUserGuest;
         public bool author;
@@ -231,62 +229,7 @@
         }
         return false;
     }
-    //public GroupRole getUserGroupRoleByPersonId(Guid personId)
-    //{
-    //    GroupRole grpRole = db.UserRoles.Where(ur => ur.personId == personId).Select(ur => ur.GroupRoles).FirstOrDefault();
-    //    return grpRole;
-
-    //}
-
-    public Role getRoleByGroupId(Guid groupRoleId)
-    {
-      //  role = db.GroupRoles.Where(gr => gr.groupRoleId == groupRoleId).Select(gr => gr.Roles.FirstOrDefault()).FirstOrDefault();
-        return role;
-    }
-
-    public bool actionAuthorised(String actionType, Role role)
-    {
-        bool value=new bool();
-        //if (actionType.Equals("Edit"))
-        //{
-        //    if (role.editRight == true)
-        //    {
-        //        value = true;
-        //    }
-        //    else if (role.editRight == false)
-        //    {
-        //        value = false;
-        //    }
-        //}
-
-        //else if (actionType.Equals("Create"))
-        //{
-        //    if (role.createRight == true)
-        //    {
-        //        value = true;
-        //    }
-        //    else if (role.createRight == false)
-        //    {
-        //        value = false;
-        //    }
-        //}
-
-        //if (actionType.Equals("Delete"))
-        //{
-        //    if (role.deleteRight == true)
-        //    {
-        //        value = true;
-        //    }
-        //    else if (role.deleteRight == false)
-        //    {
-        //        value = false;
-        //    }
-        //}
-
-
-        return value;
-
-    }
+ 
     public bool projectUserExists(string emailAddress, Guid? id)
     {
         ProjectUserGroup pug = new ProjectUserGroup();
@@ -330,33 +273,7 @@
         }
         
     }
-    //public GroupRole getProposalGroupRole(string emailAddress, Guid? id)
-    //{
-    //    GroupRole pug = new GroupRole();
-    //    if (id != null)
-    //    {
-    //        pug = db.ProposalUserGroups.Where(pu => pu.emailAddress == emailAddress && pu.proposalId == id && pu.approved == true).Select(pu => pu.GroupRoles).FirstOrDefault();
-    //    }
-    //    else
-    //    {
-    //        pug = db.ProposalUserGroups.Where(pu => pu.emailAddress == emailAddress && pu.approved == true).Select(pu => pu.GroupRoles).FirstOrDefault();
-    //    }
-        
-    //    return pug;
-    //}
-    //public GroupRole getProjectGroupRole(string emailAddress,Guid? id)
-    //{
-    //    GroupRole pug = new GroupRole();
-    //    if (id != null)
-    //    {
-    //        pug = db.ProjectUserGroups.Where(pu => pu.emailAddress == emailAddress && pu.projectId == id && pu.approved == true).Select(pu => pu.GroupRoles).FirstOrDefault();
-    //    }
-    //    else
-    //    {
-    //        pug = db.ProjectUserGroups.Where(pu => pu.emailAddress == emailAddress && pu.approved == true).Select(pu => pu.GroupRoles).FirstOrDefault();
-    //    }
-    //    return pug;
-    //}
+
     public bool userProjectAdmin(Guid personId)
     {
         bool projectTrue;
@@ -537,7 +454,7 @@
         CountryAdmin countryAdmin = db.CountryAdmins.Where(c => c.personId == persn.Id).FirstOrDefault();
         HQAdmin hqAdmin = db.HQAdmins.Where(hq => hq.personId == persn.Id).FirstOrDefault();
         ProposalManager prom = db.ProposalManagers.Where(p => p.personId == persn.Id).FirstOrDefault();
-        List<Proposal> proadmin=db.Proposals.Where(p=>p.personId==persn.Id && p.proposalId==proposalId).ToList();
+        List<Proposal> proadmin=db.Proposals.Where(p=>p.personId==persn.Id && p.Id == proposalId).ToList();
         if (superAdmin != null || hqAdmin != null||prom!=null)
         {
             authorized = true;

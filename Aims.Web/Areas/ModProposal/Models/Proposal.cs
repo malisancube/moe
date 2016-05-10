@@ -10,11 +10,12 @@ using Aims.Areas.ModBusinessPlan.Models;
 
 namespace Aims.Areas.ModProposal.Models
 {
-    public class Proposal
+    public class Proposal : IEntity
     {
         [Key]
+        [Column("proposalId")]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
-        public Guid proposalId { get; set; }
+        public Guid Id { get; set; }
 
         [Display(Name="Proposal Short Title")]
         [Required(ErrorMessage="The title of the proposal is a mandatory field")]

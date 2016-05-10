@@ -29,6 +29,7 @@ namespace Aims.Web.Controllers
     using Aims.Core;
     using Models;
 
+    [AimsAuthorize]
     public class HomeController : AimsController
     {
         private readonly IEntityRepository<Project> _projectRepository;
@@ -46,20 +47,19 @@ namespace Aims.Web.Controllers
                 ViewBag.noPresence = "Sorry, the Amref does not have an office in the Country you selected";
             }
 
-            var securityContext = GetSecurityContext();
-            if(securityContext.IsAuthorisedFor(t => t == ResourceItem.HQ))
+            // Security API
+
+            if(IsAuthorisedFor(() => ResourceItem.Proposal))
             {
 
             }
 
-            if (securityContext.IsAuthorisedFor<Proposal>(
-                t => t == ResourceItem.HQ,
-                t => t.proposalId == Guid.Parse("")))
+            if (IsAuthorisedFor<ResourceItem, Proposal>(() => ResourceItem.Proposal,  Guid.Parse("{6182931B-FC05-41E0-A7C6-1CFB5EA8EE72}")))
             {
 
             }
 
-            if (securityContext.CanCreate(t => t == ResourceItem.HQ))
+            if (CanCreate(() => ResourceItem.Proposal))
             {
 
             }

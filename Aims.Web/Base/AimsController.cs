@@ -1,8 +1,11 @@
+using System;
 using System.Diagnostics;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Security.Principal;
 using System.Text.RegularExpressions;
 using System.Web.Mvc;
+using Aims.Areas.ModProposal.Models;
 using Aims.Web.Controllers;using Aims.Core;
 using Aims.Models;
 using Aims.Utility;
@@ -11,60 +14,100 @@ namespace Aims.Web.Controllers
 {
     public class AimsController : Controller
     {
-        [Inject]
-        public ICacheClient UserCache { get; set; }
 
         [Inject]
         public IDependencyResolver Resolver { get; set; }
 
-        [Inject]
-        public IEntityRepository<UserRole> UserRoleRepository { get; set; }
 
-        public SecurityContext GetSecurityContext()
+        public bool IsAuthorisedFor<T>(Func<T> selector) where T : struct 
         {
-            IPrincipal person = null;
-            var valid = TryCreatePrincipal("oliver.mwalo@amref.org", "123456", out person);
-            var context = SecurityContext.Create(Resolver, this.User);
-
-            //Debugger.Break();
-
-
-
-            //var roles = UserRoleRepository
-            //    .AllIncluding(p => p.Role)
-            //    .Where(p => p.Person.emailAddress == user)
-            //    .Select(p => new
-            //    {
-            //        RoleName = p.Role.roleName,
-            //        ObjectId = p.TargetObjectId
-            //    })
-            //    .ToList();
-
-            //context.Roles = roles
-            //    .Select(p => p.RoleName)
-            //    .Distinct().ToList();
-
-
-
-            return context;
+            ResourceItem selected;
+            Enum.TryParse(selector().ToString(), out selected);
+            switch (selected)
+            {
+                case ResourceItem.Proposal:
+                    return User.IsInRole($"{ResourceItem.Proposal}".ToLower());
+                case ResourceItem.BusinessPlan:
+                    return User.IsInRole($"{ResourceItem.BusinessPlan}".ToLower());
+                case ResourceItem.CEO:
+                    return User.IsInRole($"{ResourceItem.CEO}".ToLower());
+                case ResourceItem.CPO:
+                    return User.IsInRole($"{ResourceItem.CPO}".ToLower());
+                case ResourceItem.Country:
+                    return User.IsInRole($"{ResourceItem.Country}".ToLower());
+                case ResourceItem.Donor:
+                    return User.IsInRole($"{ResourceItem.Donor}".ToLower());
+                case ResourceItem.HQ:
+                    return User.IsInRole($"{ResourceItem.HQ}".ToLower());
+                case ResourceItem.Indicator:
+                    return User.IsInRole($"{ResourceItem.Indicator}".ToLower());
+                case ResourceItem.Program:
+                    return User.IsInRole($"{ResourceItem.Program}".ToLower());
+                case ResourceItem.Project:
+                    return User.IsInRole($"{ResourceItem.Project}".ToLower());
+            }
+            return false;
         }
 
-        protected bool TryCreatePrincipal(string emailAddress, string password, out IPrincipal principal)
-        {
-            principal = null;
 
-            var userRepository = Resolver.GetService<IEntityRepository<Person>>();
-            if (userRepository == null)
+        public bool IsAuthorisedFor<T, TR>(Func<T> selector, Guid id) where T : struct where TR: IEntity 
+        {
+            ResourceItem selected;
+            Enum.TryParse(selector().ToString(), out selected);
+            switch (selected)
             {
-                return false;
+                case ResourceItem.Proposal:
+                    return User.IsInRole($"{ResourceItem.Proposal}:{id}".ToLower());
+                case ResourceItem.BusinessPlan:
+                    return User.IsInRole($"{ResourceItem.BusinessPlan}:{id}".ToLower());
+                case ResourceItem.CEO:
+                    return User.IsInRole($"{ResourceItem.CEO}:{id}".ToLower());
+                case ResourceItem.CPO:
+                    return User.IsInRole($"{ResourceItem.CPO}:{id}".ToLower());
+                case ResourceItem.Country:
+                    return User.IsInRole($"{ResourceItem.Country}:{id}".ToLower());
+                case ResourceItem.Donor:
+                    return User.IsInRole($"{ResourceItem.Donor}:{id}".ToLower());
+                case ResourceItem.HQ:
+                    return User.IsInRole($"{ResourceItem.HQ}:{id}".ToLower());
+                case ResourceItem.Indicator:
+                    return User.IsInRole($"{ResourceItem.Indicator}:{id}".ToLower());
+                case ResourceItem.Program:
+                    return User.IsInRole($"{ResourceItem.Program}:{id}".ToLower());
+                case ResourceItem.Project:
+                    return User.IsInRole($"{ResourceItem.Project}:{id}".ToLower());
             }
-            var user = userRepository.FindBy(u => u.emailAddress == emailAddress).First();
-            var roles = new string[]
+            return false;
+        }
+
+        public bool CanCreate<T>(Func<T> selector) where T : struct
+        {
+            ResourceItem selected;
+            Enum.TryParse(selector().ToString(), out selected);
+            switch (selected)
             {
-                ResourceItem.HQ.ToString().ToLower()
-            };
-            principal = new GenericPrincipal(user, roles);
-            return true;
+                case ResourceItem.Proposal:
+                    return User.IsInRole($"{ResourceItem.Proposal}:create".ToLower());
+                case ResourceItem.BusinessPlan:
+                    return User.IsInRole($"{ResourceItem.BusinessPlan}:create".ToLower());
+                case ResourceItem.CEO:
+                    return User.IsInRole($"{ResourceItem.CEO}:create".ToLower());
+                case ResourceItem.CPO:
+                    return User.IsInRole($"{ResourceItem.CPO}:create".ToLower());
+                case ResourceItem.Country:
+                    return User.IsInRole($"{ResourceItem.Country}:create".ToLower());
+                case ResourceItem.Donor:
+                    return User.IsInRole($"{ResourceItem.Donor}:create".ToLower());
+                case ResourceItem.HQ:
+                    return User.IsInRole($"{ResourceItem.HQ}:create".ToLower());
+                case ResourceItem.Indicator:
+                    return User.IsInRole($"{ResourceItem.Indicator}:create".ToLower());
+                case ResourceItem.Program:
+                    return User.IsInRole($"{ResourceItem.Program}:create".ToLower());
+                case ResourceItem.Project:
+                    return User.IsInRole($"{ResourceItem.Project}:create".ToLower());
+            }
+            return false;
         }
     }
 }

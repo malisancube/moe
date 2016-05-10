@@ -172,7 +172,7 @@ namespace Aims.Areas.ModReport.ViewModels
             foreach (var item in proposals)
             {
                 List<ProposalSupportOffice> pio = new List<ProposalSupportOffice>();
-                pio = db.ProposalSupportOffices.Where(p => p.proposalId.Equals(item.proposalId)).Distinct().ToList();
+                pio = db.ProposalSupportOffices.Where(p => p.proposalId.Equals(item.Id)).Distinct().ToList();
                 proposalSupportOffice.AddRange(pio);
             }
 
@@ -204,7 +204,7 @@ namespace Aims.Areas.ModReport.ViewModels
             foreach (var item in proposals)
             {
                 List<ProposalImplementingOffice> pio = new List<ProposalImplementingOffice>();
-                pio = (from p in db.ProposalImplementingOffices where p.proposalId.Equals(item.proposalId) select p).ToList();
+                pio = (from p in db.ProposalImplementingOffices where p.proposalId.Equals(item.Id) select p).ToList();
                 foreach (var p in pio)
                 {
                     if (!proposalImplementingOffice.Contains(p))

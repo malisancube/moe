@@ -104,17 +104,6 @@ namespace Aims.Web.Controllers
             return RedirectToAction("Index");
         }
 
-        public ActionResult SecurityContextProbe()
-        {
-            if (GetSecurityContext().IsAuthorisedFor(u => true))
-            {
-                
-            }
-
-            var context = GetSecurityContext();
-            var test = Resolver;
-            return RedirectToAction("Index");
-        }
 
         [HttpGet]
         public ActionResult NotifyAndSendMail()

@@ -33,7 +33,7 @@ namespace Aims.Web.Controllers
             _user = user;
 
             InitializeServices();
-            Load();
+            //Load();
         }
 
         public static SecurityContext Create(IDependencyResolver resolver, IPrincipal user)
@@ -119,14 +119,16 @@ namespace Aims.Web.Controllers
 
     public enum ResourceItem
     {
-        HQ,
-        Country,
-        Program,
-        Proposal,
-        Project,
-        BusinessPlan,
-        Indicator,
-        Donor
+        HQ = 0,
+        CEO = 1,
+        CPO = 2,
+        Country = 3,
+        Program = 4,
+        Proposal = 5,
+        Project = 6,
+        BusinessPlan = 7,
+        Indicator = 8,
+        Donor = 9
     }
 
 }
