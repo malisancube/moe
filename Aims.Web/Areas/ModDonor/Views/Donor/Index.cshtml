@@ -57,10 +57,9 @@
             @Html.DisplayFor(modelItem => item.donorActive)
         </td>
         <td>
-            @if (ViewBag.authorised == true)
-            {
-                 @Html.ActionLink("Edit", "Edit", new { id=item.donorId },new { style = "color:blue" }) <label>|</label>
-            if (item.donorActive == true)
+           
+                 @Html.ActionLink("Edit", "Edit", new { id=item.donorId, officeId= @ViewBag.officeId },new { style = "color:blue" }) <label>|</label>
+            @if (item.donorActive == true)
              {
                  @Html.ActionLink("Deactivate", "Deactivate", new { donorId = item.donorId }, new { style = "color:red" })
              }
@@ -68,7 +67,7 @@
              {
                  @Html.ActionLink("Activate", "Activate", new { donorId = item.donorId }, new { style = "color:green" })
              } 
-            }
+            
            
         </td>
     </tr>

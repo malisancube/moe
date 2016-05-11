@@ -1,8 +1,11 @@
 ﻿using Aims.Areas.ModBusinessPlan.Models;
 using Aims.Areas.ModProject.Models;
+using Aims.Areas.ModReport.Models;
+using Aims.Areas.ModReport.ViewModels;
 using Aims.Models;
 using Aims.Web.Areas.ModMonitoring.Models;
 using Aims.Web.Areas.ModProject.Models;
+using Aims.Web.Areas.ModProject.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,7 +28,8 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
 
         public ApproveProjectMonthlyActual approval { get; set; }
 
-
+        public int monthlyPerformance;
+        public int ytdPerformance;
         public List<ProjectReportingSummary> getSummaryReport (Guid projectId, Guid financialYearId)
         {
             List<ProjectReportingSummary> prs = new List<ProjectReportingSummary>();
@@ -42,6 +46,7 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
                 pr.month = currentMonth;
                             pr.monthlyDataCount = piv.Where(m => m.month == pr.month).Count();
                 pr.approval = db.ApproveProjectMonthlyActuals.Where(mp => mp.projectId == projectId && mp.financialYearId == financialYearId && mp.month == currentMonth).FirstOrDefault();
+                pr.monthlyPerformance = pr.getMonthlyPercentPerformance(projectId, financialYearId, currentMonth);
                 if (piv.Count() > 0)
                 {
                     pr.dataPresent = true;
@@ -68,6 +73,68 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
             }
             
             return dataPresent;
+        }
+
+
+        public int getMonthlyPercentPerformance(Guid projectId, Guid financialYearId, String month)
+        {
+
+            ProjectPerformanceReport prpt = new ProjectPerformanceReport();
+            
+            List<ProjectIndicatorValue> piv = new List<ProjectIndicatorValue>();
+            piv=db.ProjectIndicatorValues.Where(m => m.projectId == projectId && m.fincancialYearId == financialYearId && m.month.Trim() == month).ToList();
+
+            List<int> achievement=new List<int>();
+
+            if (piv.Count() > 0)
+            {
+                foreach (var item in piv)
+                {
+                    int percent;
+
+                    percent = prpt.getIndicatorPercentAchieved(projectId, item.indicatorId, financialYearId,month);
+                    achievement.Add(percent);
+
+                }
+
+                monthlyPerformance = (int)achievement.Average();
+            }
+            else
+            {
+                monthlyPerformance = 0;
+            }
+            return monthlyPerformance;
+        }
+
+
+        public int getYtdPerformance(Guid projectId, Guid financialYearId)
+        {
+            ProjectPerformanceReport prpt = new ProjectPerformanceReport();
+
+            List<ProjectIndicatorValue> piv = new List<ProjectIndicatorValue>();
+            piv = db.ProjectIndicatorValues.Where(m => m.projectId == projectId && m.fincancialYearId == financialYearId && m.month.Trim() == month).ToList();
+
+            List<int> achievement = new List<int>();
+
+            if (piv.Count() > 0)
+            {
+                foreach (var item in piv)
+                {
+                    int percent;
+
+                    percent = prpt.getIndicatorYtdAchieved(projectId, item.indicatorId, financialYearId);
+                    achievement.Add(percent);
+
+                }
+
+                ytdPerformance = (int)achievement.Average();
+            }
+            else
+            {
+                ytdPerformance = 0;
+            }
+            return ytdPerformance;
+
         }
     }
 }

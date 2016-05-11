@@ -49,8 +49,9 @@ namespace Aims.Controllers
 
         public ActionResult Create(Guid officeId)
         {
+            Person person = new Person();
             ViewBag.officeId = officeId;
-            return View();
+            return View(person);
            
         }
 

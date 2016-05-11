@@ -5,7 +5,8 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Web.Controllers;using Aims.Areas.ModIndicator.Models;
+using Aims.Web.Controllers;
+using Aims.Areas.ModIndicator.Models;
 using Aims.Models;
 using Aims.ViewModel;
 using Aims.Areas.ModMonitoring.Models.Targets;
@@ -18,6 +19,7 @@ using Aims.Areas.ModIndicator.ViewModel;
 using Aims.Core;
 using Aims.Web.Areas.ModIndicator.Models;
 using Aims.Web.Areas.ModAmrefOffice.Models;
+using Aims.Areas.ModAmrefOffice.Models;
 
 namespace Aims.Areas.ModIndicator.Controllers
 {
@@ -54,6 +56,12 @@ namespace Aims.Areas.ModIndicator.Controllers
             return View(indicators.ToList());
         }
 
+        public ActionResult AddProgramSubIndicator(Guid officeProgramIndicatorId)
+        {
+            OfficeProgram op = new OfficeProgram();
+            
+            return View();
+        }
         //Adding integrated indicator components
         public ActionResult ProgramMonitoringIndicatorList(Guid officeProgramId)
         {
@@ -215,7 +223,7 @@ namespace Aims.Areas.ModIndicator.Controllers
             ViewBag.officeProgramId = pmi.officeProgramId;
             db.ProgramMonitoringIndicators.Remove(pmi);
 
-            return RedirectToAction("CreateProgramMonitoringIndicatoringIndicator",new { officeProgramId=@ViewBag.officeProgramId});
+            return RedirectToAction("CreateProgramMonitoringIndicator",new { officeProgramId=@ViewBag.officeProgramId});
         }
         //End of integrated indicator components
 
@@ -809,7 +817,7 @@ namespace Aims.Areas.ModIndicator.Controllers
             }
             ViewBag.projectId = p.projectId;
             ViewBag.ProjectIndicator = p;
-            ViewBag.disaggregatorId = new SelectList(db.Disaggregators, "Id", "disaggregatorDescription");
+            ViewBag.disaggregatorId = new SelectList(db.Disaggregators.OrderBy(item => item.disaggregatorDescription), "Id", "disaggregatorDescription");
 
             return View(projectindicator);
         }
@@ -886,10 +894,11 @@ namespace Aims.Areas.ModIndicator.Controllers
 
         public ActionResult Edit(Guid id, Guid officeId)
         {
-            ViewBag.officeId = officeId;
+                ViewBag.officeId = officeId;
                 Indicator indicator = db.Indicators.Find(id);
-                ViewBag.indicatorStatusId = new SelectList(db.IndicatorStatus, "indicatorStatusId", "indicatorStatusName", indicator.indicatorStatusId);
-                return View(indicator);
+            //   ViewBag.indicatorStatusId = new SelectList(db.IndicatorStatus, "indicatorStatusId", "indicatorStatusName", indicator.indicatorStatusId);
+            ViewBag.indicatorStatus = db.IndicatorStatus.ToList();
+            return View(indicator);
            
            
 

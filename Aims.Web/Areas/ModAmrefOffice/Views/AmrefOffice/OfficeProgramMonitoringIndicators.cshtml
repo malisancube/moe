@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Aims.Web.Areas.ModAmrefOffice.ViewModels.ProgramIndicatorViewModel>
+
+@{
+    ViewBag.Title = "Programme Monitoring Indicators";
+    Layout = "~/Views/Shared/_OfficeProgramLayout.cshtml";
+}
+
+<h2>Program Monitoring Indicators</h2>
+
+<p>
+    @Html.ActionLink("Add Program Indicator", "CreateProgramIndicators",new { officeProgramId=@ViewBag.OfficeProgramId})
+</p>
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>
+          Primary Indicator
+        </th>
+        <th>Sub Indicators</th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @item.primaryIndicator.indicatorName
+        </td>
+        <td><ol>
+            @foreach (var sub in item.SubIndicators)
+            {
+                <li>@sub.indicatorName</li>
+            }</ol>
+        </td>
+    </tr>
+}
+
+</table>

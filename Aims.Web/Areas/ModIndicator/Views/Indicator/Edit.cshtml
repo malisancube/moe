@@ -53,7 +53,15 @@ else
            </td>
        
        <td style="width:85%">
-                 @Html.DropDownList("indicatorStatusId", null, new { @class="form-control",required="required",style="width:50%"})
+           <select name="indicatorStatusId" id="indicatorStatusId" class="form-control">
+               @foreach(var item in @ViewBag.indicatorStatus)
+               {
+                  
+
+                   <option value="@item.indicatorStatusId">@item.indicatorStatusName</option>
+               }
+           </select>
+
             @Html.ValidationMessageFor(model => model.indicatorStatusId)
            </td>
            </tr>

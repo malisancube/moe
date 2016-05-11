@@ -26,7 +26,7 @@
             <th>Financial Year</th>
             <td>
           <select name="financialYearId" id="financialYearId" class="form-control">
-
+              <option value="@ViewBag.currentFyId.Id" selected="selected">@ViewBag.currentFyId.financialYearName</option>
               @foreach (var item in @ViewBag.financialYearId)
               {
                   <option value="@item.Id">@item.financialYearName</option>

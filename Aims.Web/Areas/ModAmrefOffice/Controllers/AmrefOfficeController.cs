@@ -302,7 +302,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         public ActionResult ThemeIndicatorDisaggregator(Guid indicatorId)
         {
             ViewBag.indicator = db.Indicators.Find(indicatorId);
-            ViewBag.disaggregators = db.Disaggregators.ToList();
+            ViewBag.disaggregators = db.Disaggregators.ToList().OrderBy(item => item.disaggregatorDescription);
             List<IndicatorDisaggregator> indicatorDisaggregator = db.IndicatorDisaggregators.Where(d => d.indicatorId == indicatorId).ToList();
 
             return View(indicatorDisaggregator);
@@ -342,19 +342,19 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         public ActionResult CreateDepartmentIndicatorValues(Guid officeDepartmentId)
         {
             ViewBag.officeId = db.OfficeDepartments.Find(officeDepartmentId).amrefOfficeId;
+            ReportUtils ru = new ReportUtils();
             OfficeDepartment od = db.OfficeDepartments.Find(officeDepartmentId);
             ViewBag.department = od;
             List<DepartmentIndicator> di = new List<DepartmentIndicator>();
             List<DepartmentThemeIndicator> dti = new List<DepartmentThemeIndicator>();
             ViewBag.financialYearId = db.FinancialYears.ToList();
-            ViewBag.currentFyId=
+            ViewBag.currentFyId = ru.getCurrentFinancialYear();
             dti = db.DepartmentThemeIndicators.Where(i => i.officeDepartmentId == officeDepartmentId).ToList();
 
             foreach (var item in dti)
             {
                 DepartmentIndicator d = new DepartmentIndicator();
-                ReportUtils ru = new ReportUtils();
-            
+               
                 Guid financialYearId = ru.getCurrentFinancialYear().Id;
                 d.indicator = item.Indicators;
                 d.departmentThemeIndicatorId = item.themeId;
@@ -631,7 +631,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         public ActionResult EditTheme(Guid id)
         {
             Theme theme = new Theme();
-            theme = _themeRepository.GetById(id);
+            theme = db.Themes.Find(id);
             return View(theme);
         }
 
@@ -648,10 +648,10 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
 
         [HttpPost]
-        public ActionResult CreateOfficeDepartment(OfficeDepartment officeDepartment, String departmentHead)
+        public ActionResult CreateOfficeDepartment(OfficeDepartment officeDepartment)
         {
             officeDepartment.Id = Guid.NewGuid();
-            officeDepartment.personId = _personRepository.FindBy(p => p.FullName == departmentHead).FirstOrDefault().Id;
+           // officeDepartment.personId = _personRepository.FindBy(p => p.FullName == departmentHead).FirstOrDefault().Id;
             _officeDepartmentRepository.Add(officeDepartment);
             _officeDepartmentRepository.Save();
             return RedirectToAction("EditOfficeDetail", "AmrefOffice", new { officeId = officeDepartment.amrefOfficeId });
@@ -714,7 +714,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         public ActionResult EditOfficeDetail(Guid officeId)
         {
             ViewBag.officeId = officeId;
-            ViewBag.personId = db.People.ToList();
+            ViewBag.personId = db.People.ToList().OrderBy(p=>p.FullName);
             AmrefOfficeDetail aod = new AmrefOfficeDetail();
             /* aod.amrefOffice = _amrefOfficeRepository.GetById(officeId);
              aod.officePrograms = _officeProgramRepository.FindBy(o => o.amrefOfficeId == officeId);
@@ -726,8 +726,8 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             aod.amrefOffice = db.AmrefOffices.Find(officeId);
             aod.officePrograms = db.OfficePrograms.Where(p => p.amrefOfficeId == officeId).ToList();
             aod.officeDepartments = db.OfficeDepartments.Where(d => d.amrefOfficeId == officeId).ToList();
-            aod.department = db.Departments.ToList();
-            aod.program = db.Programmes.ToList();
+            aod.department = db.Departments.ToList().OrderBy(t=>t.DepartmentName);
+            aod.program = db.Programmes.ToList().OrderBy(i=>i.programme);
             aod.people = db.People.ToList();
             return View(aod);
         }
@@ -861,6 +861,98 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
 
             return View();
+        }
+
+
+        public ActionResult CreateProgramIndicators(Guid officeProgramId)
+        {
+            
+            List<Indicator> indicators = new List<Indicator>();
+            List<ProgramProject> programProjects = new List<ProgramProject>();
+            programProjects = db.ProgramProjects.Where(p => p.officeProgramId == officeProgramId).ToList();
+
+            foreach (var item in programProjects)
+            {
+                List<Indicator> projectIndicators = new List<Indicator>();
+                projectIndicators = db.ProjectIndicators.Where(p => p.projectId == item.projectId).Select(i=>i.Indicators).ToList();
+                if (projectIndicators.Count() > 0)
+                {
+                    foreach(var i in projectIndicators)
+                    {
+                        if (!(indicators.Contains(i)))
+                        {
+                            indicators.Add(i);
+                        }
+                    }
+                    
+                }
+            }
+
+          indicators.Distinct();
+            ViewBag.indicators = indicators;
+            ViewBag.officeProgram = db.OfficePrograms.Find(officeProgramId);
+            ViewBag.officeProgramId = officeProgramId;
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult CreateProgramIndicators(Guid officeProgramId, String indicatorName, List<Guid> secondaryIndicator)
+        {
+            Indicator primaryIndicator = new Indicator();
+            primaryIndicator = db.Indicators.Where(i => i.indicatorName == indicatorName).FirstOrDefault();
+            ProgramMonitoringIndicator pmi = new ProgramMonitoringIndicator();
+            pmi.Id = Guid.NewGuid();
+            pmi.indicatorId = primaryIndicator.Id;
+            pmi.officeProgramId = officeProgramId;
+            pmi.active = true;
+            ProgramMonitoringIndicator test = new ProgramMonitoringIndicator();
+            test = db.ProgramMonitoringIndicators.Where(p => p.officeProgramId == officeProgramId && p.indicatorId == primaryIndicator.Id).FirstOrDefault();
+            if (test == null)
+            {
+                db.ProgramMonitoringIndicators.Add(pmi);
+                db.SaveChanges();
+                foreach (var item in secondaryIndicator)
+                {
+                    if(item!=pmi.indicatorId)
+                    { 
+                    ProgramIndicatorSubIndicator pis = new ProgramIndicatorSubIndicator();
+                    pis.Id = Guid.NewGuid();
+                    pis.programMonitoringIndicatorId = pmi.Id;
+                    pis.indicatorId = item;
+                    db.ProgramIndicatorSubIndicators.Add(pis);
+                    db.SaveChanges();
+                    }
+                }
+            }
+            else
+            {
+                foreach (var item in secondaryIndicator)
+                {
+                    if(item!=test.indicatorId)
+                    { 
+                    ProgramIndicatorSubIndicator pis = new ProgramIndicatorSubIndicator();
+                    pis.Id = Guid.NewGuid();
+                    pis.programMonitoringIndicatorId = test.Id;
+                    pis.indicatorId = item;
+                    db.ProgramIndicatorSubIndicators.Add(pis);
+                    db.SaveChanges();
+                    }
+                }
+            }
+            
+            ViewBag.officeProgramId = officeProgramId;
+
+            return RedirectToAction("OfficeProgramMonitoringIndicators","AmrefOffice",new { officeProgramId= ViewBag.officeProgramId });
+        }
+
+        public ActionResult OfficeProgramMonitoringIndicators(Guid officeProgramId)
+        {
+            ViewBag.officeProgramId = officeProgramId;
+            ProgramIndicatorViewModel pivm = new ProgramIndicatorViewModel();
+            List<ProgramIndicatorViewModel> programMIndicators = new List<ProgramIndicatorViewModel>();
+            programMIndicators = pivm.getProgramIndicators(officeProgramId);
+            
+            return View(programMIndicators);
         }
 
         public ActionResult CreateProgramProposal(Guid officeProgramId)
@@ -1035,9 +1127,9 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         }
 
 
-        public ActionResult OfficeSummary()
+        public ActionResult OfficeSummary(Guid officeId)
         {
-
+            ViewBag.officeId = officeId;
 
             return View();
         }

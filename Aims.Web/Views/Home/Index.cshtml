@@ -2,7 +2,7 @@
 @{
     ViewBag.Title = "Amref Information Management System";
     Layout = "~/Views/Shared/_LandingLayout.cshtml";
-
+}
     <script type="text/javascript" src="~/Content/jqvmap/jquery-1.11.3.min.js"></script>
     <script type="text/javascript" src="~/Content/jqvmap/jquery.vmap.js"></script>
     <script type="text/javascript" src="~/Content/jqvmap/maps/jquery.vmap.world.js"></script>
@@ -10,7 +10,7 @@
 
     <script type="text/javascript" src="~/Content/jqvmap/data/jquery.vmap.sampledata.js"></script>
 
-
+    <text>
     <script>
         jQuery(document).ready(function () {
             jQuery('#vmap').vectorMap({
@@ -23,7 +23,8 @@
                 showTooltip: true,
 
                 onRegionClick: function (event, code, region) {
-                          
+                    window.location.href = "../ModAmrefOffice/AmrefOffice/Dashboard?office=" + code;
+
 
                 },
 
@@ -53,10 +54,10 @@
             jQuery('#vmap').vectorMap('set', 'colors', { es: '#D21034' });
             jQuery('#vmap').vectorMap('set', 'colors', { it: '#D21034' });
             jQuery('#vmap').vectorMap('set', 'colors', { mc: '#D21034' });
-        });
+            });
     </script>
 
-
+  
 }
 
 

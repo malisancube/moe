@@ -28,6 +28,6 @@ namespace Aims.Web.Areas.ModIndicator.Models
 
         public virtual ProgramMonitoringIndicator ProgramMonitoringIndicators { get; set; }
 
-        public virtual List<Indicator> SubIndicators { get; set; }
+        public virtual Indicator SubIndicators { get; set; }
     }
 }

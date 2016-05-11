@@ -1,0 +1,93 @@
+﻿
+@{
+    ViewBag.Title = "Create Program Indicators";
+    Layout = "~/Views/Shared/_OfficeProgramLayout.cshtml";
+}
+<script src="~/Scripts/jquery-1.8.3.js"></script>
+<script src="~/Scripts/jquery-ui-1.9.2.custom.min.js"></script>
+
+<link href="~/Content/ui-lightness/jquery-ui-1.9.2.custom.min.css" rel="stylesheet" />
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $(".btnAdd").button({
+            icons: {
+                primary: "ui-icon-circle-plus"
+            },
+            text: false,
+            label: "Add"
+        });
+        $(".btnEdit").button({
+            icons: {
+                primary: "ui-icon-circle-check"
+            },
+            text: false,
+            label: "Save"
+        });
+
+
+        $("#indicatorName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../../ProjectIndicator/LoadIndicators",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.indicatorName, value: item.indicatorName, indicatorId: item.indicatorId };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('#indicatorId');
+                var index = inp.index("#indicatorName");
+                $(inp[index + 1]).val(ui.item.countryId);
+            }
+        });
+    })
+</script>
+
+<h2>Create Program Indicators for @ViewBag.officeProgram.Programmes.programme - @ViewBag.officeProgram.AmrefOffices.amrefOfficeName</h2>
+
+    <table class="table table-bordered">
+        <form name="CreateProgramIndicators" id="CreateProgramIndicators" action="CreateProgramIndicators" method="post">
+            <input type="hidden" name="officeProgramId" value="@ViewBag.officeProgram.Id" />
+            
+            <tr>
+                <td colspan="2">
+                    <input type="text" name="indicatorName" id="indicatorName" class="form-control" placeholder="Select Primary indicator" />
+                </td>
+                
+            </tr>
+            <tr>
+                <th>
+                    Indicator
+                </th>
+
+                <th>
+                    Select Secondary Indicators
+                </th>
+            </tr>
+
+            @foreach (var item in @ViewBag.indicators)
+            {
+                <tr>
+                    <td>
+                        @item.indicatorName
+                    </td>
+                    <td>
+                        <input type="checkbox" name="secondaryIndicator" value="@item.Id" class="form-control" />
+                    </td>
+                </tr>
+            }
+            <tr>
+                <td>
+                    <button type="submit">Add Indicators</button>
+                </td>
+            </tr>
+        </form>
+    </table>

@@ -5,13 +5,14 @@
       Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
      }
     <h3>Reporting Summary for @ViewBag.project.projectShortTitle for the @ViewBag.financialYear.financialYearName FY</h3>
-
+    <h4>Year-To-Date Performance: @Model.Sum(i=>i.monthlyPerformance)%</h4>
                       <table class="table table-bordered">
                           <tr>
                               <th>Month</th>
                               <th>
                                   Data Presence
                               </th>
+                              <th>Contribution By Month</th>
                               <th>Approved</th>
                               <th>Date Approved</th>
                               <th>Approved By</th>
@@ -26,10 +27,12 @@
                                 @if (@item.DataPresent(@ViewBag.project.Id, @ViewBag.financialYear.Id, @item.month)==true)
                                 {
                                     <td style="background-color:chartreuse"><b>Present</b></td>
+                                    <td>@item.monthlyPerformance %</td>
                                 }
                                 else
                                 {
                                     <td>No Data</td>
+                                    <td>0</td>
                                 }
 
 
@@ -39,6 +42,7 @@
                                     <td>@item.approval.approvalDate.ToShortDateString()</td>
                                     <td>@item.approval.People.FullName</td>
                                     <td>@item.approval.comments</td>
+
                                 }
                                 else
                                 {

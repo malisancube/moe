@@ -87,22 +87,15 @@ namespace Aims.Areas.ModDonor.Controllers
             ViewBag.donorCategoryTypeId = new SelectList(db.DonorCategoryTypes.Where(d => d.categoryStatus == true), "donorCategoryTypeId", "categoryName", donor.donorCategoryTypeId);
             return View(donor);
         }
-        public ActionResult Deactivate(Guid donorId)
+        public ActionResult Deactivate(Guid donorId, Guid officeId)
         {
-            bool authorised = usermanager.authorizeDonor(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
-            {
+            ViewBag.officeId=officeId;
                 Donor donor = db.Donors.Find(donorId);
                 donor.donorActive = false;
                 db.Entry(donor).State = EntityState.Modified;
                 db.SaveChanges();
-                return RedirectToAction("Index");
-            }
-            else
-            {
-                TempData["FailMessage"] = "You are not Authorised to deactivate this module";
-                return View("Index");
-            }
+                return RedirectToAction("Index","Donor",new { officeId=ViewBag.officeId});
+           
            
         }
         public ActionResult Activate(Guid donorId)
@@ -196,20 +189,13 @@ namespace Aims.Areas.ModDonor.Controllers
            // return View();
         
         }
-        public ActionResult Edit(Guid id)
+        public ActionResult Edit(Guid id, Guid officeId)
         {
-            bool authorised = usermanager.authorizeDonor(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
-            {
+            ViewBag.officeId = officeId;
                 Donor donor = db.Donors.Find(id);
                 ViewBag.donorCategoryTypeId = new SelectList(db.DonorCategoryTypes.Where(d => d.categoryStatus == true).OrderBy(d=>d.categoryName), "donorCategoryTypeId", "categoryName", donor.donorCategoryTypeId);
                 return View(donor);
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
+           
             
         }
 

@@ -1,22 +1,113 @@
 namespace Aims.Areas.ModProject.ViewModels
 {
     using Aims.Models;
+    using ModBusinessPlan.Models;
     using Models;
+    using ModMonitoring.Models.Targets;
+    using ModReport.ViewModels;
     using System;
     using System.Collections.Generic;
     using System.Linq;
     using System.Web;
+    using Web.Areas.ModAmrefOffice.ViewModels;
     public class ProjectDashBoardViewModel
     {
         private AimsDataContext db = new AimsDataContext();
 
         public List<ProjectActivity> projectActivies { get; set; }
         public List<ProjectMember> projectMembers { get; set; }
-
+        
         public int pendingTasks;
         public int completedTasks;
         public int taskCount;
+        public int programaticPerformance;
+        public int ProfileCompletionPercentage;
+        public int targetSettingScore;
 
+        public int getTargetSettingScore(Guid projectId)
+        {
+            ReportUtils ru = new ReportUtils();
+            FinancialYear fy = new FinancialYear();
+            fy = ru.getCurrentFinancialYear();
+            List<MonthlyTarget> mt = new List<MonthlyTarget>();
+            mt = db.MonthlyTargets.Where(t => t.projectId == projectId && t.fincancialYearId == fy.Id).ToList();
+
+            if (mt == null)
+            {
+                targetSettingScore = 0;
+            }
+            else
+            {
+                List<MonthlyTarget> q1Target = new List<MonthlyTarget>();
+                q1Target= db.MonthlyTargets.Where(t => t.projectId == projectId && t.fincancialYearId == fy.Id).ToList();
+            }
+            return targetSettingScore;
+
+        }
+        public int getProfileCompletionPercentage(Guid projectId)
+        {
+            int donor=0;
+            int obj=0;
+            int annualBudget=0;
+            int partners=0;
+            int implOffice = 0;
+            int supportOffice = 0;
+            int staff = 0;
+
+            ProjectDetail pd = new ProjectDetail();
+            pd.getDonorById(projectId);
+            pd.getObjectivesById(projectId);
+            pd.getProjectPartnerById(projectId);
+            pd.getAnnualBudgetById(projectId);
+            pd.getImplementingOfficeById(projectId);
+            pd.getSupportOfficeById(projectId);
+            pd.getProjectMembersByProjectId(projectId);
+
+            if (pd.donors.Count() > 0)
+            {
+                donor = 5;
+            }
+            if (pd.projectObjectives.Count() > 0)
+            {
+                obj = 10;
+            }
+            if (pd.annualBudgets.Count() > 0)
+            {
+                annualBudget = 5;
+            }
+            if (pd.projectPartners.Count() > 0)
+            {
+                partners = 2;
+            }
+            if (pd.implementingOffices.Count() > 0)
+            {
+                implOffice = 10;
+            }
+            if(pd.supportOffices.Count()>0)
+            {
+                supportOffice = 8;
+            }
+            if (pd.projectMembers.Count() > 0)
+            {
+                staff = 10;
+            }
+
+            ProfileCompletionPercentage = (donor + obj + annualBudget + partners + implOffice + supportOffice + staff)*2;
+
+            return ProfileCompletionPercentage;
+        }
+        public int getProgramaticPerformance(Guid projectId)
+        {
+            ProjectReportingSummary pr = new ProjectReportingSummary();
+            ReportUtils ru = new ReportUtils();
+            FinancialYear fy = new FinancialYear();
+            fy = ru.getCurrentFinancialYear();
+            List<ProjectReportingSummary> prs = new List<ProjectReportingSummary>();
+            prs = pr.getSummaryReport(projectId, fy.Id);
+
+            programaticPerformance = prs.Sum(i => i.monthlyPerformance);
+            return programaticPerformance;
+        }
         public int getpendingTasks(Guid projectId)
         {
             pendingTasks = db.ProjectActivities.Where(p => p.projectId == projectId && (p.percentageComplete < 100 || p.done == false)).Count();
@@ -40,6 +131,8 @@ namespace Aims.Areas.ModProject.ViewModels
             projectActivies = db.ProjectActivities.Where(p => p.projectId == projectId).ToList();
             return projectActivies;
         }
+
+
 
         public List<ProjectMember> getProjectMembers(Guid projectId)
         {

@@ -6,6 +6,11 @@
     Layout = "~/Views/Shared/_ProjectAdminLayout.cshtml";
 
 }
+<link href="~/Content/ui-lightness/jquery-ui-1.10.4.custom.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/jquery-ui-1.10.4.custom.min.js"></script>
+
+
 
 <script type="text/javascript">
     $(document).ready(function () {
@@ -50,7 +55,7 @@
     </tr>
     <tr>
         <th>Expected Date (dd/mm/yyy)</th>
-        <td>@Html.EditorFor(model => model.expectedCompletionDate, new { htmlAttributes = new { @class = "form-control" } })
+        <td>@Html.EditorFor(model => model.expectedCompletionDate, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
         @Html.ValidationMessageFor(model => model.expectedCompletionDate, "", new { @class = "text-danger" })</td>
         
         <th>Actual Date(dd/mm/yyy)</th>

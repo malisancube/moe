@@ -221,8 +221,13 @@
                             </select>
                         </td>
                         <td>
-                            <input type="text" name="departmentHead"  id="personId" style="width:100%;border-radius:4px;height:34px" placeholder="Head of Department" required="required" " />
+                            <select name="personId" id="personId" class="form-control">
+                                @foreach (var pname in @ViewBag.personId)
+                                {
+                                    <option value="@pname.Id">@pname.FullName</option>
+                                }
 
+                            </select>
                         </td>
                         <td><button type="submit" value="Create Department" class="btn-default">Add</button> </td>
                     </tr>

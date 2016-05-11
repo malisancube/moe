@@ -10,7 +10,7 @@ using Aims.Areas.ModAmrefOffice.Models;
 
 namespace Aims.Areas.ModProject.Controllers
 {
-    [AimsAuthorize]
+  //  [AimsAuthorize]
     public class HomeController : AimsController
     {
         private AimsDataContext db = new AimsDataContext();

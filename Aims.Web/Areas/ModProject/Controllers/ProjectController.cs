@@ -387,12 +387,14 @@ namespace Aims.Areas.ModProject.Controllers
         public ActionResult ReportingSummary(Guid projectId, Guid financialYearId)
         {
             ReportUtils ru = new ReportUtils();
+            ProjectPerformanceReport pmr = new ProjectPerformanceReport();
             if (financialYearId == Guid.Empty)
             {
                 financialYearId = ru.getCurrentFinancialYear().Id;
             }
             ViewBag.projectId = projectId;
             ViewBag.project = db.Projects.Find(projectId);
+            ViewBag.projectYtdAchievement = pmr.getProjectYtdAchieved(projectId, financialYearId);
             ViewBag.financialYear = db.FinancialYears.Find(financialYearId);
             ProjectReportingSummary pr = new ProjectReportingSummary();
             List<ProjectReportingSummary> prs = new List<ProjectReportingSummary>();
@@ -499,10 +501,12 @@ namespace Aims.Areas.ModProject.Controllers
             ViewBag.project = db.Projects.Find(projectId);
             var dashboard = new ProjectDashBoardViewModel();
             dashboard.getCompletedTasks(projectId);
+            dashboard.getProgramaticPerformance(projectId);
             dashboard.getpendingTasks(projectId);
             dashboard.allProjectTasks(projectId);
             dashboard.getProjectActivites(projectId);
             dashboard.getProjectMembers(projectId);
+            dashboard.getProfileCompletionPercentage(projectId);
         //    dashboard.Reload();
             return View(dashboard);
         }
@@ -866,7 +870,7 @@ namespace Aims.Areas.ModProject.Controllers
             ProjectActivity projectactivity = new ProjectActivity();
             projectactivity = db.ProjectActivities.Find(projectActivityId);
             ViewBag.personId = new SelectList(db.ProjectMembers.Where(p => p.projectId == projectactivity.projectId).Select(p => p.People).OrderBy(p => p.FullName), "Id", "FullName", projectactivity.personId);
-
+            ViewBag.projectId = projectactivity.projectId;
             return View(projectactivity);
         }
 

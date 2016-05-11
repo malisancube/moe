@@ -4,17 +4,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Aims.Web.Controllers;using System.Configuration;
+using System.Configuration;
 using System.Security.Claims;
 using Aims.Models;
 using Aims.ViewModel;
 using Aims.Areas.ModProject.Models;
 using Aims.Areas.ModProposal.Models;
-using Aims.Web.Controllers;
 
 namespace AIMS.Areas.ModAdmin.Controllers
 {
-    public class HomeController : AimsController
+    public class HomeController : Controller
     {
         private AimsDataContext db = new AimsDataContext();
         //
@@ -22,17 +21,17 @@ namespace AIMS.Areas.ModAdmin.Controllers
 
         public ActionResult Index()
         {
-            
+
             UserManager usermanager = new UserManager();
             String logInName = HttpContext.User.Identity.Name.ToString();
             usermanager.isUserCreated = usermanager.validateOnLogIn(logInName);
             if (usermanager.isUserCreated == false)
             {
-               // Person person = usermanager.createPersonFromLogin(logInName);
-               // SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.Id == person.Id).FirstOrDefault();
+                // Person person = usermanager.createPersonFromLogin(logInName);
+                // SuperAdmin superAdmin = db.SuperAdmins.Where(s => s.Id == person.Id).FirstOrDefault();
                 Guid personId = usermanager.getPersonIdFromUserName(logInName);
                 Simulator sim = db.Simulators.Where(s => s.adminId == personId && s.status == true).FirstOrDefault();
-               // CountryAdmin countryAdmin = db.CountryAdmins.Where(c => c.Id == Id).FirstOrDefault();
+                // CountryAdmin countryAdmin = db.CountryAdmins.Where(c => c.Id == Id).FirstOrDefault();
                 bool superAdmin;
                 bool hqAdmin;
                 bool indicatorManager;
@@ -54,16 +53,16 @@ namespace AIMS.Areas.ModAdmin.Controllers
                 }
                 else
                 {
-                   superAdmin = usermanager.checkSuperAdmin(personId);
-                   hqAdmin = usermanager.checkHQAdmin(personId);
-                   indicatorManager = usermanager.checkIndicatorManager(personId);
-                   countryAdmin = usermanager.checkCountryAdmin(personId);
-                   trainingAdmin = usermanager.checkTrainingAdmin(personId);
-                   courseAdmin = usermanager.checkManagementUnitAdmin(personId);
-                   propManager = usermanager.checkProposalManager(personId);
-                   projectManager = usermanager.checkProjectUser(personId);
+                    superAdmin = usermanager.checkSuperAdmin(personId);
+                    hqAdmin = usermanager.checkHQAdmin(personId);
+                    indicatorManager = usermanager.checkIndicatorManager(personId);
+                    countryAdmin = usermanager.checkCountryAdmin(personId);
+                    trainingAdmin = usermanager.checkTrainingAdmin(personId);
+                    courseAdmin = usermanager.checkManagementUnitAdmin(personId);
+                    propManager = usermanager.checkProposalManager(personId);
+                    projectManager = usermanager.checkProjectUser(personId);
                 }
-              //  bool projectAdmin = usermanager.checkProjectUser(Id);
+                //  bool projectAdmin = usermanager.checkProjectUser(Id);
 
                 ViewBag.superAdmin = superAdmin;
                 ViewBag.hqAdmin = hqAdmin;
@@ -72,9 +71,9 @@ namespace AIMS.Areas.ModAdmin.Controllers
                 ViewBag.propManager = propManager;
                 ViewBag.projectManager = projectManager;
                 ViewBag.countryAdmin = countryAdmin;
-                
-               
-               
+
+
+
             }
             return View();
         }
@@ -113,7 +112,7 @@ namespace AIMS.Areas.ModAdmin.Controllers
             List<Project> projects = new List<Project>();
             projects = db.Projects.ToList();
 
-            
+
             return View(projects);
         }
 

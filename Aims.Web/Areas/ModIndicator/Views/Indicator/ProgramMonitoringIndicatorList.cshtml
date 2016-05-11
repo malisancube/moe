@@ -52,6 +52,49 @@
         });
     })
                       </script>
+                      <script type="text/javascript">
+    $(document).ready(function () {
+
+        $(".btnAdd").button({
+            icons: {
+                primary: "ui-icon-circle-plus"
+            },
+            text: false,
+            label: "Add"
+        });
+        $(".btnEdit").button({
+            icons: {
+                primary: "ui-icon-circle-check"
+            },
+            text: false,
+            label: "Save"
+        });
+
+
+        $("#SubindicatorName").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../ProjectIndicator/LoadIndicators",
+                    type: "POST",
+                    dataType: "json",
+                    data: { term: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.indicatorName, value: item.indicatorName, indicatorId: item.indicatorId };
+                        }))
+
+                    }
+                })
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                var inp = $('#indicatorId');
+                var index = inp.index("#SubindicatorName");
+                $(inp[index + 1]).val(ui.item.countryId);
+            }
+        });
+    })
+                      </script>
 
 
 <h2>Program Monitoring Indicators</h2>
@@ -79,6 +122,7 @@
        
         <td>
             @Html.DisplayFor(modelItem => item.ProgramMonitoringIndicators.active)
+            
         </td>
         <td><ol>
     @foreach (var sub in item.SubIndicators)
@@ -86,7 +130,7 @@
         <li>@sub.indicatorName</li>
     }
     </ol>
-
+        
         </td>
         <td>
             @Html.ActionLink("Edit", "Edit", new { id=item.Id }) |

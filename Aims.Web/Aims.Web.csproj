@@ -214,6 +214,9 @@
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeDashboard.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeMEDashboard.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\ProgramDashboard.cs" />
+    <Compile Include="Areas\ModAmrefOffice\ViewModels\ProgramIndicatorViewModel.cs" />
+    <Compile Include="Areas\ModAmrefOffice\ViewModels\ProgramPerformanceScore.cs" />
+    <Compile Include="Areas\ModAmrefOffice\ViewModels\ProgramReport.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\ProjectListType.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\ProjectReportingSummary.cs" />
     <Compile Include="Areas\ModBusinessPlan\Controllers\BusinessPlanController.cs" />
@@ -484,6 +487,7 @@
     <Compile Include="Areas\ModProject\Models\ProjectSupportOffice.cs" />
     <Compile Include="Areas\ModProject\ModProjectAreaRegistration.cs" />
     <Compile Include="Areas\ModProject\ViewModels\ProjectDoubleAggregationIndicator.cs" />
+    <Compile Include="Areas\ModProject\ViewModels\ProjectPerformanceReport.cs" />
     <Compile Include="Areas\ModProject\ViewModels\ProjectResultsViewModel.cs" />
     <Compile Include="Areas\ModProject\ViewModels\ProjectDashBoardViewModel.cs" />
     <Compile Include="Areas\ModProject\ViewModels\ProjectDetail.cs" />
@@ -721,6 +725,10 @@
     <Compile Include="Migrations\201605051546028_RoleResourceItem.cs" />
     <Compile Include="Migrations\201605051546028_RoleResourceItem.Designer.cs">
       <DependentUpon>201605051546028_RoleResourceItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201605081102086_SecurityModule.cs" />
+    <Compile Include="Migrations\201605081102086_SecurityModule.Designer.cs">
+      <DependentUpon>201605081102086_SecurityModule.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
@@ -1482,8 +1490,9 @@
     <Content Include="Areas\ModProject\Views\Project\selectReportingFy.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\selectTargetReportingFy.cshtml" />
     <Content Include="Areas\ModProject\Views\Project\EditTarget.cshtml" />
-    <Content Include="Areas\ModIndicator\Views\Indicator\CreateProgramMonitoringIndicators.cshtml" />
     <Content Include="Areas\ModIndicator\Views\Indicator\EditIndicatorDisaggregator.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateProgramIndicators.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeProgramMonitoringIndicators.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
@@ -2661,6 +2670,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201605051546028_RoleResourceItem.resx">
       <DependentUpon>201605051546028_RoleResourceItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201605081102086_SecurityModule.resx">
+      <DependentUpon>201605081102086_SecurityModule.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
