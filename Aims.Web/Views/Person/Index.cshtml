@@ -1,70 +1,32 @@
-﻿@model IEnumerable<Aims.Web.Models.Person>
+﻿@model IEnumerable<Aims.Models.Person>
 
 @{
     ViewBag.Title = "Index";
     Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
-
 }
- <link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_page.css" type="text/css" rel="Stylesheet" />
-<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table.css" type="text/css" rel="Stylesheet" />
-<link href="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/css/demo_table_jui.css" type="text/css" rel="Stylesheet" />
-<script type="text/javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.js"></script>
-<script type="text/javascript" src="../../Scripts/DataTables-1.9.4/DataTables-1.9.4/media/js/jquery.dataTables.js"></script>
-<script src="@Url.Content("~/Scripts/jquery.dataTables.editable.js")" type="text/javascript"></script>  
- <script src="@Url.Content("~/Scripts/jquery.jeditable.js")" type="text/javascript"></script>
 
+<h2>Index</h2>
 
-
-    <script type="text/javascript">
-        $(document).ready(function () {
-            $('#dataTable').dataTable({
-                "bJQueryUI": true,
-                "sPaginationType": "full_numbers"
-
-            });
-        });
-        </script>
- @if (TempData["UnAuthorised"] != null)
-      {
-          <div class="alert alert-danger alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>@TempData["UnAuthorised"]</strong>
-</div>
-      }else{
-           <p>
-    @Html.ActionLink("Add New Person", "Create", new {officeId=ViewBag.officeId }, new { style="color:blue",hideFocus="hideFocus"})
+<p>
+    @Html.ActionLink("Create New", "Create")
 </p>
-
-     <div class="panel panel-default">
-  <div class="panel-heading"><strong>LIST OF USERS</strong></div>
-  <div class="panel-body" style="font-size:small">
-       @if (TempData["FailMessage"]!=null)
-      {
-          <div class="alert alert-danger alert-dismissable">
-  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-  <strong>@TempData["FailMessage"]</strong>
-</div>
-      }
-
-<table id="dataTable" class="table table-hover">
-    <thead>
+<table class="table">
     <tr>
         <th>
-            LastName
+            Last Name
         </th>
         <th>
-            FirstMidName
+            First Name
         </th>
         <th>
-            emailAddress
+           E-Mail Address
         </th>
         <th>
-            FullName
+        Full Name
         </th>
         <th></th>
     </tr>
-        </thead>
-    <tbody>
+
 @foreach (var item in Model) {
     <tr>
         <td>
@@ -80,16 +42,11 @@
             @Html.DisplayFor(modelItem => item.FullName)
         </td>
         <td>
-            @Html.ActionLink("Edit", "Edit", new { id = item.Id, officeId=@ViewBag.officeId}, new { style="color:blue"}) |
-            @Html.ActionLink("Details", "Details", new { id=item.Id, officeId = @ViewBag.officeId },new { style="color:blue"}) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.Id, officeId = @ViewBag.officeId },new { style="color:blue"})
+            @Html.ActionLink("Edit", "Edit", new { id=item.Id }) |
+            @Html.ActionLink("Details", "Details", new { id=item.Id }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.Id })
         </td>
     </tr>
 }
-</tbody>
+
 </table>
-      </div>
-         </div>
- }
-
-

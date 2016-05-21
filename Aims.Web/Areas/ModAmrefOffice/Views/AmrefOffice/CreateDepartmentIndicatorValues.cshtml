@@ -6,7 +6,7 @@
     }
             
     <h3>Monthly Report for @ViewBag.department.AmrefOffices.amrefOfficeName - @ViewBag.department.Departments.DepartmentName Service Unit</h3>
-               <h4>@Html.ActionLink("Manage Department Indicators", "ListDepartmentIndicators", new { officeDepartmentId = @ViewBag.department.Id })</h4>
+               <h4>@Html.ActionLink("Manage Service Unit Indicators", "ListDepartmentIndicators", new { officeDepartmentId = @ViewBag.department.Id, officeId= @ViewBag.officeId })</h4>
 
     @{ int count = 0;}
     @if (Model.Count == 0)
@@ -48,11 +48,11 @@
         </tr>
     </table>
     <p></p>
-    <table class="table table-bordered">
+    <table class="table table-striped" style="white-space:nowrap">
         @for (int i = 0; i < Model.Count(); ++i)
         {
             <tr>
-                <td>
+                <td colspan="0">
                     <b>
                         @Html.HiddenFor(m => m[i].indicator.Id)
                         @Html.HiddenFor(m => m[i].theme)
@@ -64,29 +64,31 @@
                         @Model[i].indicator.indicatorName
                     </b>
                 </td>
-
-                @if(Model[i].disaggregators.Any())
+        <tr>
+            @if (Model[i].disaggregators.Any())
+            {
+                for (int j = 0; j < Model[i].disaggregators.Count; j++)
                 {
-                    for (int j = 0; j < Model[i].disaggregators.Count; j++)
-                    {
-                    <tr>
-                        <td>
-                            @Html.HiddenFor(m => m[i].disaggregators[j].Id)
-                            @Html.HiddenFor(m => m[i].disaggregators[j].disaggregatorDescription)
-                            @Model[i].disaggregators[j].disaggregatorDescription
-                        </td>
+
+                    <td>
+                        @Html.HiddenFor(m => m[i].disaggregators[j].Id)
+                        @Html.HiddenFor(m => m[i].disaggregators[j].disaggregatorDescription)
+                        @Model[i].disaggregators[j].disaggregatorDescription
+                    </td>
                         <td>
                             @Html.TextBoxFor(m => m[i].disaggregators[j].ActualValue)
                         </td>
-                    </tr>
-                    }
+
                 }
-                else
-                {
-                    <td>
-                        @Html.TextBoxFor(m => m[i].ActualValue)
-                    </td>
-                }
+            }
+            else
+            {
+                <td>
+                    @Html.TextBoxFor(m => m[i].ActualValue)
+                </td>
+            }
+
+        </tr>
 
 
 

@@ -38,7 +38,7 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
         {
             disaggregators = new List<Disaggregator>();
             disaggregators = db.IndicatorDisaggregators.Where(i => i.indicatorId == indicatorId).Select(i => i.Disaggregators).ToList();
-
+            
             return disaggregators;
         }
 
@@ -50,6 +50,14 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
 
             return indicators;
 
+        }
+
+        public Disaggregator disaggregatorFromPosition(Guid indicatorId, int position)
+        {
+            Disaggregator d = new Disaggregator();
+            d=db.IndicatorDisaggregators.Where(i => i.indicatorId == indicatorId && i.order == position).FirstOrDefault().Disaggregators;
+
+            return d;
         }
     }
 }

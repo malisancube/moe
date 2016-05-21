@@ -229,9 +229,14 @@ namespace Aims.Web.Areas.ModProject.ViewModels
                 int performance = getIndicatorYtdAchieved(projectId, item.Id, financialYearId);
                 indicatorPerformance.Add(performance);
             }
-
+            if ((int)indicatorPerformance.Count() == 0)
+            {
+                projectYtdAchieved = 0;
+            }
+            else
+            { 
             projectYtdAchieved = (int)indicatorPerformance.Average();
-
+            }
             return projectYtdAchieved;
         }
 

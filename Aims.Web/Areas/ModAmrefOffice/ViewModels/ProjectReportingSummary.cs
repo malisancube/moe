@@ -26,6 +26,7 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
 
         public int monthlyDataCount;
 
+        public List<ProjectReportingSummary> ProjectYtdSummary { get; set; }
         public ApproveProjectMonthlyActual approval { get; set; }
 
         public int monthlyPerformance;

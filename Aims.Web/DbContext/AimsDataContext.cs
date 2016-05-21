@@ -49,6 +49,7 @@
 
         public DbSet<IndicatorMeasureType> IndicatorMeasureTypes { get; set; }
 
+        public DbSet<ProjectIndicatorSubIndicator> ProjectIndicatorSubIndicators { get; set; }
         public DbSet<OfficeIndicatorSubIndicator> OfficeIndicatorSubIndicators { get; set; }
 
         public DbSet<ProgramIndicatorSubIndicator> ProgramIndicatorSubIndicators { get; set; }

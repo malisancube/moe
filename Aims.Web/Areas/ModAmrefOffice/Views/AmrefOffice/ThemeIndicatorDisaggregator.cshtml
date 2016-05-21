@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Aims.Areas.ModIndicator.Models.IndicatorDisaggregator>
+﻿@model List<Aims.Areas.ModIndicator.Models.IndicatorDisaggregator>
 
 @{
     ViewBag.Title = "ThemeIndicatorDisaggregator";
@@ -11,7 +11,7 @@
 <table class="table">
     <tr>
         <th>
-            @Html.DisplayNameFor(model => model.Disaggregators.disaggregatorDescription)
+           Disaggregator
         </th>
        
         <th></th>
@@ -20,6 +20,7 @@
         <form name="ThemeIndicatorDisaggregator" action="ThemeIndicatorDisaggregator" method="post">
             
             <td><input type="hidden" name="indicatorId" value="@ViewBag.indicator.Id" class="form-control" />
+            <input type="hidden" name="officeId" value="@ViewBag.officeId" />
                 <select name="disaggregatorId" class="form-control">
                     @foreach (var item in @ViewBag.disaggregators)
                     {
@@ -33,23 +34,24 @@
         </form> 
     </tr>
     <form name="EditThemeIndicatorDisaggregatorOrder" action="EditThemeIndicatorDisaggregatorOrder" method="post">
-        @foreach (var item in Model.OrderBy(item => item.order))
+        <input type="hidden" name="officeId" value="@ViewBag.officeId" />
+           @for(int i=0; i < Model.Count(); i++)
         {
-            <tr>
-                <td><input type="hidden" name="[" + i + "].indicatorDisaggregatorId" value="@item.indicatorDisaggregatorId" />
-                    <input type="hidden" name="indicatorId" value="@item.indicatorId" />
-                    <input type="hidden" name="disaggregatorId" value="@item.disaggregatorId" />
-                    @Html.HiddenFor(modelItem=>item.indicatorDisaggregatorId)
-                    @Html.HiddenFor(modelItem=>item.indicatorId)
-                    @Html.DisplayFor(modelItem => item.Disaggregators.disaggregatorDescription)
-                </td>
-                <td>
-                    <input type="text" value="@item.order" />
-                </td>
-                <td>
-                    @Html.ActionLink("Delete", "DeleteThemeIndicatorDisaggregator", new { indicatorDisaggregatorId = item.indicatorDisaggregatorId })
-                </td>
-            </tr>
+       <tr>
+           <td>
+            @Html.HiddenFor(modelItem=>modelItem[i].indicatorDisaggregatorId)  
+            @Html.HiddenFor(modelItem=>modelItem[i].indicatorId)
+               @Html.HiddenFor(modelItem=>modelItem[i].disaggregatorId)
+               @Html.DisplayFor(modelItem=>modelItem[i].Disaggregators.disaggregatorDescription)
+               
+           </td>
+           <td>
+              @Html.EditorFor(modelItem=>modelItem[i].order)
+           </td>
+           <td>
+               @Html.ActionLink("Delete", "DeleteThemeIndicatorDisaggregator", new { indicatorDisaggregatorId = Model[i].indicatorDisaggregatorId,officeId=@ViewBag.officeId })
+           </td>
+       </tr>    
         }
         <tr>
             <td colspan="3">

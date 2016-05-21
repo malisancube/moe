@@ -23,8 +23,9 @@ namespace Aims.Controllers
 
         public ActionResult Index(Guid officeId)
         {
+            List<Person> people = db.People.ToList();
             ViewBag.officeId = officeId;
-                return View(db.People.OrderBy(p=>p.emailAddress).ToList());
+                return View(people);
            
            
            

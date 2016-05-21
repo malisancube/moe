@@ -279,7 +279,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         }
 
 
-        public ActionResult ListDepartmentIndicators(Guid officeDepartmentId)
+        public ActionResult ListDepartmentIndicators(Guid officeDepartmentId, Guid officeId)
         {
             ViewBag.OfficeDepartment = db.OfficeDepartments.Where(d => d.Id == officeDepartmentId).FirstOrDefault();
             ViewBag.officeId = db.OfficeDepartments.Find(officeDepartmentId).amrefOfficeId; 
@@ -299,9 +299,11 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return RedirectToAction("ListDepartmentIndicators", "AmrefOffice", new { officeDepartmentId = od.Id });
         }
 
-        public ActionResult ThemeIndicatorDisaggregator(Guid indicatorId)
+        public ActionResult ThemeIndicatorDisaggregator(Guid indicatorId, Guid officeId)
         {
             ViewBag.indicator = db.Indicators.Find(indicatorId);
+            ViewBag.officeId = officeId;
+
             ViewBag.disaggregators = db.Disaggregators.ToList().OrderBy(item => item.disaggregatorDescription);
             List<IndicatorDisaggregator> indicatorDisaggregator = db.IndicatorDisaggregators.Where(d => d.indicatorId == indicatorId).ToList();
 
@@ -310,32 +312,40 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
         }
 
         [HttpPost]
-        public ActionResult EditThemeIndicatorDisaggregatorOrder(List<IndicatorDisaggregator> id)
+        public ActionResult EditThemeIndicatorDisaggregatorOrder(List<IndicatorDisaggregator> id, Guid officeId)
         {
+            ViewBag.officeId = officeId;
+            foreach (var item in id)
+            {
+                
+                db.Entry(item).State = EntityState.Modified;
+                db.SaveChanges();
+            }
             ViewBag.indicatorId = id.FirstOrDefault().indicatorId;
 
-            return RedirectToAction("ThemeIndicatorDisaggregator", new { indicatorId = ViewBag.indicatorId });
+            return RedirectToAction("ThemeIndicatorDisaggregator", new { indicatorId = ViewBag.indicatorId, officeId=officeId});
         }
         [HttpPost]
-        public ActionResult ThemeIndicatorDisaggregator(IndicatorDisaggregator indicatorDisaggregator)
+        public ActionResult ThemeIndicatorDisaggregator(IndicatorDisaggregator indicatorDisaggregator, Guid officeId)
         {
             indicatorDisaggregator.indicatorDisaggregatorId = Guid.NewGuid();
             db.IndicatorDisaggregators.Add(indicatorDisaggregator);
             db.SaveChanges();
 
-            return RedirectToAction("ThemeIndicatorDisaggregator", "AmrefOffice", new { indicatorId = indicatorDisaggregator.indicatorId });
+            return RedirectToAction("ThemeIndicatorDisaggregator", "AmrefOffice", new { indicatorId = indicatorDisaggregator.indicatorId, officeId=officeId });
 
         }
 
 
-        public ActionResult DeleteThemeIndicatorDisaggregator(Guid indicatorDisaggregatorId)
+        public ActionResult DeleteThemeIndicatorDisaggregator(Guid indicatorDisaggregatorId, Guid officeId)
         {
+            ViewBag.officeId = officeId;
             IndicatorDisaggregator idd = new IndicatorDisaggregator();
             idd = db.IndicatorDisaggregators.Find(indicatorDisaggregatorId);
             Indicator indicator = db.Indicators.Find(idd.indicatorId);
             db.IndicatorDisaggregators.Remove(idd);
             db.SaveChanges();
-            return RedirectToAction("ThemeIndicatorDisaggregator", "AmrefOffice", new { indicatorId = indicator.Id });
+            return RedirectToAction("ThemeIndicatorDisaggregator", "AmrefOffice", new { indicatorId = indicator.Id, officeId=officeId });
 
         }
 
@@ -361,7 +371,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
                 d.officeDepartment = item.OfficeDepartments;
                 d.theme = item.Themes;
                 d.departmentThemeIndicatorId = item.Id;
-                d.disaggregators = db.IndicatorDisaggregators.Where(s => s.indicatorId == item.indicatorId).Select(r => r.Disaggregators).ToList();
+                d.disaggregators = db.IndicatorDisaggregators.Where(s => s.indicatorId == item.indicatorId).OrderBy(i=>i.order).Select(r => r.Disaggregators).ToList();
                 di.Add(d);
             }
             

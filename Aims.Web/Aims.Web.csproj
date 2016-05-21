@@ -467,6 +467,7 @@
     <Compile Include="Areas\ModProject\Models\ProjectDonor.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectHeathSystemBlock.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectImplementingOffice.cs" />
+    <Compile Include="Areas\ModProject\Models\ProjectIndicatorSubIndicator.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectInnovation.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectLesson.cs" />
     <Compile Include="Areas\ModProject\Models\ProjectLocation.cs" />
@@ -714,21 +715,9 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201605030528369_baseMigration.cs" />
-    <Compile Include="Migrations\201605030528369_baseMigration.Designer.cs">
-      <DependentUpon>201605030528369_baseMigration.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201605031727161_removedoldrole.cs" />
-    <Compile Include="Migrations\201605031727161_removedoldrole.Designer.cs">
-      <DependentUpon>201605031727161_removedoldrole.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201605051546028_RoleResourceItem.cs" />
-    <Compile Include="Migrations\201605051546028_RoleResourceItem.Designer.cs">
-      <DependentUpon>201605051546028_RoleResourceItem.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201605081102086_SecurityModule.cs" />
-    <Compile Include="Migrations\201605081102086_SecurityModule.Designer.cs">
-      <DependentUpon>201605081102086_SecurityModule.cs</DependentUpon>
+    <Compile Include="Migrations\201605171550190_initial.cs" />
+    <Compile Include="Migrations\201605171550190_initial.Designer.cs">
+      <DependentUpon>201605171550190_initial.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\GlobalSearch.cs" />
@@ -2586,7 +2575,6 @@
     <Content Include="Views\Person\Delete.cshtml" />
     <Content Include="Views\Person\Details.cshtml" />
     <Content Include="Views\Person\Edit.cshtml" />
-    <Content Include="Views\Person\Index.cshtml" />
     <Content Include="Views\ProjectUserGroup\Create.cshtml" />
     <Content Include="Views\ProjectUserGroup\Delete.cshtml" />
     <Content Include="Views\ProjectUserGroup\Index.cshtml" />
@@ -2632,6 +2620,7 @@
     <Content Include="Views\Shared\_CountryM_EManagerLayout.cshtml" />
     <Content Include="Views\Users\Index.cshtml" />
     <Content Include="Views\Users\Edit.cshtml" />
+    <Content Include="Views\Person\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -2662,17 +2651,8 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\201605030528369_baseMigration.resx">
-      <DependentUpon>201605030528369_baseMigration.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201605031727161_removedoldrole.resx">
-      <DependentUpon>201605031727161_removedoldrole.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201605051546028_RoleResourceItem.resx">
-      <DependentUpon>201605051546028_RoleResourceItem.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201605081102086_SecurityModule.resx">
-      <DependentUpon>201605081102086_SecurityModule.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201605171550190_initial.resx">
+      <DependentUpon>201605171550190_initial.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
