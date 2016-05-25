@@ -209,6 +209,7 @@
     <Compile Include="Areas\ModAmrefOffice\Models\ThematicReport.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\Theme.cs" />
     <Compile Include="Areas\ModAmrefOffice\Models\AmrefOfficeDetail.cs" />
+    <Compile Include="Areas\ModAmrefOffice\ViewModels\CSAReport.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\DepartmentIndicator.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeCSA.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeDashboard.cs" />
@@ -1482,6 +1483,8 @@
     <Content Include="Areas\ModIndicator\Views\Indicator\EditIndicatorDisaggregator.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CreateProgramIndicators.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeProgramMonitoringIndicators.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\AddDepartmentidicatorValue.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CsaReport.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />
