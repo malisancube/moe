@@ -40,6 +40,7 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
 
         public List<OfficeDepartment> departments { get; set; }
 
+        public List<Disaggregator> disaggregatorTitles { get; set; }
 
         public List<Indicator> departmentIndicators { get; set; }
         public List<Theme> themes { get; set; }
@@ -109,16 +110,46 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
                         
         }
 
-        public List<DepartmentIndicatorValue> getValues(Guid indicatorId, Guid themeId, Guid officeDepartmentId, String month, Guid financialYearId)
+
+        public List<Disaggregator> getIndicatorDisaggregators(Guid indicatorId, Guid themeId, Guid officeDepartmentId, String month, Guid financialYearId)
         {
             List<DepartmentIndicatorValue> indicators = new List<DepartmentIndicatorValue>();
-            indicators = db.DepartmentIndicatorValues.Where(d=>d.financialYearId==financialYearId&&d.indicatorId==indicatorId&&d.month.Trim()==month.Trim()&&d.OfficeDepartmentId==officeDepartmentId).ToList();
-            indicators.ForEach(i =>
-            {
-                i.Disaggregators = JsonConvert.DeserializeObject<List<Disaggregator>>(i.DisaggregatorValue);
-            });
+            indicators = db.DepartmentIndicatorValues.Where(d => d.financialYearId == financialYearId && d.indicatorId == indicatorId && d.month.Trim() == month.Trim() && d.OfficeDepartmentId == officeDepartmentId).ToList();
+            disaggregatorTitles = new List<Disaggregator>();
 
-            return indicators;
+            foreach (var item in indicators.SelectMany(i => JsonConvert.DeserializeObject<List<Disaggregator>>(i.DisaggregatorValue)).ToList())
+            {
+                Disaggregator d = new Disaggregator();
+                d.Id = item.Id;
+                d.disaggregatorDescription = item.disaggregatorDescription;
+                
+                disaggregatorTitles.Add(d);
+                
+            }
+            
+            return disaggregatorTitles;
+        }
+
+        public List<DisaggregatorValue> getValues(Guid indicatorId, Guid themeId, Guid officeDepartmentId, String month, Guid financialYearId)
+        {
+            List<DepartmentIndicatorValue> indicators = new List<DepartmentIndicatorValue>();
+            List<DisaggregatorValue> dvs = new List<DisaggregatorValue>();
+            indicators = db.DepartmentIndicatorValues.Where(d => d.financialYearId == financialYearId && d.indicatorId == indicatorId && d.month.Trim() == month.Trim() && d.OfficeDepartmentId == officeDepartmentId).ToList();
+
+            foreach (var item in indicators.SelectMany(i => JsonConvert.DeserializeObject<List<Disaggregator>>(i.DisaggregatorValue)).ToList())
+            {
+                if(item!=null)
+                { 
+                DisaggregatorValue dv= new DisaggregatorValue();
+
+                dv.disaggregatorId = item.Id;
+                dv.disaggregator = item.disaggregatorDescription;
+                dv.value = item.ActualValue;
+                }
+            }
+
+            return dvs;
+
         }
 
         public OfficeDepartment getOfficeDepartment(Guid officeId, Guid departmentId)

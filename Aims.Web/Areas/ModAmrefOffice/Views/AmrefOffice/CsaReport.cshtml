@@ -262,39 +262,64 @@
 </table>
 
     <table class="table table-striped">
-       @foreach(var dept in Model.departments.OrderBy(dept=>dept.Departments.DepartmentName))
-       { 
+    @foreach (var dept in Model.departments.OrderBy(dept => dept.Departments.DepartmentName))
+    {
         <tr>
             <th style="background-color:gray;color:azure">
-            @dept.Departments.DepartmentName 
+                @dept.Departments.DepartmentName
             </th>
         </tr>
-    <tr>
-        <td>
-            <table class="table table-bordered">
-                @foreach (var theme in Model.getThemesFromDepartmentId(dept.departmentId).OrderBy(theme => theme.themeName))
+        <tr>
+            <td>
+                <table class="table table-bordered">
+                    @foreach (var theme in Model.getThemesFromDepartmentId(dept.departmentId).OrderBy(theme => theme.themeName))
                 {
-                    <tr>
-                        <th style="background-color:silver;">
-                            @theme.themeName
-                        </th>
-                    </tr>
-                    foreach (var indicator in Model.getOfficeDepartmentIndicator(dept.Id, theme.Id).OrderBy(indicator => indicator.indicatorName))
-                    {
                         <tr>
-                            <td style="background-color:lightgoldenrodyellow">@indicator.indicatorName</td><td>@Html.ActionLink("Add Data", "AddDepartmentidicatorValue", new { indicatorId=indicator.Id, officeDepartmentId=dept.Id, financialYearId=@ViewBag.financialYear.Id, month=@ViewBag.month }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Add Indicator Data" })</td>
+                            <th style="background-color:silver;">
+                                @theme.themeName
+                            </th>
                         </tr>
-                        foreach (var disaggregator in Model.getValues(@indicator.Id, @theme.Id, @dept.Id, @ViewBag.month, @ViewBag.financialYear.Id))
+                        foreach (var indicator in Model.getOfficeDepartmentIndicator(dept.Id, theme.Id).OrderBy(indicator => indicator.indicatorName))
                         {
                             <tr>
-                                <td style="background-color:white">
-                                   @disaggregator.ActualValue
-                                </td>
+                                <td style="background-color:lightgoldenrodyellow">@indicator.indicatorName</td>
+                                <td>@Html.ActionLink("Add Data", "AddDepartmentidicatorValue", new { indicatorId = indicator.Id, officeDepartmentId = dept.Id, financialYearId = @ViewBag.financialYear.Id, month = @ViewBag.month }, new { @class = "openDialog", data_dialog_id = "delObjective", data_dialog_title = "Add Indicator Data" })</td>
                             </tr>
+                            <tr>
+                                <td>
+                                    <table>
+                                        <tr>
+                                            @{
+                                                int count = 1;
+                                            }
+                                            @foreach (var disaggregator in Model.getIndicatorDisaggregators(@indicator.Id, @theme.Id, @dept.Id, @ViewBag.month, @ViewBag.financialYear.Id))
+                                            {
+
+                                                
+                                                <td style="background-color:white">
+                                                    @disaggregator.disaggregatorDescription
+                                                </td>
+
+                                            }
+                                        </tr>
+
+
+
+                                        <tr>
+                                            @foreach (var disaggregator in Model.getValues(@indicator.Id, @theme.Id, @dept.Id, @ViewBag.month, @ViewBag.financialYear.Id))
+                                            {
+
+
+                                                <td style="background-color:white">
+                                                    @disaggregator.value
+                                                </td>
+                                            }
+                                        </tr>
+</table></td>
+                </tr>
                         }
                     }
-                }
-            </table>
+                </table>
 
         </td>
     </tr>

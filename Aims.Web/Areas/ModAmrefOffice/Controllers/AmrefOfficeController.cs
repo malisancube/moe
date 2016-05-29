@@ -461,16 +461,16 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             var indicatorsExist = _departmentIndicatorRepository
                                 .GetAll()
                                 .Any(i => i.OfficeDepartmentId == officeDepartmentId && i.financialYearId == financialYearId && i.month == month);
-            if (indicatorsExist)
-            {
-                return RedirectToAction("EditDepartmentIndicatorValues",
-                    new
-                    {
-                        officeDepartmentId = officeDepartmentId,
-                        financialYearId = financialYearId,
-                        month = month
-                    });
-            }
+            //if (indicatorsExist)
+            //{
+            //    return RedirectToAction("EditDepartmentIndicatorValues",
+            //        new
+            //        {
+            //            officeDepartmentId = officeDepartmentId,
+            //            financialYearId = financialYearId,
+            //            month = month
+            //        });
+            //}
 
             foreach (var row in departmentIndicatorValue)
             {
@@ -1186,12 +1186,33 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
         public ActionResult ProgramDashboard(Guid officeProgramId)
         {
-            ProgramDashboard pd = new ProgramDashboard();
+            OfficeProgram officeProgram = new OfficeProgram();
+            ReportUtils ru = new ReportUtils();
+            ru.financialYear = ru.getCurrentFinancialYear();
 
+            ViewBag.LastYear = ru.financialYear.startDate.Year;
+            ViewBag.ThisYear = ru.financialYear.endDate.Year;
+            ViewBag.officeId = db.OfficePrograms.Find(officeProgramId).amrefOfficeId;
+            ViewBag.officeProgram = db.OfficePrograms.Find(officeProgramId);
+            ViewBag.office = db.AmrefOffices.Find(officeProgram.amrefOfficeId);
+            ViewBag.officeProgramId = officeProgramId;
+            ViewBag.openProjects = db.ProgramProjects.Where(p => p.officeProgramId == officeProgramId).Count();
+            ViewBag.projectsClosingThisFy = db.ProgramProjects.Where(p => p.officeProgramId == officeProgramId && p.Projects.endDate.Year == ru.financialYear.endDate.Year).Count();
+            ViewBag.projectsClosedLastFy = db.ProgramProjects.Where(p => p.officeProgramId == officeProgramId && p.Projects.endDate.Year == (ru.financialYear.endDate.Year - 1)).Count();
+            ViewBag.proposalsToPrc = db.ProgramProposals.Where(p => p.officeProgramId == officeProgramId && p.Proposals.fincancialYearId == ru.financialYear.Id).Count();
+            ViewBag.AwardedProposals = db.ProgramProposals.Where(p => p.officeProgramId == officeProgramId && p.Proposals.fincancialYearId == ru.financialYear.Id && p.Proposals.ProposalStatuses.proposalStatusName == "SUCCESSFUL").Count();
+            ViewBag.DeclinedProposals = db.ProgramProposals.Where(p => p.officeProgramId == officeProgramId && p.Proposals.fincancialYearId == ru.financialYear.Id && p.Proposals.ProposalStatuses.proposalStatusName == "DECLINED").Count();
+
+
+            officeProgram = db.OfficePrograms.Find(officeProgramId);
+            ProgramDashboard pd = new ProgramDashboard();
+            pd.programProjects = pd.getProgramProjects(officeProgramId);
+            pd.financialYear = ru.financialYear;
             return View(pd);
         }
 
 
+        
         public ActionResult ProgramBusinessPlanSummary()
         {
 

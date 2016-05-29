@@ -211,6 +211,7 @@
     <Compile Include="Areas\ModAmrefOffice\Models\AmrefOfficeDetail.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\CSAReport.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\DepartmentIndicator.cs" />
+    <Compile Include="Areas\ModAmrefOffice\ViewModels\DisaggregatorValue.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeCSA.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeDashboard.cs" />
     <Compile Include="Areas\ModAmrefOffice\ViewModels\OfficeMEDashboard.cs" />

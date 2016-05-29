@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 
 namespace Aims.Web.Areas.ModProject.ViewModels
 {
-    class ProjectPerformanceReport
+    public class ProjectPerformanceReport
     {
         private AimsDataContext db = new AimsDataContext();
         public Project project { get; set; }
@@ -95,7 +95,7 @@ namespace Aims.Web.Areas.ModProject.ViewModels
                     target = target + (int)monthlyTarget.September;
                 }
                 projectIndicatorValue = new List<ProjectIndicatorValue>();
-                projectIndicatorValue = db.ProjectIndicatorValues.Where(v => v.projectId == projectId && v.indicatorId == indicatorId && v.fincancialYearId == financialYearId && v.month.Trim()==month).ToList();
+                projectIndicatorValue = db.ProjectIndicatorValues.Where(v => v.projectId == projectId && v.indicatorId == indicatorId && v.fincancialYearId == financialYearId && v.month.Trim()==month.Trim()).ToList();
 
                 
 
@@ -112,8 +112,13 @@ namespace Aims.Web.Areas.ModProject.ViewModels
                             actual = 0;
                         }
                         else
-                        { 
-                        actual += Int32.Parse(val.ActualValue);
+                        {
+                            int number;
+                            if (int.TryParse(val.ActualValue, out number))
+                            {
+                                actual += number;
+                            }
+                      //  actual += Int32.Parse(val.ActualValue);
                         }
                     }
                 }

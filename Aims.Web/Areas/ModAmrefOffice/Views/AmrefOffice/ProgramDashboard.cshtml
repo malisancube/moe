@@ -5,5 +5,149 @@
     Layout = "~/Views/Shared/_OfficeProgramLayout.cshtml";
 }
 
-<h2>Program Dashboard</h2>
+<h2>Program Dashboard: </h2>
 
+<!-- statics start -->
+<div class="panel-body text-center">
+    <div class="row">
+        <div class="col-lg-3 col-sm-6">
+            <section class="panel">
+                <div class="symbol">
+                    <i class="icon_globe"></i>
+                </div>
+                <div class="value">
+                    <h1>@ViewBag.openProjects</h1>
+                    <p>Open Projects</p>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+            <section class="panel">
+                <div class="symbol">
+                    <i class="icon_tags_alt"></i>
+                </div>
+                <div class="value">
+                    <h1>@ViewBag.projectsClosingThisFy</h1>
+                    <p>Projects Closed/Closing This Year</p>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+            <section class="panel">
+                <div class="symbol">
+                    <i class="icon_cart_alt"></i>
+                </div>
+                <div class="value">
+                    <h1>@ViewBag.projectsClosedLastFy</h1>
+                    <p>Projects Closed last Year</p>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+            <section class="panel">
+                <div class="symbol">
+                    <i class="icon_currency"></i>
+                </div>
+                <div class="value">
+                    <h1></h1>
+                    <p>Total Open Projects worth(USD)</p>
+                </div>
+            </section>
+        </div>
+    </div>
+    <div class="row knob-charts">
+        <div class="col-lg-12">
+            <div class="panel">
+                <div class="panel-body">
+
+
+                    <div class="row">
+                        <div class="col-lg-3 col-sm-6">
+                            <section class="panel">
+                                <div class="symbol">
+                                    <i class="icon_globe"></i>
+                                </div>
+                                <div class="value">
+                                    <h1>@ViewBag.proposalsToPrc</h1>
+                                    <p>Proposals Submitted to PRC YTD</p>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <section class="panel">
+                                <div class="symbol">
+                                    <i class="icon_tags_alt"></i>
+                                </div>
+                                <div class="value">
+                                    <h1>@ViewBag.AwardedProposals</h1>
+                                    <p>Proposals Awarded YTD</p>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <section class="panel">
+                                <div class="symbol">
+                                    <i class="icon_cart_alt"></i>
+                                </div>
+                                <div class="value">
+                                    <h1>@ViewBag.DeclinedProposals</h1>
+                                    <p>Proposals Rejected YTD</p>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <section class="panel">
+                                <div class="symbol">
+                                    <i class="icon_currency"></i>
+                                </div>
+                                <div class="value">
+                                    <h1></h1>
+                                    <p>Awarded Proposals Worth(USD)</p>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- statics end -->
+<header class="panel-heading no-border"><b>Project Performance Based on Annual Targets</b></header>
+<section class="panel">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+               <th></th> <th>Project</th><th>Start</th><th>Close</th><th>YTD</th><th>Oct @ViewBag.LastYear</th> <th>Nov @ViewBag.LastYear</th> <th>Dec @ViewBag.LastYear</th> <th>Jan @ViewBag.ThisYear</th> <th>Feb @ViewBag.ThisYear</th> <th>Mar @ViewBag.ThisYear</th> <th>Apr @ViewBag.ThisYear</th> <th>May @ViewBag.ThisYear</th> <th>Jun @ViewBag.ThisYear</th> <th>Jul @ViewBag.ThisYear</th> <th>Aug @ViewBag.ThisYear</th> <th>Sep @ViewBag.ThisYear</th>
+            </tr>
+        </thead>
+        @{
+            int count = 0;
+        }
+        @foreach(var project in Model.getProgramProjects(@ViewBag.officeProgramId))
+        {
+            count += 1;
+        <tbody>
+            <tr><th>@count</th>
+                <td><a href='@string.Format("../../ModProject/Project/ProjectDetail?projectId=" + project.Projects.Id)'>@project.Projects.projectShortTitle</a> </td>
+                <td>@project.Projects.startDate.ToShortDateString()</td>
+                <td>@project.Projects.endDate.ToShortDateString()</td>
+               
+<th>@Model.getProjectYtdPerformance(project.Projects.Id,Model.financialYear.Id) %</th>
+                <td>@Model.getProjectMonthlyPerformance(project.Projects.Id,Model.financialYear.Id,"October").monthlyPerformance %</td>
+                <td>@Model.getProjectMonthlyPerformance(project.Projects.Id, Model.financialYear.Id, "November").monthlyPerformance %</td>
+                <td>@Model.getProjectMonthlyPerformance(project.Projects.Id, Model.financialYear.Id, "December").monthlyPerformance %</td>
+                <td>@Model.getProjectMonthlyPerformance(project.Projects.Id, Model.financialYear.Id, "January").monthlyPerformance %</td>
+                <td>@Model.getProjectMonthlyPerformance(project.Projects.Id, Model.financialYear.Id, "February").monthlyPerformance %</td>
+                <td>@Model.getProjectMonthlyPerformance(project.Projects.Id, Model.financialYear.Id, "March").monthlyPerformance %</td>
+                <td>@Model.getProjectMonthlyPerformance(project.Projects.Id, Model.financialYear.Id, "April").monthlyPerformance %</td>
+                <td>@Model.getProjectMonthlyPerformance(project.Projects.Id, Model.financialYear.Id, "May").monthlyPerformance %</td>
+                <td>@Model.getProjectMonthlyPerformance(project.Projects.Id, Model.financialYear.Id, "June").monthlyPerformance %</td>
+                <td>@Model.getProjectMonthlyPerformance(project.Projects.Id, Model.financialYear.Id, "July").monthlyPerformance %</td>
+                <td>@Model.getProjectMonthlyPerformance(project.Projects.Id, Model.financialYear.Id, "August").monthlyPerformance %</td>
+                <td>@Model.getProjectMonthlyPerformance(project.Projects.Id, Model.financialYear.Id, "September").monthlyPerformance %</td>
+            </tr>
+        </tbody>
+        }
+    </table>
+</section>
