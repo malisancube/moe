@@ -64,7 +64,7 @@
                                         @Model[i].disaggregators[j].disaggregator2.disaggregatorDescription
                                     </td>
                                     <td>
-                                        @Html.TextBoxFor(m => m[i].disaggregators[j].ActualValue)
+                                        @Html.EditorFor(m => m[i].disaggregators[j].ActualValue, new { htmlAttributes = new { @type = "number", @min = "0", @step = "0.01", @value = "0" } })
                                     </td>
                                 </tr>
                                 }

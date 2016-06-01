@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "Create Amref Office";
-    Layout = "~/Areas/ModAmrefOffice/Views/Shared/_AmrefOfficeLayout.cshtml";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
 }
 @if (TempData["UnAuthorised"] != null)
 {
@@ -39,7 +39,7 @@
                 <strong>Amref Office Type</strong>
             </td>
             <td style="width:85%">
-                 @Html.DropDownList("Id", (SelectList)ViewBag.amrefOfficeTypeId, "Select Office Type", new { @class="form-control",required="required"})
+                 @Html.DropDownList("CountryId", (SelectList)ViewBag.amrefOfficeTypeId, "Select Office Type", new { @class="form-control",required="required"})
             @Html.ValidationMessageFor(model => model.amrefOfficeTypeId)
             </td>
         </tr>

@@ -1486,6 +1486,12 @@
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\OfficeProgramMonitoringIndicators.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\AddDepartmentidicatorValue.cshtml" />
     <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\CsaReport.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\officeOpenProjects.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\officeClosedProjects.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\officeProjectsClosingInFy.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\ProposalsToPrc.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\SuccessfulProposals.cshtml" />
+    <Content Include="Areas\ModAmrefOffice\Views\AmrefOffice\DeclinedProposals.cshtml" />
     <None Include="Scripts\jquery-1.10.2-vsdoc.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
     <Content Include="Scripts\jquery-1.10.2.min.map" />

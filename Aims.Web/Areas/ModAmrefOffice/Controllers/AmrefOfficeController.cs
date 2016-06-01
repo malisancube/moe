@@ -22,7 +22,7 @@ using Aims.Areas.ModProposal.Models;
 using Newtonsoft.Json;
 using Aims.Web.Areas.ModMonitoring.Models;
 using Aims.Areas.ModMonitoring.ViewModel;
-using Aims.Web.Controllers;
+
 
 namespace Aims.Areas.ModAmrefOffice.Controllers
 {
@@ -227,6 +227,40 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View(proposals);
         }
 
+        public ActionResult officeOpenProjects(Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+            ViewBag.office = db.AmrefOffices.Find(officeId);
+            OfficeDashboard od = new OfficeDashboard();
+
+            return View(od.getOpenProjectsList(officeId));
+
+        }
+
+        public ActionResult officeClosedProjects(Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+            FinancialYear fy = new FinancialYear();
+            ViewBag.office = db.AmrefOffices.Find(officeId);
+            CountryofficeProgrammeReport cpr = new CountryofficeProgrammeReport();
+            fy = cpr.getCurrentFinancialYear();
+           
+
+            return View(cpr.projectsListEndedInPreviousFy(fy.Id, officeId));
+
+        }
+
+
+        public ActionResult officeProjectsClosingInFy(Guid officeId)
+        {
+            ViewBag.officeId = officeId;
+            FinancialYear fy = new FinancialYear();
+            CountryofficeProgrammeReport cpr = new CountryofficeProgrammeReport();
+            fy = cpr.getCurrentFinancialYear();
+            ViewBag.financialYear = fy;
+            ViewBag.office = db.AmrefOffices.Find(officeId);
+            return View(cpr.projectsEndedInFinancialYear(fy.Id,officeId));
+        }
         public ActionResult Dashboard(String Office, Guid? officeId)
         {
             OfficeDashboard od = new OfficeDashboard();
@@ -264,6 +298,49 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             return View(od);
         }
 
+
+
+
+
+        public ActionResult ProposalsToPrc(Guid officeId)
+        {
+            ReportUtils ru = new ReportUtils();
+            FinancialYear fy = new FinancialYear();
+            fy = ru.getCurrentFinancialYear();
+            ViewBag.officeId = officeId;
+            ViewBag.office = db.AmrefOffices.Find(officeId);
+            ViewBag.financialYear = fy;
+            List<Proposal> proposal = new List<Proposal>();
+            proposal=db.ProposalSubmittingOffices.Where(s => s.amrefOfficeId == officeId && s.Proposals.fincancialYearId == fy.Id).Select(p=>p.Proposals).ToList();
+            return View(proposal);
+        }
+
+        public ActionResult SuccessfulProposals(Guid officeId)
+        {
+            ReportUtils ru = new ReportUtils();
+            FinancialYear fy = new FinancialYear();
+            fy = ru.getCurrentFinancialYear();
+            ViewBag.officeId = officeId;
+            ViewBag.office = db.AmrefOffices.Find(officeId);
+            ViewBag.financialYear = fy;
+            List<Proposal> proposal = new List<Proposal>();
+            proposal= db.ProposalSubmittingOffices.Where(s => s.amrefOfficeId == officeId && s.Proposals.fincancialYearId==fy.Id && s.Proposals.ProposalStatuses.proposalStatusName == "SUCCESSFUL").Select(p=>p.Proposals).ToList();
+
+            return View(proposal);
+        }
+
+        public ActionResult DeclinedProposals(Guid officeId)
+        {
+            ReportUtils ru = new ReportUtils();
+            FinancialYear fy = new FinancialYear();
+            fy = ru.getCurrentFinancialYear();
+            ViewBag.officeId = officeId;
+            ViewBag.office = db.AmrefOffices.Find(officeId);
+            ViewBag.financialYear = fy;
+            List<Proposal> proposal = new List<Proposal>();
+            proposal = db.ProposalSubmittingOffices.Where(s => s.amrefOfficeId == officeId && s.Proposals.fincancialYearId == fy.Id && s.Proposals.ProposalStatuses.proposalStatusName == "DECLINED").Select(p => p.Proposals).ToList();
+            return View(proposal);
+        }
 
         public ActionResult OfficeMonitoring()
         {
@@ -527,7 +604,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
             ViewBag.officeId = db.OfficeDepartments.Find(officeDepartmentId).amrefOfficeId;
             var indicators = _departmentIndicatorRepository
                 .AllIncluding(i => i.OfficeDepartments, i => i.FinancialYears)
-                .Where(i => i.OfficeDepartmentId == officeDepartmentId && i.financialYearId == financialYearId && i.month == month)
+                .Where(i => i.OfficeDepartmentId == officeDepartmentId && i.financialYearId == financialYearId && i.month.Trim() == month)
                 .ToList();
             indicators.ForEach(i =>
             {
@@ -556,14 +633,20 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
                 indicatorRow.OfficeDepartmentId = row.officeDepartment.Id;
                 indicatorRow.approved = false;
 
-                _departmentIndicatorRepository.Edit(indicatorRow, i => i.Id == row.Id);
+                                             
+                 _departmentIndicatorRepository.Edit(indicatorRow, i => i.Id == row.Id);
+                 _departmentIndicatorRepository.Save();
+                
             }
             return RedirectToAction("DepartmentReportSummary","AmrefOffice",new { officeDepartmentId=departmentIndicatorValue.First().officeDepartment.Id, financialYearId=departmentIndicatorValue.First().financialYear.Id,month=departmentIndicatorValue.First().month});
         }
 
         
         public ActionResult DepartmentReportSummary(Guid officeDepartmentId, Guid financialYearId, string month)
+
         {
+            ViewBag.financialYearId = financialYearId;
+
             ViewBag.month = month.Trim();
             ViewBag.officeId = db.OfficeDepartments.Find(officeDepartmentId).amrefOfficeId;
             /*  var indicators = _departmentIndicatorRepository
@@ -576,7 +659,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
               });
               */
             month = month.Trim();
-            List<DepartmentIndicatorValue> indicators = db.DepartmentIndicatorValues.Where(v => v.OfficeDepartmentId == officeDepartmentId && v.financialYearId == financialYearId && v.month == month).ToList();
+            List<DepartmentIndicatorValue> indicators = db.DepartmentIndicatorValues.Where(v => v.OfficeDepartmentId == officeDepartmentId && v.financialYearId == financialYearId && v.month.Trim() == month.Trim()).ToList();
 
             foreach (var item in indicators)
             {
@@ -587,6 +670,7 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
             //ViewBag.department = indicators.First().OfficeDepartments;
             ViewBag.officeDepartment = db.OfficeDepartments.Find(officeDepartmentId);
+            ViewBag.financialYear = db.FinancialYears.Find(financialYearId);
             return View(indicators);
 
         }
@@ -1390,20 +1474,12 @@ namespace Aims.Areas.ModAmrefOffice.Controllers
 
         public ActionResult Create()
         {
-            bool authorised = usermanager.authorizeHQAdmin(HttpContext.User.Identity.Name.ToString());
-            if (authorised == true)
-            {
+            
                 ViewBag.countryId = new SelectList(db.Countries.Where(c => c.countryActive == true).OrderBy(c => c.countryName), "countryId", "countryName");
                 ViewBag.amrefOfficeTypeId = new SelectList(db.AmrefOfficeTypes.Where(a => a.officeTypeStatus == true).OrderBy(a => a.AmrefOfficeTypeName), "Id", "AmrefOfficeTypeName");
-
-            }
-            else
-            {
-                TempData["UnAuthorised"] = "You are not Authorised to access this module";
-                return View();
-            }
             
-            return View();
+                return View();
+            
         } 
 
         //

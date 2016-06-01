@@ -95,7 +95,7 @@
 <tr>
     <th>Total Budget</th>
     <td>
-        @Html.TextBoxFor(model => model.totalBudget, "", new { @class = "form-control", placeholder = "Total Budget", required = "required" })
+        @Html.TextBoxFor(model => model.totalBudget, "", new { @class = "form-control", placeholder = "Total Budget", required = "required", @type = "number" })
     @Html.ValidationMessageFor(model => model.totalBudget)
 </td>
 <th>Currency</th>

@@ -292,10 +292,10 @@
                                             @{
                                                 int count = 1;
                                             }
-                                            @foreach (var disaggregator in Model.getIndicatorDisaggregators(@indicator.Id, @theme.Id, @dept.Id, @ViewBag.month, @ViewBag.financialYear.Id))
+                                            @foreach (var disaggregator in Model.getDisaggregatorTitles(@indicator.Id))
                                             {
 
-                                                
+
                                                 <td style="background-color:white">
                                                     @disaggregator.disaggregatorDescription
                                                 </td>
@@ -304,17 +304,26 @@
                                         </tr>
 
 
-
+                                    @{ 
+                                        List<String> d = new List<string>();
+                                    }
                                         <tr>
                                             @foreach (var disaggregator in Model.getValues(@indicator.Id, @theme.Id, @dept.Id, @ViewBag.month, @ViewBag.financialYear.Id))
                                             {
 
 
-                                                <td style="background-color:white">
-                                                    @disaggregator.value
-                                                </td>
+                                                if (!(d.Contains(disaggregator.disaggregator)))
+                                                {
+                                                    d.Add(@disaggregator.disaggregator);
+                                                    <td style="background-color:white">
+                                                        @disaggregator.value
+                                                    </td>
+                                                }
+                                               
+
+
                                             }
-                                        </tr>
+                                        </tr>        
 </table></td>
                 </tr>
                         }

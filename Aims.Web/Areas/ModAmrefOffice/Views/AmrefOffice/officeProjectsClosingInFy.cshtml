@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Aims.Areas.ModProject.Models.Project>
+
+@{
+    ViewBag.Title = "officeProjectsClosingInFy";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<h3>Projects in @ViewBag.office.amrefOfficeName Closing in @ViewBag.financialYear.financialYearName FY ( @Model.Count())</h3>
+
+                      <table class="table table-bordered">
+                          <tr>
+                              <th></th>
+                              <th>Project Title</th>
+                              <th>Project Manager</th>
+                              <th>Start Date</th>
+                              <th>End Date</th>
+                          </tr>
+                          @{ int count = 0;}
+                          @foreach (var item in Model.OrderBy(item => item.projectShortTitle))
+                          {
+                              count += 1;
+                              <tr>
+                                  <td>@count</td>
+                                  <td>@Html.ActionLink(@item.projectShortTitle, "../../ModProject/Project/ProjectDetail", new { projectId = item.Id })</td>
+                                  <td>@item.Persons.FullName</td>
+                                  <td>@item.startDate.ToShortDateString()</td>
+                                  <td>@item.endDate.ToShortDateString()</td>
+
+                              </tr>
+                          }
+
+                      </table>

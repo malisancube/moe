@@ -1,0 +1,89 @@
+﻿@model IEnumerable<Aims.Areas.ModProposal.Models.Proposal>
+
+@{
+    ViewBag.Title = "DeclinedProposals";
+    Layout = "~/Views/Shared/_CountryOfficeLayout.cshtml";
+}
+
+<h3>Declined Proposals for @ViewBag.office.amrefOfficeName in @ViewBag.financialYear.financialYearName FY (@Model.Count())</h3>
+
+                      <table class="table table-bordered">
+                          <tr>
+
+                              <th>
+                                  Proposal Title
+                              </th>
+
+                              <th>
+                                  Proposal Lead Writer
+                              </th>
+
+                              <th>
+                                  Proposed Budget
+                              </th>
+
+                              <th>
+                                  Duration
+                              </th>
+
+                              <th>
+                                  Status
+                              </th>
+                              <th>
+                                  Received By PRC
+                              </th>
+
+                              <th>
+                                  Received By
+                              </th>
+
+                              <th>
+                                  Date Received
+
+
+                              </th>
+                              <th>Proposal Closed</th>
+                          </tr>
+                          @{ int count = 0;}
+                          @foreach (var item in Model)
+                          {
+                              <tr>
+                                  count+=1;
+                                  <td>@count</td>
+                                  <td>
+                                      @Html.DisplayFor(modelItem => item.proposalShortTitle)
+                                  </td>
+
+                                  <td>
+                                      @Html.DisplayFor(modelItem => item.People.FullName)
+                                  </td>
+                                  <td>
+                                      @Html.DisplayFor(modelItem => item.proposedBudget) - @Html.DisplayFor(modelItem => item.currencyType)
+                                  </td>
+                                  <td>
+                                      @Html.DisplayFor(modelItem => item.projectDuration)
+                                  </td>
+
+                                  <td>
+                                      @Html.DisplayFor(modelItem => item.ProposalStatuses.proposalStatusName)
+                                  </td>
+
+                                  <td>
+                                      @Html.DisplayFor(modelItem => item.received)
+                                  </td>
+                                  <td>
+                                      @Html.DisplayFor(modelItem => item.Receiver.FullName)
+                                  </td>
+
+                                  <td>
+                                      @Html.DisplayFor(modelItem => item.dateReceived)
+                                  </td>
+                                  <td>
+                                      @Html.DisplayFor(modelItem => item.closed)
+                                  </td>
+
+                              </tr>
+                          }
+
+                      </table>
+

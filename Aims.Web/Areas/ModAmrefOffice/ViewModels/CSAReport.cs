@@ -49,7 +49,15 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
 
         public List<IndicatorDisaggregator> indicatorDisaggregators { get; set; }
 
-        
+        public List<Disaggregator> getDisaggregatorTitles(Guid indicatorId)
+        {
+
+            disaggregatorTitles = new List<Disaggregator>();
+
+            disaggregatorTitles = db.IndicatorDisaggregators.Where(d => d.indicatorId == indicatorId).OrderBy(d=>d.order).Select(d => d.Disaggregators).ToList();
+
+            return disaggregatorTitles;
+        }
 
         public List<IndicatorDisaggregator> getDepartmentIndicatorValues(Guid indicatorId)
         {
@@ -145,6 +153,7 @@ namespace Aims.Web.Areas.ModAmrefOffice.ViewModels
                 dv.disaggregatorId = item.Id;
                 dv.disaggregator = item.disaggregatorDescription;
                 dv.value = item.ActualValue;
+                    dvs.Add(dv);
                 }
             }
 

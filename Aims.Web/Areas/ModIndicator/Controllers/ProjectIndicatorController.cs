@@ -64,7 +64,7 @@ namespace Aims.Areas.ModIndicator.Controllers
         // POST: /ModIndicator/ProjectIndicator/Create
 
         [HttpPost]
-        public ActionResult Create( string indicatorName, Guid projectId, Guid indicatorTypeId, Guid aggregatorId, bool cumulative, bool reducing=false)
+        public ActionResult Create( string indicatorName, Guid projectId, Guid indicatorTypeId, Guid aggregatorId, bool cumulative=false, bool reducing=false)
         {
             ProjectIndicator projectindicator=new ProjectIndicator();
             string iname=db.Indicators.Where(i=>i.indicatorName==indicatorName).Select(i=>i.indicatorName).FirstOrDefault();
