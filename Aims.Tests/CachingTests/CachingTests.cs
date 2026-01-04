@@ -6,27 +6,26 @@
     using System.Data.Entity;
     using System.Linq;
     using Core;
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
+    using Xunit;
     using Models;
 
     #endregion
 
-    [TestClass]
     public class CachingTests
     {
         private IEntityRepository<Data> dataRepository;
 
-        [TestMethod]
+        [Fact]
         public void SingleItemCaching()
         {
             Setup();
             var id = Guid.NewGuid();
             dataRepository.Add(new Data {Id = id, Item = "item1"}, true);
             var item = dataRepository.GetById(id);
-            Assert.AreEqual(item.Id, id);
+            Assert.Equal(id, item.Id);
         }
 
-        [TestMethod]
+        [Fact]
         public void MultipleItemsCaching()
         {
             Setup();
@@ -36,10 +35,10 @@
             var datii = dataRepository.GetAll(true);
 
             var item = dataRepository.GetSingle(id);
-            Assert.AreEqual(item.Id, id);
+            Assert.Equal(id, item.Id);
         }
 
-        [TestMethod]
+        [Fact]
         public void MultipleItemsCachingLists()
         {
             Setup();
@@ -49,10 +48,10 @@
             var datii1 = dataRepository.GetAll(true);
             var datii2 = dataRepository.GetAll(true);
 
-            Assert.AreEqual(datii1.Count(), datii2.Count());
+            Assert.Equal(datii1.Count(), datii2.Count());
         }
 
-        [TestMethod]
+        [Fact]
         public void SingleItemUsingGetByIdCaching()
         {
             Setup();
@@ -62,10 +61,10 @@
             var datii = dataRepository.GetAll(true);
 
             var item = dataRepository.GetById(id);
-            Assert.AreEqual(item.Id, id);
+            Assert.Equal(id, item.Id);
         }
 
-        [TestMethod]
+        [Fact]
         public void SingleItemUsingGetByIdCachingManyTimes()
         {
             Setup();
@@ -81,10 +80,10 @@
             var item6 = dataRepository.GetById(id);
             var item7 = dataRepository.GetById(id);
             var item8 = dataRepository.GetById(id);
-            Assert.AreEqual(item1.Id, id);
+            Assert.Equal(id, item1.Id);
         }
 
-        [TestMethod]
+        [Fact]
         public void SingleItemUsingFirst()
         {
             Setup();
@@ -94,10 +93,10 @@
             var item1 = dataRepository.GetById(item.Id);
 
             var item2 = dataRepository.GetById(id);
-            Assert.AreEqual(item1.Id, item.Id);
+            Assert.Equal(item.Id, item1.Id);
         }
 
-        [TestMethod]
+        [Fact]
         public void SingleItemInvalidation()
         {
             Setup();
@@ -106,10 +105,10 @@
 
             var item1 = dataRepository.GetById(item.Id);
             var item2 = dataRepository.GetById(item0.Id);
-            Assert.AreEqual(item1.Id, item.Id);
+            Assert.Equal(item.Id, item1.Id);
         }
 
-        [TestMethod]
+        [Fact]
         public void MultipleItemsCachingWithoutSaving()
         {
             Setup();
@@ -123,13 +122,13 @@
             dataRepository.Add(new Data { Id = id3, Item = "item1" }, true);
             dataRepository.Add(new Data { Id = id4, Item = "item1" }, true);
 
-            Assert.IsTrue(dataRepository.GetAll(true).Any(i => i.Id == id1));
-            Assert.IsTrue(dataRepository.GetAll(true).Any(i => i.Id == id2));
-            Assert.IsTrue(dataRepository.GetAll(true).Any(i => i.Id == id3));
-            Assert.IsTrue(dataRepository.GetAll(true).Any(i => i.Id == id4));
+            Assert.True(dataRepository.GetAll(true).Any(i => i.Id == id1));
+            Assert.True(dataRepository.GetAll(true).Any(i => i.Id == id2));
+            Assert.True(dataRepository.GetAll(true).Any(i => i.Id == id3));
+            Assert.True(dataRepository.GetAll(true).Any(i => i.Id == id4));
         }
 
-        [TestMethod]
+        [Fact]
         public void SingleItemInvalidationDeletion()
         {
             Setup();
@@ -146,11 +145,10 @@
 
             var data1 = dataRepository.GetAll(true);
             var data2 = dataRepository.GetAll();
-            Assert.AreEqual(data1.Count(), data2.Count());
+            Assert.Equal(data1.Count(), data2.Count());
         }
 
-
-        [TestMethod]
+        [Fact]
         public void MultipleItemsLife()
         {
             Setup();
@@ -163,10 +161,10 @@
             var data1 = dataRepository.GetAll(true);
             var data2 = dataRepository.GetAll();
 
-            Assert.AreEqual(data1.Count(), data2.Count());
+            Assert.Equal(data1.Count(), data2.Count());
         }
 
-        [TestMethod]
+        [Fact]
         public void SingleItemEdit()
         {
             Setup();
@@ -181,10 +179,10 @@
             dataRepository.Edit(item, data => item.Id == id);
 
             var item1 = dataRepository.GetById(item.Id);
-            Assert.AreEqual(item1.Item, item.Item);
+            Assert.Equal(item.Item, item1.Item);
         }
 
-        [TestMethod]
+        [Fact]
         public void SingleItemDelete()
         {
             Setup();
@@ -198,7 +196,7 @@
             dataRepository.Delete(item);
             var item2 = dataRepository.GetAll().FirstOrDefault(i => i.Id == id);
 
-            Assert.IsNull(item2);
+            Assert.Null(item2);
         }
 
 
@@ -216,7 +214,6 @@
 
     internal class DataContext : DbContext
     {
-
         public DataContext()
             : base("AimsTest")
         {

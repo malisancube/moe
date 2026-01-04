@@ -1,12 +1,11 @@
 ﻿using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Xunit;
 
 namespace Aims.Tests.CachingTests
 {
-    [TestClass]
     public class UnitTest2
     {
-        [TestMethod]
+        [Fact]
         public void TestMethod1()
         {
         }

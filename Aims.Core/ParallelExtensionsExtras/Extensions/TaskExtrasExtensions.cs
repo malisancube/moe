@@ -12,9 +12,6 @@ namespace System.Threading.Tasks
 {
     #region References
 
-    using Windows.Threading;
-    using Linq;
-
     #endregion
 
     /// <summary>Extensions methods for Task.</summary>
@@ -183,8 +180,14 @@ namespace System.Threading.Tasks
         public static void PropagateExceptions(this Task[] tasks)
         {
             if (tasks == null) throw new ArgumentNullException("tasks");
-            if (tasks.Any(t => t == null)) throw new ArgumentException("tasks");
-            if (tasks.Any(t => !t.IsCompleted)) throw new InvalidOperationException("A task has not completed.");
+            for (int i = 0; i < tasks.Length; i++)
+            {
+                if (tasks[i] == null) throw new ArgumentException("tasks");
+            }
+            for (int i = 0; i < tasks.Length; i++)
+            {
+                if (!tasks[i].IsCompleted) throw new InvalidOperationException("A task has not completed.");
+            }
             Task.WaitAll(tasks);
         }
 
@@ -312,31 +315,6 @@ namespace System.Threading.Tasks
         #endregion
 
         #region Waiting
-
-        /// <summary>Waits for the task to complete execution, pumping in the meantime.</summary>
-        /// <param name="task">The task for which to wait.</param>
-        /// <remarks>This method is intended for usage with Windows Presentation Foundation.</remarks>
-        public static void WaitWithPumping(this Task task)
-        {
-            if (task == null) throw new ArgumentNullException("task");
-            var nestedFrame = new DispatcherFrame();
-            task.ContinueWith(_ => nestedFrame.Continue = false);
-            Dispatcher.PushFrame(nestedFrame);
-            task.Wait();
-        }
-
-        /// <summary>Waits for the task to complete execution, pumping in the meantime.</summary>
-        /// <param name="task">The task for which to wait.</param>
-        /// <remarks>This method is intended for usage with Windows Presentation Foundation.</remarks>
-        public static T WaitWithPumping<T>(this Task<T> task)
-        {
-            if (task == null) throw new ArgumentNullException("task");
-            var nestedFrame = new DispatcherFrame();
-            task.ContinueWith(_ => nestedFrame.Continue = false);
-            Dispatcher.PushFrame(nestedFrame);
-
-            return task.Result;
-        }
 
         /// <summary>Waits for the task to complete execution, returning the task's final status.</summary>
         /// <param name="task">The task for which to wait.</param>
